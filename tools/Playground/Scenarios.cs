@@ -1,3 +1,5 @@
+using NOSim.Tools;
+
 namespace NOSim.Playground
 {
     internal enum Knowledge

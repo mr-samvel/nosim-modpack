@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BepInEx;
+using BepInEx.Bootstrap;
+using HarmonyLib;
+using Rewired;
+using UnityEngine;
+
+namespace NOSim.FiringRange
+{
+    /// <summary>Measures the munitions in a hidden game. measure.ps1 starts the game with this plugin. It is not part of the mod.</summary>
+    [BepInPlugin(Guid, Name, "0.1.0")]
+    public class FiringRangePlugin : BaseUnityPlugin
+    {
+        public const string Guid = "nosim.firingrange";
+        internal const string Name = "NOSim FiringRange";
+
+        // measure.ps1 sets these variables.
+        private const string PartVariable = "NOSIM_RANGE_PART", FolderVariable = "NOSIM_RANGE_FOLDER", SitesVariable = "NOSIM_RANGE_SITES";
+        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER";
+
+        private const string ModGuid = "nosim.core", OriginalGame = "original", GameWithMod = "mod";
+        private const string MunitionsFile = "munitions.csv";
+        private const float StartTime = 3f;     // Seconds of the mission before the first trial
+        private const float Pause = 4f;         // Seconds between two trials at one site
+        private const float TimeStep = 0.02f;   // Each picture is 1/50 s of the game, on all computers.
+        private const float ReportInterval = 15f;
+
+        private sealed class Lane
+        {
+            internal Site Site;
+            internal Queue<Case> Cases;
+            internal Trial Trial;
+            internal float NextStart;
+        }
+
+        private readonly List<Lane> lanes = new List<Lane>();
+        private Results results;
+        private float deadline, nextReport;
+        private int trials;
+        private bool prepared, finished;
+        private string part;
+
+        private static string Setting(string variable) => Environment.GetEnvironmentVariable(variable);
+
+        private void Awake()
+        {
+            part = Setting(PartVariable);
+            if (string.IsNullOrEmpty(part))
+            {
+                enabled = false; // Somebody installed this file in the usual game. It must do nothing there.
+                return;
+            }
+            Referee.KeepApart = string.IsNullOrEmpty(Setting(TogetherVariable));
+            new Harmony(Guid).PatchAll(typeof(FiringRangePlugin).Assembly);
+            deadline = Time.realtimeSinceStartup + float.Parse(Setting(MinutesVariable)) * 60f;
+            AudioListener.volume = 0f;
+        }
+
+        private void Update()
+        {
+            BeQuiet();
+            if (finished || GameManager.gameState != GameState.SinglePlayer || !MissionManager.IsRunning || Time.timeSinceLevelLoad < StartTime) return;
+            if (!prepared) Prepare();
+
+            bool timeIsOver = Time.realtimeSinceStartup > deadline;
+            foreach (Lane lane in lanes) Step(lane, timeIsOver);
+            Report();
+            if (timeIsOver || lanes.All(l => l.Trial == null && l.Cases.Count == 0)) Finish();
+        }
+
+        /// <summary>The hidden game makes no sound and ignores the controls of the user.</summary>
+        private static void BeQuiet()
+        {
+            AudioListener.volume = 0f;
+            if (!ReInput.isReady) return;
+            ReInput.controllers.Keyboard.enabled = false;
+            ReInput.controllers.Mouse.enabled = false;
+            foreach (Joystick joystick in ReInput.controllers.Joysticks) joystick.enabled = false;
+        }
+
+        private void Prepare()
+        {
+            prepared = true;
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = -1;
+            Time.captureDeltaTime = TimeStep;
+
+            string folder = Setting(FolderVariable);
+            string game = Chainloader.PluginInfos.ContainsKey(ModGuid) ? GameWithMod : OriginalGame;
+            results = new Results(Path.Combine(folder, $"{game}-{part}.csv"), game);
+            Results.WriteMunitions(Path.Combine(folder, MunitionsFile));
+
+            string[] weapons = (Setting(WeaponsVariable) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            List<Case> cases = TestPlan.Of(part).Where(c => weapons.Length == 0 || weapons.Contains(c.Munition.Weapon)).ToList();
+            foreach (Site site in Site.Find(int.Parse(Setting(SitesVariable))))
+                lanes.Add(new Lane { Site = site, Cases = new Queue<Case>(cases.Where(c => !results.Has(c, site))) });
+            Logger.LogInfo($"{game}, {part}: {cases.Count} cases, {lanes.Count} sites, {lanes.Sum(l => l.Cases.Count)} trials to do");
+        }
+
+        private void Step(Lane lane, bool timeIsOver)
+        {
+            if (lane.Trial == null)
+            {
+                if (timeIsOver || lane.Cases.Count == 0 || Time.timeSinceLevelLoad < lane.NextStart) return;
+                FactionHQ[] sides = FactionRegistry.GetAllHQs().ToArray();
+                lane.Trial = new Trial(lane.Cases.Dequeue(), lane.Site, sides[0], sides[1]);
+                return;
+            }
+            lane.Trial.Step();
+            if (!lane.Trial.Finished) return;
+            results.Write(lane.Trial);
+            lane.Trial.Remove();
+            lane.Trial = null;
+            lane.NextStart = Time.timeSinceLevelLoad + Pause;
+            trials++;
+        }
+
+        private void Report()
+        {
+            if (Time.realtimeSinceStartup < nextReport) return;
+            nextReport = Time.realtimeSinceStartup + ReportInterval;
+            Logger.LogInfo($"{trials} trials done, {lanes.Sum(l => l.Cases.Count)} to do, game time {Time.timeSinceLevelLoad:0} s, real time {Time.realtimeSinceStartup:0} s");
+        }
+
+        private void Finish()
+        {
+            finished = true;
+            Logger.LogInfo($"Finished: {trials} trials, {lanes.Sum(l => l.Cases.Count)} to do");
+            Application.Quit();
+        }
+    }
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\src\Directory.Build.props" />
+  <PropertyGroup>
+    <AssemblyName>NOSim.FiringRange</AssemblyName>
+    <RootNamespace>NOSim.FiringRange</RootNamespace>
+    <!-- Not in build\NOSim: this tool is not part of the mod. It has no reference to the mod, because it also measures the original game. -->
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\build\FiringRange\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <Reference Include="UniTask" HintPath="$(Managed)\UniTask.dll" Private="false" />
+  </ItemGroup>
+</Project>

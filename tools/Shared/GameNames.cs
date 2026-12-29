@@ -1,4 +1,4 @@
-namespace NOSim.Playground
+namespace NOSim.Tools
 {
     /// <summary>Names of the game data. The names must be the same as in the encyclopedia of the game.</summary>
     internal static class Planes
@@ -6,13 +6,27 @@ namespace NOSim.Playground
         internal const string Compass = "T/A-30";
         internal const string Brawler = "A-19";
         internal const string Chicane = "SAH-46";
+        internal const string Ibis = "UH-90";
+        internal const string Ifrit = "KR-67";
     }
 
     internal static class Arms
     {
+        internal const string Agr18 = "AGR-18 Lynchpin";
+        internal const string Agr24 = "AGR-24 Kingpin";
         internal const string Agm68 = "AGM-68";
         internal const string Agm48 = "AGM-48";
         internal const string Atp1 = "ATP-1";
+        internal const string At145 = "AT-145";
+        internal const string Arad116 = "ARAD-116";
+        internal const string Pab80Lr = "PAB-80LR";
+        internal const string Pab250Lr = "PAB-250LR";
+        internal const string Gbm500Lr = "GBM-500LR";
+        internal const string Pab125 = "PAB-125";
+        internal const string Pab250 = "PAB-250";
+        internal const string Gpo500 = "GPO-500";
+        internal const string Gpo2P = "GPO-2P Auger";
+        internal const string Cbo400 = "CBO-400";
         internal const string IrmS1 = "IRM-S1";
         internal const string IrmS2 = "IRM-S2";
         internal const string MmrS3 = "MMR-S3";
@@ -31,6 +45,10 @@ namespace NOSim.Playground
         internal const string AntiAirGun = "AeroSentry SPAAG";
         internal const string AntiAirMissile = "AFV8 Mobile Air Defense";
         internal const string Cram = "HLT-CRAM";
+        internal const string Laser = "HLT-HEL";
+        internal const string RadarMissile = "T9K41 Boltstrike";
+        internal const string LongRangeLauncher = "StratoLance R9 Launcher";
+        internal const string FireControl = "HLT Fire Control";
         internal const string Radar = "HLT Radar Truck";
         internal const string MissileEmplacement = "AT-145 Emplacement";
         internal const string Factory = "Large Factory";
