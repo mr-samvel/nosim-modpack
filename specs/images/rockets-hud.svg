@@ -5,24 +5,24 @@
 
   <!-- Unguided: marks, impact sight with range arc -->
   <g fill="none" stroke="#ffd84a" stroke-width="2.5">
-    <rect x="60" y="122" width="24" height="24"/>
-    <rect x="236" y="120" width="24" height="24"/>
-    <rect x="84" y="196" width="24" height="24"/>
-    <rect x="246" y="192" width="24" height="24"/>
-    <g fill="#ffd84a"><rect x="152" y="138" width="24" height="24"/><rect x="186" y="166" width="24" height="24"/></g>
+    <rect x="58" y="112" width="24" height="24"/>
+    <rect x="238" y="98" width="24" height="24"/>
+    <rect x="72" y="196" width="24" height="24"/>
+    <rect x="256" y="204" width="24" height="24"/>
+    <g fill="#ffd84a"><rect x="150" y="140" width="22" height="22"/><rect x="186" y="170" width="22" height="22"/></g>
   </g>
   <g fill="none" stroke="#5dff8f" stroke-width="2">
-    <circle cx="180" cy="165" r="78" opacity="0.5" stroke-width="1.2"/>
-    <circle cx="180" cy="165" r="35" stroke-dasharray="8 6"/>
-    <path d="M180.0 87.0A78 78 0 1 1 134.2 228.1" stroke-width="5"/>
-    <path d="M130.5 214.5L117.1 227.9 M246.6 143.4L264.6 137.5"/>
+    <circle cx="180" cy="165" r="70" opacity="0.5" stroke-width="1.4"/>
+    <circle cx="180" cy="165" r="39"/>
+    <path d="M180.0 95.0A70 70 0 1 1 138.9 221.6" stroke-width="6"/>
+    <path d="M180.0 139.0L180.0 95.0  M206.0 165.0L250.0 165.0  M180.0 191.0L180.0 235.0  M154.0 165.0L110.0 165.0 M130.5 214.5L116.4 228.6 M246.6 143.4L265.6 137.2"/>
   </g>
-  <circle cx="180" cy="165" r="4" fill="#5dff8f"/>
+  <circle cx="180" cy="165" r="3.5" fill="#5dff8f"/>
   <text x="180" y="272" text-anchor="middle" fill="#5dff8f">2.4km</text>
   <g fill="#d7e2e5">
-    <text x="100" y="260" text-anchor="end">2.5 km</text>
-    <text x="278" y="148">0.8 km</text>
-    <text x="284" y="178">filled:</text><text x="284" y="193">in the</text><text x="284" y="208">circle</text>
+    <text x="112" y="248" text-anchor="end">2.5 km</text>
+    <text x="272" y="142">0.8 km</text>
+    <text x="284" y="170">filled:</text><text x="284" y="185">in the</text><text x="284" y="200">circle</text>
     <text x="20" y="318">AGR-18, or AGR-24 with no target selected.</text>
     <text x="20" y="336">Short press: 2 AGR-18 or 1 AGR-24. Hold: ripple.</text>
   </g>

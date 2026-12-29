@@ -13,14 +13,16 @@ namespace NOSim.Rockets
     internal sealed class ImpactSight : MonoBehaviour
     {
         // HUD units at the base distance of the HUD. One unit is approximately 12 pixels on a 1080p screen.
-        private const float SmallestRing = 2.7f, RingSpace = 0.8f, ThinLine = 0.09f, Line = 0.14f, ArcLine = 0.32f;
-        private const float MarkInside = 0.5f, MarkOutside = 0.7f; // The lines on the ring
-        private const float Dot = 0.2f, SmallestCircle = 0.5f;
+        private const float SmallestRing = 1.75f, RingSpace = 0.7f, ThinLine = 0.09f, Line = 0.13f, ArcLine = 0.28f;
+        private const float MarkLength = 0.75f; // The two lines outside the ring
+        private const float CrossStart = 0.65f, SmallestCrossStart = 0.6f; // The cross starts inside the circle, at this part of its radius.
+        private const int CrossLines = 4;
+        private const float Dot = 0.16f, SmallestCircle = 0.5f;
         private const float TextSpace = 1.5f, LineSpace = 2f;
-        private const float LabelSpace = 1.6f; // The label of a mark is above and below it. Thus it can cover the sight from outside the ring.
+        private const float LabelSpace = 2.6f; // The label of a mark is above and below it. Thus it can cover the sight from outside the ring.
         private const float RingAlpha = 0.45f;
         private const float LargestAngle = 20f; // Degrees from the nose. Farther away, the sight is not on the HUD.
-        private const int Corners = 64, CornersOfDash = 4, ArcParts = 128, IndicesOfQuad = 12;
+        private const int Corners = 64, ArcParts = 128, IndicesOfQuad = 12;
         private const string ObjectName = "NOSim impact sight", RingName = "NOSim impact sight ring", TextName = "NOSim impact distance";
 
         private static readonly AccessTools.FieldRef<PhysicalHUDRoot, GameObject> physicalBombingPrefab = AccessTools.FieldRefAccess<PhysicalHUDRoot, GameObject>(nameof(physicalBombingPrefab));
@@ -83,7 +85,7 @@ namespace NOSim.Rockets
             lastEye = aircraft.transform.position;
             lastDirection = impact.DirectionFrom(aircraft);
             lastAngle = rules.CircleAngle * Mathf.Rad2Deg;
-            lastLabelAngle = Mathf.Atan(shape.Ring * LabelSpace / SceneSingleton<PhysicalHUDRoot>.i.BaseCollimationDistance) * Mathf.Rad2Deg;
+            lastLabelAngle = Mathf.Atan((shape.Ring + LabelSpace) / SceneSingleton<PhysicalHUDRoot>.i.BaseCollimationDistance) * Mathf.Rad2Deg;
         }
 
         /// <summary>The launch text is below the sight, where the pilot looks. Without a sight, it is at the place of the original game.</summary>
@@ -185,10 +187,12 @@ namespace NOSim.Rockets
             {
                 AddQuad(points, triangles, Vector3.zero, OnCircle(i, Corners) * Dot, OnCircle(i + 1, Corners) * Dot, Vector3.zero);
                 // RKT-12: the circle of the AGR-24 is too small to see.
-                if (shape.Circle >= SmallestCircle && i % CornersOfDash < CornersOfDash / 2) AddArcPart(points, triangles, i, Corners, shape.Circle, Line);
+                if (shape.Circle >= SmallestCircle) AddArcPart(points, triangles, i, Corners, shape.Circle, Line);
             }
-            AddMark(points, triangles, shape.Far);
-            AddMark(points, triangles, shape.Near);
+            float crossStart = Mathf.Max(shape.Circle * CrossStart, SmallestCrossStart);
+            for (int i = 0; i < CrossLines; i++) AddLine(points, triangles, (float)i / CrossLines, crossStart, shape.Ring);
+            AddLine(points, triangles, shape.Far, shape.Ring, shape.Ring + MarkLength);
+            AddLine(points, triangles, shape.Near, shape.Ring, shape.Ring + MarkLength);
             fixedIndices = triangles.Count;
             for (int i = 0; i < ArcParts; i++) AddArcPart(points, triangles, i, ArcParts, shape.Ring, ArcLine);
             Fill(sightMesh, points, triangles);
@@ -228,12 +232,12 @@ namespace NOSim.Rockets
             AddQuad(points, triangles, a * inside, a * outside, b * outside, b * inside);
         }
 
-        /// <summary>A short line across the ring.</summary>
-        private void AddMark(List<Vector3> points, List<int> triangles, float partOfArc)
+        /// <summary>A line from the center to the outside, between two distances from the center.</summary>
+        private static void AddLine(List<Vector3> points, List<int> triangles, float partOfArc, float from, float to)
         {
             Vector3 direction = OnCircle(partOfArc, 1);
             Vector3 side = new Vector3(direction.y, -direction.x, 0f) * (Line / 2f);
-            Vector3 start = direction * (shape.Ring - MarkInside), end = direction * (shape.Ring + MarkOutside);
+            Vector3 start = direction * from, end = direction * to;
             AddQuad(points, triangles, start - side, start + side, end + side, end - side);
         }
 
