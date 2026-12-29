@@ -7,12 +7,11 @@ namespace NOSim.AGM
     /// <summary>Lock conditions of the four missiles (agm.md, AGM-1 to AGM-6).</summary>
     public class AgmRules : WeaponRules
     {
-        private const float PositionTolerance = 100f;
 
         private readonly ConfigEntry<float> minRange, shortestLock, longestLock, laserLock, holdTime;
 
         public bool UsesLaser { get; }
-        public override float HoldTime => holdTime.Value;
+        public override TriggerValues Trigger(bool targetSelected) => TriggerValues.Single(holdTime.Value);
 
         public AgmRules(ConfigFile config, string weapon, bool usesLaser)
         {
@@ -46,14 +45,9 @@ namespace NOSim.AGM
 
             if (!hq.TryGetKnownPosition(target, out GlobalPosition known)) return LockCheck.No(LaunchCue.OldPosition);
             bool lased = UsesLaser && hq.IsTargetLased(target);
-            if (!lased)
-            {
-                // The datalink can point the seeker, but the seeker must see the target (AGM-3).
-                bool correct = hq.IsTargetPositionAccurate(target, PositionTolerance);
-                bool lineOfSight = correct ? target.LineOfSight(eye, Sensors.AnyDistance) : !Physics.Linecast(eye, known.ToLocalPosition() + Vector3.up * 2f, PhysicsLayers.StaticsMask);
-                if (!lineOfSight) return LockCheck.No(LaunchCue.NoLineOfSight);
-                if (!correct) return LockCheck.No(LaunchCue.OldPosition);
-            }
+            // The datalink can point the seeker, but the seeker must see the target (AGM-3).
+            LaunchCue hidden = lased ? null : TargetView.Examine(aircraft, target, known);
+            if (hidden != null) return LockCheck.No(hidden);
 
             float distance = FastMath.Distance(known, aircraft.GlobalPosition());
             float maximum = info.targetRequirements.maxRange;
@@ -65,7 +59,7 @@ namespace NOSim.AGM
             if (target.speed * Units.KmhPerMeterPerSecond > AgmPlugin.MaxTargetSpeed.Value) return LockCheck.No(AgmCues.TooFast);
 
             if (lased) return LockCheck.Yes(laserLock.Value, laserLock.Value);
-            if (distance > seekerRange) return LockCheck.No(AgmCues.NoLaser);
+            if (distance > seekerRange) return LockCheck.No(LaunchCue.NoLaser);
             Sensors.NoteOwn(aircraft, target);
             return LockCheck.Yes(shortestLock.Value, longestLock.Value);
         }

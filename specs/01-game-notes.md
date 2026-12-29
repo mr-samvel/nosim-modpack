@@ -80,7 +80,9 @@ More facts:
 |---|---|---|
 | Trucks | 6 m | 10 m |
 | Armored vehicles | 5 m | 8 m |
-| Emplacements | 6 m | 9 m |
+| Emplacements | 5 m | 8 m |
+
+- AI helicopters never launch rockets. Their combat code has no part for laser-guided weapons.
 
 ## 5. Lasers
 

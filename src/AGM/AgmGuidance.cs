@@ -35,7 +35,7 @@ namespace NOSim.AGM
         private bool ofPlayer;
 
         private Phase phase = Phase.Seeker;
-        private Unit initialTarget; // The laser of a teammate can guide the missile to this target only (CORE-13).
+        private LaserReceiver receiver;
         private Unit current;
         private bool lased;
         private GlobalPosition lastPoint;
@@ -61,7 +61,8 @@ namespace NOSim.AGM
             useDatalink(seeker) = false; // AGM-7
             if (target == null) return;
 
-            initialTarget = current = target;
+            current = target;
+            receiver = new LaserReceiver(missile, launcher, target);
             lastPoint = target.GlobalPosition();
             knownPos(seeker) = lastPoint;
             if (rules.UsesLaser && DistanceTo(lastPoint) > rules.SeekerRange(missile.GetWeaponInfo(), target))
@@ -86,7 +87,7 @@ namespace NOSim.AGM
 
             if (phase == Phase.Laser)
             {
-                if (check) SetLased(FindLasedTarget());
+                if (check) SetLased(receiver.FindTarget(AgmPlugin.LaserViewAngle.Value));
                 else if (lased && (current == null || current.disabled)) lased = false;
                 if (check && DistanceTo(lastPoint) <= rules.SeekerRange(missile.GetWeaponInfo(), current)) StartSeekerPhase();
             }
@@ -100,16 +101,6 @@ namespace NOSim.AGM
 
         // ---- Laser phase ----
 
-        private Unit FindLasedTarget()
-        {
-            Unit own = launcher != null && launcher.Aircraft != null && !launcher.Aircraft.disabled ? launcher.LasedTarget : null;
-            if (own != null) return InLaserView(own) ? own : null; // CORE-12
-            if (initialTarget != null && missile.NetworkHQ.IsTargetLased(initialTarget) && InLaserView(initialTarget)) return initialTarget;
-            return null;
-        }
-
-        private bool InLaserView(Unit target) =>
-            !target.disabled && AngleTo(target) < AgmPlugin.LaserViewAngle.Value && target.LineOfSight(missile.transform.position, Sensors.AnyDistance);
 
         private void SetLased(Unit target)
         {
@@ -191,9 +182,7 @@ namespace NOSim.AGM
             return nearest;
         }
 
-        private static bool IsGroundTarget(Unit unit) =>
-            unit is GroundVehicle || unit is Ship
-            || (unit is Building && unit.definition is BuildingDefinition b && (b.buildingType == BuildingType.DEF || b.buildingType == BuildingType.RDR));
+        private static bool IsGroundTarget(Unit unit) => unit is GroundVehicle || unit is Ship || UnitTypes.IsEmplacementOrRadar(unit);
 
         private bool Sees(Unit target) =>
             DistanceTo(target.GlobalPosition()) <= rules.SeekerRange(missile.GetWeaponInfo(), target)
@@ -225,7 +214,7 @@ namespace NOSim.AGM
         {
             get
             {
-                if (phase == Phase.Laser) return lased || missile.timeSinceSpawn < SettleTime ? AgmCues.Laser : AgmCues.LaserLost;
+                if (phase == Phase.Laser) return lased || missile.timeSinceSpawn < SettleTime ? GuidanceCue.Laser : GuidanceCue.NoLaser;
                 if (Time.timeSinceLevelLoad - handoffTime < HandoffWordTime) return AgmCues.Handoff;
                 return phase == Phase.Seeker && (hasVisual(seeker) || missile.timeSinceSpawn < SettleTime) ? AgmCues.Seeker : AgmCues.Search;
             }

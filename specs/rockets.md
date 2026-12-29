@@ -60,7 +60,7 @@ We do not change:
 
 ### Flight
 
-- **RKT-8:** Before a rocket sees a laser, it does not steer. It falls as a real rocket.
+- **RKT-8:** Before a rocket sees a laser, it does not steer. It falls as a real rocket, and its fins turn the nose into the direction of flight.
 - **RKT-9:** Each rocket gets a random error in its direction, the *spread*. The AGR-18 has a larger spread than the AGR-24.
 - **RKT-10:** If an obstacle is in the way, the rocket hits it.
 
@@ -79,7 +79,7 @@ We do not change:
 
 ![Rocket HUD](images/rockets-hud.svg)
 
-The number below the sight is the distance to the impact point. The four short lines make a small circle easier to see.
+The number below the sight is the distance to the impact point, and the launch text is below the number. The four short lines make a small circle easier to see.
 
 Without a selected target, the launch text is only `UNGUIDED`.
 With a selected target, the text is the first cause of the [Core list](core.md#launch-text) that applies. For rockets it is only advice: the launch is always possible.
@@ -90,7 +90,7 @@ This module adds two texts:
 | `NO LASER` | Your laser is not on the target. It comes after `OLD POSITION` in the list. |
 | `SHOOT` | Your laser is on the target, and the rocket can follow it. It replaces `LOCK`. |
 
-There is no lock symbol and no lock sound.
+There is no lock symbol, no lock sound, and no large cross as in the original game, because the launch is always possible.
 
 The missile status shows only rockets that you launched with a selected target. The time is always the time to impact.
 
@@ -103,9 +103,10 @@ The missile status shows only rockets that you launched with a selected target. 
 
 - **RKT-16:** An AI pilot can do the two attacks. It launches guided rockets only when the HUD of a player would show `SHOOT`.
 - **RKT-17:** In a guided attack, it launches the quantity that the original game calculates for the target. It goes to the next target after the last impact.
-- **RKT-18:** It launches an unguided ripple at a group of vehicles with little armor. An AI pilot without a laser uses rockets only in this way.
+- **RKT-18:** It launches an unguided ripple at a group of vehicles with little armor. It climbs first, then it dives at the group. An AI pilot without a laser uses rockets only in this way.
+- **RKT-19:** If the target is too near for an attack, the pilot flies away first. It does not circle above the target.
 
-RKT-18 is new behavior for the AI. If it does not operate correctly in the flight checks, we move it to a later version.
+These rules are for airplanes. In the original game, AI helicopters never launch rockets. We do not change this in the first version.
 
 ## 6. Numbers
 
@@ -120,6 +121,8 @@ RKT-18 is new behavior for the AI. If it does not operate correctly in the fligh
 | Spread: half of the rockets land in | 3 m for each km | 1.5 m for each km | See below |
 | Circle of the sight | 6 m for each km | 3 m for each km | Two times the spread. 94% of the rockets land in it. |
 | AI: smallest group for an unguided ripple | 3 vehicles | 3 vehicles | One guided rocket is better for one vehicle |
+| AI: quantity in an unguided ripple | 14 | 4 | One attack must not use all rockets |
+| AI: distance of an unguided ripple | 2.5 to 0.8 km | 2.5 to 0.8 km | Near enough for a small circle, and sufficient height to climb away |
 
 ### Kill distance
 
@@ -127,7 +130,8 @@ This is the distance at which the explosion destroys the unit. The first number 
 
 | Unit | AGR-18 | AGR-24 |
 |---|---|---|
-| Trucks, trailers and emplacements | 6 → 10 m | 10 → 21 m |
+| Trucks and trailers | 6 → 10 m | 10 → 21 m |
+| Emplacements | 5 → 9 m | 8 → 18 m |
 | Armored vehicles | 5 m, no change | 8 → 12 m |
 | Tanks, ships, bunkers | No change | No change |
 
@@ -159,11 +163,11 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10�
 
 - **Core:** the trigger values of [CORE-3](core.md#permission-to-launch) can be different with and without a selected target.
 - **Laser guidance:** the AGM-48 already follows the laser with the same rules. We move this part from the AGM module to Core, and the two modules use it.
-- **Fall:** the original rocket always steers. Without a laser, we stop the steering, and the rocket turns its nose into its direction of flight.
-- **Impact sight:** the bomb sight of the original game gives the method: it calculates the flight 10 times per second, finds the terrain, and moves the sight smoothly between the results. A bomb has no motor, so we calculate the flight of the rocket ourselves. By our calculation, the impact point is 2° to 3.5° below the nose.
+- **Fall:** the original rocket always steers. Without a laser, we turn the nose of the rocket ourselves. The steering of the game reacts too much to the changes of speed during the motor burn, so the impact point was not predictable.
+- **Impact sight:** the bomb sight of the original game gives the method: it calculates the flight 10 times per second, finds the terrain, and moves the sight smoothly between the results. A bomb has no motor, so we calculate the flight of the rocket ourselves. By our calculation, the impact point is 2° to 3.5° below the nose. The pods of some aircraft do not point in the same direction, so the sight always shows the next rocket.
 - **Explosion:** the damage of the original game decreases with the distance. We make this decrease slower for the explosions of the two rockets only, with a factor for each armor class.
 - **HUD:** the game has its own HUD part for laser-guided weapons. We put the texts of Core on it, and we keep its circle and its range scale.
-- **AI:** the game has a function for attacks with fixed guns. We try to use it for the unguided ripple, with the impact point of the rocket.
+- **AI:** we replace the attack mode of the game for laser-guided weapons, only for rockets. The AI pilot uses the same impact point as the sight.
 
 | Risk | Action |
 |---|---|

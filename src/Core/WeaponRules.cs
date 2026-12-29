@@ -4,6 +4,29 @@ namespace NOSim.Core
 {
     public enum TriggerMode { Single, Ripple }
 
+    /// <summary>What the trigger does (CORE-3).</summary>
+    public readonly struct TriggerValues
+    {
+        public readonly TriggerMode Mode;
+        public readonly float HoldTime;
+        /// <summary>Time between two launches in ripple mode.</summary>
+        public readonly float Interval;
+        /// <summary>Number of weapons for each launch.</summary>
+        public readonly int Quantity;
+
+        private TriggerValues(TriggerMode mode, float holdTime, float interval, int quantity)
+        {
+            Mode = mode;
+            HoldTime = holdTime;
+            Interval = interval;
+            Quantity = quantity;
+        }
+
+        public static TriggerValues Single(float holdTime) => new TriggerValues(TriggerMode.Single, holdTime, 0f, 1);
+
+        public static TriggerValues Ripple(float interval, int quantity) => new TriggerValues(TriggerMode.Ripple, 0f, interval, quantity);
+    }
+
     /// <summary>Result of one examination of the lock conditions.</summary>
     public struct LockCheck
     {
@@ -20,12 +43,15 @@ namespace NOSim.Core
     /// <summary>The values that a weapon module gives to Core (CORE-3).</summary>
     public abstract class WeaponRules
     {
-        public virtual bool LockNecessary => true;
+        /// <summary>A weapon without a lock always launches. The result of <see cref="Check"/> is then only advice for the pilot.</summary>
+        public virtual bool HasLock => true;
         /// <summary>The target limit is this value, but not more than the quantity that the aircraft has left.</summary>
         public virtual int MaxTargets => 1;
-        public virtual TriggerMode Trigger => TriggerMode.Single;
-        public virtual float RippleInterval => 0.2f;
-        public abstract float HoldTime { get; }
+        public abstract TriggerValues Trigger(bool targetSelected);
+        /// <summary>The launch text without a selected target.</summary>
+        public virtual LaunchCue NoTargetCue => LaunchCue.NoTarget;
+        /// <summary>The launch text of a weapon without a lock when all conditions are satisfied.</summary>
+        public virtual LaunchCue ReadyCue => LaunchCue.Lock;
 
         /// <summary>Examines the conditions for a lock. Core already examined "no target" and "friendly".</summary>
         public abstract LockCheck Check(SimAircraft sim, WeaponStation station, Unit target);

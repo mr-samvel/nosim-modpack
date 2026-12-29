@@ -12,6 +12,18 @@ namespace NOSim.Core
     {
         internal static TextMeshPro TextTemplate;
         public static bool IsPhysical => SceneSingleton<HUDModeManager>.i != null && SceneSingleton<HUDModeManager>.i.IsPhysical3D;
+
+        /// <summary>Makes a text in the style of the launch text. Returns null if the HUD is not ready.</summary>
+        public static TextMeshPro CreateText(string name, Transform parent, TextAlignmentOptions alignment)
+        {
+            if (TextTemplate == null) return null;
+            TextMeshPro text = Object.Instantiate(TextTemplate.gameObject, parent, false).GetComponent<TextMeshPro>();
+            text.name = name;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.overflowMode = TextOverflowModes.Overflow;
+            text.alignment = alignment;
+            return text;
+        }
     }
 
     /// <summary>Launch text for module weapons. Other weapons keep the text of the game.</summary>
@@ -20,21 +32,35 @@ namespace NOSim.Core
     {
         private static void Postfix(Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden)
         {
-            if (___hint == null) return;
-            Hud.TextTemplate = ___hint;
-            WeaponRules rules = Weapons.Get(___weaponStation);
-            if (rules == null || !GameManager.IsLocalAircraft(aircraft) || ThemeManager.Active == null) return;
+            if (Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).Ready;
+        }
+
+        /// <summary>Returns false if the HUD of the game must not change.</summary>
+        internal static bool Show(Aircraft aircraft, WeaponStation station, TextMeshPro hint)
+        {
+            if (hint == null) return false;
+            Hud.TextTemplate = hint;
+            if (Weapons.Get(station) == null || !GameManager.IsLocalAircraft(aircraft) || ThemeManager.Active == null) return false;
 
             SimAircraft sim = SimAircraft.Get(aircraft);
-            bool show = ___weaponStation.Ammo > 0 && !___weaponStation.SafetyIsOn(aircraft) && !aircraft.gearDeployed;
-            ___hint.enabled = show;
-            if (!show) return;
-            string text = sim.Cue.Text;
-            if (!rules.LockNecessary && !sim.Locked) text += "\n" + LaunchCue.Unguided;
-            if (___hint.text != text) ___hint.text = text;
+            hint.enabled = station.Ammo > 0 && !station.SafetyIsOn(aircraft) && !aircraft.gearDeployed;
+            if (!hint.enabled) return false;
+            if (hint.text != sim.Cue.Text) hint.text = sim.Cue.Text;
             ColorTheme theme = ThemeManager.Active.ColorTheme;
-            ___hint.color = sim.RecentlyRefused ? theme.Warning : theme.AllClear;
-            if (!___hidden) ___noShoot.enabled = !sim.Locked && rules.LockNecessary;
+            hint.color = sim.RecentlyRefused ? theme.Warning : theme.AllClear;
+            return true;
+        }
+    }
+
+    /// <summary>The game has a different HUD part for laser-guided weapons, such as rockets.</summary>
+    [HarmonyPatch(typeof(PhysicalHUDLaserGuidedState), nameof(PhysicalHUDLaserGuidedState.UpdateWeaponDisplay))]
+    internal static class LaunchTextOfLaserWeapons
+    {
+        private static void Postfix(Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden)
+        {
+            if (!LaunchText.Show(aircraft, ___weaponStation, ___hint) || ___hidden) return;
+            // The large cross tells that a launch is not possible. A weapon without a lock always launches.
+            ___noShoot.enabled = Weapons.Get(___weaponStation).HasLock && !SimAircraft.Get(aircraft).Ready;
         }
     }
 
@@ -42,15 +68,27 @@ namespace NOSim.Core
     [HarmonyPatch(typeof(PhysicalHUDMissileState), GameMembers.CalcWeaponRange)]
     internal static class RangeScale
     {
-        private static void Postfix(PhysicalHUDMissileState __instance, Aircraft aircraft, WeaponStation ___weaponStation, ref float ___maxRange, ref float ___noEscapeRange)
+        private static void Postfix(Aircraft aircraft, WeaponStation ___weaponStation, ref float ___maxRange, ref float ___noEscapeRange)
         {
-            WeaponRules rules = Weapons.Get(___weaponStation);
-            if (rules == null || !GameManager.IsLocalAircraft(aircraft)) return;
-            List<Unit> targets = aircraft.weaponManager.GetTargetList();
-            if (targets.Count == 0 || targets[0] == null) return;
-            ___maxRange = Mathf.Min(___maxRange, rules.LockRange(SimAircraft.Get(aircraft), ___weaponStation, targets[0]));
+            ___maxRange = Shorter(aircraft, ___weaponStation, ___maxRange);
             ___noEscapeRange = Mathf.Min(___noEscapeRange, ___maxRange);
         }
+
+        internal static float Shorter(Aircraft aircraft, WeaponStation station, float range)
+        {
+            WeaponRules rules = Weapons.Get(station);
+            if (rules == null || !GameManager.IsLocalAircraft(aircraft)) return range;
+            List<Unit> targets = aircraft.weaponManager.GetTargetList();
+            if (targets.Count == 0 || targets[0] == null) return range;
+            return Mathf.Min(range, rules.LockRange(SimAircraft.Get(aircraft), station, targets[0]));
+        }
+    }
+
+    [HarmonyPatch(typeof(PhysicalHUDLaserGuidedState), GameMembers.CalcWeaponRange)]
+    internal static class RangeScaleOfLaserWeapons
+    {
+        private static void Postfix(Aircraft aircraft, WeaponStation ___weaponStation, ref float ___maxRange) =>
+            ___maxRange = RangeScale.Shorter(aircraft, ___weaponStation, ___maxRange);
     }
 
     /// <summary>One line for each missile of the player in flight.</summary>
@@ -101,13 +139,9 @@ namespace NOSim.Core
         private static bool CreateText()
         {
             PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
-            if (root == null || Hud.TextTemplate == null) return false;
-            text = Object.Instantiate(Hud.TextTemplate.gameObject, root.HUDCenter, false).GetComponent<TextMeshPro>();
-            text.name = ObjectName;
+            text = root != null ? Hud.CreateText(ObjectName, root.HUDCenter, TextAlignmentOptions.TopLeft) : null;
+            if (text == null) return false;
             text.richText = true;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.overflowMode = TextOverflowModes.Overflow;
-            text.alignment = TextAlignmentOptions.TopLeft;
             text.rectTransform.pivot = new Vector2(0f, 1f);
             return true;
         }

@@ -73,7 +73,7 @@ namespace NOSim.Core
         private static bool IsPlainBuilding(Unit unit)
         {
             if (unit is Scenery) return true;
-            return unit is Building && !(unit.definition is BuildingDefinition b && (b.buildingType == BuildingType.RDR || b.buildingType == BuildingType.DEF));
+            return unit is Building && !UnitTypes.IsEmplacementOrRadar(unit);
         }
 
         private static void StartFrame()

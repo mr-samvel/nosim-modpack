@@ -15,6 +15,7 @@ namespace NOSim.Core
         private const float RefusedTime = 0.5f;
         private const float FarAimpoint = 50000f; // The game uses the same distance for a launch without a target.
 
+        private static readonly AccessTools.FieldRef<WeaponStation, int> weaponIndex = AccessTools.FieldRefAccess<WeaponStation, int>(nameof(weaponIndex));
         private static readonly FieldInfo onStationFiring = AccessTools.Field(typeof(WeaponManager), nameof(WeaponManager.OnStationFiring));
 
         public Aircraft Aircraft { get; private set; }
@@ -40,6 +41,9 @@ namespace NOSim.Core
         private WeaponStation lastSentStation;
 
         public bool Locked { get; private set; }
+        private bool conditionsSatisfied;
+        /// <summary>The weapon can guide itself to the target. For a weapon with a lock, this is the lock.</summary>
+        public bool Ready => Locked || conditionsSatisfied;
         public Unit LockTarget => lockTarget;
         public LaunchCue Cue { get; private set; } = LaunchCue.None;
         public bool RecentlyRefused => Time.timeSinceLevelLoad - lastRefused < RefusedTime;
@@ -142,10 +146,16 @@ namespace NOSim.Core
             }
 
             LockCheck check;
-            if (target == null || target.disabled) check = LockCheck.No(LaunchCue.NoTarget);
+            if (target == null || target.disabled) check = LockCheck.No(rules.NoTargetCue);
             else if (target.NetworkHQ == Aircraft.NetworkHQ) check = LockCheck.No(LaunchCue.Friendly);
             else check = rules.Check(this, station, target);
 
+            if (!rules.HasLock)
+            {
+                conditionsSatisfied = check.Ok;
+                Cue = check.Ok ? rules.ReadyCue : check.Reason;
+                return;
+            }
             if (check.Ok)
             {
                 lastGood = now;
@@ -172,7 +182,7 @@ namespace NOSim.Core
 
         private void ResetLock()
         {
-            Locked = false;
+            Locked = conditionsSatisfied = false;
             conditionsSince = -1f;
             lastGood = -1000f;
         }
@@ -208,40 +218,58 @@ namespace NOSim.Core
 
             List<Unit> targets = manager.GetTargetList();
             UpdateLock(targets.Count > 0 ? targets[0] : null);
-            bool permitted = Locked || !rules.LockNecessary;
+            bool permitted = Locked || !rules.HasLock;
+            TriggerValues trigger = rules.Trigger(lockTarget != null);
+            float now = Time.timeSinceLevelLoad;
             if (!IsLocal)
             {
-                if (permitted && station.Ready()) Launch(station); // CORE-16: no hold time
+                if (permitted && station.Ready() && now - lastLaunch >= trigger.Interval) Launch(station, trigger.Quantity); // CORE-16: no hold time
                 return true;
             }
 
-            float now = Time.timeSinceLevelLoad;
             if (!triggerHeld)
             {
                 triggerHeld = true;
                 launchedThisPress = false;
                 holdStart = now;
             }
-            if (launchedThisPress && rules.Trigger == TriggerMode.Single) return true; // CORE-6
+            if (launchedThisPress && trigger.Mode == TriggerMode.Single) return true; // CORE-6
             if (!permitted)
             {
                 holdStart = now; // CORE-5
                 Refuse(now);
                 return true;
             }
-            if (now - holdStart < rules.HoldTime) return true;
-            if (launchedThisPress && now - lastLaunch < rules.RippleInterval) return true; // CORE-7
-            if (station.Ready()) Launch(station);
+            if (now - holdStart < trigger.HoldTime) return true;
+            if (launchedThisPress && now - lastLaunch < trigger.Interval) return true; // CORE-7
+            if (station.Ready()) Launch(station, trigger.Quantity);
             return true;
         }
 
-        private void Launch(WeaponStation station)
+        private void Launch(WeaponStation station, int quantity)
         {
             launchedThisPress = true;
             lastLaunch = Time.timeSinceLevelLoad;
             (onStationFiring?.GetValue(Aircraft.weaponManager) as Action)?.Invoke();
-            station.LaunchMount(Aircraft, Locked ? lockTarget : null, Aircraft.GlobalPosition() + Aircraft.transform.forward * FarAimpoint);
+            Unit target = lockTarget != null && lockTarget.NetworkHQ != Aircraft.NetworkHQ ? lockTarget : null;
+            for (int i = 0; i < quantity && station.Ammo > 0; i++)
+            {
+                if (i > 0) TakeOtherSide(station);
+                station.LaunchMount(Aircraft, target, Aircraft.GlobalPosition() + Aircraft.transform.forward * FarAimpoint);
+            }
         }
+
+        /// <summary>The next weapon of the same launch comes from the other side of the aircraft, if there is one.</summary>
+        private void TakeOtherSide(WeaponStation station)
+        {
+            int next = weaponIndex(station);
+            if (next < 1 || next >= station.Weapons.Count) return;
+            bool lastSide = IsRight(station.Weapons[next - 1]);
+            int other = station.Weapons.FindIndex(next, weapon => weapon != null && IsRight(weapon) != lastSide);
+            if (other > next) (station.Weapons[next], station.Weapons[other]) = (station.Weapons[other], station.Weapons[next]);
+        }
+
+        private bool IsRight(Weapon weapon) => Aircraft.transform.InverseTransformPoint(weapon.transform.position).x > 0f;
 
         private void Refuse(float now)
         {

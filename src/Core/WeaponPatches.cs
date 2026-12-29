@@ -113,7 +113,7 @@ namespace NOSim.Core
             if (track == null || track.missileAttacks >= sufficient) return false;
 
             sim.UpdateLock(currentTarget);
-            if (sim.Locked) __result = 1;
+            if (sim.Ready) __result = 1;
             return false;
         }
     }

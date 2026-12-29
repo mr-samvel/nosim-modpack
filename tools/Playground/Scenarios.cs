@@ -47,6 +47,9 @@ namespace NOSim.Playground
         private static readonly string[] compass48 = { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 };
         private static readonly string[] brawler68 = { Arms.Cannon35, Arms.Agm68, Arms.IrmS2 };
         private static readonly string[] chicane = { Arms.Cannon30, Arms.Atp1, Arms.Agm48 };
+        private static readonly string[] compass18 = { Arms.Cannon25, Arms.Agr18, Arms.MmrS3 };
+        private static readonly string[] brawler24 = { Arms.Cannon35, Arms.Agr24, Arms.IrmS2 };
+        private static readonly string[] chicane18 = { Arms.Cannon30, Arms.Agr18, Arms.IrmS1 };
 
         internal static readonly Scenario[] All =
         {
@@ -207,6 +210,61 @@ namespace NOSim.Playground
                     new Group { Unit = Ground.Radar, Forward = 1500f },
                     new Group { Unit = Ground.Tank, Count = 6, Forward = -4500f, Owner = Side.Friend },
                     new Group { Unit = Ground.Carrier, Count = 4, Forward = -5000f, Right = 600f, Owner = Side.Friend }
+                }
+            },
+            new Scenario
+            {
+                Title = "Rockets: AGR-18",
+                Steps = new[]
+                {
+                    "Do not select a target. Put the impact sight on the trucks and hold the trigger. The pairs must land in the circle.",
+                    "Turn and dive with different angles. The sight must stay correct.",
+                    "Select an IFV (center). The sight goes away. One press launches one rocket, and a held trigger launches one each second.",
+                    "Launch, then select a different IFV. The rocket must go to it.",
+                    "Launch before the laser is on the target, or at a target behind the hill."
+                },
+                Player = new Plane { Type = Planes.Compass, Weapons = compass18, Distance = 9000f, Height = 1500f, Speed = 200f },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 35f, Right = -900f },
+                    new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 150f },
+                    new Group { Unit = Ground.MissileEmplacement, Count = 4, Spacing = 40f, Right = 900f },
+                    new Group { Unit = Ground.Tank, Count = 2, Place = Place.BehindHill, Spacing = 60f }
+                }
+            },
+            new Scenario
+            {
+                Title = "Rockets: AGR-24",
+                Steps = new[]
+                {
+                    "Without a target, one press launches one rocket. The circle is smaller than the one of the AGR-18.",
+                    "Compare the area of effect: trucks at the left, armored vehicles at the center, tanks at the right.",
+                    "Lase a tank and launch one rocket at it.",
+                    "A teammate also attacks with rockets. Watch how it attacks the trucks."
+                },
+                Player = new Plane { Type = Planes.Brawler, Weapons = brawler24, Distance = 9000f, Height = 1500f, Speed = 180f },
+                Others = new[] { new Plane { Type = Planes.Compass, Weapons = compass18, Distance = 11000f, Height = 1200f, Speed = 200f, Side = 1200f } },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 40f, Right = -900f },
+                    new Group { Unit = Ground.Carrier, Count = 9, Spacing = 40f },
+                    new Group { Unit = Ground.Tank, Count = 4, Spacing = 100f, Right = 900f }
+                }
+            },
+            new Scenario
+            {
+                Title = "Rockets: helicopter",
+                Steps = new[]
+                {
+                    "Hover or fly slowly, and put the impact sight on the trucks.",
+                    "Lift the nose until the sight goes away. The rocket then flies farther than its maximum range.",
+                    "Attack one vehicle at a time with the laser."
+                },
+                Player = new Plane { Type = Planes.Chicane, Weapons = chicane18, Distance = 5000f, Height = 200f, Speed = 50f },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 35f, Right = -500f },
+                    new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 100f, Right = 400f }
                 }
             }
         };

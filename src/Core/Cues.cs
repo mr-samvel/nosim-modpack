@@ -14,7 +14,7 @@ namespace NOSim.Core
         public static readonly LaunchCue OutOfArc = new LaunchCue("OUT OF ARC");
         public static readonly LaunchCue Locking = new LaunchCue("LOCKING");
         public static readonly LaunchCue Lock = new LaunchCue("LOCK");
-        public static readonly LaunchCue Unguided = new LaunchCue("UNGUIDED");
+        public static readonly LaunchCue NoLaser = new LaunchCue("NO LASER");
 
         public string Text { get; }
 
@@ -23,9 +23,12 @@ namespace NOSim.Core
         public override string ToString() => Text;
     }
 
-    /// <summary>What guides a missile now (core.md, "Missile status"). The modules create these cues.</summary>
+    /// <summary>What guides a missile now (core.md, "Missile status"). A module can create its own cues.</summary>
     public sealed class GuidanceCue
     {
+        public static readonly GuidanceCue Laser = new GuidanceCue("LASER");
+        public static readonly GuidanceCue NoLaser = new GuidanceCue("NO LASER", isWarning: true);
+
         public string Text { get; }
 
         /// <summary>The missile needs help or lost its target. The HUD shows the line in the warning color.</summary>

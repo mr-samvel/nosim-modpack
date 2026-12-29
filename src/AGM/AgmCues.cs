@@ -15,12 +15,11 @@ namespace NOSim.AGM
     internal static class AgmCues
     {
         // Launch texts
-        internal static readonly LaunchCue NoLaser = new LaunchCue("NO LASER");
+
         internal static readonly LaunchCue TooFast = new LaunchCue("TOO FAST");
 
         // Guidance words
-        internal static readonly GuidanceCue Laser = new GuidanceCue("LASER");
-        internal static readonly GuidanceCue LaserLost = new GuidanceCue("NO LASER", isWarning: true);
+
         internal static readonly GuidanceCue Handoff = new GuidanceCue("HANDOFF");
         internal static readonly GuidanceCue Seeker = new GuidanceCue("SEEKER");
         internal static readonly GuidanceCue Search = new GuidanceCue("SEARCH", isWarning: true);
