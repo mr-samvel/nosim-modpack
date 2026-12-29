@@ -12,18 +12,19 @@ namespace NOSim.FiringRange
         private const string Separator = ",", ListSeparator = "|";
         private const string Header = "game,case,part,weapon,plane,weapons,target,defense,site,launched,launch_distance_m,arrived,shot_down,missed,target_gone,"
             + "flight_time_s,target_destroyed,destroyed_after_s,target_units,target_units_destroyed,defense_units,defense_units_destroyed,aircraft_lost,time_over,outcomes,closest_m";
+        private const string AirHeader = Header + ",aspect,range_percent,flares_used,strongest_jamming";
         private const string MunitionHeader = "weapon,mass_kg,cost,blast,penetration,longest_range_m,most_on_one_aircraft,aircraft";
         private const int CaseColumn = 1, SiteColumn = 8;
 
         private readonly string file, game;
         private readonly HashSet<string> done = new HashSet<string>();
 
-        internal Results(string file, string game)
+        internal Results(string file, string game, bool air)
         {
             this.file = file;
             this.game = game;
             Directory.CreateDirectory(Path.GetDirectoryName(file));
-            if (!File.Exists(file)) File.WriteAllLines(file, new[] { Header });
+            if (!File.Exists(file)) File.WriteAllLines(file, new[] { air ? AirHeader : Header });
             foreach (string[] cells in File.ReadLines(file).Skip(1).Select(line => line.Split(Separator[0])))
                 if (cells.Length > SiteColumn) done.Add(KeyOf(cells[CaseColumn], cells[SiteColumn]));
         }
@@ -40,7 +41,7 @@ namespace NOSim.FiringRange
             List<string> outcomes = weapons.Select(w => OutcomeOf(trial, w)).ToList();
             object[] cells =
             {
-                game, test.Key, test.Part, test.Munition.Weapon, test.Munition.Plane, test.Weapons, test.Target.Name, test.Defense.Name, trial.Site.Number,
+                game, test.Key, test.Part, test.Munition.Weapon, test.Munition.Plane, test.Weapons, test.TargetName, test.DefenseName, trial.Site.Number,
                 weapons.Count, trial.LaunchDistance, arrived.Count, weapons.Count(w => w.Destroyed || trial.LostWithNeighbor(w)),
                 outcomes.Count(o => o == Missed), outcomes.Count(o => o == TargetGone),
                 arrived.Count > 0 ? arrived.Average(w => w.Ended - w.Launched) : -1f,
@@ -49,6 +50,7 @@ namespace NOSim.FiringRange
                 trial.AircraftLost, trial.TimeOver,
                 string.Join(ListSeparator, outcomes), string.Join(ListSeparator, weapons.Select(w => Text(w.Closest)))
             };
+            if (test is AirCase air && trial is AirTrial attack) cells = cells.Concat(new object[] { air.Aspect, air.RangePercent, attack.FlaresUsed, attack.StrongestJamming }).ToArray();
             File.AppendAllLines(file, new[] { string.Join(Separator, cells.Select(Text)) });
             done.Add(KeyOf(test.Key, trial.Site.Number.ToString()));
         }
@@ -80,7 +82,7 @@ namespace NOSim.FiringRange
         internal static void WriteMunitions(string file)
         {
             List<string> lines = new List<string> { MunitionHeader };
-            foreach (Munition munition in Munition.All)
+            foreach (Munition munition in Munition.AirToGround.Concat(Munition.AirToAir))
             {
                 WeaponInfo info = null;
                 int most = 0;

@@ -8,6 +8,9 @@ namespace NOSim.Tools
         internal const string Chicane = "SAH-46";
         internal const string Ibis = "UH-90";
         internal const string Ifrit = "KR-67";
+        internal const string Revoker = "FS-12";
+        internal const string Darkreach = "SFB-81";
+        internal const string Medusa = "EW-25";
     }
 
     internal static class Arms
@@ -29,6 +32,8 @@ namespace NOSim.Tools
         internal const string IrmS1 = "IRM-S1";
         internal const string IrmS2 = "IRM-S2";
         internal const string MmrS3 = "MMR-S3";
+        internal const string Aam29 = "AAM-29 Scythe";
+        internal const string Aam36 = "AAM-36 Scimitar";
         internal const string Cannon25 = "25mm Rotary Cannon";
         internal const string Cannon30 = "30mm Rotary Cannon";
         internal const string Cannon35 = "35mm Autocannon";

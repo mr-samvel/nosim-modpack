@@ -1,0 +1,361 @@
+game,case,part,weapon,plane,weapons,target,defense,site,launched,launch_distance_m,arrived,shot_down,missed,target_gone,flight_time_s,target_destroyed,destroyed_after_s,target_units,target_units_destroyed,defense_units,defense_units_destroyed,aircraft_lost,time_over,outcomes,closest_m,aspect,range_percent,flares_used,strongest_jamming
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,1,1,1417.39,1,0,0,0,2.16,1,2.16,1,0,0,0,0,0,arrived,15.002,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,5,1,1417.794,1,0,0,0,2.16,1,2.16,1,0,0,0,0,0,arrived,11.692,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,8,1,1417.39,1,0,0,0,2.16,1,2.16,1,0,0,0,0,0,arrived,12.821,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,2,1,1417.547,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,7.951,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,3,1,1417.299,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,8.204,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,4,1,1417.746,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,4.805,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,6,1,1417.39,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,7.224,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,7,1,1417.39,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,8.862,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,9,1,1417.301,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,8.757,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,10,1,1417.39,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,3.74,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,11,1,1417.488,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,8.716,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,12,1,1417.562,1,0,0,0,2.18,1,2.18,1,0,0,0,0,0,arrived,8.432,HeadOn,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,1,1,2919.386,1,0,0,0,3.9,1,3.9,1,0,0,0,0,0,arrived,4.015,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,5,1,2919.774,1,0,0,0,3.9,1,3.9,1,0,0,0,0,0,arrived,5.223,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,8,1,2919.381,1,0,0,0,3.9,1,3.9,1,0,0,0,0,0,arrived,3.186,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,2,1,2917.482,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,7.413,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,3,1,2917.293,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,6.751,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,4,1,2917.79,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,4.768,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,6,1,2917.39,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,6.779,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,7,1,2917.392,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,7.954,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,9,1,2917.296,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,3.874,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,10,1,2917.39,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,5.303,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,11,1,2917.386,1,0,0,0,3.88,1,3.88,1,0,0,0,0,0,arrived,6.973,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,12,1,2917.562,1,0,0,0,3.9,1,3.9,1,0,0,0,0,0,arrived,0.876,HeadOn,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,1,1,4419.384,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,8.835,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,8,1,4419.384,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,4.321,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,2,1,4418.473,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,5.024,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,3,1,4418.299,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,2.413,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,4,1,4418.77,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,4.061,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,5,1,4419.782,1,0,0,0,5.88,1,5.88,1,0,0,0,0,0,arrived,0.841,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,6,1,4418.39,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,5.816,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,7,1,4418.39,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,6.189,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,9,1,4418.297,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,2.157,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,10,1,4418.388,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,1.84,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,11,1,4418.329,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,4.834,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/HeadOn/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,12,1,4422.55,1,0,0,0,5.86,1,5.86,1,0,0,0,0,0,arrived,9.969,HeadOn,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,8,1,1551.171,1,0,0,0,6.18,1,6.18,1,0,0,0,0,0,arrived,0.232,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,4,1,1551.152,1,0,0,0,6.18,1,6.18,1,0,0,0,0,0,arrived,10.122,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,10,1,1551.823,1,0,0,0,6.18,1,6.18,1,0,0,0,0,0,arrived,0.096,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,11,1,1551.653,1,0,0,0,6.18,1,6.18,1,0,0,0,0,0,arrived,2.849,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,1,1,1551.175,1,0,0,0,6.22,1,6.22,1,0,0,0,0,0,arrived,0.627,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,5,1,1551.508,1,0,0,0,6.2,1,6.2,1,0,0,0,0,0,arrived,7.435,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,6,1,1551.825,1,0,0,0,6.2,1,6.2,1,0,0,0,0,0,arrived,0.954,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,7,1,1551.823,1,0,0,0,6.2,1,6.2,1,0,0,0,0,0,arrived,0.824,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,2,1,1551.547,1,0,0,0,6.22,1,6.22,1,0,0,0,0,0,arrived,7.754,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,3,1,1551.599,1,0,0,0,6.22,1,6.22,1,0,0,0,0,0,arrived,2.058,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,9,1,1551.629,1,0,0,0,6.22,1,6.22,1,0,0,0,0,0,arrived,3.452,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/30,air-reach,IRM-S1,SAH-46,1,FS-12,None,12,1,1552.911,1,0,0,0,6.24,1,6.24,1,0,0,0,0,0,arrived,1.211,FromBehind,30,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,1,1,3055.158,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,779.177,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,11,1,3050.34,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,754.366,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,3,1,3051.596,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,777.064,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,9,1,3051.621,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,776.87,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,8,1,3049.826,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,752.425,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,4,1,3049.941,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,758.779,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,6,1,3055.154,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,756.624,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,2,1,3051.475,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,774.899,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,10,1,3050.494,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,753.659,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,5,1,3054.827,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,761.429,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,7,1,3055.154,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,763.632,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/60,air-reach,IRM-S1,SAH-46,1,FS-12,None,12,1,3050.896,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,777.153,FromBehind,60,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,3,1,4550.285,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2277.672,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,1,1,4549.151,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2272.312,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,9,1,4551.611,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2276.542,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,10,1,4549.151,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2249.578,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,8,1,4549.153,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2248.295,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,11,1,4549.083,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2250.143,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,12,1,4554.232,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2280.183,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,6,1,4551.165,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2253.496,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,5,1,4549.504,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2258.228,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,2,1,4548.805,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2271.268,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,7,1,4554.503,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2263.874,FromBehind,90,0,0.0
+original,air-reach/IRM-S1/1/FS-12/None/FromBehind/90,air-reach,IRM-S1,SAH-46,1,FS-12,None,4,1,4550.551,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,2258.777,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,3,1,2816.365,1,0,0,0,2.96,1,2.96,1,1,0,0,0,0,arrived,3.192,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,1,1,2817.918,1,0,0,0,2.98,1,2.98,1,0,0,0,0,0,arrived,1.367,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,9,1,2821.349,1,0,0,0,2.98,1,2.98,1,0,0,0,0,0,arrived,2.245,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,8,1,2814.579,1,0,0,0,2.94,1,2.94,1,0,0,0,0,0,arrived,9.576,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,10,1,2816.249,1,0,0,0,2.96,1,2.96,1,0,0,0,0,0,arrived,2.658,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,11,1,2814.526,1,0,0,0,2.96,1,2.96,1,0,0,0,0,0,arrived,1.681,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,12,1,2816.592,1,0,0,0,2.96,1,2.96,1,0,0,0,0,0,arrived,14.233,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,6,1,2806.243,1,0,0,0,2.94,1,2.94,1,1,0,0,0,0,arrived,3.493,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,5,1,2818.523,1,0,0,0,2.98,1,2.98,1,0,0,0,0,0,arrived,2.489,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,2,1,2811.118,1,0,0,0,2.96,1,2.96,1,0,0,0,0,0,arrived,2.538,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,7,1,2811.247,1,0,0,0,2.96,1,2.96,1,0,0,0,0,0,arrived,3.471,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/30,air-reach,IRM-S2,KR-67,1,FS-12,None,4,1,2820.517,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,30.545,HeadOn,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,3,1,5821.365,1,0,0,0,5.82,1,5.82,1,0,0,0,0,0,arrived,6.483,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,1,1,5819.59,1,0,0,0,5.82,1,5.82,1,0,0,0,0,0,arrived,7.229,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,9,1,5816.362,1,0,0,0,5.82,1,5.82,1,1,0,0,0,0,arrived,2.774,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,8,1,5821.252,1,0,0,0,5.82,1,5.82,1,0,0,0,0,0,arrived,2.539,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,10,1,5821.25,1,0,0,0,5.82,1,5.82,1,0,0,0,0,0,arrived,2.841,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,11,1,5819.53,1,0,0,0,5.8,1,5.8,1,0,0,0,0,0,arrived,16.67,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,12,1,5821.578,1,0,0,0,5.82,1,5.82,1,0,0,0,0,0,arrived,2.774,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,6,1,5821.254,1,0,0,0,5.8,0,-1.0,1,0,0,0,0,0,arrived,15.854,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,5,1,5821.825,1,0,0,0,5.82,1,5.82,1,1,0,0,0,0,arrived,1.93,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,2,1,5816.127,1,0,0,0,5.84,1,5.84,1,0,0,0,0,0,arrived,2.623,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,7,1,5816.254,1,0,0,0,5.84,1,5.84,1,0,0,0,0,0,arrived,1.574,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/60,air-reach,IRM-S2,KR-67,1,FS-12,None,4,1,5819.461,1,0,0,0,5.8,1,5.8,1,0,0,0,0,0,arrived,18.188,HeadOn,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,3,1,8811.369,1,0,0,0,9.18,1,9.18,1,0,0,0,0,0,arrived,1.754,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,1,1,8819.592,1,0,0,0,9.16,1,9.16,1,0,0,0,0,0,arrived,4.282,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,8,1,8821.258,1,0,0,0,9.12,1,9.12,1,0,0,0,0,0,arrived,5.523,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,9,1,8816.353,1,0,0,0,9.16,1,9.16,1,0,0,0,0,0,arrived,0.812,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,11,1,8821.203,1,0,0,0,9.12,1,9.12,1,0,0,0,0,0,arrived,8.026,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,10,1,8821.258,1,0,0,0,9.14,1,9.14,1,0,0,0,0,0,arrived,2.82,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,12,1,8821.655,1,0,0,0,9.16,1,9.16,1,0,0,0,0,0,arrived,6.288,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,6,1,8814.586,1,0,0,0,9.12,1,9.12,1,0,0,0,0,0,arrived,10.867,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,5,1,8811.715,1,0,0,0,9.12,1,9.12,1,1,0,0,0,0,arrived,7.339,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,4,1,8821.126,1,0,0,0,9.14,1,9.14,1,1,0,0,0,0,arrived,7.989,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,7,1,8821.26,1,0,0,0,9.14,1,9.14,1,0,0,0,0,0,arrived,4.745,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/HeadOn/90,air-reach,IRM-S2,KR-67,1,FS-12,None,2,1,8821.127,1,0,0,0,9.16,1,9.16,1,0,0,0,0,0,arrived,1.892,HeadOn,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,3,1,2995.022,1,0,0,0,6.04,1,6.04,1,0,0,0,0,0,arrived,2.826,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,1,1,2995.028,1,0,0,0,6.06,1,6.06,1,0,0,0,0,0,arrived,4.796,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,8,1,2995.026,1,0,0,0,6.02,1,6.02,1,1,0,0,0,0,arrived,9.46,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,9,1,2995.021,1,0,0,0,6.02,1,6.02,1,0,0,0,0,0,arrived,5.167,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,11,1,2995.033,1,0,0,0,6.04,1,6.04,1,1,0,0,0,0,arrived,1.713,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,10,1,2995.024,1,0,0,0,6.04,1,6.04,1,1,0,0,0,0,arrived,4.918,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,12,1,2994.959,1,0,0,0,6.06,1,6.06,1,0,0,0,0,0,arrived,2.828,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,6,1,2995.024,1,0,0,0,6.02,1,6.02,1,0,0,0,0,0,arrived,9.291,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,5,1,2994.906,1,0,0,0,6.04,1,6.04,1,0,0,0,0,0,arrived,4.488,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,4,1,2995.054,1,0,0,0,6.04,1,6.04,1,0,0,0,0,0,arrived,2.61,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,7,1,2995.024,1,0,0,0,6.06,1,6.06,1,1,0,0,0,0,arrived,1.436,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/30,air-reach,IRM-S2,KR-67,1,FS-12,None,2,1,2994.456,1,0,0,0,6.06,1,6.06,1,0,0,0,0,0,arrived,1.734,FromBehind,30,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,8,1,5995.024,1,0,0,0,16.12,1,16.12,1,0,0,0,0,0,arrived,0.998,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,11,1,5995.031,1,0,0,0,16.2,1,16.2,1,1,0,0,0,0,arrived,2.839,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,10,1,5995.026,1,0,0,0,16.2,1,16.2,1,0,0,0,0,0,arrived,1.419,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,6,1,5995.024,1,0,0,0,16.1,1,16.1,1,0,0,0,0,0,arrived,10.259,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,1,1,5995.018,1,0,0,0,16.32,1,16.32,1,0,0,0,0,0,arrived,0.633,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,3,1,5995.012,1,0,0,0,16.42,1,16.42,1,1,0,0,0,0,arrived,2.222,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,9,1,5995.026,1,0,0,0,16.36,1,16.36,1,0,0,0,0,0,arrived,4.318,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,5,1,5994.871,1,0,0,0,16.2,1,16.2,1,0,0,0,0,0,arrived,2.894,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,12,1,5994.956,1,0,0,0,16.4,1,16.4,1,0,0,0,0,0,arrived,0.95,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,4,1,5994.95,1,0,0,0,16.2,1,16.2,1,0,0,0,0,0,arrived,1.161,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,7,1,5995.023,1,0,0,0,16.22,1,16.22,1,0,0,0,0,0,arrived,1.698,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/60,air-reach,IRM-S2,KR-67,1,FS-12,None,2,1,5994.443,1,0,0,0,16.32,1,16.32,1,0,0,0,0,0,arrived,9.107,FromBehind,60,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,1,1,8995.021,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1831.002,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,3,1,8995.03,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1836.126,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,12,1,8995.05,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1835.374,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,8,1,8995.027,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1742.294,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,9,1,8995.026,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1833.988,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,10,1,8995.027,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1748.253,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,11,1,8995.032,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1750.487,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,2,1,8994.451,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1828.503,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,6,1,8995.023,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1746.428,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,5,1,8994.767,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1767.951,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,7,1,8995.021,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1773.566,FromBehind,90,0,0.0
+original,air-reach/IRM-S2/1/FS-12/None/FromBehind/90,air-reach,IRM-S2,KR-67,1,FS-12,None,4,1,8994.453,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1770.852,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,1,1,4491.309,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,2.07,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,3,1,4498.097,1,0,0,0,4.46,1,4.46,1,1,0,0,0,0,arrived,6.245,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,12,1,4501.642,1,0,0,0,4.48,1,4.48,1,0,0,0,0,0,arrived,2.092,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,8,1,4497.977,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,1.398,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,9,1,4498.077,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,6.754,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,10,1,4497.977,1,0,0,0,4.46,1,4.46,1,1,0,0,0,0,arrived,7.629,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,11,1,4497.918,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,2.042,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,2,1,4496.154,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,7.581,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,6,1,4494.643,1,0,0,0,4.48,1,4.48,1,0,0,0,0,0,arrived,2.099,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,5,1,4496.891,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,1.853,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,7,1,4497.977,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,1.521,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/30,air-reach,MMR-S3,KR-67,1,FS-12,None,4,1,4497.559,1,0,0,0,4.46,1,4.46,1,0,0,0,0,0,arrived,1.457,HeadOn,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,1,1,9001.316,1,0,0,0,8.02,1,8.02,1,0,0,0,0,0,arrived,2.665,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,3,1,8999.759,1,0,0,0,7.98,1,7.98,1,0,0,0,0,0,arrived,14.198,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,8,1,8999.648,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,27.546,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,10,1,8999.646,1,0,0,0,7.98,1,7.98,1,1,0,0,0,0,arrived,1.538,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,12,1,9001.703,1,0,0,0,8.0,1,8.0,1,1,0,0,0,0,arrived,4.54,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,11,1,8999.589,1,0,0,0,8.0,1,8.0,1,0,0,0,0,0,arrived,2.237,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,9,1,8999.735,1,0,0,0,8.02,1,8.02,1,0,0,0,0,0,arrived,1.422,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,2,1,8997.833,1,0,0,0,8.0,1,8.0,1,1,0,0,0,0,arrived,1.158,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,6,1,8994.645,1,0,0,0,7.98,1,7.98,1,0,0,0,0,0,arrived,14.245,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,5,1,8998.421,1,0,0,0,8.0,1,8.0,1,0,0,0,0,0,arrived,1.988,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,7,1,8999.646,1,0,0,0,7.98,1,7.98,1,1,0,0,0,0,arrived,9.811,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/60,air-reach,MMR-S3,KR-67,1,FS-12,None,4,1,8999.496,1,0,0,0,8.0,1,8.0,1,0,0,0,0,0,arrived,1.496,HeadOn,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,1,1,13497.99,1,0,0,0,12.22,1,12.22,1,1,0,0,0,0,arrived,8.879,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,3,1,13499.76,1,0,0,0,12.22,1,12.22,1,1,0,0,0,0,arrived,6.956,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,8,1,13501.32,1,0,0,0,12.18,1,12.18,1,0,0,0,0,0,arrived,9.678,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,10,1,13499.65,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.613,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,11,1,13497.93,1,0,0,0,12.18,1,12.18,1,0,0,0,0,0,arrived,16.275,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,12,1,13500.04,1,0,0,0,12.24,1,12.24,1,0,0,0,0,0,arrived,2.49,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,9,1,13496.41,1,0,0,0,12.22,1,12.22,1,0,0,0,0,0,arrived,16.564,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,6,1,13494.7,1,0,0,0,12.2,1,12.2,1,1,0,0,0,0,arrived,4.464,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,2,1,13494.5,1,0,0,0,12.22,1,12.22,1,0,0,0,0,0,arrived,5.702,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,5,1,13496.7,1,0,0,0,12.2,1,12.2,1,1,0,0,0,0,arrived,5.919,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,7,1,13499.65,1,0,0,0,12.22,1,12.22,1,0,0,0,0,0,arrived,2.819,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/HeadOn/90,air-reach,MMR-S3,KR-67,1,FS-12,None,4,1,13497.83,1,0,0,0,12.22,1,12.22,1,0,0,0,0,0,arrived,2.778,HeadOn,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,1,1,4494.994,1,0,0,0,7.28,1,7.28,1,0,0,0,0,0,arrived,16.173,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,3,1,4495.004,1,0,0,0,7.26,1,7.26,1,0,0,0,0,0,arrived,13.84,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,8,1,4494.996,1,0,0,0,7.26,1,7.26,1,0,0,0,0,0,arrived,10.993,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,10,1,4495.0,1,0,0,0,7.28,1,7.28,1,1,0,0,0,0,arrived,2.267,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,11,1,4494.996,1,0,0,0,7.26,1,7.26,1,0,0,0,0,0,arrived,0.816,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,12,1,4494.969,1,0,0,0,7.3,1,7.3,1,1,0,0,0,0,arrived,1.363,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,9,1,4495.0,1,0,0,0,7.3,1,7.3,1,0,0,0,0,0,arrived,1.967,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,2,1,4494.434,1,0,0,0,7.26,1,7.26,1,0,0,0,0,0,arrived,1.622,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,6,1,4494.996,1,0,0,0,7.28,1,7.28,1,0,0,0,0,0,arrived,4.922,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,5,1,4494.901,1,0,0,0,7.28,1,7.28,1,0,0,0,0,0,arrived,8.231,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,7,1,4495.0,1,0,0,0,7.26,1,7.26,1,0,0,0,0,0,arrived,8.412,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/30,air-reach,MMR-S3,KR-67,1,FS-12,None,4,1,4494.997,1,0,0,0,7.3,1,7.3,1,0,0,0,0,0,arrived,2.126,FromBehind,30,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,8,1,8995.0,1,0,0,0,15.98,1,15.98,1,0,0,0,0,0,arrived,1.992,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,1,1,8994.992,1,0,0,0,16.1,1,16.1,1,0,0,0,0,0,arrived,5.666,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,10,1,8994.998,1,0,0,0,16.0,1,16.0,1,0,0,0,0,0,arrived,3.254,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,11,1,8994.999,1,0,0,0,16.0,1,16.0,1,0,0,0,0,0,arrived,2.224,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,3,1,8995.013,1,0,0,0,16.14,1,16.14,1,0,0,0,0,0,arrived,1.997,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,6,1,8994.998,1,0,0,0,15.98,1,15.98,1,0,0,0,0,0,arrived,1.68,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,12,1,8995.048,1,0,0,0,16.1,1,16.1,1,0,0,0,0,0,arrived,0.922,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,9,1,8994.999,1,0,0,0,16.12,1,16.12,1,0,0,0,0,0,arrived,4.564,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,5,1,8994.767,1,0,0,0,16.02,1,16.02,1,0,0,0,0,0,arrived,4.575,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,2,1,8994.436,1,0,0,0,16.12,1,16.12,1,0,0,0,0,0,arrived,2.756,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,7,1,8995.0,1,0,0,0,16.02,1,16.02,1,0,0,0,0,0,arrived,8.999,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/60,air-reach,MMR-S3,KR-67,1,FS-12,None,4,1,8994.438,1,0,0,0,16.02,1,16.02,1,0,0,0,0,0,arrived,8.455,FromBehind,60,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,8,1,13495.0,1,0,0,0,45.68,1,45.68,1,0,0,0,0,0,arrived,4.765,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,6,1,13495.0,1,0,0,0,46.12,1,46.12,1,0,0,0,0,0,arrived,4.607,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,10,1,13495.0,1,0,0,0,46.34,1,46.34,1,0,0,0,0,0,arrived,3.619,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,11,1,13495.0,1,0,0,0,46.62,1,46.62,1,0,0,0,0,0,arrived,4.257,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,3,1,13495.01,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,141.607,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,2,1,13494.43,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,128.455,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,1,1,13495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,131.824,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,12,1,13495.04,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,138.218,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,5,1,13494.7,1,0,0,0,49.0,0,-1.0,1,0,0,0,0,0,arrived,18.713,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,9,1,13495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,136.708,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,7,1,13495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,26.17,FromBehind,90,0,0.0
+original,air-reach/MMR-S3/1/FS-12/None/FromBehind/90,air-reach,MMR-S3,KR-67,1,FS-12,None,4,1,13494.44,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,24.478,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,8,1,10494.68,1,0,0,0,9.3,1,9.3,1,1,0,0,0,0,arrived,9.738,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,6,1,10494.68,1,0,0,0,9.3,1,9.3,1,0,0,0,0,0,arrived,6.758,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,10,1,10491.34,1,0,0,0,9.3,1,9.3,1,1,0,0,0,0,arrived,5.104,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,11,1,10501.29,1,0,0,0,9.3,1,9.3,1,1,0,0,0,0,arrived,10.912,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,3,1,10501.45,1,0,0,0,9.3,1,9.3,1,0,0,0,0,0,arrived,3.947,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,2,1,10499.52,1,0,0,0,9.3,1,9.3,1,1,0,0,0,0,arrived,10.085,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,1,1,10496.35,1,0,0,0,9.3,1,9.3,1,1,0,0,0,0,arrived,6.42,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,12,1,10500.06,1,0,0,0,9.3,1,9.3,1,0,0,0,0,0,arrived,5.103,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,5,1,10498.4,1,0,0,0,9.3,1,9.3,1,0,0,0,0,0,arrived,2.324,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,9,1,10498.1,1,0,0,0,9.3,1,9.3,1,1,0,0,0,0,arrived,9.248,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,7,1,10499.68,1,0,0,0,9.3,1,9.3,1,0,0,0,0,0,arrived,3.128,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,4,1,10496.2,1,0,0,0,9.3,1,9.3,1,1,0,0,0,0,arrived,6.73,HeadOn,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,8,1,21001.43,1,0,0,0,17.28,1,17.28,1,0,0,0,0,0,arrived,4.572,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,6,1,21001.49,1,0,0,0,17.28,1,17.28,1,0,0,0,0,0,arrived,1.684,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,10,1,20998.02,1,0,0,0,17.26,1,17.26,1,0,0,0,0,0,arrived,0.869,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,11,1,20999.81,1,0,0,0,17.26,1,17.26,1,1,0,0,0,0,arrived,0.946,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,3,1,20999.81,1,0,0,0,17.3,1,17.3,1,1,0,0,0,0,arrived,0.728,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,2,1,20997.87,1,0,0,0,17.3,1,17.3,1,0,0,0,0,0,arrived,0.839,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,1,1,20994.69,1,0,0,0,17.3,1,17.3,1,1,0,0,0,0,arrived,4.795,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,12,1,20998.38,1,0,0,0,17.28,1,17.28,1,0,0,0,0,0,arrived,0.844,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,5,1,20996.73,1,0,0,0,17.26,1,17.26,1,1,0,0,0,0,arrived,0.77,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,9,1,20996.44,1,0,0,0,17.32,1,17.32,1,1,0,0,0,0,arrived,1.415,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,7,1,20998.02,1,0,0,0,17.26,1,17.26,1,1,0,0,0,0,arrived,4.597,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,4,1,20994.54,1,0,0,0,17.28,1,17.28,1,0,0,0,0,0,arrived,0.833,HeadOn,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,8,1,31501.5,1,0,0,0,26.62,1,26.62,1,0,0,0,0,0,arrived,1.173,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,6,1,31501.48,1,0,0,0,26.62,1,26.62,1,0,0,0,0,0,arrived,1.192,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,10,1,31499.78,1,0,0,0,26.6,1,26.6,1,0,0,0,0,0,arrived,1.194,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,11,1,31501.45,1,0,0,0,26.62,1,26.62,1,0,0,0,0,0,arrived,3.184,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,3,1,31488.13,1,0,0,0,26.66,1,26.66,1,0,0,0,0,0,arrived,0.918,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,2,1,31496.18,1,0,0,0,26.64,1,26.64,1,0,0,0,0,0,arrived,0.981,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,1,1,31501.36,1,0,0,0,26.66,1,26.66,1,0,0,0,0,0,arrived,1.907,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,12,1,31498.41,1,0,0,0,26.68,1,26.68,1,0,0,0,0,0,arrived,4.986,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,5,1,31488.42,1,0,0,0,26.62,1,26.62,1,0,0,0,0,0,arrived,2.873,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,9,1,31501.46,1,0,0,0,26.68,1,26.68,1,0,0,0,0,0,arrived,5.106,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,7,1,31499.77,1,0,0,0,26.62,1,26.62,1,0,0,0,0,0,arrived,1.157,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/HeadOn/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,4,1,31494.54,1,0,0,0,26.62,1,26.62,1,0,0,0,0,0,arrived,5.813,HeadOn,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,8,1,10495.0,1,0,0,0,14.46,1,14.46,1,0,0,0,0,0,arrived,0.239,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,6,1,10495.0,1,0,0,0,14.46,1,14.46,1,0,0,0,0,0,arrived,0.491,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,10,1,10495.0,1,0,0,0,14.46,1,14.46,1,0,0,0,0,0,arrived,4.174,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,11,1,10495.0,1,0,0,0,14.46,1,14.46,1,0,0,0,0,0,arrived,0.281,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,3,1,10495.01,1,0,0,0,14.48,1,14.48,1,0,0,0,0,0,arrived,0.27,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,2,1,10494.43,1,0,0,0,14.48,1,14.48,1,0,0,0,0,0,arrived,4.612,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,1,1,10494.99,1,0,0,0,14.5,1,14.5,1,0,0,0,0,0,arrived,1.434,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,12,1,10495.02,1,0,0,0,14.48,1,14.48,1,0,0,0,0,0,arrived,1.304,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,5,1,10494.72,1,0,0,0,14.48,1,14.48,1,0,0,0,0,0,arrived,6.24,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,9,1,10494.99,1,0,0,0,14.48,1,14.48,1,0,0,0,0,0,arrived,0.243,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,7,1,10495.0,1,0,0,0,14.46,1,14.46,1,0,0,0,0,0,arrived,0.478,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/30,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,4,1,10494.43,1,0,0,0,14.46,1,14.46,1,0,0,0,0,0,arrived,2.653,FromBehind,30,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,8,1,20995.0,1,0,0,0,31.2,1,31.2,1,0,0,0,0,0,arrived,2.303,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,6,1,20994.86,1,0,0,0,31.24,1,31.24,1,0,0,0,0,0,arrived,0.546,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,10,1,20995.0,1,0,0,0,31.24,1,31.24,1,0,0,0,0,0,arrived,2.301,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,11,1,20995.07,1,0,0,0,31.2,1,31.2,1,0,0,0,0,0,arrived,6.022,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,3,1,20995.01,1,0,0,0,31.38,1,31.38,1,0,0,0,0,0,arrived,3.399,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,2,1,20994.44,1,0,0,0,31.38,1,31.38,1,0,0,0,0,0,arrived,2.347,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,5,1,20994.7,1,0,0,0,31.24,1,31.24,1,0,0,0,0,0,arrived,2.987,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,1,1,20995.0,1,0,0,0,31.4,1,31.4,1,0,0,0,0,0,arrived,0.448,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,12,1,20995.04,1,0,0,0,31.4,1,31.4,1,0,0,0,0,0,arrived,2.163,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,7,1,20995.0,1,0,0,0,31.24,1,31.24,1,0,0,0,0,0,arrived,0.536,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,9,1,20995.0,1,0,0,0,31.36,1,31.36,1,0,0,0,0,0,arrived,0.455,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/60,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,4,1,20994.43,1,0,0,0,31.24,1,31.24,1,0,0,0,0,0,arrived,4.236,FromBehind,60,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,10,1,31495.08,1,0,0,0,62.34,1,62.34,1,0,0,0,0,0,arrived,2.087,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,8,1,31494.86,1,0,0,0,63.1,1,63.1,1,0,0,0,0,0,arrived,4.043,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,6,1,31494.91,1,0,0,0,62.62,1,62.62,1,0,0,0,0,0,arrived,0.859,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,11,1,31495.04,1,0,0,0,62.44,1,62.44,1,0,0,0,0,0,arrived,1.089,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,5,1,31494.73,1,0,0,0,62.6,1,62.6,1,0,0,0,0,0,arrived,1.606,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,7,1,31495.08,1,0,0,0,62.84,1,62.84,1,0,0,0,0,0,arrived,1.586,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,4,1,31494.44,1,0,0,0,62.86,1,62.86,1,0,0,0,0,0,arrived,0.833,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,3,1,31495.0,1,0,0,0,63.5,1,63.5,1,0,0,0,0,0,arrived,4.636,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,9,1,31495.0,1,0,0,0,63.18,1,65.18,1,0,0,0,0,0,arrived,5.459,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,1,1,31495.0,1,0,0,0,63.4,1,63.4,1,0,0,0,0,0,arrived,1.234,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,2,1,31494.44,1,0,0,0,63.54,1,63.54,1,0,0,0,0,0,arrived,5.463,FromBehind,90,0,0.0
+original,air-reach/AAM-29 Scythe/1/FS-12/None/FromBehind/90,air-reach,AAM-29 Scythe,KR-67,1,FS-12,None,12,1,31495.04,1,0,0,0,63.48,1,63.48,1,0,0,0,0,0,arrived,1.104,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,10,1,29998.16,1,0,0,0,29.12,1,29.12,1,0,0,0,0,0,arrived,1.728,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,8,1,29996.53,1,0,0,0,29.12,1,29.12,1,0,0,0,0,0,arrived,4.985,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,6,1,29999.89,1,0,0,0,29.08,1,29.08,1,1,0,0,0,0,arrived,13.044,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,11,1,30001.4,1,0,0,0,29.12,1,29.12,1,1,0,0,0,0,arrived,12.423,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,5,1,30001.81,1,0,0,0,29.08,1,29.08,1,0,0,0,0,0,arrived,8.866,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,7,1,29996.47,1,0,0,0,29.12,1,29.12,1,1,0,0,0,0,arrived,9.732,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,4,1,29997.92,1,0,0,0,29.12,1,29.12,1,0,0,0,0,0,arrived,5.754,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,3,1,29996.5,1,0,0,0,29.16,1,29.16,1,0,0,0,0,0,arrived,7.021,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,9,1,29994.83,1,0,0,0,29.16,1,29.16,1,0,0,0,0,0,arrived,6.289,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,1,1,29998.06,1,0,0,0,29.14,1,29.14,1,0,0,0,0,0,arrived,9.059,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,2,1,29994.56,1,0,0,0,29.14,1,29.14,1,0,0,0,0,0,arrived,7.282,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,12,1,29996.77,1,0,0,0,29.12,1,29.12,1,0,0,0,0,0,arrived,4.747,HeadOn,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,8,1,60001.52,1,0,0,0,49.58,1,49.58,1,1,0,0,0,0,arrived,9.795,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,10,1,59994.73,1,0,0,0,49.6,1,49.6,1,0,0,0,0,0,arrived,5.063,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,6,1,59999.86,1,0,0,0,49.56,1,49.56,1,0,0,0,0,0,arrived,6.611,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,11,1,59998.96,1,0,0,0,49.6,1,49.6,1,1,0,0,0,0,arrived,10.836,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,5,1,59991.79,1,0,0,0,49.64,1,49.64,1,0,0,0,0,0,arrived,5.423,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,7,1,60001.49,1,0,0,0,49.62,1,49.62,1,0,0,0,0,0,arrived,6.969,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,4,1,59994.7,1,0,0,0,49.6,1,49.6,1,1,0,0,0,0,arrived,11.613,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,3,1,59998.22,1,0,0,0,49.72,1,49.72,1,0,0,0,0,0,arrived,3.281,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,9,1,59996.84,1,0,0,0,49.66,1,49.66,1,0,0,0,0,0,arrived,6.853,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,2,1,59997.88,1,0,0,0,49.66,1,49.66,1,1,0,0,0,0,arrived,8.924,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,1,1,60001.5,1,0,0,0,49.72,1,49.72,1,0,0,0,0,0,arrived,6.988,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,12,1,59999.58,1,0,0,0,49.68,1,49.68,1,1,0,0,0,0,arrived,13.126,HeadOn,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,10,1,90001.53,1,0,0,0,68.96,1,68.96,1,1,0,0,0,0,arrived,9.803,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,8,1,90002.38,1,0,0,0,69.06,1,69.06,1,1,0,0,0,0,arrived,6.432,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,6,1,90002.38,1,0,0,0,69.04,1,69.04,1,0,0,0,0,0,arrived,4.126,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,11,1,89997.15,1,0,0,0,68.92,1,68.92,1,1,0,0,0,0,arrived,8.728,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,5,1,89995.13,1,0,0,0,69.06,1,69.06,1,1,0,0,0,0,arrived,10.708,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,7,1,89999.23,1,0,0,0,69.0,1,69.0,1,1,0,0,0,0,arrived,10.615,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,4,1,90002.38,1,0,0,0,69.16,1,69.16,1,0,0,0,0,0,arrived,5.194,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,3,1,89995.15,1,0,0,0,69.18,1,69.18,1,0,0,0,0,0,arrived,4.616,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,9,1,89998.47,1,0,0,0,69.14,1,69.14,1,1,0,0,0,0,arrived,5.403,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,1,1,89999.24,1,0,0,0,69.2,1,69.2,1,1,0,0,0,0,arrived,7.274,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,2,1,90000.7,1,0,0,0,69.34,1,69.34,1,1,0,0,0,0,arrived,8.285,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/HeadOn/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,12,1,89999.23,1,0,0,0,69.26,1,69.26,1,1,0,0,0,0,arrived,9.031,HeadOn,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,10,1,29995.1,1,0,0,0,44.7,1,44.7,1,0,0,0,0,0,arrived,4.352,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,8,1,29994.86,1,0,0,0,44.64,1,44.64,1,0,0,0,0,0,arrived,0.412,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,6,1,29994.86,1,0,0,0,44.72,1,44.72,1,0,0,0,0,0,arrived,0.029,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,11,1,29995.07,1,0,0,0,44.68,1,44.68,1,0,0,0,0,0,arrived,3.757,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,5,1,29994.73,1,0,0,0,44.7,1,44.7,1,0,0,0,0,0,arrived,0.141,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,7,1,29995.07,1,0,0,0,44.66,1,44.66,1,0,0,0,0,0,arrived,0.418,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,4,1,29994.43,1,0,0,0,44.68,1,44.68,1,0,0,0,0,0,arrived,5.373,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,3,1,29995.0,1,0,0,0,44.8,1,44.8,1,0,0,0,0,0,arrived,0.129,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,9,1,29995.0,1,0,0,0,44.76,1,44.76,1,0,0,0,0,0,arrived,4.788,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,1,1,29995.0,1,0,0,0,44.78,1,44.78,1,0,0,0,0,0,arrived,4.536,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,2,1,29994.44,1,0,0,0,44.76,1,44.76,1,0,0,0,0,0,arrived,1.392,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/30,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,12,1,29995.05,1,0,0,0,44.8,1,44.8,1,0,0,0,0,0,arrived,0.074,FromBehind,30,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,6,1,59994.88,1,0,0,0,76.98,1,76.98,1,0,0,0,0,0,arrived,2.609,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,8,1,59994.88,1,0,0,0,77.48,1,77.48,1,0,0,0,0,0,arrived,0.147,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,11,1,59995.01,1,0,0,0,77.24,1,77.24,1,0,0,0,0,0,arrived,0.196,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,10,1,59995.0,1,0,0,0,77.6,1,77.6,1,0,0,0,0,0,arrived,1.01,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,5,1,59994.75,1,0,0,0,77.18,1,77.18,1,0,0,0,0,0,arrived,0.207,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,7,1,59995.09,1,0,0,0,77.16,1,77.16,1,0,0,0,0,0,arrived,2.865,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,4,1,59994.62,1,0,0,0,77.06,1,77.06,1,0,0,0,0,0,arrived,5.107,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,1,1,59995.1,1,0,0,0,77.76,1,77.76,1,0,0,0,0,0,arrived,3.682,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,9,1,59995.26,1,0,0,0,78.02,1,80.2,1,0,0,0,0,0,arrived,1.39,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,3,1,59995.05,1,0,0,0,78.58,1,78.58,1,0,0,0,0,0,arrived,4.345,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,2,1,59994.47,1,0,0,0,78.48,1,78.48,1,0,0,0,0,0,arrived,2.08,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/60,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,12,1,59994.42,1,0,0,0,78.62,1,78.62,1,0,0,0,0,0,arrived,0.095,FromBehind,60,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,6,1,89995.97,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19223.86,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,8,1,89995.97,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,18748.78,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,11,1,89994.97,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,18839.94,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,10,1,89995.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,18879.55,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,5,1,89994.73,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19158.4,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,7,1,89993.92,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,18989.57,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,4,1,89995.59,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19023.02,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,1,1,89993.84,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19326.69,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,9,1,89995.14,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19583.77,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,3,1,89994.68,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19668.01,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,2,1,89995.59,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19685.44,FromBehind,90,0,0.0
+original,air-reach/AAM-36 Scimitar/1/FS-12/None/FromBehind/90,air-reach,AAM-36 Scimitar,KR-67,1,FS-12,None,12,1,89994.43,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,19891.75,FromBehind,90,0,0.0

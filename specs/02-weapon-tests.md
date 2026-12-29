@@ -30,7 +30,7 @@ With them, we give each munition a specialty that agrees with its use in the rea
 
 ## 3. Standard test
 
-### Conditions
+### Conditions for ground targets
 
 - The aircraft flies straight at the target, at 2 km altitude and 700 km/h. Helicopters fly at 0.3 km and 180 km/h.
 - For guided rockets, the aircraft dives at the target.
@@ -75,12 +75,33 @@ Defenses can complement each other, so we measure them alone and together. They 
 | CRAM and radar SAM | One of each |
 | Full site | Radar SAM, infrared SAM and CRAM |
 
+### Air-to-air missiles
+
+The missiles are the IRM-S1, IRM-S2, MMR-S3, AAM-29 and AAM-36.
+
+- The launch aircraft and the target fly at 4 km altitude and 900 km/h. The IRM-S1 is a helicopter weapon: its launch aircraft flies at 180 km/h, and the two aircraft are at 1 km altitude.
+- "Range" is the maximum range that the AI uses for the missile.
+- The target has no weapons. The pilot of the launch aircraft always knows its position.
+- A missile arrives if it comes to less than 20 m from the target.
+- The target is destroyed if it is disabled or if it loses a part of its structure.
+
+| Case | Missiles in one attack | Target | Launch |
+|---|---|---|---|
+| Reach | 1 | FS-12 that flies straight and does not defend itself | Head-on and from behind, at 30%, 60% and 90% of the range |
+| Defense | 1 and 2 | FS-12 with one of the defenses in the table below | Head-on and from behind, at 50% of the range |
+| Target type | 1 | T/A-30, A-19, SFB-81, EW-25, SAH-46, each with an AI pilot | Head-on, at 50% of the range |
+
+| Defense of the target | Behavior |
+|---|---|
+| Countermeasures | It flies straight. It uses flares against infrared missiles from the launch, and the jammer against radar missiles in the last 8 seconds. AI pilots do the same. |
+| Turn | It turns across the path of the missile with 7 g in the last 10 seconds |
+| AI pilot | The AI pilot of the game uses all its methods |
+
 ### Subsequent parts
 
 | Munitions | Targets |
 |---|---|
 | Cruise missiles, anti-ship missiles, Tusko-B, Piledriver | Ship, large building. Alone and with the defenses. |
-| Air-to-air missiles | Aircraft that flies straight, that turns, and that uses flares |
 | Guns | The targets of the effect cases |
 
 Nuclear weapons are not in the tests. The CBO-400 and the ARAD-45 are also not in the tests, because the developers disabled them.
@@ -158,6 +179,65 @@ What the results show:
 - **A higher cost or mass does not always give a better weapon.** The PAB-125 is the least expensive weapon and one of the best.
 
 Limits of this test: the launch distance is not the same for all munitions. The pilot always knows the position of the target. The targets do not move.
+
+### Air-to-air missiles, 2026-12-29
+
+These are 1380 trials in the original game. The mod does not change these missiles. We made sure of this in a part of the cases.
+Each percentage comes from 12 trials and tells how frequently the target is destroyed.
+
+**Reach.** The target flies straight and does not defend itself:
+
+| Munition | head-on 30% | head-on 60% | head-on 90% | from behind 30% | from behind 60% | from behind 90% |
+|---|---|---|---|---|---|---|
+| IRM-S1 | 100% | 100% | 100% | 100% | 0% | 0% |
+| IRM-S2 | 92% | 92% | 100% | 100% | 100% | 0% |
+| MMR-S3 | 100% | 92% | 92% | 100% | 100% | 33% |
+| AAM-29 | 100% | 100% | 100% | 100% | 100% | 100% |
+| AAM-36 | 100% | 100% | 100% | 100% | 100% | 0% |
+
+**Defense, one missile:**
+
+| Munition | head-on, countermeasures | head-on, turn | head-on, AI pilot | from behind, countermeasures | from behind, turn | from behind, AI pilot |
+|---|---|---|---|---|---|---|
+| IRM-S1 | 0% | 0% | 17% | 0% | 0% | 0% |
+| IRM-S2 | 0% | 100% | 17% | 0% | 100% | 0% |
+| MMR-S3 | 0% | 100% | 0% | 0% | 100% | 0% |
+| AAM-29 | 100% | 100% | 100% | 100% | 100% | 42% |
+| AAM-36 | 100% | 100% | 8% | 100% | 100% | 8% |
+
+**Defense, two missiles:**
+
+| Munition | head-on, countermeasures | head-on, turn | head-on, AI pilot | from behind, countermeasures | from behind, turn | from behind, AI pilot |
+|---|---|---|---|---|---|---|
+| IRM-S1 | 33% | 100% | 25% | 0% | 0% | 0% |
+| IRM-S2 | 0% | 100% | 42% | 0% | 100% | 0% |
+| MMR-S3 | 0% | 100% | 0% | 0% | 100% | 0% |
+| AAM-29 | 100% | 100% | 100% | 100% | 100% | 33% |
+| AAM-36 | 100% | 100% | 58% | 100% | 100% | 33% |
+
+**Target type.** One missile, head-on, with an AI pilot in the target:
+
+| Munition | T/A-30 | A-19 | SFB-81 | EW-25 | SAH-46 |
+|---|---|---|---|---|---|
+| IRM-S1 | 0% | 0% | 17% | 25% | 0% |
+| IRM-S2 | 0% | 8% | 33% | 0% | 0% |
+| MMR-S3 | 0% | 0% | 8% | 0% | 17% |
+| AAM-29 | 75% | 42% | 100% | 92% | 100% |
+| AAM-36 | 25% | 17% | 25% | 17% | 8% |
+
+What the results show:
+
+- **Without a defense, almost all missiles hit**, at all ranges, if the target comes to the launch aircraft.
+- **Behind a target, the reach is much shorter.** The IRM-S1 fails at 60% of its range. At 90%, only the AAM-29 always hits.
+- **Flares stop infrared missiles almost always.** The target does not have to turn. A second missile does not help much.
+- **A turn alone stops no missile**, with one exception: the IRM-S1.
+- **The jammer alone also stops no missile.** It operates only if the target flies across the path of the missile. Then the radar of the missile gets a weak signal. AI pilots do the two at the same time.
+- **The AAM-29 is the best missile against a pilot who defends.** It destroys 82% of the aircraft in the target type cases. The jammer has less effect on it than on the AAM-36.
+- **The AAM-36 has the longest reach, but pilots who defend usually escape.** It destroys 18% of the aircraft in the target type cases.
+- **Two missiles help the AAM-36 head-on** (8% to 58%). For the other missiles, the difference is too small for this test.
+- **Infrared missiles are weak in all cases with an AI pilot.** Large aircraft are hit more frequently, but usually not destroyed.
+
+Limits of this test: the pilot always knows the position of the target. All launches are at the same altitude and speed. The target has no weapons.
 
 ### AI pilots, 2026-12-29
 

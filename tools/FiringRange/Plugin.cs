@@ -90,11 +90,11 @@ namespace NOSim.FiringRange
 
             string folder = Setting(FolderVariable);
             string game = Chainloader.PluginInfos.ContainsKey(ModGuid) ? GameWithMod : OriginalGame;
-            results = new Results(Path.Combine(folder, $"{game}-{part}.csv"), game);
             Results.WriteMunitions(Path.Combine(folder, MunitionsFile));
 
             string[] weapons = (Setting(WeaponsVariable) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
             List<Case> cases = TestPlan.Of(part).Where(c => weapons.Length == 0 || weapons.Contains(c.Munition.Weapon)).ToList();
+            results = new Results(Path.Combine(folder, $"{game}-{part}.csv"), game, cases.Exists(c => c is AirCase));
             foreach (Site site in Site.Find(int.Parse(Setting(SitesVariable))))
                 lanes.Add(new Lane { Site = site, Cases = new Queue<Case>(cases.Where(c => !results.Has(c, site))) });
             Logger.LogInfo($"{game}, {part}: {cases.Count} cases, {lanes.Count} sites, {lanes.Sum(l => l.Cases.Count)} trials to do");
@@ -106,7 +106,7 @@ namespace NOSim.FiringRange
             {
                 if (timeIsOver || lane.Cases.Count == 0 || Time.timeSinceLevelLoad < lane.NextStart) return;
                 FactionHQ[] sides = FactionRegistry.GetAllHQs().ToArray();
-                lane.Trial = new Trial(lane.Cases.Dequeue(), lane.Site, sides[0], sides[1]);
+                lane.Trial = lane.Cases.Dequeue().Start(lane.Site, sides[0], sides[1]);
                 return;
             }
             lane.Trial.Step();

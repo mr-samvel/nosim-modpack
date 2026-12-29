@@ -1,7 +1,7 @@
 # Calculates the tables of specs\02-weapon-tests.md from the result files of measure.ps1.
 param(
     [string]$Results = "$PSScriptRoot\results",
-    [ValidateSet('effect', 'penetration', 'sead')][string[]]$Part = @('effect', 'penetration', 'sead'),
+    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types')][string[]]$Part = @('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types'),
     [ValidateSet('original', 'mod')][string[]]$Game = @('original', 'mod')
 )
 
@@ -32,6 +32,12 @@ function Write-Table($title, $rows, $column, $value) {
     }
 }
 
+$aspects = @{ HeadOn = 'head-on'; FromBehind = 'from behind' }
+$defenses = @{ None = 'none'; Countermeasures = 'countermeasures'; Turn = 'turn'; AiPilot = 'AI pilot' }
+
+# Adds a column with the text of the condition, for the head of the table.
+function Add-Condition($rows, $text) { foreach ($row in $rows) { $row | Add-Member condition (& $text $row) -Force }; $rows }
+
 foreach ($g in $Game) {
     foreach ($p in $Part) {
         $file = "$Results\$g-$p.csv"
@@ -49,6 +55,18 @@ foreach ($g in $Game) {
                     Write-Table "Weapons that arrive, $n in one attack" $some defense { param($r) Get-HitRate $r }
                     Write-Table "Tank destroyed, $n in one attack" $some defense { param($r) Get-KillRate $r }
                 }
+            }
+            'air-reach' {
+                Write-Table 'Target destroyed, by range' (Add-Condition $rows { param($r) "$($aspects[$r.aspect]) $($r.range_percent)%" }) condition { param($r) Get-KillRate $r }
+            }
+            'air-defense' {
+                foreach ($n in $rows.weapons | Select-Object -Unique) {
+                    $some = Add-Condition @($rows | Where-Object weapons -eq $n) { param($r) "$($aspects[$r.aspect]), $($defenses[$r.defense])" }
+                    Write-Table "Target destroyed, $n in one attack" $some condition { param($r) Get-KillRate $r }
+                }
+            }
+            'air-types' {
+                Write-Table 'Target destroyed, AI pilot' $rows target { param($r) Get-KillRate $r }
             }
             'sead' {
                 Write-Table 'Target destroyed' $rows target { param($r) Get-KillRate $r }

@@ -1,0 +1,301 @@
+game,case,part,weapon,plane,weapons,target,defense,site,launched,launch_distance_m,arrived,shot_down,missed,target_gone,flight_time_s,target_destroyed,destroyed_after_s,target_units,target_units_destroyed,defense_units,defense_units_destroyed,aircraft_lost,time_over,outcomes,closest_m,aspect,range_percent,flares_used,strongest_jamming
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,11,1,2419.146,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,17.883,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,1,1,2419.076,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,11.688,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,4,1,2419.536,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,9.375,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,7,1,2419.239,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,16.472,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,2,1,2419.189,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,28.845,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,5,1,2419.5,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,62.835,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,8,1,2419.244,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,62.341,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,10,1,2419.252,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,60.863,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,6,1,2419.248,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,77.274,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,12,1,2419.277,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,81.756,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,3,1,2419.041,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,97.479,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,T-A-30,AiPilot,9,1,2419.018,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,71.282,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,1,1,2419.452,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.682,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,4,1,2418.907,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,67.631,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,7,1,2418.86,1,0,0,0,3.36,0,-1.0,1,0,0,0,0,0,arrived,15.844,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,11,1,2419.047,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,27.135,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,5,1,2420.165,1,0,0,0,3.36,0,-1.0,1,0,0,0,0,0,arrived,12.541,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,10,1,2419.858,1,0,0,0,3.36,0,-1.0,1,0,0,0,0,0,arrived,17.819,HeadOn,50,2,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,2,1,2419.914,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,53.299,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,3,1,2417.381,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.887,HeadOn,50,2,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,6,1,2418.868,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,23.954,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,8,1,2419.858,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,73.842,HeadOn,50,2,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,12,1,2418.998,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.721,HeadOn,50,2,0.0
+original,air-types/IRM-S1/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,A-19,AiPilot,9,1,2421.465,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,31.132,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,1,1,2416.208,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,11.845,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,11,1,2425.551,1,0,0,0,3.3,1,3.3,1,1,0,0,0,0,arrived,12.927,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,7,1,2425.692,1,0,0,0,3.34,1,3.34,1,1,0,0,0,0,arrived,12.977,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,4,1,2425.754,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,27.026,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,5,1,2422.773,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,20.059,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,10,1,2422.688,1,0,0,0,3.34,0,-1.0,1,0,0,0,0,0,arrived,15.015,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,2,1,2420.274,1,0,0,0,3.34,0,-1.0,1,0,0,0,0,0,arrived,13.243,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,6,1,2420.692,1,0,0,0,3.34,0,-1.0,1,0,0,0,0,0,arrived,14.387,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,8,1,2420.692,1,0,0,0,3.34,0,-1.0,1,0,0,0,0,0,arrived,18.329,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,12,1,2420.569,1,0,0,0,3.36,0,-1.0,1,0,0,0,0,0,arrived,12.615,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,3,1,2420.164,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,39.68,HeadOn,50,2,0.0
+original,air-types/IRM-S1/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SFB-81,AiPilot,9,1,2417.238,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.414,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,1,1,2426.114,1,0,0,0,3.32,1,3.32,1,0,0,0,0,0,arrived,13.238,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,11,1,2426.309,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,24.637,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,7,1,2423.622,1,0,0,0,3.32,1,3.32,1,0,0,0,0,0,arrived,14.804,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,4,1,2422.751,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.696,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,5,1,2420.498,1,0,0,0,3.3,1,3.3,1,1,0,0,0,0,arrived,6.244,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,10,1,2420.616,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,22.974,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,6,1,2418.625,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,23.468,HeadOn,50,8,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,2,1,2418.2,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,28.062,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,8,1,2418.625,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.208,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,3,1,2426.093,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,37.328,HeadOn,50,4,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,9,1,2426.014,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,13.107,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,EW-25,AiPilot,12,1,2423.507,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.208,HeadOn,50,6,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,7,1,2474.703,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,79.705,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,1,1,2473.713,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,60.202,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,5,1,2475.835,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,45.206,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,11,1,2473.601,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,110.282,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,10,1,2475.073,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,103.055,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,4,1,2475.409,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,110.757,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,6,1,2475.004,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,90.353,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,3,1,2475.421,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,133.421,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,2,1,2472.141,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,110.478,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,8,1,2472.332,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,73.768,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,9,1,2475.428,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,57.066,HeadOn,50,10,0.0
+original,air-types/IRM-S1/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S1,SAH-46,1,SAH-46,AiPilot,12,1,2475.646,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,85.948,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,1,1,4815.782,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,22.83,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,7,1,4820.79,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,81.24,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,5,1,4816.352,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,72.028,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,11,1,4812.426,1,0,0,0,4.88,0,-1.0,1,0,0,0,0,0,arrived,8.211,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,10,1,4820.804,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,131.419,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,3,1,4822.494,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,23.768,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,4,1,4812.471,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.404,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,2,1,4822.322,1,0,0,0,4.84,0,-1.0,1,0,0,0,0,0,arrived,16.335,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,9,1,4822.42,1,0,0,0,4.86,0,-1.0,1,0,0,0,0,0,arrived,13.256,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,12,1,4822.709,1,0,0,0,4.86,0,-1.0,1,0,0,0,0,0,arrived,15.091,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,6,1,4809.134,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,106.112,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/T-A-30/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,T-A-30,AiPilot,8,1,4822.461,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,123.254,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,1,1,4823.831,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,86.036,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,7,1,4823.245,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.424,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,5,1,4818.724,1,0,0,0,4.88,1,4.88,1,0,0,0,0,0,arrived,5.293,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,11,1,4816.776,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,36.099,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,10,1,4819.919,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,43.174,HeadOn,50,2,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,4,1,4823.072,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,32.868,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,3,1,4823.027,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,58.331,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,2,1,4821.428,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,41.355,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,12,1,4810.161,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.356,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,9,1,4809.722,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,37.091,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,6,1,4818.257,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,97.433,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/A-19/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,A-19,AiPilot,8,1,4821.581,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,91.53,HeadOn,50,2,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,1,1,4805.752,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,24.913,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,7,1,4805.932,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,43.249,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,5,1,4821.261,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,30.553,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,11,1,4821.161,1,0,0,0,4.88,0,-1.0,1,0,0,0,0,0,arrived,19.919,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,10,1,4822.61,1,0,0,0,4.82,1,4.82,1,1,0,0,0,0,arrived,7.765,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,3,1,4816.039,1,0,0,0,4.84,0,-1.0,1,0,0,0,0,0,arrived,18.407,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,4,1,4817.314,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,33.404,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,2,1,4820.66,1,0,0,0,4.84,1,4.84,1,0,0,0,0,0,arrived,13.927,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,9,1,4821.023,1,0,0,0,4.84,0,-1.0,1,0,0,0,0,0,arrived,14.215,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,6,1,4807.61,1,0,0,0,4.8,1,4.8,1,1,0,0,0,0,arrived,15.602,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,12,1,4821.283,1,0,0,0,4.88,1,4.88,1,0,0,0,0,0,arrived,8.501,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/SFB-81/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SFB-81,AiPilot,8,1,4822.604,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.423,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,7,1,4816.26,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,22.864,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,1,1,4815.795,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,34.658,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,5,1,4819.687,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.43,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,11,1,4815.741,1,0,0,0,4.82,0,-1.0,1,0,0,0,0,0,arrived,19.209,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,10,1,4812.92,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.764,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,4,1,4822.485,1,0,0,0,4.84,0,-1.0,1,0,0,0,0,0,arrived,17.309,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,2,1,4808.98,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,26.401,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,3,1,4822.579,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,46.679,HeadOn,50,4,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,9,1,4809.173,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,26.139,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,6,1,4817.92,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,38.92,HeadOn,50,8,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,8,1,4822.918,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,31.29,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/EW-25/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,EW-25,AiPilot,12,1,4816.314,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,28.222,HeadOn,50,6,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,1,1,4886.037,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,190.183,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,7,1,4888.017,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,112.406,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,5,1,4892.311,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,49.722,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,10,1,4892.091,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.66,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,11,1,4891.869,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,153.907,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,9,1,4888.913,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,62.147,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,4,1,4884.39,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,220.088,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,3,1,4889.901,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,135.198,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,2,1,4889.461,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,106.063,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,12,1,4891.969,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,108.584,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,6,1,4892.003,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,84.728,HeadOn,50,10,0.0
+original,air-types/IRM-S2/1/SAH-46/AiPilot/HeadOn/50,air-types,IRM-S2,KR-67,1,SAH-46,AiPilot,8,1,4892.003,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,125.005,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,7,1,7502.448,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,58.672,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,1,1,7495.778,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,63.389,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,10,1,7500.78,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,135.019,HeadOn,50,8,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,11,1,7500.79,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,78.366,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,5,1,7501.405,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,65.537,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,9,1,7499.215,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,125.582,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,3,1,7500.873,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,161.603,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,4,1,7500.642,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,66.963,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,8,1,7495.78,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,123.022,HeadOn,50,8,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,6,1,7495.78,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,71.329,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,12,1,7487.904,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,66.692,HeadOn,50,8,0.0
+original,air-types/MMR-S3/1/T-A-30/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,T-A-30,AiPilot,2,1,7487.302,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,76.93,HeadOn,50,14,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,7,1,7499.705,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,59.49,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,10,1,7499.706,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,45.376,HeadOn,50,4,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,1,1,7501.955,1,0,0,0,6.86,0,-1.0,1,0,0,0,0,0,arrived,17.143,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,11,1,7496.555,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,44.946,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,5,1,7501.914,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,59.256,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,9,1,7497.84,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,70.329,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,3,1,7497.817,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,76.185,HeadOn,50,4,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,4,1,7501.217,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,51.855,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,8,1,7501.371,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,41.493,HeadOn,50,4,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,6,1,7496.373,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,44.861,HeadOn,50,14,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,12,1,7496.58,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,34.281,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/A-19/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,A-19,AiPilot,2,1,7491.213,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.463,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,7,1,7486.02,1,0,0,0,6.76,0,-1.0,1,0,0,0,0,0,arrived,18.906,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,10,1,7496.02,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,47.52,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,1,1,7502.514,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,58.262,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,11,1,7501.119,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,30.442,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,5,1,7496.457,1,0,0,0,6.78,1,6.78,1,1,0,0,0,0,arrived,14.835,HeadOn,50,14,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,9,1,7501.086,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,22.526,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,3,1,7502.743,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,78.464,HeadOn,50,4,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,4,1,7499.041,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,26.208,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,8,1,7497.684,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,63.531,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,6,1,7501.018,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,38.259,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,12,1,7501.345,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,28.077,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/SFB-81/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SFB-81,AiPilot,2,1,7485.7,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,43.832,HeadOn,50,12,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,7,1,7496.249,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,26.528,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,10,1,7497.917,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,89.969,HeadOn,50,8,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,1,1,7495.798,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,101.094,HeadOn,50,14,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,11,1,7502.489,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,63.682,HeadOn,50,14,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,5,1,7496.428,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,42.104,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,3,1,7499.233,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,46.337,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,9,1,7500.891,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,60.132,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,8,1,7502.917,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,100.738,HeadOn,50,6,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,4,1,7502.317,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,41.903,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,6,1,7502.917,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,68.371,HeadOn,50,14,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,2,1,7497.312,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,51.423,HeadOn,50,16,0.0
+original,air-types/MMR-S3/1/EW-25/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,EW-25,AiPilot,12,1,7491.288,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,79.443,HeadOn,50,8,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,7,1,7496.93,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.633,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,1,1,7496.946,1,0,0,0,8.2,1,8.2,1,1,0,0,0,0,arrived,9.133,HeadOn,50,8,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,10,1,7497.928,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,72.87,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,11,1,7489.773,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,30.994,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,5,1,7497.299,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,56.548,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,9,1,7499.799,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,101.234,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,3,1,7499.79,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,85.77,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,8,1,7496.93,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.265,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,4,1,7495.356,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,86.971,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,6,1,7495.928,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,101.115,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,12,1,7498.974,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,34.338,HeadOn,50,10,0.0
+original,air-types/MMR-S3/1/SAH-46/AiPilot/HeadOn/50,air-types,MMR-S3,KR-67,1,SAH-46,AiPilot,2,1,7498.374,1,0,0,0,8.34,1,8.34,1,1,0,0,0,0,arrived,3.379,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,7,1,17502.47,1,0,0,0,16.0,1,16.0,1,1,0,0,0,0,arrived,1.338,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,3,1,17502.55,1,0,0,0,15.98,1,15.98,1,1,0,0,0,0,arrived,1.185,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,1,1,17495.8,1,0,0,0,16.22,1,16.22,1,1,0,0,0,0,arrived,1.278,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,8,1,17497.47,1,0,0,0,16.1,1,16.1,1,1,0,0,0,0,arrived,3.588,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,10,1,17495.8,1,0,0,0,16.38,1,16.38,1,1,0,0,0,0,arrived,3.892,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,4,1,17495.65,1,0,0,0,16.1,1,16.1,1,1,0,0,0,0,arrived,1.496,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,6,1,17502.73,1,0,0,0,16.04,1,16.04,1,1,0,0,0,0,arrived,4.01,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,12,1,17502.93,1,0,0,0,16.1,1,16.1,1,1,0,0,0,0,arrived,5.076,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,5,1,17502.84,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,35.243,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,9,1,17500.91,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,41.089,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,2,1,17495.65,1,0,0,0,16.5,1,16.5,1,1,0,0,0,0,arrived,5.92,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,T-A-30,AiPilot,11,1,17495.93,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,85.175,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,12,1,17501.7,1,0,0,0,14.88,1,14.88,1,1,0,0,0,0,arrived,1.716,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,7,1,17501.97,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,158.793,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,3,1,17502.88,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,105.023,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,8,1,17496.39,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,154.335,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,10,1,17496.39,1,0,0,0,15.8,1,15.8,1,1,0,0,0,0,arrived,4.107,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,1,1,17501.97,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,194.029,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,6,1,17498.06,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,167.523,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,9,1,17496.7,1,0,0,0,16.26,1,16.26,1,1,0,0,0,0,arrived,2.376,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,5,1,17496.69,1,0,0,0,16.6,1,16.6,1,1,0,0,0,0,arrived,2.754,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,2,1,17502.89,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,125.866,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,11,1,17496.58,1,0,0,0,16.82,1,16.82,1,1,0,0,0,0,arrived,1.311,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/A-19/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,A-19,AiPilot,4,1,17502.89,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,244.268,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,12,1,17501.45,1,0,0,0,15.14,1,15.14,1,1,0,0,0,0,arrived,3.596,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,8,1,17487.71,1,0,0,0,14.66,1,14.66,1,0,0,0,0,0,arrived,10.948,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,3,1,17487.77,1,0,0,0,14.7,1,14.7,1,1,0,0,0,0,arrived,4.914,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,10,1,17502.71,1,0,0,0,14.82,1,14.82,1,1,0,0,0,0,arrived,3.727,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,6,1,17502.81,1,0,0,0,14.7,1,14.7,1,1,0,0,0,0,arrived,12.873,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,1,1,17502.54,1,0,0,0,14.88,1,14.88,1,1,0,0,0,0,arrived,2.876,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,7,1,17499.2,1,0,0,0,15.56,1,15.56,1,1,0,0,0,0,arrived,3.093,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,5,1,17502.89,1,0,0,0,14.68,1,14.68,1,1,0,0,0,0,arrived,6.128,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,9,1,17497.85,1,0,0,0,15.12,1,15.12,1,1,0,0,0,0,arrived,4.089,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,2,1,17502.39,1,0,0,0,14.86,1,14.86,1,1,0,0,0,0,arrived,2.587,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,11,1,17501.11,1,0,0,0,15.26,1,15.26,1,1,0,0,0,0,arrived,2.479,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SFB-81,AiPilot,4,1,17495.73,1,0,0,0,14.7,1,14.7,1,1,0,0,0,0,arrived,11.344,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,10,1,17499.61,1,0,0,0,14.94,1,14.94,1,1,0,0,0,0,arrived,3.025,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,12,1,17486.36,1,0,0,0,15.7,1,15.7,1,1,0,0,0,0,arrived,7.132,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,3,1,17500.92,1,0,0,0,15.56,1,15.56,1,1,0,0,0,0,arrived,2.648,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,8,1,17497.94,1,0,0,0,15.84,1,15.84,1,1,0,0,0,0,arrived,2.928,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,1,1,17502.49,1,0,0,0,15.5,1,15.5,1,1,0,0,0,0,arrived,5.943,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,6,1,17501.11,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,195.669,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,2,1,17495.67,1,0,0,0,15.4,1,15.4,1,1,0,0,0,0,arrived,6.767,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,7,1,17500.83,1,0,0,0,16.16,1,16.16,1,1,0,0,0,0,arrived,2.49,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,9,1,17500.92,1,0,0,0,15.5,1,15.5,1,1,0,0,0,0,arrived,2.968,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,5,1,17502.86,1,0,0,0,15.84,1,15.84,1,1,0,0,0,0,arrived,3.296,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,11,1,17502.63,1,0,0,0,15.98,1,15.98,1,1,0,0,0,0,arrived,3.931,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,EW-25,AiPilot,4,1,17502.34,1,0,0,0,15.58,1,15.58,1,1,0,0,0,0,arrived,4.438,HeadOn,50,0,7.998
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,10,1,17499.95,1,0,0,0,17.88,1,17.88,1,1,0,0,0,0,arrived,3.04,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,12,1,17498.02,1,0,0,0,17.78,1,17.78,1,1,0,0,0,0,arrived,3.813,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,3,1,17499.83,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,4.027,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,1,1,17498.96,1,0,0,0,17.72,1,17.72,1,1,0,0,0,0,arrived,4.515,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,8,1,17498.95,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,3.818,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,6,1,17498.95,1,0,0,0,17.84,1,17.84,1,1,0,0,0,0,arrived,4.294,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,2,1,17499.38,1,0,0,0,17.78,1,17.78,1,1,0,0,0,0,arrived,3.012,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,9,1,17497.82,1,0,0,0,17.76,1,17.76,1,1,0,0,0,0,arrived,3.833,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,7,1,17499.96,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,3.902,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,5,1,17497.08,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,4.41,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,11,1,17499.88,1,0,0,0,17.8,1,17.8,1,1,0,0,0,0,arrived,5.107,HeadOn,50,0,0.0
+original,air-types/AAM-29 Scythe/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-29 Scythe,KR-67,1,SAH-46,AiPilot,4,1,17499.38,1,0,0,0,17.8,1,17.8,1,1,0,0,0,0,arrived,2.55,HeadOn,50,0,0.0
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,3,1,49999.26,1,0,0,0,46.18,1,46.18,1,1,0,0,0,0,arrived,2.796,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,1,1,49997.61,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,160.12,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,10,1,49992.61,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,165.097,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,5,1,50002.88,0,0,1,0,-1.0,1,50.88,1,1,0,0,0,0,missed,934.484,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,6,1,49996.07,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,165.235,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,2,1,50002.44,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,37.115,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,7,1,49999.25,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,32.318,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,9,1,50001.18,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,75.48,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,12,1,49999.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,430.3,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,8,1,49997.73,1,0,0,0,57.02,1,57.02,1,1,0,0,0,0,arrived,5.383,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,11,1,50001.79,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,776.331,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/T-A-30/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,T-A-30,AiPilot,4,1,50000.68,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,245.19,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,3,1,50000.06,1,0,0,0,45.66,1,45.66,1,1,0,0,0,0,arrived,1.932,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,1,1,49998.79,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,140.756,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,10,1,50003.78,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,141.038,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,5,1,50002.88,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,727.548,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,6,1,50003.18,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,150.544,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,7,1,50003.76,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,174.987,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,2,1,49997.79,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,341.074,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,9,1,49996.84,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,421.015,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,12,1,50002.92,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,156.355,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,8,1,50003.19,1,0,0,0,56.84,1,56.84,1,1,0,0,0,0,arrived,2.514,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,11,1,50000.36,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,122.807,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/A-19/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,A-19,AiPilot,4,1,50001.25,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,205.1,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,3,1,49991.22,1,0,0,0,44.54,1,44.54,1,1,0,0,0,0,arrived,4.411,HeadOn,50,0,0.0
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,1,1,50002.69,1,0,0,0,46.34,1,46.34,1,1,0,0,0,0,arrived,4.47,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,5,1,49999.21,1,0,0,0,47.0,1,47.0,1,1,0,0,0,0,arrived,3.573,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,10,1,50001.02,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,99.08,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,6,1,49999.53,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,50.124,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,7,1,50002.66,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,168.153,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,9,1,50003.15,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,162.512,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,2,1,50000.79,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,493.251,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,12,1,50002.56,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,158.478,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,4,1,49997.46,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,482.922,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,8,1,49997.86,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,141.135,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SFB-81/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SFB-81,AiPilot,11,1,50003.31,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,238.262,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,3,1,50002.62,1,0,0,0,45.78,1,45.78,1,1,0,0,0,0,arrived,6.898,HeadOn,50,0,0.0
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,1,1,49997.65,1,0,0,0,47.62,1,47.62,1,1,0,0,0,0,arrived,4.927,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,10,1,49995.98,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,148.575,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,5,1,49997.92,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,147.489,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,6,1,49996.19,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,208.09,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,7,1,49997.63,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,312.493,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,9,1,49998.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,181.691,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,2,1,50002.51,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,124.151,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,12,1,50000.89,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,59.861,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,4,1,49995.9,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,170.109,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,8,1,49999.52,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,170.808,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/EW-25/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,EW-25,AiPilot,11,1,50000.19,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,76.074,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,3,1,49999.84,1,0,0,0,49.88,1,49.88,1,1,0,0,0,0,arrived,1.982,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,1,1,50000.1,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,88.853,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,5,1,49997.09,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,136.719,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,10,1,49998.1,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,59.304,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,6,1,49997.89,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,227.661,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,7,1,49996.08,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,152.528,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,9,1,50000.08,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,127.464,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,2,1,49998.44,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,64.954,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,12,1,49996.47,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,10345.19,HeadOn,50,0,0.0
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,4,1,49999.52,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,108.731,HeadOn,50,0,7.998
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,8,1,49997.9,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1042.813,HeadOn,50,0,0.0
+original,air-types/AAM-36 Scimitar/1/SAH-46/AiPilot/HeadOn/50,air-types,AAM-36 Scimitar,KR-67,1,SAH-46,AiPilot,11,1,49993.31,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,84.596,HeadOn,50,0,7.998

@@ -63,6 +63,9 @@ More facts:
 - `OpticalSeeker` has a `useDatalink` switch. If it is off, the missile uses only the launch position and its own seeker.
 - The seeker finds the target if the target is near the known position. "Near" is 50 m for the AGM-48 and 100 m for the AGM-68.
 - When a missile loses its target, the AI no longer counts it. The AI can then launch again at the same target.
+- Each flare increases a counter in an infrared missile. If the counter becomes too high, the missile follows the flare. The missile accepts more flares after 5 seconds of flight.
+- An aircraft that flies directly to the missile or away from it gives the strongest radar signal. The jammer decreases the signal by a constant value. Thus it operates only if the aircraft flies across the path of the missile. (`RadarParams.GetSignalStrength`)
+- The AAM-36 follows the source of a jamming signal. This applies to the jamming pod, not to the jammer that protects the aircraft.
 - When the AAM radar gets a lock, the missile state changes to `activeLock`. The HUD can show this as "pitbull".
 
 ## 5. Lasers

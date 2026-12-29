@@ -1,0 +1,721 @@
+game,case,part,weapon,plane,weapons,target,defense,site,launched,launch_distance_m,arrived,shot_down,missed,target_gone,flight_time_s,target_destroyed,destroyed_after_s,target_units,target_units_destroyed,defense_units,defense_units_destroyed,aircraft_lost,time_over,outcomes,closest_m,aspect,range_percent,flares_used,strongest_jamming
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,4,1,2416.015,1,0,0,0,3.28,0,-1.0,1,0,0,0,0,0,arrived,19.54,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,11,1,2415.647,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,22.006,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,1,1,2415.619,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,16.099,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,5,1,2416.025,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,19.932,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,6,1,2415.621,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,16.815,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,7,1,2415.619,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,18.435,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,8,1,2415.621,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.341,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,9,1,2415.531,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,13.18,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,12,1,2415.781,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,20.751,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,2,1,2415.706,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,17.626,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,3,1,2415.532,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.283,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,10,1,2415.619,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,20.02,HeadOn,50,32,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,11,2,2416.489,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,21.521|30.509,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,4,2,2416.846,1,0,1,0,3.3,1,3.64,1,0,0,0,0,0,arrived|missed,10.58|22.71,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,7,2,2419.459,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,23.997|27.604,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,1,2,2419.461,1,0,1,0,3.3,1,3.62,1,0,0,0,0,0,arrived|missed,13.337|23.824,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,5,2,2419.861,2,0,0,0,3.21,1,3.62,1,0,0,0,0,0,arrived|arrived,19.286|19.579,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,12,2,2419.621,1,0,1,0,3.3,0,-1.0,1,0,0,0,0,0,arrived|missed,19.037|31.226,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,2,2,2418.534,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,24.833|28.756,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,6,2,2419.459,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,25.574|29.715,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,8,2,2419.459,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,21.718|27.566,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,9,2,2419.356,1,0,1,0,3.3,0,-1.0,1,0,0,0,0,0,arrived|missed,18.131|27.788,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,3,2,2418.36,1,0,1,0,3.3,1,3.64,1,0,0,0,0,0,arrived|missed,19.011|26.507,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,10,2,2418.457,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,23.045|26.765,HeadOn,50,36,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,11,1,2415.654,1,0,0,0,3.52,0,-1.0,1,0,0,0,0,0,arrived,18.99,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,1,1,2418.639,1,0,0,0,3.52,0,-1.0,1,0,0,0,0,0,arrived,16.75,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,4,1,2420.02,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,16.379,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,7,1,2419.631,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,16.899,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,5,1,2419.038,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,16.18,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,6,1,2417.637,1,0,0,0,3.52,0,-1.0,1,0,0,0,0,0,arrived,17.996,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,8,1,2417.641,1,0,0,0,3.52,0,-1.0,1,0,0,0,0,0,arrived,18.245,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,12,1,2418.799,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,17.273,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,2,1,2417.725,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,16.039,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,9,1,2417.549,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,17.351,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,3,1,2421.538,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,17.629,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,10,1,2421.621,1,0,0,0,3.54,0,-1.0,1,0,0,0,0,0,arrived,17.735,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,11,2,2419.493,2,0,0,0,3.49,1,3.96,1,0,0,0,0,0,arrived|arrived,15.706|18.287,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,1,2,2422.463,1,0,1,0,3.54,1,3.94,1,0,0,0,0,0,arrived|missed,17.539|21.462,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,6,2,2422.463,1,0,1,0,3.54,1,3.94,1,0,0,0,0,0,arrived|missed,17.436|21.379,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,7,2,2422.463,1,0,1,0,3.54,1,3.94,1,0,0,0,0,0,arrived|missed,16.985|21.231,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,2,2,2421.541,2,0,0,0,3.49,1,3.94,1,0,0,0,0,0,arrived|arrived,15.721|18.582,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,4,2,2422.845,2,0,0,0,3.5,1,3.96,1,0,0,0,0,0,arrived|arrived,16.07|18.665,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,5,2,2422.864,2,0,0,0,3.49,1,3.96,1,0,0,0,0,0,arrived|arrived,17.652|19.268,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,8,2,2422.465,2,0,0,0,3.49,1,3.96,1,0,0,0,0,0,arrived|arrived,19.689|19.647,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,9,2,2421.363,2,0,0,0,3.49,1,3.94,1,0,0,0,0,0,arrived|arrived,16.957|18.719,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,12,2,2422.625,2,0,0,0,3.5,1,3.96,1,0,0,0,0,0,arrived|arrived,16.903|19.921,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,3,2,2419.365,1,0,1,0,3.52,1,3.96,1,0,0,0,0,0,arrived|missed,16.716|20.026,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,10,2,2419.463,2,0,0,0,3.49,1,3.96,1,0,0,0,0,0,arrived|arrived,16.113|18.184,HeadOn,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,11,1,2422.6,1,0,0,0,3.3,1,3.3,1,0,0,0,0,0,arrived,10.542,HeadOn,50,10,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,1,1,2415.6,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,12.347,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,5,1,2425.97,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.7,HeadOn,50,10,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,7,1,2415.581,1,0,0,0,3.3,1,3.3,1,1,0,0,0,0,arrived,4.037,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,8,1,2425.594,1,0,0,0,3.3,0,-1.0,1,0,0,0,0,0,arrived,15.994,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,2,1,2425.678,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,15.615,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,4,1,2425.947,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,9.057,HeadOn,50,12,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,6,1,2415.596,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,38.471,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,9,1,2425.507,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,45.017,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,12,1,2425.758,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,68.389,HeadOn,50,6,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,3,1,2421.506,1,0,0,0,3.32,0,-1.0,1,0,0,0,0,0,arrived,19.66,HeadOn,50,6,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,10,1,2421.588,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,21.372,HeadOn,50,6,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,7,2,2421.413,2,0,0,0,3.21,1,3.3,1,1,0,0,0,0,arrived|arrived,7.117|13.175,HeadOn,50,12,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,1,2,2421.434,2,0,0,0,3.22,1,3.3,1,1,0,0,0,0,arrived|arrived,3.148|14.309,HeadOn,50,12,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,5,2,2421.807,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,32.698|35.108,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,11,2,2423.459,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,22.859|71.183,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,8,2,2421.428,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,48.873|46.933,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,9,2,2424.326,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,33.985|85.883,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,2,2,2424.506,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,52.872|121.302,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,3,2,2421.335,2,0,0,0,3.21,1,3.64,1,1,0,0,0,0,arrived|arrived,15.834|18.945,HeadOn,50,6,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,4,2,2424.786,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,39.35|47.622,HeadOn,50,8,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,6,2,2424.432,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,40.911|45.077,HeadOn,50,10,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,12,2,2423.59,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,63.05|78.371,HeadOn,50,6,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,10,2,2421.43,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,40.954|49.682,HeadOn,50,6,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,3,1,2548.772,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,943.749,FromBehind,50,62,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,10,1,2549.658,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,891.262,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,8,1,2550.332,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,865.56,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,7,1,2551.654,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,831.186,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,12,1,2548.721,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,845.311,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,4,1,2548.357,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,820.147,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,11,1,2550.163,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,813.291,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,2,1,2548.63,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,793.919,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,6,1,2548.984,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,775.099,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,5,1,2552.682,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,773.431,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,9,1,2550.802,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,771.326,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Countermeasures,1,1,2552.994,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,763.134,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,3,2,2549.258,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,915.114|1156.752,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,10,2,2550.156,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,885.666|1055.207,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,8,2,2550.156,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,857.424|1098.866,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,12,2,2550.558,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,879.448|1092.557,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,7,2,2549.488,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,802.508|1100.414,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,4,2,2550.845,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,778.907|1138.782,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,11,2,2548.654,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,774.866|1084.745,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,5,2,2549.174,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,814.127|1171.972,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,6,2,2551.488,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,794.366|1127.039,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,1,2,2550.818,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,806.989|1175.372,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,9,2,2551.276,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,785.903|1089.964,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Countermeasures,2,2,2553.126,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,795.394|827.985,FromBehind,50,64,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,3,1,2553.442,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.391,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,10,1,2550.324,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.383,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,8,1,2551.648,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.84,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,12,1,2550.058,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.066,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,7,1,2550.326,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.128,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,4,1,2551.009,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,30.122,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,11,1,2551.477,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.502,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,5,1,2550.016,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,28.638,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,6,1,2550.328,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.066,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,1,1,2551.646,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.696,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,9,1,2550.802,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,28.705,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,Turn,2,1,2554.629,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,29.593,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,3,2,2551.256,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,30.19|26.398,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,10,2,2548.818,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,29.332|25.407,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,8,2,2549.484,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,29.072|24.194,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,12,2,2550.55,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,29.673|26.116,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,7,2,2553.486,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,29.499|26.047,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,11,2,2549.99,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,28.984|27.512,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,4,2,2549.511,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,30.713|25.823,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,5,2,2549.171,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,28.571|24.627,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,6,2,2548.816,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,28.972|25.314,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,1,2,2548.814,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,28.812|25.645,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,9,2,2548.602,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,29.186|26.573,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,Turn,2,2,2549.118,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,29.678|25.529,FromBehind,50,0,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,3,1,2550.822,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,849.473,FromBehind,50,10,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,10,1,2549.686,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,783.491,FromBehind,50,12,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,8,1,2555.686,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,736.409,FromBehind,50,12,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,12,1,2553.432,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,791.964,FromBehind,50,12,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,11,1,2550.871,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,708.694,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,6,1,2549.014,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,708.853,FromBehind,50,14,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,5,1,2548.723,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,700.524,FromBehind,50,14,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,4,1,2549.116,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,774.147,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,7,1,2549.031,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,697.007,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,1,1,2551.03,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,711.157,FromBehind,50,14,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,9,1,2550.147,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,743.075,FromBehind,50,14,0.0
+original,air-defense/IRM-S1/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,1,FS-12,AiPilot,2,1,2548.664,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,746.573,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,3,2,2553.97,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,852.933|1010.889,FromBehind,50,8,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,10,2,2550.852,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,813.166|949.903,FromBehind,50,10,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,8,2,2548.848,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,803.68|1047.737,FromBehind,50,10,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,11,2,2554.697,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,725.461|1002.108,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,5,2,2550.557,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,733.346|1057.056,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,12,2,2555.251,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,750.419|830.48,FromBehind,50,12,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,7,2,2548.854,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,737.713|989.971,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,6,2,2550.852,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,746.348|1021.757,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,9,2,2549.288,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,782.104|1062.92,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,4,2,2548.258,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,763.266|846.405,FromBehind,50,18,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,1,2,2549.512,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,739.176|806.65,FromBehind,50,16,0.0
+original,air-defense/IRM-S1/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S1,SAH-46,2,FS-12,AiPilot,2,2,2551.162,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,754.793|1029.732,FromBehind,50,16,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,3,1,4816.802,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,41.031,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,10,1,4818.352,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,38.257,HeadOn,50,46,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,8,1,4815.012,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,36.584,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,11,1,4814.962,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,38.23,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,5,1,4820.579,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,37.105,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,7,1,4816.682,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,30.595,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,12,1,4818.666,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,43.655,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,6,1,4821.682,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,35.615,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,9,1,4818.442,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,37.512,HeadOn,50,46,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,4,1,4818.012,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,32.998,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,1,1,4815.018,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,43.094,HeadOn,50,46,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,2,1,4818.228,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,36.913,HeadOn,50,48,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,3,2,4816.78,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,38.523|52.077,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,10,2,4819.994,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,46.615|49.083,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,8,2,4816.658,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,37.862|54.615,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,11,2,4816.6,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,39.255|54.999,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,5,2,4822.245,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,36.447|49.91,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,7,2,4818.324,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,40.943|49.405,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,12,2,4818.655,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,38.669|50.714,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,6,2,4819.994,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,36.661|50.696,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,9,2,4820.091,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,34.915|53.755,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,4,2,4819.63,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,39.268|51.884,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,1,2,4816.66,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,32.13|45.679,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,2,2,4816.5,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,42.948|43.341,HeadOn,50,50,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,3,1,4820.142,1,0,0,0,5.38,1,5.38,1,0,0,0,0,0,arrived,8.271,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,10,1,4821.69,1,0,0,0,5.36,1,5.36,1,0,0,0,0,0,arrived,6.309,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,8,1,4820.022,1,0,0,0,5.36,1,5.36,1,0,0,0,0,0,arrived,6.433,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,11,1,4821.639,1,0,0,0,5.36,1,5.36,1,0,0,0,0,0,arrived,7.01,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,5,1,4817.252,1,0,0,0,5.36,1,5.36,1,0,0,0,0,0,arrived,12.538,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,7,1,4815.022,1,0,0,0,5.34,1,5.34,1,0,0,0,0,0,arrived,3.93,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,12,1,4822.006,1,0,0,0,5.38,1,5.38,1,0,0,0,0,0,arrived,8.771,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,6,1,4815.022,1,0,0,0,5.34,1,5.34,1,0,0,0,0,0,arrived,8.625,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,9,1,4815.112,1,0,0,0,5.36,1,5.36,1,0,0,0,0,0,arrived,7.313,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,4,1,4816.353,1,0,0,0,5.36,1,5.36,1,0,0,0,0,0,arrived,6.539,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,1,1,4820.022,1,0,0,0,5.38,1,5.38,1,0,0,0,0,0,arrived,4.281,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,2,1,4821.564,1,0,0,0,5.36,1,5.36,1,0,0,0,0,0,arrived,8.575,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,3,2,4815.12,2,0,0,0,5.27,1,5.34,1,0,0,0,0,0,arrived|arrived,7.816|12.387,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,10,2,4818.336,2,0,0,0,5.28,1,5.36,1,0,0,0,0,0,arrived|arrived,7.681|6.608,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,8,2,4816.666,2,0,0,0,5.28,1,5.36,1,0,0,0,0,0,arrived|arrived,2.014|6.72,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,11,2,4818.274,2,0,0,0,5.28,1,5.36,1,0,0,0,0,0,arrived|arrived,9.812|6.66,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,5,2,4822.253,2,0,0,0,5.28,1,5.36,1,0,0,0,0,0,arrived|arrived,7.22|8.442,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,7,2,4821.668,2,0,0,0,5.28,1,5.36,1,0,0,0,0,0,arrived|arrived,9.396|12.86,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,12,2,4816.997,2,0,0,0,5.28,1,5.36,1,0,0,0,0,0,arrived|arrived,9.799|9.321,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,6,2,4811.664,2,0,0,0,5.27,1,5.34,1,0,0,0,0,0,arrived|arrived,6.99|8.332,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,9,2,4810.096,2,0,0,0,5.28,1,5.36,1,0,0,0,0,0,arrived|arrived,8.161|3.545,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,4,2,4821.302,2,0,0,0,5.27,1,5.36,1,0,0,0,0,0,arrived|arrived,7.879|9.914,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,1,2,4815.0,2,0,0,0,5.27,1,5.34,1,0,0,0,0,0,arrived|arrived,7.968|9.92,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,2,2,4818.181,2,0,0,0,5.28,1,5.38,1,0,0,0,0,0,arrived|arrived,7.093|7.041,HeadOn,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,3,1,4816.688,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,36.167,HeadOn,50,6,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,10,1,4818.237,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,32.981,HeadOn,50,6,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,8,1,4818.237,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,94.559,HeadOn,50,6,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,11,1,4819.85,1,0,0,0,4.8,1,4.8,1,0,0,0,0,0,arrived,10.234,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,5,1,4815.428,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,42.904,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,7,1,4814.893,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,74.945,HeadOn,50,8,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,12,1,4818.54,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,66.681,HeadOn,50,6,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,6,1,4821.545,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,23.119,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,9,1,4819.99,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.368,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,4,1,4816.262,1,0,0,0,4.8,0,-1.0,1,0,0,0,0,0,arrived,16.85,HeadOn,50,12,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,1,1,4806.565,1,0,0,0,4.84,0,-1.0,1,0,0,0,0,0,arrived,10.888,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,2,1,4821.439,1,0,0,0,4.82,1,4.82,1,0,0,0,0,0,arrived,11.734,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,3,2,4816.667,0,0,2,0,-1.0,1,5.06,1,0,0,0,0,0,missed|missed,23.276|23.44,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,10,2,4819.883,1,0,0,1,4.8,1,4.8,1,1,0,0,0,0,arrived|target gone,8.703|20.23,HeadOn,50,8,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,8,2,4821.551,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,68.712|106.411,HeadOn,50,6,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,11,2,4821.495,1,0,0,1,4.82,1,4.82,1,1,0,0,0,0,arrived|target gone,7.784|36.216,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,5,2,4818.774,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,70.78|74.058,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,7,2,4821.551,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,90.239|101.409,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,12,2,4815.19,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,35.995|46.167,HeadOn,50,8,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,6,2,4816.541,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,41.134|115.006,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,9,2,4818.298,2,0,0,0,4.71,1,5.08,1,1,0,0,0,0,arrived|arrived,8.182|8.481,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,4,2,4817.875,2,0,0,0,4.69,1,4.8,1,1,0,0,0,0,arrived|arrived,13.872|19.15,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,1,2,4821.557,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,88.318|76.838,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/HeadOn/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,2,2,4821.385,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,86.743|75.112,HeadOn,50,10,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,3,1,4995.024,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1165.605,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,10,1,4995.024,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1103.03,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,8,1,4995.026,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1069.611,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,7,1,4995.028,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1041.73,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,5,1,4994.861,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1014.544,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,11,1,4995.032,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,940.444,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,12,1,4994.947,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1045.507,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,6,1,4995.024,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,968.113,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,9,1,4995.011,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1039.698,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,4,1,4995.046,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,974.295,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,1,1,4995.022,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,927.937,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Countermeasures,2,1,4994.452,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,986.02,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,3,2,4995.002,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1216.301|1434.88,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,10,2,4995.0,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1039.262|1445.128,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,8,2,4994.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1114.571|1171.957,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,7,2,4994.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1061.204|1423.794,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,11,2,4994.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1060.896|1354.118,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,5,2,4994.862,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,960.93|1444.937,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,6,2,4994.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1026.161|1360.547,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,9,2,4994.993,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,981.753|1340.313,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,12,2,4994.931,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1084.575|1028.043,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,4,2,4994.986,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,964.607|1512.259,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,1,2,4994.996,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,947.914|1289.441,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/2/FS-12/Countermeasures/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Countermeasures,2,2,4994.393,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,971.472|1448.089,FromBehind,50,64,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,3,1,4995.024,1,0,0,0,9.26,1,9.26,1,0,0,0,0,0,arrived,11.149,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,10,1,4995.024,1,0,0,0,9.24,1,9.24,1,0,0,0,0,0,arrived,10.114,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,8,1,4995.024,1,0,0,0,9.22,1,9.22,1,0,0,0,0,0,arrived,12.454,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,7,1,4995.026,1,0,0,0,9.26,1,9.26,1,0,0,0,0,0,arrived,9.153,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,11,1,4995.034,1,0,0,0,9.24,1,9.24,1,0,0,0,0,0,arrived,11.117,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,5,1,4994.862,1,0,0,0,9.24,1,9.24,1,0,0,0,0,0,arrived,12.972,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,6,1,4995.026,1,0,0,0,9.22,1,9.22,1,0,0,0,0,0,arrived,12.443,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,9,1,4995.019,1,0,0,0,9.26,1,9.26,1,0,0,0,0,0,arrived,7.063,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,12,1,4994.945,1,0,0,0,9.28,1,9.28,1,0,0,0,0,0,arrived,11.937,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,4,1,4995.049,1,0,0,0,9.24,1,9.24,1,0,0,0,0,0,arrived,10.725,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,1,1,4995.02,1,0,0,0,9.26,1,9.26,1,0,0,0,0,0,arrived,8.241,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,Turn,2,1,4994.454,1,0,0,0,9.26,1,9.26,1,0,0,0,0,0,arrived,9.413,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,3,2,4995.002,2,0,0,0,9.17,1,9.28,1,0,0,0,0,0,arrived|arrived,10.222|4.099,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,10,2,4995.0,2,0,0,0,9.12,1,9.22,1,0,0,0,0,0,arrived|arrived,7.203|10.714,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,8,2,4994.998,2,0,0,0,9.13,1,9.24,1,0,0,0,0,0,arrived|arrived,10.464|11.409,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,7,2,4994.998,2,0,0,0,9.13,1,9.24,1,0,0,0,0,0,arrived|arrived,12.582|11.185,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,11,2,4994.998,2,0,0,0,9.11,1,9.22,1,0,0,0,0,0,arrived|arrived,12.943|11.934,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,5,2,4994.86,2,0,0,0,9.13,1,9.24,1,0,0,0,0,0,arrived|arrived,8.206|2.36,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,6,2,4994.998,2,0,0,0,9.12,1,9.24,1,0,0,0,0,0,arrived|arrived,10.602|8.192,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,9,2,4994.996,2,0,0,0,9.15,1,9.26,1,0,0,0,0,0,arrived|arrived,10.076|8.003,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,12,2,4994.93,2,0,0,0,9.15,1,9.26,1,0,0,0,0,0,arrived|arrived,6.717|12.186,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,4,2,4994.994,2,0,0,0,9.12,1,9.22,1,0,0,0,0,0,arrived|arrived,9.25|11.453,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,1,2,4994.996,2,0,0,0,9.17,1,9.28,1,0,0,0,0,0,arrived|arrived,9.282|9.28,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/2/FS-12/Turn/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,Turn,2,2,4994.397,2,0,0,0,9.15,1,9.26,1,0,0,0,0,0,arrived|arrived,8.015|7.297,FromBehind,50,0,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,3,1,4995.161,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1072.707,FromBehind,50,12,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,10,1,4995.155,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1126.516,FromBehind,50,12,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,8,1,4995.157,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1178.631,FromBehind,50,10,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,7,1,4995.202,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1043.716,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,5,1,4995.013,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1021.442,FromBehind,50,16,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,6,1,4995.151,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1052.157,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,11,1,4995.16,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,998.329,FromBehind,50,16,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,9,1,4995.164,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1072.284,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,12,1,4995.1,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1082.554,FromBehind,50,14,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,4,1,4995.147,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1018.58,FromBehind,50,16,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,1,1,4995.18,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1053.43,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/1/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,1,FS-12,AiPilot,2,1,4994.589,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1037.839,FromBehind,50,16,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,3,2,4995.146,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1161.84|1230.566,FromBehind,50,12,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,10,2,4995.191,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1136.751|1206.494,FromBehind,50,12,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,8,2,4995.119,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1105.283|1187.804,FromBehind,50,12,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,11,2,4995.129,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1014.879|1223.76,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,7,2,4995.141,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1044.664|1082.753,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,6,2,4995.131,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1022.571|1057.805,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,5,2,4995.019,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1018.79|1050.316,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,9,2,4995.118,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1016.6|1050.674,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,12,2,4995.076,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1038.089|1080.234,FromBehind,50,14,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,4,2,4995.092,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1055.374|1086.791,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,1,2,4995.117,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1040.349|1081.87,FromBehind,50,18,0.0
+original,air-defense/IRM-S2/2/FS-12/AiPilot/FromBehind/50,air-defense,IRM-S2,KR-67,2,FS-12,AiPilot,2,2,4994.537,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1016.327|1048.343,FromBehind,50,18,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,3,1,7495.203,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,61.247,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,10,1,7495.096,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,63.383,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,8,1,7495.096,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,59.328,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,11,1,7498.368,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,51.9,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,7,1,7501.764,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,56.002,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,6,1,7495.096,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,62.13,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,5,1,7500.717,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,51.776,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,9,1,7500.196,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,60.991,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,12,1,7500.436,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,54.154,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,4,1,7498.283,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,50.357,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,1,1,7501.77,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,61.196,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,2,1,7499.949,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,63.015,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,3,2,7496.873,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,62.317|66.966,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,10,2,7500.104,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,66.4|71.572,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,8,2,7498.434,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,66.215|59.365,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,11,2,7501.707,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,54.628|63.534,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,7,2,7496.766,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,55.878|63.374,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,6,2,7500.102,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,65.827|67.408,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,5,2,7497.387,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,56.228|60.659,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,9,2,7496.863,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,64.053|68.951,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,12,2,7502.109,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,60.825|66.043,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,4,2,7491.619,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,64.116|70.067,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,1,2,7501.77,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,59.116|70.145,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,2,2,7494.947,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,65.332|61.435,HeadOn,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,3,1,7498.544,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,5.642,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,10,1,7495.104,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,8.335,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,8,1,7501.771,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,9.395,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,11,1,7495.041,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,7.649,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,7,1,7501.773,1,0,0,0,7.48,1,7.48,1,0,0,0,0,0,arrived,8.474,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,6,1,7485.102,1,0,0,0,7.44,1,7.44,1,0,0,0,0,0,arrived,7.481,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,5,1,7500.727,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,3.808,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,9,1,7500.205,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,6.427,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,12,1,7502.113,1,0,0,0,7.48,1,7.48,1,0,0,0,0,0,arrived,9.997,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,4,1,7501.626,1,0,0,0,7.48,1,7.48,1,0,0,0,0,0,arrived,6.126,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,1,1,7495.105,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,7.601,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,2,1,7498.292,1,0,0,0,7.46,1,7.46,1,0,0,0,0,0,arrived,6.335,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,3,2,7500.211,2,0,0,0,7.41,1,7.46,1,0,0,0,0,0,arrived|arrived,4.251|6.885,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,10,2,7495.107,2,0,0,0,7.39,1,7.46,1,0,0,0,0,0,arrived|arrived,8.697|14.833,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,8,2,7495.107,2,0,0,0,7.39,1,7.46,1,0,0,0,0,0,arrived|arrived,8.172|14.418,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,11,2,7495.048,2,0,0,0,7.39,1,7.46,1,0,0,0,0,0,arrived|arrived,8.167|9.494,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,7,2,7501.775,2,0,0,0,7.41,1,7.48,1,0,0,0,0,0,arrived|arrived,7.361|11.899,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,6,2,7496.775,2,0,0,0,7.38,1,7.44,1,0,0,0,0,0,arrived|arrived,7.03|8.272,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,5,2,7502.395,2,0,0,0,7.41,1,7.48,1,0,0,0,0,0,arrived|arrived,6.79|2.015,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,9,2,7501.874,2,0,0,0,7.42,1,7.48,1,0,0,0,0,0,arrived|arrived,8.491|7.626,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,12,2,7502.117,2,0,0,0,7.42,1,7.48,1,0,0,0,0,0,arrived|arrived,9.467|8.155,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,4,2,7501.635,2,0,0,0,7.41,1,7.48,1,0,0,0,0,0,arrived|arrived,8.26|7.019,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,1,2,7496.777,2,0,0,0,7.39,1,7.46,1,0,0,0,0,0,arrived|arrived,7.915|8.795,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,2,2,7489.958,2,0,0,0,7.4,1,7.46,1,0,0,0,0,0,arrived|arrived,5.765|1.938,HeadOn,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,3,1,7501.887,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,83.907,HeadOn,50,8,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,10,1,7500.113,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,91.774,HeadOn,50,8,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,8,1,7500.117,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,111.93,HeadOn,50,8,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,11,1,7500.054,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,46.342,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,7,1,7496.779,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,54.089,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,6,1,7501.781,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,52.122,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,5,1,7497.402,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,96.34,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,9,1,7495.211,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,46.51,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,12,1,7495.455,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,22.629,HeadOn,50,10,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,4,1,7496.633,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,80.043,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,1,1,7500.119,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,50.786,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,2,1,7501.631,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,75.164,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,3,2,7501.888,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,48.903|66.314,HeadOn,50,8,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,10,2,7496.783,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,58.96|80.836,HeadOn,50,8,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,8,2,7501.787,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,96.52|128.198,HeadOn,50,8,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,11,2,7495.056,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,75.52|95.413,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,7,2,7501.785,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,47.424|56.834,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,6,2,7501.787,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,51.124|65.072,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,5,2,7500.739,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,52.902|59.75,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,9,2,7496.885,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,58.182|79.298,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,12,2,7502.125,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,63.557|81.806,HeadOn,50,10,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,4,2,7501.636,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,82.032|105.496,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,1,2,7500.121,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,97.658|103.874,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/HeadOn/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,2,2,7494.969,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,96.376|124.946,HeadOn,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,3,1,7494.978,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1541.795,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,10,1,7494.999,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1289.626,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,8,1,7494.996,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1443.89,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,11,1,7494.992,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1320.243,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,6,1,7494.998,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1201.416,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,7,1,7494.998,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1106.505,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,5,1,7494.966,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1126.27,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,12,1,7494.972,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1504.149,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,9,1,7494.997,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1178.194,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,4,1,7494.597,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1060.877,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,1,1,7494.996,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1178.473,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Countermeasures,2,1,7494.437,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,1182.788,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,3,2,7494.978,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1435.009|1672.953,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,10,2,7495.0,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1486.418|1850.42,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,8,2,7495.0,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1523.056|1776.938,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,11,2,7494.993,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1194.906|1716.287,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,6,2,7494.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1265.755|1797.549,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,7,2,7494.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1119.828|1770.966,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,5,2,7494.966,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1125.297|1862.388,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,12,2,7494.97,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1283.944|1250.361,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,9,2,7494.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1176.788|1806.568,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,1,2,7494.996,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1282.711|1618.547,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,4,2,7494.599,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1211.098|1923.814,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/2/FS-12/Countermeasures/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Countermeasures,2,2,7494.438,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,1157.097|1785.894,FromBehind,50,64,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,3,1,7494.972,1,0,0,0,10.94,1,10.94,1,0,0,0,0,0,arrived,5.328,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,10,1,7494.999,1,0,0,0,10.88,1,10.88,1,0,0,0,0,0,arrived,7.408,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,8,1,7494.998,1,0,0,0,10.88,1,10.88,1,0,0,0,0,0,arrived,10.437,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,11,1,7494.994,1,0,0,0,10.88,1,10.88,1,0,0,0,0,0,arrived,7.943,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,6,1,7495.0,1,0,0,0,10.88,1,10.88,1,0,0,0,0,0,arrived,6.447,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,7,1,7495.0,1,0,0,0,10.9,1,10.9,1,0,0,0,0,0,arrived,9.305,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,5,1,7494.966,1,0,0,0,10.9,1,10.9,1,0,0,0,0,0,arrived,10.568,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,12,1,7494.97,1,0,0,0,10.92,1,10.92,1,0,0,0,0,0,arrived,7.239,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,9,1,7495.001,1,0,0,0,10.92,1,10.92,1,0,0,0,0,0,arrived,10.852,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,1,1,7494.996,1,0,0,0,10.92,1,10.92,1,0,0,0,0,0,arrived,9.588,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,4,1,7494.601,1,0,0,0,10.88,1,10.88,1,0,0,0,0,0,arrived,8.842,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,Turn,2,1,7494.438,1,0,0,0,10.92,1,10.92,1,0,0,0,0,0,arrived,8.048,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,3,2,7494.976,2,0,0,0,10.84,1,10.92,1,0,0,0,0,0,arrived|arrived,12.571|9.087,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,10,2,7494.998,2,0,0,0,10.8,1,10.88,1,0,0,0,0,0,arrived|arrived,10.174|6.402,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,8,2,7494.998,2,0,0,0,10.8,1,10.88,1,0,0,0,0,0,arrived|arrived,7.914|7.509,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,11,2,7494.994,2,0,0,0,10.8,1,10.88,1,0,0,0,0,0,arrived|arrived,8.629|11.016,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,6,2,7494.996,2,0,0,0,10.8,1,10.88,1,0,0,0,0,0,arrived|arrived,6.12|16.432,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,7,2,7495.0,2,0,0,0,10.82,1,10.9,1,0,0,0,0,0,arrived|arrived,7.665|9.602,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,5,2,7494.969,2,0,0,0,10.81,1,10.88,1,0,0,0,0,0,arrived|arrived,8.29|11.961,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,12,2,7494.97,2,0,0,0,10.84,1,10.92,1,0,0,0,0,0,arrived|arrived,3.811|6.506,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,9,2,7494.998,2,0,0,0,10.85,1,10.92,1,0,0,0,0,0,arrived|arrived,8.063|3.034,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,4,2,7494.601,2,0,0,0,10.82,1,10.9,1,0,0,0,0,0,arrived|arrived,7.88|8.749,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,1,2,7494.996,2,0,0,0,10.84,1,10.92,1,0,0,0,0,0,arrived|arrived,7.149|4.771,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/2/FS-12/Turn/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,Turn,2,2,7494.438,2,0,0,0,10.84,1,10.92,1,0,0,0,0,0,arrived|arrived,9.611|5.77,FromBehind,50,0,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,3,1,7494.975,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,689.809,FromBehind,50,12,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,8,1,7494.998,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,642.021,FromBehind,50,14,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,10,1,7494.998,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,621.825,FromBehind,50,14,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,11,1,7494.992,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,446.28,FromBehind,50,26,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,6,1,7494.996,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,380.4,FromBehind,50,28,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,7,1,7495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,410.411,FromBehind,50,28,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,12,1,7494.971,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,677.129,FromBehind,50,16,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,5,1,7494.967,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,425.586,FromBehind,50,28,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,9,1,7494.998,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,414.917,FromBehind,50,24,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,4,1,7494.599,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,512.565,FromBehind,50,26,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,1,1,7494.996,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,318.02,FromBehind,50,32,0.0
+original,air-defense/MMR-S3/1/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,1,FS-12,AiPilot,2,1,7494.437,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,435.065,FromBehind,50,28,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,3,2,7494.979,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,670.36|771.52,FromBehind,50,14,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,8,2,7494.996,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,665.158|749.091,FromBehind,50,14,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,10,2,7494.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,642.497|726.065,FromBehind,50,14,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,11,2,7494.994,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,489.312|592.251,FromBehind,50,26,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,6,2,7494.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,478.679|590.976,FromBehind,50,28,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,12,2,7494.971,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,616.671|717.932,FromBehind,50,16,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,7,2,7494.998,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,535.723|645.276,FromBehind,50,28,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,5,2,7494.968,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,381.561|412.728,FromBehind,50,24,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,9,2,7494.997,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,439.605|525.767,FromBehind,50,24,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,4,2,7494.596,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,396.518|491.002,FromBehind,50,28,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,1,2,7494.996,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,483.788|613.937,FromBehind,50,26,0.0
+original,air-defense/MMR-S3/2/FS-12/AiPilot/FromBehind/50,air-defense,MMR-S3,KR-67,2,FS-12,AiPilot,2,2,7494.436,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,392.562|481.386,FromBehind,50,28,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,3,1,17501.93,1,0,0,0,14.48,1,14.48,1,1,0,0,0,0,arrived,7.782,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,8,1,17498.49,1,0,0,0,14.46,1,14.46,1,1,0,0,0,0,arrived,6.079,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,10,1,17496.82,1,0,0,0,14.46,1,14.46,1,1,0,0,0,0,arrived,10.259,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,11,1,17498.5,1,0,0,0,14.46,1,14.46,1,1,0,0,0,0,arrived,8.957,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,6,1,17498.63,1,0,0,0,14.46,1,14.46,1,0,0,0,0,0,arrived,4.513,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,12,1,17497.18,1,0,0,0,14.48,1,14.48,1,1,0,0,0,0,arrived,7.503,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,7,1,17500.15,1,0,0,0,14.48,1,14.48,1,0,0,0,0,0,arrived,6.089,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,5,1,17500.53,1,0,0,0,14.46,1,14.46,1,1,0,0,0,0,arrived,3.091,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,9,1,17495.25,1,0,0,0,14.5,1,14.5,1,0,0,0,0,0,arrived,2.882,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,4,1,17496.67,1,0,0,0,14.46,1,14.46,1,1,0,0,0,0,arrived,10.184,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,1,1,17496.82,1,0,0,0,14.46,1,14.46,1,1,0,0,0,0,arrived,10.275,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,2,1,17496.67,1,0,0,0,14.46,1,14.46,1,1,0,0,0,0,arrived,10.273,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,3,2,17501.93,2,0,0,0,14.57,1,14.78,1,0,0,0,0,0,arrived|arrived,6.852|0.965,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,8,2,17500.16,2,0,0,0,14.61,1,14.68,1,0,0,0,0,0,arrived|arrived,6.163|1.649,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,10,2,17498.49,2,0,0,0,14.55,1,14.56,1,1,0,0,0,0,arrived|arrived,4.482|2.618,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,11,2,17500.17,2,0,0,0,14.48,1,14.46,1,0,0,0,0,0,arrived|arrived,3.096|3.353,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,6,2,17500.3,1,0,0,1,14.72,1,14.72,1,1,0,0,0,0,arrived|target gone,9.479|81.496,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,12,2,17497.19,1,0,0,1,14.68,1,14.68,1,1,0,0,0,0,arrived|target gone,9.847|86.75,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,7,2,17500.16,1,0,0,1,14.7,1,14.7,1,1,0,0,0,0,arrived|target gone,10.162|86.429,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,5,2,17502.2,1,0,0,1,14.76,1,14.76,1,1,0,0,0,0,arrived|target gone,8.623|48.565,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,9,2,17501.92,2,0,0,0,14.66,1,14.76,1,1,0,0,0,0,arrived|arrived,3.662|0.817,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,4,2,17498.34,1,0,0,1,14.7,1,14.7,1,1,0,0,0,0,arrived|target gone,9.509|90.372,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,1,2,17498.5,1,0,0,1,14.66,1,14.66,1,1,0,0,0,0,arrived|target gone,11.443|94.751,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,2,2,17498.34,2,0,0,0,14.61,1,14.64,1,1,0,0,0,0,arrived|arrived,7.279|3.262,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,3,1,17495.27,1,0,0,0,16.42,1,16.42,1,0,0,0,0,0,arrived,2.996,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,8,1,17495.16,1,0,0,0,16.42,1,16.42,1,0,0,0,0,0,arrived,6.119,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,10,1,17501.83,1,0,0,0,16.4,1,16.4,1,0,0,0,0,0,arrived,4.148,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,11,1,17498.51,1,0,0,0,16.38,1,16.38,1,0,0,0,0,0,arrived,3.375,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,6,1,17500.31,1,0,0,0,16.42,1,16.42,1,1,0,0,0,0,arrived,2.83,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,12,1,17502.2,1,0,0,0,16.44,1,16.44,1,0,0,0,0,0,arrived,2.632,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,7,1,17496.83,1,0,0,0,16.4,1,16.4,1,0,0,0,0,0,arrived,5.349,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,5,1,17498.87,1,0,0,0,16.4,1,16.4,1,0,0,0,0,0,arrived,3.993,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,9,1,17495.26,1,0,0,0,16.46,1,16.46,1,0,0,0,0,0,arrived,2.803,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,4,1,17501.68,1,0,0,0,16.42,1,16.42,1,0,0,0,0,0,arrived,1.713,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,1,1,17495.17,1,0,0,0,16.44,1,16.44,1,1,0,0,0,0,arrived,3.842,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,2,1,17498.35,1,0,0,0,16.44,1,16.44,1,0,0,0,0,0,arrived,1.88,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,3,2,17500.27,2,0,0,0,16.73,1,16.76,1,0,0,0,0,0,arrived|arrived,1.974|4.715,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,8,2,17500.17,2,0,0,0,16.65,1,16.6,1,0,0,0,0,0,arrived|arrived,1.876|2.517,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,10,2,17500.17,2,0,0,0,16.72,1,16.84,1,0,0,0,0,0,arrived|arrived,2.299|3.337,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,11,2,17498.51,2,0,0,0,16.63,1,16.86,1,0,0,0,0,0,arrived|arrived,6.154|1.437,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,6,2,17496.98,1,0,0,1,16.42,1,16.42,1,1,0,0,0,0,arrived|target gone,5.154|130.377,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,7,2,17495.17,2,0,0,0,16.6,1,16.8,1,0,0,0,0,0,arrived|arrived,1.847|1.706,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,12,2,17487.2,2,0,0,0,16.63,1,16.82,1,0,0,0,0,0,arrived|arrived,3.491|2.811,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,5,2,17497.21,2,0,0,0,16.56,1,16.4,1,0,0,0,0,0,arrived|arrived,4.786|3.693,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,9,2,17496.93,2,0,0,0,16.71,1,16.82,1,0,0,0,0,0,arrived|arrived,1.523|7.158,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,4,2,17498.35,2,0,0,0,16.57,1,16.78,1,0,0,0,0,0,arrived|arrived,3.551|1.475,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,1,2,17498.51,2,0,0,0,16.76,1,16.88,1,0,0,0,0,0,arrived|arrived,1.35|1.477,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,2,2,17501.69,2,0,0,0,16.79,1,16.86,1,0,0,0,0,0,arrived|arrived,5.899|3.519,HeadOn,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,3,1,17498.61,1,0,0,0,16.0,1,16.0,1,1,0,0,0,0,arrived,2.52,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,10,1,17498.51,1,0,0,0,15.94,1,15.94,1,1,0,0,0,0,arrived,3.753,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,8,1,17498.51,1,0,0,0,16.28,1,16.28,1,1,0,0,0,0,arrived,2.378,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,11,1,17496.85,1,0,0,0,16.36,1,16.36,1,1,0,0,0,0,arrived,7.377,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,6,1,17496.99,1,0,0,0,16.0,1,16.0,1,1,0,0,0,0,arrived,4.538,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,7,1,17501.85,1,0,0,0,15.8,1,15.8,1,1,0,0,0,0,arrived,3.138,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,12,1,17498.87,1,0,0,0,16.14,1,16.14,1,1,0,0,0,0,arrived,5.352,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,9,1,17495.28,1,0,0,0,15.7,1,15.7,1,1,0,0,0,0,arrived,2.288,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,5,1,17502.21,1,0,0,0,16.2,1,16.2,1,1,0,0,0,0,arrived,6.112,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,4,1,17500.03,1,0,0,0,15.66,1,15.66,1,1,0,0,0,0,arrived,5.487,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,1,1,17501.84,1,0,0,0,15.66,1,15.66,1,1,0,0,0,0,arrived,4.1,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,2,1,17498.36,1,0,0,0,15.8,1,15.8,1,1,0,0,0,0,arrived,3.672,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,3,2,17496.95,2,0,0,0,15.93,1,15.98,1,1,0,0,0,0,arrived|arrived,2.488|3.521,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,8,2,17498.52,2,0,0,0,15.71,1,15.88,1,1,0,0,0,0,arrived|arrived,4.126|4.377,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,10,2,17501.85,2,0,0,0,16.33,1,16.38,1,1,0,0,0,0,arrived|arrived,2.244|3.854,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,7,2,17500.18,2,0,0,0,15.75,1,15.94,1,1,0,0,0,0,arrived|arrived,2.799|2.166,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,11,2,17498.53,2,0,0,0,16.13,1,16.24,1,1,0,0,0,0,arrived|arrived,2.157|1.613,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,6,2,17495.32,2,0,0,0,16.23,1,16.26,1,1,0,0,0,0,arrived|arrived,2.406|3.098,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,9,2,17501.95,2,0,0,0,15.74,1,15.78,1,1,0,0,0,0,arrived|arrived,1.815|7.153,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,12,2,17502.21,2,0,0,0,16.39,1,16.58,1,1,0,0,0,0,arrived|arrived,4.241|3.426,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,5,2,17500.55,2,0,0,0,16.45,1,16.46,1,1,0,0,0,0,arrived|arrived,2.419|5.05,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,4,2,17501.7,2,0,0,0,16.13,1,16.38,1,1,0,0,0,0,arrived|arrived,5.398|2.14,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,1,2,17495.18,2,0,0,0,15.9,1,16.06,1,1,0,0,0,0,arrived|arrived,2.53|2.675,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,2,2,17496.7,2,0,0,0,15.67,1,15.9,1,1,0,0,0,0,arrived|arrived,4.588|2.811,HeadOn,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,3,1,17495.02,1,0,0,0,24.72,1,24.72,1,0,0,0,0,0,arrived,1.861,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,8,1,17495.0,1,0,0,0,24.7,1,24.7,1,0,0,0,0,0,arrived,2.664,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,10,1,17495.0,1,0,0,0,24.72,1,24.72,1,0,0,0,0,0,arrived,1.678,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,7,1,17495.0,1,0,0,0,24.7,1,24.7,1,0,0,0,0,0,arrived,3.253,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,11,1,17495.0,1,0,0,0,24.68,1,24.68,1,0,0,0,0,0,arrived,0.481,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,6,1,17494.86,1,0,0,0,24.7,1,24.7,1,0,0,0,0,0,arrived,0.487,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,9,1,17495.0,1,0,0,0,24.76,1,24.76,1,0,0,0,0,0,arrived,0.628,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,12,1,17495.03,1,0,0,0,24.74,1,24.74,1,0,0,0,0,0,arrived,0.5,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,5,1,17494.73,1,0,0,0,24.7,1,24.7,1,0,0,0,0,0,arrived,0.358,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,4,1,17494.44,1,0,0,0,24.7,1,24.7,1,0,0,0,0,0,arrived,2.1,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,1,1,17494.99,1,0,0,0,24.76,1,24.76,1,0,0,0,0,0,arrived,0.889,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Countermeasures,2,1,17494.43,1,0,0,0,24.76,1,24.76,1,0,0,0,0,0,arrived,0.385,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,3,2,17495.02,2,0,0,0,25.09,1,25.28,1,0,0,0,0,0,arrived|arrived,0.469|0.338,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,8,2,17495.0,2,0,0,0,26.15,1,26.04,1,0,0,0,0,0,arrived|arrived,0.768|1.238,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,10,2,17495.0,1,0,0,1,25.16,1,25.16,1,0,0,0,0,0,arrived|target gone,4.94|68.873,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,7,2,17494.99,2,0,0,0,25.52,1,25.34,1,0,0,0,0,0,arrived|arrived,2.127|3.324,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,11,2,17495.0,2,0,0,0,26.03,1,25.68,1,0,0,0,0,0,arrived|arrived,5.172|0.387,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,6,2,17494.86,2,0,0,0,26.11,1,26.16,1,0,0,0,0,0,arrived|arrived,7.713|0.361,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,9,2,17495.0,2,0,0,0,26.36,1,26.38,1,0,0,0,0,0,arrived|arrived,0.555|7.563,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,12,2,17495.03,2,0,0,0,26.45,1,26.42,1,0,0,0,0,0,arrived|arrived,0.63|10.276,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,4,2,17494.44,2,0,0,0,26.26,1,26.32,1,0,0,0,0,0,arrived|arrived,0.54|9.673,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,5,2,17494.73,2,0,0,0,26.22,1,26.1,1,0,0,0,0,0,arrived|arrived,3.263|0.131,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,1,2,17495.0,2,0,0,0,26.28,1,26.2,1,0,0,0,0,0,arrived|arrived,0.647|0.351,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Countermeasures,2,2,17494.43,2,0,0,0,26.33,1,26.48,1,0,0,0,0,0,arrived|arrived,5.649|1.628,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,3,1,17495.02,1,0,0,0,23.28,1,23.28,1,0,0,0,0,0,arrived,1.356,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,8,1,17495.0,1,0,0,0,23.2,1,23.2,1,0,0,0,0,0,arrived,3.493,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,10,1,17495.0,1,0,0,0,23.24,1,23.24,1,0,0,0,0,0,arrived,3.909,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,7,1,17494.99,1,0,0,0,23.24,1,23.24,1,0,0,0,0,0,arrived,1.981,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,11,1,17495.0,1,0,0,0,23.2,1,23.2,1,0,0,0,0,0,arrived,2.252,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,6,1,17494.86,1,0,0,0,23.2,1,23.2,1,0,0,0,0,0,arrived,6.131,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,9,1,17495.0,1,0,0,0,23.3,1,23.3,1,0,0,0,0,0,arrived,5.859,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,12,1,17495.03,1,0,0,0,23.3,1,23.3,1,0,0,0,0,0,arrived,4.361,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,4,1,17494.44,1,0,0,0,23.22,1,23.22,1,0,0,0,0,0,arrived,2.401,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,5,1,17494.73,1,0,0,0,23.24,1,23.24,1,0,0,0,0,0,arrived,4.648,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,1,1,17495.0,1,0,0,0,23.32,1,23.32,1,0,0,0,0,0,arrived,4.267,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,Turn,2,1,17494.43,1,0,0,0,23.28,1,23.28,1,1,0,0,0,0,arrived,1.336,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,3,2,17495.02,2,0,0,0,23.92,1,23.72,1,0,0,0,0,0,arrived|arrived,4.173|4.494,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,8,2,17495.0,2,0,0,0,24.2,1,24.12,1,0,0,0,0,0,arrived|arrived,1.829|5.488,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,10,2,17495.0,2,0,0,0,24.57,1,24.62,1,0,0,0,0,0,arrived|arrived,1.396|1.364,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,7,2,17495.0,2,0,0,0,24.33,1,24.48,1,1,0,0,0,0,arrived|arrived,1.076|3.118,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,11,2,17495.0,2,0,0,0,23.72,1,23.32,1,0,0,0,0,0,arrived|arrived,5.345|3.559,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,6,2,17494.86,2,0,0,0,24.58,1,24.6,1,1,0,0,0,0,arrived|arrived,3.707|3.619,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,12,2,17495.03,2,0,0,0,24.01,1,24.18,1,0,0,0,0,0,arrived|arrived,5.044|5.528,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,4,2,17494.44,2,0,0,0,23.82,1,23.76,1,0,0,0,0,0,arrived|arrived,1.485|2.637,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,9,2,17495.0,2,0,0,0,24.77,1,24.86,1,0,0,0,0,0,arrived|arrived,2.781|1.462,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,5,2,17494.73,2,0,0,0,24.3,1,24.26,1,1,0,0,0,0,arrived|arrived,6.968|2.002,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,2,2,17494.43,1,0,0,1,23.58,1,24.08,1,1,0,0,0,0,target gone|arrived,165.603|1.894,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/Turn/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,Turn,1,2,17495.0,2,0,0,0,24.72,1,24.76,1,0,0,0,0,0,arrived|arrived,1.302|1.94,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,8,1,17495.0,1,0,0,0,20.38,1,20.38,1,1,0,0,0,0,arrived,2.186,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,3,1,17495.02,1,0,0,0,24.28,1,24.28,1,1,0,0,0,0,arrived,5.338,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,10,1,17495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,680.427,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,7,1,17495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,37.577,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,6,1,17494.86,1,0,0,0,23.8,1,23.8,1,1,0,0,0,0,arrived,8.437,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,11,1,17495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,107.628,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,1,1,17494.99,1,0,0,0,21.66,1,21.66,1,1,0,0,0,0,arrived,5.078,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,9,1,17495.0,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,895.573,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,12,1,17495.03,1,0,0,0,25.26,1,25.26,1,1,0,0,0,0,arrived,4.038,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,5,1,17494.73,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,155.78,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,4,1,17494.44,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,966.639,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,1,FS-12,AiPilot,2,1,17494.43,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,25.356,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,8,2,17495.0,2,0,0,0,20.92,1,21.16,1,1,0,0,0,0,arrived|arrived,1.883|4.005,FromBehind,50,0,0.0
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,3,2,17495.02,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,824.955|716.99,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,1,2,17494.99,2,0,0,0,22.51,1,22.46,1,1,0,0,0,0,arrived|arrived,5.329|1.501,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,10,2,17495.0,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,965.972|1038.42,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,11,2,17495.0,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,976.285|1045.918,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,5,2,17494.73,1,0,1,0,24.18,1,24.68,1,1,0,0,0,0,missed|arrived,20.716|3.451,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,7,2,17495.0,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,744.94|791.06,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,6,2,17494.86,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,766.263|987.634,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,9,2,17495.0,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,940.369|746.621,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,4,2,17494.44,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,928.784|976.296,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,2,2,17494.43,1,0,0,1,24.72,1,24.72,1,1,0,0,0,0,arrived|target gone,3.131|108.407,FromBehind,50,0,7.998
+original,air-defense/AAM-29 Scythe/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-29 Scythe,KR-67,2,FS-12,AiPilot,12,2,17495.03,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,619.883|438.947,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,8,1,50000.35,1,0,0,0,43.06,1,43.06,1,1,0,0,0,0,arrived,9.285,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,3,1,49998.65,1,0,0,0,43.14,1,43.14,1,1,0,0,0,0,arrived,13.363,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,1,1,50002.01,1,0,0,0,43.18,1,43.18,1,1,0,0,0,0,arrived,9.516,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,10,1,49997.01,1,0,0,0,43.06,1,43.06,1,1,0,0,0,0,arrived,11.786,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,11,1,50002.78,1,0,0,0,43.08,1,43.08,1,0,0,0,0,0,arrived,1.17,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,5,1,50002.28,1,0,0,0,43.12,1,43.12,1,0,0,0,0,0,arrived,3.137,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,7,1,49996.99,1,0,0,0,43.1,1,43.1,1,1,0,0,0,0,arrived,10.212,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,6,1,49995.35,1,0,0,0,43.12,1,43.12,1,0,0,0,0,0,arrived,8.247,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,9,1,49997.25,1,0,0,0,43.12,1,43.12,1,1,0,0,0,0,arrived,10.312,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,4,1,49996.73,1,0,0,0,43.12,1,43.12,1,1,0,0,0,0,arrived,9.529,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,2,1,49995.05,1,0,0,0,43.14,1,43.14,1,1,0,0,0,0,arrived,8.645,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,12,1,49995.05,1,0,0,0,43.16,1,43.16,1,0,0,0,0,0,arrived,6.094,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,8,2,50002.03,1,0,0,1,43.92,1,44.42,1,1,0,0,0,0,target gone|arrived,601.281|10.219,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,3,2,50002.0,1,0,0,1,44.8,1,45.3,1,1,0,0,0,0,target gone|arrived,187.024|11.115,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,1,2,50002.02,1,0,0,1,46.48,1,46.48,1,1,0,0,0,0,arrived|target gone,1.361|111.372,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,10,2,49998.68,2,0,0,0,45.45,1,44.16,1,0,0,0,0,0,arrived|arrived,1.222|7.62,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,11,2,50002.79,1,0,0,1,43.58,1,44.08,1,1,0,0,0,0,target gone|arrived,616.842|13.215,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,5,2,49998.96,1,0,0,1,44.9,1,45.4,1,1,0,0,0,0,target gone|arrived,322.845|9.273,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,6,2,50000.36,2,0,0,0,47.05,1,47.26,1,1,0,0,0,0,arrived|arrived,1.845|7.116,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,7,2,49995.33,2,0,0,0,46.76,1,46.62,1,0,0,0,0,0,arrived|arrived,0.889|1.113,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,9,2,50002.25,1,0,0,1,45.28,1,45.28,1,1,0,0,0,0,arrived|target gone,6.6|532.961,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,4,2,50001.74,1,0,0,1,45.64,1,46.14,1,1,0,0,0,0,target gone|arrived,275.558|4.403,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,2,2,49998.4,1,0,0,1,46.74,1,46.74,1,1,0,0,0,0,arrived|target gone,1.116|208.397,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,12,2,49996.73,2,0,0,0,46.73,1,46.3,1,0,0,0,0,0,arrived|arrived,1.06|0.754,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,8,1,50002.04,1,0,0,0,45.48,1,45.48,1,0,0,0,0,0,arrived,3.334,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,3,1,49995.35,1,0,0,0,45.62,1,45.62,1,0,0,0,0,0,arrived,2.135,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,1,1,49997.04,1,0,0,0,45.54,1,45.54,1,0,0,0,0,0,arrived,4.527,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,10,1,50002.03,1,0,0,0,45.52,1,45.52,1,0,0,0,0,0,arrived,5.502,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,11,1,49999.47,1,0,0,0,45.52,1,45.52,1,0,0,0,0,0,arrived,2.697,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,5,1,49997.3,1,0,0,0,45.54,1,45.54,1,0,0,0,0,0,arrived,4.831,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,6,1,49995.38,1,0,0,0,45.5,1,45.5,1,1,0,0,0,0,arrived,2.968,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,7,1,50002.01,1,0,0,0,45.56,1,45.56,1,0,0,0,0,0,arrived,2.566,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,9,1,50002.27,1,0,0,0,45.58,1,45.58,1,0,0,0,0,0,arrived,3.233,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,4,1,50000.07,1,0,0,0,45.6,1,45.6,1,0,0,0,0,0,arrived,3.455,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,2,1,49998.41,1,0,0,0,45.64,1,45.64,1,0,0,0,0,0,arrived,1.592,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,12,1,49998.41,1,0,0,0,45.64,1,45.64,1,0,0,0,0,0,arrived,2.981,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,8,2,50002.05,2,0,0,0,48.12,1,48.14,1,0,0,0,0,0,arrived|arrived,2.059|1.743,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,3,2,50000.36,2,0,0,0,49.03,1,49.0,1,0,0,0,0,0,arrived|arrived,1.473|3.211,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,1,2,50000.38,2,0,0,0,47.94,1,47.62,1,0,0,0,0,0,arrived|arrived,6.794|1.181,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,11,2,49996.15,2,0,0,0,46.51,1,46.32,1,0,0,0,0,0,arrived|arrived,4.533|1.454,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,10,2,49998.71,2,0,0,0,48.47,1,48.48,1,1,0,0,0,0,arrived|arrived,2.024|5.948,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,5,2,50000.65,2,0,0,0,49.75,1,49.7,1,0,0,0,0,0,arrived|arrived,3.066|5.396,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,7,2,49995.35,2,0,0,0,48.39,1,47.42,1,0,0,0,0,0,arrived|arrived,4.698|3.138,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,6,2,50002.05,2,0,0,0,49.17,1,48.78,1,0,0,0,0,0,arrived|arrived,7.107|17.816,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,2,2,50001.75,2,0,0,0,48.7,1,48.74,1,0,0,0,0,0,arrived|arrived,4.465|3.912,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,4,2,49998.43,2,0,0,0,49.81,1,49.94,1,0,0,0,0,0,arrived|arrived,9.578|1.991,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,12,2,50001.75,2,0,0,0,47.82,1,46.48,1,0,0,0,0,0,arrived|arrived,1.822|3.747,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,9,2,50002.28,2,0,0,0,49.56,1,48.94,1,0,0,0,0,0,arrived|arrived,1.721|4.863,HeadOn,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,3,1,50002.04,1,0,0,0,44.22,1,44.22,1,1,0,0,0,0,arrived,4.657,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,8,1,50000.39,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,206.457,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,1,1,50002.05,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,23.886,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,10,1,50000.39,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,163.503,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,5,1,49998.99,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,84.163,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,6,1,49995.39,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,415.627,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,7,1,49997.03,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,323.058,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,11,1,50002.83,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,157.252,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,9,1,50002.3,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,197.662,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,4,1,49998.44,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,237.944,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,2,1,49995.09,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,329.256,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,12,1,49995.1,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,313.225,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,3,2,49998.71,1,0,0,1,46.54,1,47.04,1,1,0,0,0,0,target gone|arrived,49.038|5.053,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,1,2,50002.07,1,0,1,0,51.4,1,51.9,1,1,0,0,0,0,missed|arrived,86.727|1.768,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,10,2,50002.07,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,63.298|177.943,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,6,2,49995.41,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,273.981|334.753,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,5,2,49995.67,1,0,1,0,53.62,1,53.62,1,1,0,0,0,0,arrived|missed,4.082|77.811,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,8,2,49997.07,2,0,0,0,59.68,1,57.84,1,1,0,0,0,0,arrived|arrived,1.323|3.254,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,9,2,49995.64,1,0,1,0,53.26,1,53.26,1,1,0,0,0,0,arrived|missed,2.731|136.647,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,11,2,50002.84,1,0,1,0,59.18,1,59.68,1,1,0,0,0,0,missed|arrived,259.978|6.16,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,7,2,50002.04,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,256.57|640.71,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,2,2,50001.78,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,103.742|92.933,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,4,2,49996.78,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,298.862|174.546,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/HeadOn/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,12,2,49995.11,1,0,1,0,58.4,1,58.9,1,1,0,0,0,0,missed|arrived,309.98|7.061,HeadOn,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,3,1,49994.99,1,0,0,0,64.04,1,64.04,1,0,0,0,0,0,arrived,1.756,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,1,1,49995.11,1,0,0,0,64.14,1,64.14,1,0,0,0,0,0,arrived,1.807,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,10,1,49995.11,1,0,0,0,63.74,1,63.74,1,0,0,0,0,0,arrived,3.079,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,6,1,49994.89,1,0,0,0,63.86,1,63.86,1,0,0,0,0,0,arrived,1.81,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,5,1,49994.72,1,0,0,0,63.96,1,63.96,1,0,0,0,0,0,arrived,1.418,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,8,1,49994.88,1,0,0,0,63.78,1,63.78,1,0,0,0,0,0,arrived,5.575,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,9,1,49995.25,1,0,0,0,64.18,1,66.58,1,0,0,0,0,0,arrived,1.118,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,11,1,49995.38,1,0,0,0,63.76,1,63.76,1,0,0,0,0,0,arrived,6.361,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,7,1,49995.09,1,0,0,0,63.92,1,63.92,1,0,0,0,0,0,arrived,0.154,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,2,1,49994.45,1,0,0,0,64.26,1,64.26,1,0,0,0,0,0,arrived,0.13,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,4,1,49994.45,1,0,0,0,63.84,1,63.84,1,0,0,0,0,0,arrived,6.508,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Countermeasures,12,1,49994.44,1,0,0,0,64.08,1,64.08,1,0,0,0,0,0,arrived,0.227,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,3,2,49994.99,1,0,0,1,63.2,1,63.7,1,0,0,0,0,0,target gone|arrived,555.347|2.395,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,1,2,49995.11,2,0,0,0,65.61,1,63.5,1,0,0,0,0,0,arrived|arrived,3.288|2.308,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,5,2,49994.71,1,0,0,1,62.58,1,62.58,1,0,0,0,0,0,arrived|target gone,2.313|210.846,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,10,2,49995.11,1,0,0,1,67.32,1,67.32,1,0,0,0,0,0,arrived|target gone,5.744|153.668,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,6,2,49994.88,2,0,0,0,66.61,1,66.76,1,0,0,0,0,0,arrived|arrived,0.897|2.926,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,9,2,49995.25,2,0,0,0,65.85,1,67.62,1,0,0,0,0,0,arrived|arrived,3.861|2.158,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,8,2,49994.88,2,0,0,0,69.97,1,69.56,1,0,0,0,0,0,arrived|arrived,2.236|1.866,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,7,2,49995.09,2,0,0,0,64.4,1,64.52,1,0,0,0,0,0,arrived|arrived,0.277|6.419,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,2,2,49994.45,2,0,0,0,63.51,1,62.7,1,0,0,0,0,0,arrived|arrived,0.281|1.765,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,11,2,49995.38,1,0,0,1,63.12,1,63.62,1,0,0,0,0,0,target gone|arrived,362.488|1.05,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,4,2,49994.45,1,0,0,1,63.7,1,63.7,1,0,0,0,0,0,arrived|target gone,1.927|184.841,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/Countermeasures/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Countermeasures,12,2,49994.44,2,0,0,0,67.37,1,64.64,1,0,0,0,0,0,arrived|arrived,1.224|4.909,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,3,1,49994.99,1,0,0,0,63.44,1,63.44,1,0,0,0,0,0,arrived,6.061,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,1,1,49995.11,1,0,0,0,63.56,1,63.56,1,0,0,0,0,0,arrived,5.616,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,5,1,49994.72,1,0,0,0,63.46,1,63.46,1,0,0,0,0,0,arrived,7.787,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,10,1,49995.11,1,0,0,0,63.24,1,63.24,1,0,0,0,0,0,arrived,6.981,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,6,1,49994.88,1,0,0,0,63.2,1,63.2,1,0,0,0,0,0,arrived,4.009,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,9,1,49995.25,1,0,0,0,63.54,1,66.22,1,0,0,0,0,0,arrived,5.247,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,8,1,49994.88,1,0,0,0,63.28,1,63.28,1,0,0,0,0,0,arrived,5.649,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,7,1,49995.09,1,0,0,0,63.34,1,63.34,1,0,0,0,0,0,arrived,1.747,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,2,1,49994.45,1,0,0,0,63.48,1,63.48,1,0,0,0,0,0,arrived,2.124,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,11,1,49995.38,1,0,0,0,63.22,1,63.22,1,0,0,0,0,0,arrived,2.358,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,4,1,49994.46,1,0,0,0,63.46,1,63.46,1,0,0,0,0,0,arrived,3.694,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,Turn,12,1,49994.44,1,0,0,0,63.42,1,63.42,1,0,0,0,0,0,arrived,4.254,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,3,2,49994.99,2,0,0,0,65.11,1,62.8,1,0,0,0,0,0,arrived|arrived,1.706|1.686,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,1,2,49995.11,2,0,0,0,67.79,1,64.48,1,0,0,0,0,0,arrived|arrived,5.637|2.291,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,10,2,49995.11,2,0,0,0,66.46,1,66.2,1,0,0,0,0,0,arrived|arrived,5.018|8.065,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,5,2,49994.72,1,0,0,1,67.82,1,67.82,1,0,0,0,0,0,arrived|target gone,4.754|48.835,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,6,2,49994.88,2,0,0,0,68.52,1,67.4,1,0,0,0,0,0,arrived|arrived,2.4|2.205,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,9,2,49995.25,2,0,0,0,63.18,1,64.24,1,1,0,0,0,0,arrived|arrived,1.218|2.383,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,8,2,49994.88,2,0,0,0,67.64,1,67.38,1,0,0,0,0,0,arrived|arrived,4.744|1.92,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,11,2,49995.38,2,0,0,0,63.23,1,62.96,1,1,0,0,0,0,arrived|arrived,4.201|7.018,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,7,2,49995.08,2,0,0,0,65.54,1,63.5,1,0,0,0,0,0,arrived|arrived,2.4|6.057,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,2,2,49994.46,2,0,0,0,67.24,1,63.5,1,0,0,0,0,0,arrived|arrived,2.037|4.676,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,4,2,49994.45,1,0,0,1,67.82,1,68.32,1,0,0,0,0,0,target gone|arrived,51.068|4.769,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/2/FS-12/Turn/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,Turn,12,2,49994.44,2,0,0,0,63.17,1,62.62,1,0,0,0,0,0,arrived|arrived,13.267|2.868,FromBehind,50,0,0.0
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,3,1,49994.99,1,0,0,0,49.46,1,49.46,1,1,0,0,0,0,arrived,1.895,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,1,1,49995.11,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,157.812,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,10,1,49995.11,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,40.722,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,5,1,49994.72,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,169.345,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,6,1,49994.88,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,167.715,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,7,1,49995.08,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,159.699,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,9,1,49995.25,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,200.437,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,2,1,49994.45,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,198.347,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,11,1,49995.38,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,409.826,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,8,1,49994.88,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,316.004,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,4,1,49994.45,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,340.413,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/1/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,1,FS-12,AiPilot,12,1,49994.44,0,0,1,0,-1.0,0,-1.0,1,0,0,0,0,0,missed,333.771,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,3,2,49994.99,1,0,1,0,56.58,1,57.08,1,1,0,0,0,0,missed|arrived,47.151|3.477,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,10,2,49995.11,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,59.163|4342.006,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,1,2,49995.11,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,334.1|489.15,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,5,2,49994.71,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,98.416|2303.821,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,6,2,49994.89,1,0,1,0,57.88,1,57.88,1,1,0,0,0,0,arrived|missed,1.953|182.8,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,7,2,49995.08,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,142.963|381.432,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,2,2,49994.45,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,89.035|136.9,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,11,2,49995.38,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,94.296|300.401,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,4,2,49994.45,1,0,1,0,57.72,1,58.22,1,1,0,0,0,0,missed|arrived,495.859|3.246,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,8,2,49994.88,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,191.562|222.475,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,12,2,49994.45,0,0,2,0,-1.0,0,-1.0,1,0,0,0,0,0,missed|missed,380.794|385.295,FromBehind,50,0,7.998
+original,air-defense/AAM-36 Scimitar/2/FS-12/AiPilot/FromBehind/50,air-defense,AAM-36 Scimitar,KR-67,2,FS-12,AiPilot,9,2,49995.25,1,0,0,1,77.36,1,77.54,1,1,0,0,0,0,arrived|target gone,1.681|620.831,FromBehind,50,0,7.998

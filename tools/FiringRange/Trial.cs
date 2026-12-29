@@ -6,18 +6,13 @@ using UnityEngine;
 namespace NOSim.FiringRange
 {
     /// <summary>One attack of one aircraft at one site.</summary>
-    internal sealed class Trial
+    internal abstract class Trial
     {
-        internal const float ArriveDistance = 60f;
-
-        private const float PlaneHeight = 2000f, PlaneSpeed = 194f, HelicopterHeight = 300f, HelicopterSpeed = 50f;
-        private const float RunIn = 5f;             // Seconds from the start to the launch distance
-        private const float PressInterval = 0.5f;   // Seconds from a launch to the next press of the trigger
-        private const float GiveUpDistance = 1000f; // The aircraft turns away, also if it did not launch.
-        private const float Settle = 4f;            // Seconds from the last impact to the result
+        protected const float RunIn = 5f;             // Seconds from the start to the launch distance
+        protected const float PressInterval = 0.5f;   // Seconds from a launch to the next press of the trigger
         private const float LongestTrial = 150f;
         private const float DatalinkInterval = 1f;
-        private const float CrewSkill = 1f;
+        private const float Fuel = 0.8f;
         private const float RemoveDelay = 3f;       // Seconds that a unit stays after the trial
 
         private const float NeighborTime = 1f, NeighborDistance = 30f;
@@ -33,13 +28,11 @@ namespace NOSim.FiringRange
         internal readonly List<Unit> TargetUnits = new List<Unit>(), DefenseUnits = new List<Unit>();
 
         private readonly List<Missile> bomblets = new List<Missile>();
-        private readonly FactionHQ attackers, defenders;
-        private readonly Unit target;
-        private readonly Aircraft aircraft;
-        private readonly Rails rails;
+        private readonly FactionHQ attackers;
         private readonly float start;
-        private readonly bool targetIsLarge;
 
+        private Aircraft aircraft;
+        private Rails rails;
         private GlobalPosition targetPosition;
         private float nextPress, nextDatalink, lastEvent;
         private bool turnedAway;
@@ -50,7 +43,21 @@ namespace NOSim.FiringRange
         internal float FirstLaunch { get; private set; } = -1f;
         internal float LaunchDistance { get; private set; }
         internal float TargetDestroyedAt { get; private set; } = -1f;
-        internal bool UnitsCanShoot => Case.TargetCanShoot;
+        internal abstract bool UnitsCanShoot { get; }
+
+        /// <summary>A weapon that comes nearer than this arrives. Meters.</summary>
+        protected abstract float ArriveDistance { get; }
+
+        /// <summary>Seconds from the last impact to the result.</summary>
+        protected abstract float Settle { get; }
+
+        protected Unit Target { get; private set; }
+        protected Aircraft Shooter => aircraft;
+        protected virtual float SizeOfTarget => 0f;
+        protected virtual bool TargetIsDown => Target == null || Target.disabled;
+
+        protected abstract bool InLaunchZone(Vector3 toTarget);
+        protected virtual bool MustGiveUp(Vector3 toTarget) => false;
         internal string StateOfAircraft
         {
             get
@@ -62,85 +69,54 @@ namespace NOSim.FiringRange
         }
         internal bool AircraftLost => aircraft == null || aircraft.disabled;
 
-        private static float Now => Time.timeSinceLevelLoad;
+        protected static float Now => Time.timeSinceLevelLoad;
 
         internal sealed class Weapon
         {
             internal Missile Missile;
-            internal float Launched, Ended = -1f, Closest = float.MaxValue, Last;
-            internal bool Destroyed, Opened, TargetWasGone;
+            internal float Launched, Ended = -1f, Closest = float.MaxValue;
+            internal bool Destroyed, Opened, TargetWasGone, CameNear;
+            internal Vector3? ToTarget;
             internal GlobalPosition Position;
             internal string DestroyedBy;
 
             internal bool Done => Ended >= 0f;
-            internal bool Arrived => !Destroyed && (Opened || Closest < ArriveDistance);
+            internal bool Arrived => !Destroyed && (Opened || CameNear);
         }
 
-        internal Trial(Case test, Site site, FactionHQ attackers, FactionHQ defenders)
+        protected Trial(Case test, Site site, FactionHQ attackers)
         {
             Case = test;
             Site = site;
             this.attackers = attackers;
-            this.defenders = defenders;
             start = lastEvent = Now;
-
-            SpawnFormation(test.Target, site.Center, TargetUnits);
-            SpawnFormation(test.Defense, site.Center - site.Forward * Site.DefenseDistance, DefenseUnits);
-            target = TargetUnits[test.AimAt];
-            targetPosition = target.GlobalPosition();
-            targetIsLarge = target is Building;
-
-            aircraft = SpawnAircraft(out Vector3 heading, out float speed);
-            rails = Rails.Attach(aircraft, heading, speed);
-            aircraft.onRegisterMissile += OnLaunch;
         }
 
         // ---- Preparation ----
 
-        private static string NewId() => $"{FiringRangePlugin.Name} {++unitNumber}";
+        protected static string NewId() => $"{FiringRangePlugin.Name} {++unitNumber}";
 
-        private void SpawnFormation(Formation formation, Vector3 middle, List<Unit> units)
+        /// <summary>Starts the attack. The aircraft arrives at the launch position after the run-in.</summary>
+        protected void Begin(Unit target, Vector3 launchPosition, Vector3 heading, float speed)
         {
-            for (int i = 0; i < formation.Units.Length; i++)
-            {
-                UnitDefinition definition = Armory.FindGroundUnit(formation.Units[i]);
-                Vector3 place = Land.GroundAt(middle + Site.Right * ((i - (formation.Units.Length - 1) / 2f) * Site.Spacing));
-                Quaternion rotation = Quaternion.LookRotation(-Site.Forward);
-                Spawner spawner = NetworkSceneSingleton<Spawner>.i;
-                Unit unit = definition is BuildingDefinition
-                    ? (Unit)spawner.SpawnBuilding(definition.unitPrefab, place.ToGlobalPosition(), rotation, defenders, null, NewId(), false, null)
-                    : spawner.SpawnVehicle(definition.unitPrefab, (place + Vector3.up).ToGlobalPosition(), rotation, Vector3.zero, defenders, NewId(), CrewSkill, true, null);
-                units.Add(unit);
-                Referee.Add(unit, this);
-            }
+            Target = target;
+            targetPosition = target.GlobalPosition();
+            aircraft = SpawnAircraft(Case.Munition.Plane, attackers, launchPosition - heading * speed * RunIn, heading, speed, Case.Munition.Weapon);
+            rails = Rails.Attach(aircraft, heading, speed);
+            aircraft.onRegisterMissile += OnLaunch;
         }
 
-        private Aircraft SpawnAircraft(out Vector3 heading, out float speed)
+        protected Aircraft SpawnAircraft(string code, FactionHQ side, Vector3 position, Vector3 heading, float speed, params string[] weapons)
         {
-            Munition munition = Case.Munition;
-            float height = munition.Helicopter ? HelicopterHeight : PlaneHeight;
-            speed = munition.Helicopter ? HelicopterSpeed : PlaneSpeed;
-            Vector3 aim = targetPosition.ToLocalPosition();
-            Vector3 launch = aim - Site.Forward * GroundDistance(munition, height, speed) + Vector3.up * height;
-            heading = munition.Release == Release.Dive ? (aim - launch).normalized : Site.Forward;
-
-            AircraftDefinition definition = Armory.FindPlane(munition.Plane);
-            Aircraft spawned = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(null, definition.unitPrefab, Armory.Load(definition, munition.Weapon), 0.8f, default,
-                (launch - heading * speed * RunIn).ToGlobalPosition(), Quaternion.LookRotation(heading), heading * speed, null, attackers, NewId(), 1f, 1f);
+            AircraftDefinition definition = Armory.FindPlane(code);
+            Aircraft spawned = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(null, definition.unitPrefab, Armory.Load(definition, weapons), Fuel, default,
+                position.ToGlobalPosition(), Quaternion.LookRotation(heading), heading * speed, null, side, NewId(), 1f, 1f);
             Referee.Add(spawned, this);
             return spawned;
         }
-
-        private float GroundDistance(Munition munition, float height, float speed) => munition.Release == Release.Drop
-            ? speed * (Kinematics.FallTime(height, 0f) + HalfSalvo)
-            : Mathf.Sqrt(munition.Distance * munition.Distance - height * height);
-
-        /// <summary>The middle of a stick of bombs must fall on the target.</summary>
-        private float HalfSalvo => (Case.Weapons - 1) * PressInterval / 2f;
-
         // ---- Attack ----
 
-        internal void Step()
+        internal virtual void Step()
         {
             if (Finished) return;
             WatchTarget();
@@ -155,8 +131,8 @@ namespace NOSim.FiringRange
 
         private void WatchTarget()
         {
-            if (target != null && !target.disabled) targetPosition = target.GlobalPosition();
-            else if (TargetDestroyedAt < 0f) TargetDestroyedAt = Now;
+            if (Target != null && !Target.disabled) targetPosition = Target.GlobalPosition();
+            if (TargetIsDown && TargetDestroyedAt < 0f) TargetDestroyedAt = Now;
         }
 
         private void Watch(Weapon weapon)
@@ -164,13 +140,23 @@ namespace NOSim.FiringRange
             if (weapon.Done) return;
             if (weapon.Missile != null)
             {
-                weapon.Last = Vector3.Distance(weapon.Missile.transform.position, targetPosition.ToLocalPosition()) - (targetIsLarge && target != null ? target.maxRadius : 0f);
-                weapon.Closest = Mathf.Min(weapon.Closest, weapon.Last);
+                Vector3 toTarget = targetPosition.ToLocalPosition() - weapon.Missile.transform.position;
+                weapon.Closest = Mathf.Min(weapon.Closest, NearestOnPath(weapon.ToTarget ?? toTarget, toTarget) - SizeOfTarget);
+                weapon.CameNear = weapon.Closest < ArriveDistance;
+                weapon.ToTarget = toTarget;
                 weapon.Position = weapon.Missile.GlobalPosition();
                 if (!weapon.Missile.disabled) return;
             }
             weapon.Ended = Now;
             weapon.TargetWasGone = TargetDestroyedAt >= 0f && TargetDestroyedAt < Now;
+        }
+
+        /// <summary>A fast weapon can pass the target between two pictures.</summary>
+        private static float NearestOnPath(Vector3 before, Vector3 now)
+        {
+            Vector3 path = now - before;
+            float part = path.sqrMagnitude > 0f ? Mathf.Clamp01(-Vector3.Dot(before, path) / path.sqrMagnitude) : 0f;
+            return (before + path * part).magnitude;
         }
 
         private void Fly()
@@ -185,7 +171,7 @@ namespace NOSim.FiringRange
             if (turnedAway) return;
             Vector3 toTarget = targetPosition.ToLocalPosition() - aircraft.transform.position;
             bool allLaunched = pressed >= Case.Weapons;
-            if (allLaunched || TargetDestroyedAt >= 0f || new Vector2(toTarget.x, toTarget.z).magnitude < GiveUpDistance)
+            if (allLaunched || TargetDestroyedAt >= 0f || MustGiveUp(toTarget))
             {
                 turnedAway = true;
                 if (Case.Munition.Helicopter) rails.Hover();
@@ -195,7 +181,7 @@ namespace NOSim.FiringRange
             if (aircraft.weaponManager.GetTargetList().Count == 0)
             {
                 Armory.SelectWeapon(aircraft, Case.Munition.Weapon);
-                aircraft.weaponManager.AddTargetList(target);
+                aircraft.weaponManager.AddTargetList(Target);
             }
             if (Now >= nextPress && InLaunchZone(toTarget)) Press();
         }
@@ -207,14 +193,6 @@ namespace NOSim.FiringRange
             if (aircraft.weaponManager.currentWeaponStation.Ammo >= before) return; // With the mod, the pilot must hold the trigger.
             pressed++;
             nextPress = Now + PressInterval;
-        }
-
-        private bool InLaunchZone(Vector3 toTarget)
-        {
-            if (Case.Munition.Release != Release.Drop) return toTarget.magnitude <= Case.Munition.Distance;
-            Vector3 velocity = aircraft.rb.linearVelocity;
-            float flight = new Vector2(toTarget.x, toTarget.z).magnitude / new Vector2(velocity.x, velocity.z).magnitude;
-            return flight <= Kinematics.FallTime(-toTarget.y, velocity.y) + HalfSalvo;
         }
 
         private void OnLaunch(Missile missile)
