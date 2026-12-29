@@ -18,6 +18,7 @@ namespace NOSim.Rockets
         private const float LongestTime = 40f;
         private const float TerrainInterval = 0.25f; // In this time, the path is almost a straight line.
         private const int MostObjectsInTheWay = 8;
+        private const int AirInterval = 5; // Steps
 
         // The original values of Missile.ApplyAero
         private const float SoundWidth = 0.1f, SoundPeak = 0.15f;
@@ -97,8 +98,10 @@ namespace NOSim.Rockets
         {
             if (velocity.sqrMagnitude < SlowestFinSpeed * SlowestFinSpeed) return attitude;
             Quaternion path = Quaternion.LookRotation(velocity, attitude * Vector3.up);
-            return Quaternion.Slerp(attitude, path, 1f - Mathf.Exp(-time / FinTime));
+            return Quaternion.Slerp(attitude, path, PartOfTurn(time));
         }
+
+        private static float PartOfTurn(float time) => 1f - Mathf.Exp(-time / FinTime);
 
         /// <summary>
         /// One calculation. It continues over many frames, because all steps in one frame can cause a stutter.
@@ -111,8 +114,10 @@ namespace NOSim.Rockets
             private readonly GlobalPosition start;
             private readonly float maximumDistance;
 
-            private Vector3 position, chunkStart, velocity;
-            private Quaternion attitude;
+            private Vector3 position, chunkStart, velocity, nose;
+            private Vector3 wind;
+            private float dragFactor, liftFactor; // Force / square of the speed
+            private int airSteps;
             private float time, weight, fuel, nextTerrain = TerrainInterval;
             private int stage;
 
@@ -126,7 +131,7 @@ namespace NOSim.Rockets
                 this.flight = flight;
                 this.aircraft = aircraft;
                 this.start = start.ToGlobalPosition();
-                this.attitude = attitude;
+                nose = attitude * Vector3.forward;
                 this.velocity = velocity;
                 this.maximumDistance = maximumDistance;
                 weight = flight.startMass;
@@ -138,11 +143,12 @@ namespace NOSim.Rockets
             {
                 float step = Time.fixedDeltaTime;
                 LevelInfo level = NetworkSceneSingleton<LevelInfo>.i;
+                float turn = PartOfTurn(step);
                 Vector3 origin = start.ToLocalPosition();
                 for (int i = 0; i < steps; i++, time += step)
                 {
                     Steps++;
-                    if (time > LongestTime || !Move(level, step)) return true;
+                    if (time > LongestTime || !Move(level, step, turn)) return true;
                     bool underSea = origin.y + position.y < Datum.LocalSeaY;
                     if (time < nextTerrain && !underSea) continue;
                     nextTerrain += TerrainInterval;
@@ -153,9 +159,8 @@ namespace NOSim.Rockets
             }
 
             /// <summary>Returns false if the rocket destroys itself.</summary>
-            private bool Move(LevelInfo level, float step)
+            private bool Move(LevelInfo level, float step, float turn)
             {
-                GlobalPosition place = start + position;
                 float speed = velocity.magnitude;
                 Vector3 force = Vector3.zero;
                 Motor[] motors = flight.motors;
@@ -171,17 +176,33 @@ namespace NOSim.Rockets
                         float burned = motors[stage].Fuel / motors[stage].BurnTime * step;
                         fuel -= burned;
                         weight -= burned;
-                        force = attitude * Vector3.forward * motors[stage].Thrust;
+                        force = nose * motors[stage].Thrust;
+                        airSteps = 0; // The speed changes quickly.
                     }
                 }
                 else if (speed < flight.slowest) return false;
 
-                attitude = TurnToPath(attitude, velocity, step);
-                force += flight.AirForce(attitude * Vector3.forward, velocity - level.GetWind(place), speed, place.y);
+                // The same turn as TurnToPath. The roll has no effect on the path.
+                if (speed >= SlowestFinSpeed) nose = Vector3.LerpUnclamped(nose, velocity / speed, turn).normalized;
+                if (airSteps-- <= 0) ExamineAir(level, speed);
+                Vector3 air = velocity - wind;
+                force -= air * (air.magnitude * dragFactor) + Vector3.Cross(Vector3.Cross(nose, air), air).normalized * (air.sqrMagnitude * liftFactor);
                 velocity += (force / weight + Physics.gravity) * step;
                 velocity *= 1f - flight.damping * step;
                 position += velocity * step;
                 return true;
+            }
+
+            /// <summary>The air changes slowly on the path of the rocket, so it is not necessary to do this in each step.</summary>
+            private void ExamineAir(LevelInfo level, float speed)
+            {
+                airSteps = AirInterval - 1;
+                GlobalPosition place = start + position;
+                wind = level.GetWind(place);
+                float angle = Vector3.Angle(nose, velocity - wind) * Mathf.Deg2Rad;
+                float pressure = GameAssets.i.airDensityAltitude.Evaluate(place.y / Core.Units.MetersPerKilometer) * 0.5f * flight.finArea;
+                dragFactor = flight.drag.Evaluate(angle) * pressure * flight.SoundFactor(speed, place.y);
+                liftFactor = flight.lift.Evaluate(angle) * pressure;
             }
 
             private bool HitsSomething(Vector3 origin, bool underSea)
@@ -202,14 +223,6 @@ namespace NOSim.Rockets
 
         public Fall Begin(Aircraft aircraft, Vector3 start, Quaternion attitude, Vector3 velocity, float maximumDistance) =>
             new Fall(this, aircraft, start, attitude, velocity, maximumDistance);
-
-        private Vector3 AirForce(Vector3 nose, Vector3 air, float speed, float altitude)
-        {
-            float angle = Vector3.Angle(nose, air) * Mathf.Deg2Rad;
-            float pressure = GameAssets.i.airDensityAltitude.Evaluate(altitude / Core.Units.MetersPerKilometer) * air.sqrMagnitude * 0.5f * finArea;
-            Vector3 side = Vector3.Cross(Vector3.Cross(nose, air), air).normalized;
-            return -air.normalized * (drag.Evaluate(angle) * pressure * SoundFactor(speed, altitude)) - side * (lift.Evaluate(angle) * pressure);
-        }
 
         private float SoundFactor(float speed, float altitude)
         {
