@@ -24,6 +24,9 @@ namespace NOSim.Core
 
         internal static int Frame { get; private set; }
 
+        /// <summary>The symbols of the last frame.</summary>
+        internal static IReadOnlyList<Symbol> Shown => shown;
+
         /// <summary>Makes the groups again in the next frame.</summary>
         internal static void Invalidate() => invalid = true;
 

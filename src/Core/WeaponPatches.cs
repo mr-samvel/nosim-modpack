@@ -14,48 +14,37 @@ namespace NOSim.Core
         }
     }
 
-    /// <summary>CORE-8 and CORE-9: a weapon that accepts one target keeps only the last selected target.</summary>
+    /// <summary>CORE-8: a new target replaces the oldest one if the list is at the limit.</summary>
     [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.TargetListChanged))]
-    internal static class KeepOneTarget
+    internal static class KeepTargetLimit
     {
+        // The game also calls this function after a target goes away. A launch does not remove targets (CORE-9).
+        private static int lastCount;
+
         private static bool Prefix(WeaponManager __instance, Aircraft ___aircraft, List<Unit> ___targetList)
         {
             WeaponRules rules = Weapons.Get(__instance.currentWeaponStation);
             if (rules == null) return true;
             if (!GameManager.IsLocalAircraft(___aircraft)) return SimAircraft.Get(___aircraft).TargetChanged();
-            if (rules.SingleTarget)
-            {
-                for (int i = ___targetList.Count - 1; i > 0; i--)
-                {
-                    Unit extra = ___targetList[i];
-                    ___targetList.RemoveAt(i);
-                    ClearSelectionMark(extra);
-                }
-            }
+            if (___targetList.Count > lastCount || rules.MaxTargets == 1) TargetLimit.Keep(___targetList, TargetLimit.Of(__instance.currentWeaponStation, rules));
+            lastCount = ___targetList.Count;
             return true;
-        }
-
-        private static void ClearSelectionMark(Unit unit)
-        {
-            CombatHUD hud = SceneSingleton<CombatHUD>.i;
-            if (unit == null || hud == null) return;
-            // DeselectMarker also clears the map icon.
-            if (hud.TryGetMarker(unit, out HUDUnitMarker marker) && marker != null) marker.DeselectMarker();
-            else if (SceneSingleton<DynamicMap>.i != null) SceneSingleton<DynamicMap>.i.DeselectIcon(unit);
         }
     }
 
     [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.SetActiveStation))]
-    internal static class KeepOneTargetOnWeaponChange
+    internal static class KeepTargetLimitOnWeaponChange
     {
         private static void Postfix(WeaponManager __instance, Aircraft ___aircraft)
         {
             WeaponRules rules = Weapons.Get(__instance.currentWeaponStation);
-            if (rules != null && rules.SingleTarget && __instance.GetTargetList().Count > 1 && GameManager.IsLocalAircraft(___aircraft))
-                __instance.TargetListChanged();
+            if (rules == null || !GameManager.IsLocalAircraft(___aircraft)) return;
+            int limit = TargetLimit.Of(__instance.currentWeaponStation, rules);
+            if (__instance.GetTargetList().Count <= limit) return;
+            TargetLimit.Keep(__instance.GetTargetList(), limit);
+            __instance.TargetListChanged();
         }
     }
-
     /// <summary>CORE-10: on the 3D HUD, the pilot can select only units with a full symbol.</summary>
     [HarmonyPatch(typeof(CombatHUD), GameMembers.TargetSelect)]
     internal static class SelectFromHud
@@ -66,7 +55,7 @@ namespace NOSim.Core
         {
             // A long press selects many targets. For one target, the release of the button does the selection.
             WeaponRules rules = Weapons.Get(__instance.GetWeaponStation());
-            if (paint && rules != null && rules.SingleTarget) return false;
+            if (paint && rules != null && rules.MaxTargets == 1) return false;
             Active = !__instance.drawUnitMarkers;
             LongPress = paint;
             if (Active && paint) SymbolGroups.AddHiddenMarkers(); // CORE-26

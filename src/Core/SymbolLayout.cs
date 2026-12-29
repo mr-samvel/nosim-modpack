@@ -56,6 +56,11 @@ namespace NOSim.Core
         internal static Vector3 PositionOf(Symbol symbol)
         {
             if (symbol.Move != symbol.WantedMove) symbol.Move = Vector2.Lerp(symbol.Move, symbol.WantedMove, moveNow);
+            return CurrentPositionOf(symbol);
+        }
+
+        internal static Vector3 CurrentPositionOf(Symbol symbol)
+        {
             return symbol.Move == Vector2.zero ? symbol.Position : Shift(symbol.Position, symbol.Move);
         }
 

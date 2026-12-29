@@ -3,4 +3,7 @@
     <AssemblyName>NOSim.Core</AssemblyName>
     <RootNamespace>NOSim.Core</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(Managed)\UnityEngine.IMGUIModule.dll" Private="false" />
+  </ItemGroup>
 </Project>

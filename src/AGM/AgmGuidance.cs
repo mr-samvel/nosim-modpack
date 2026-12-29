@@ -150,7 +150,7 @@ namespace NOSim.AGM
         {
             phase = Phase.Search;
             handoffTime = Time.timeSinceLevelLoad;
-            if (ofPlayer) Hud.PlayHandoffTone();
+            if (ofPlayer) Sounds.Play(SoundCue.Handoff);
             SelectTarget();
         }
 

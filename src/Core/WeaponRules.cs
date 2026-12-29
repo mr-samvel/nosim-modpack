@@ -21,7 +21,8 @@ namespace NOSim.Core
     public abstract class WeaponRules
     {
         public virtual bool LockNecessary => true;
-        public virtual bool SingleTarget => true;
+        /// <summary>The target limit is this value, but not more than the quantity that the aircraft has left.</summary>
+        public virtual int MaxTargets => 1;
         public virtual TriggerMode Trigger => TriggerMode.Single;
         public virtual float RippleInterval => 0.2f;
         public abstract float HoldTime { get; }

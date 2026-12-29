@@ -3,6 +3,7 @@ using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
+using UnityEngine;
 
 namespace NOSim.Core
 {
@@ -14,7 +15,7 @@ namespace NOSim.Core
         private const string Name = "NOSim Core";
 
         // Sections and units of the settings
-        private const string SensorsSection = "Sensors", SymbolsSection = "Symbols", StatusSection = "Missile status";
+        private const string SensorsSection = "Sensors", SymbolsSection = "Symbols", StatusSection = "Missile status", KeysSection = "Target keys", SoundsSection = "Sounds";
         private const string Kilometers = "Kilometers.", Pixels = "Pixels on a 1080p screen.", HudUnits = "HUD units from the center.";
 
         // Spec: core.md, section 6.
@@ -42,8 +43,23 @@ namespace NOSim.Core
             StatusX = Config.Bind(StatusSection, "Position X", 19f, HudUnits);
             StatusY = Config.Bind(StatusSection, "Position Y", -23f, HudUnits);
 
+            AddVolume(SoundCue.Lock, "Volume: lock");
+            AddVolume(SoundCue.LockLost, "Volume: lock lost");
+            AddVolume(SoundCue.LaunchRefused, "Volume: launch refused");
+            AddVolume(SoundCue.Handoff, "Volume: handoff");
+            TargetKeys.Set(
+                (new ControlBinding(Config, KeysSection, "Up"), Vector2.up),
+                (new ControlBinding(Config, KeysSection, "Down"), Vector2.down),
+                (new ControlBinding(Config, KeysSection, "Left"), Vector2.left),
+                (new ControlBinding(Config, KeysSection, "Right"), Vector2.right));
+
             PatchAll(new Harmony(Guid), typeof(CorePlugin), Logger);
         }
+
+        private void AddVolume(SoundCue cue, string name) =>
+            Sounds.AddVolume(cue, Config.Bind(SoundsSection, name, 1f, new ConfigDescription("0 is off.", new AcceptableValueRange<float>(0f, 1f))));
+
+        private void Update() => TargetKeys.Update();
 
         private void LateUpdate() => MissileStatusPanel.Refresh();
 

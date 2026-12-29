@@ -11,32 +11,7 @@ namespace NOSim.Core
     public static class Hud
     {
         internal static TextMeshPro TextTemplate;
-        private const string ToneName = "NOSim handoff";
-        private static AudioClip tone;
-
         public static bool IsPhysical => SceneSingleton<HUDModeManager>.i != null && SceneSingleton<HUDModeManager>.i.IsPhysical3D;
-
-        /// <summary>Two short tones for a handoff.</summary>
-        public static void PlayHandoffTone()
-        {
-            if (tone == null)
-            {
-                const int rate = 44100;
-                float[] data = new float[rate / 4];
-                for (int i = 0; i < data.Length; i++)
-                {
-                    float t = (float)i / rate;
-                    bool second = t > 0.125f;
-                    float inTone = second ? t - 0.125f : t;
-                    float envelope = Mathf.Clamp01(inTone / 0.005f) * Mathf.Clamp01((0.09f - inTone) / 0.02f);
-                    data[i] = Mathf.Sin(2f * Mathf.PI * (second ? 1320f : 990f) * t) * envelope * 0.25f;
-                }
-                tone = AudioClip.Create(ToneName, data.Length, 1, rate, false);
-                tone.SetData(data, 0);
-                tone.hideFlags = HideFlags.HideAndDontSave;
-            }
-            if (SoundManager.i != null) SoundManager.PlayInterfaceOneShot(tone);
-        }
     }
 
     /// <summary>Launch text for module weapons. Other weapons keep the text of the game.</summary>

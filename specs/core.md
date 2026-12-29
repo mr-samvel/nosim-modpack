@@ -57,7 +57,7 @@ Core does not change how sensors detect targets. It only shows the source and th
 | Lock time, shortest and longest | The time that the conditions must stay satisfied before the lock. Each time that a lock starts, the time is a random value between these two. |
 | Hold time | The time that you must hold the trigger before the launch |
 | Trigger mode | *Single* or *ripple* |
-| Targets | One selected target, or more |
+| Maximum number of targets | One selected target, or more |
 
 - **CORE-4:** If you change the target or the weapon, the lock starts again. An interruption of less than 0.4 seconds does not break the lock.
 - **CORE-5:** If you release the trigger, the hold time starts again. If a lock is necessary, the loss of the lock has the same effect.
@@ -66,9 +66,19 @@ Core does not change how sensors detect targets. It only shows the source and th
 
 ### Selection
 
-- **CORE-8:** If a weapon accepts one target, a new selection replaces the previous one.
-- **CORE-9:** When you change to a weapon that accepts one target, the game keeps only the last selected target.
+- **CORE-8:** The *target limit* of a module weapon is the maximum of CORE-3, but not more than the quantity of this weapon that you have left. A new target goes into the list. If the list is at the limit, the new target replaces the oldest one. With a limit of one, each selection thus replaces the previous one.
+- **CORE-9:** When you change to a module weapon, the game keeps only the last selected targets, up to the limit. A launch does not remove targets from the list.
 - **CORE-10:** From the HUD, you can select only units with a full symbol. You can select all known units from the map.
+
+### Selection with keys
+
+- **CORE-32:** Four keys select a target: up, down, left and right. The new target is the nearest full symbol in that direction on the screen. If there is none less than 45° from that direction, it is the nearest one on that side.
+- **CORE-33:** The search starts at the last selected target. If this target is not in view, it starts at the center of the screen.
+- **CORE-34:** The keys ignore friendly and neutral units, small markers, targets that you already selected, and symbols that are not on the screen.
+- **CORE-35:** A group is one symbol. The key selects one unit of the group, as in CORE-26. A press of Select then takes the next unit.
+- **CORE-36:** The new target goes into the list as in CORE-8. For a weapon without a module, the keys use the quantity that you have left as the limit. For a gun, the limit is one.
+- **CORE-37:** If there is no symbol on that side, nothing changes.
+- **CORE-38:** Each key can be a key of the keyboard, or a button or a hat switch of a joystick. You set it in the settings window. At first, no key is set.
 
 ### Laser
 
@@ -168,6 +178,21 @@ AGM-48 AFV  SEEKER  12s
 
 The modules give the guidance words. You hear a tone at each handoff. A lost missile has the warning color.
 
+### Sounds
+
+- **CORE-29:** You hear a sound at each of these events:
+
+| Event | Sound |
+|---|---|
+| You select a target | The click of the original game |
+| Lock | [Growl](sounds/lock.wav): a short rough buzz, as from an infrared seeker |
+| The lock breaks, but you did not change the target or the weapon, and the target is not destroyed | A [lower growl](sounds/lock-lost.wav) that falls |
+| You press the trigger and the launch is not permitted | [Two short low tones](sounds/launch-refused.wav) |
+| Handoff | [Two tones that rise](sounds/handoff.wav) |
+
+- **CORE-30:** Each lock gives its own sound, without a minimum time between them. With more than one target, the pilot thus hears how many locks there are, and how quickly they come.
+- **CORE-31:** Only your own aircraft makes these sounds. Each sound has a setting for its volume, and zero sets it to off.
+
 ## 5. AI
 
 - **CORE-16:** AI pilots need the same lock as the player. They have no hold time.
@@ -231,6 +256,8 @@ The weapon ranges are the "AI range" values in the [game notes](01-game-notes.md
 | Look at a group of vehicles from far away, then fly nearer. One symbol with a number becomes more symbols. | 22 to 24 |
 | Look at a group that a hill hides partly. The square and the circle are side by side, each with its number. Select the group: the symbol goes to the accurate place. | 27, 28 |
 | Press Select again and again on a group. Each press selects a different unit. | 25, 26 |
+| Set the four keys, also on a joystick. Go from target to target with them, in each direction. | 32 to 38 |
+| Get a lock, lose it behind a hill, and press the trigger too early. Each event has a different sound. | 29 to 31 |
 | Look at your base from far away. Domes, type marks and missile dots are clear. | Section 4 |
 | Fly to an air defense with an air-to-air weapon selected. Its symbol becomes full before it can attack. | Section 4 |
 | Launch two laser-guided weapons, then select a different target. The two weapons go to it. | 11, 12 |
@@ -254,41 +281,9 @@ The laser and AI checks need the AGM module. The ripple check and the launch wit
 | We rejected fixed distances for each unit type | The distance must agree with the weapons of the pilot and of the enemy |
 | Different symbols move to the side of each other (CORE-27) | In flight, squares and circles in the same area were not clear |
 | We rejected one column with a symbol for each unit | The column is long, and most symbols are far from their targets |
+| The lock sound is a growl | It is different from the tones of the game. Clean tones sounded like a telephone. |
+| We rejected a continuous tone during the lock | It hides the other warnings |
 | The pilot cannot select a small marker from the HUD | The HUD has many of them, and the pilot can select a far target on the map |
 | Most enemy buildings have no small marker | It decreases the clutter |
 
-The open questions are in section 10.
-
-## 10. Proposals
-
-**Status:** Draft, 2026-12-29. The rules in this section are not agreed, and there is no code for them.
-
-### Sounds
-
-- **CORE-29:** You hear a sound at each of these events. [Examples](sounds) are in the project.
-
-| Event | Sound |
-|---|---|
-| You select a target | The click of the original game. No change. |
-| Lock | One short high tone |
-| The lock breaks, but you did not change the target or the weapon | One low tone that falls |
-| You press the trigger and the launch is not permitted | Two short low tones |
-| Handoff | Two tones that rise, as now |
-
-- **CORE-30:** The same sound does not play again in less than one second. Thus a lock that comes and goes is not irritating.
-- **CORE-31:** Only your own aircraft makes these sounds. Each sound has a setting for its volume, and zero sets it to off.
-
-### Selection with keys
-
-- **CORE-32:** Four keys select a target: up, down, left and right. The new target is the nearest full symbol in that direction on the screen.
-- **CORE-33:** The search starts at the selected target. If there is no selected target in view, it starts at the center of the HUD.
-- **CORE-34:** The keys ignore friendly units, small markers, and symbols that are not on the screen.
-- **CORE-35:** A group is one symbol. The key selects one unit of the group, as in CORE-26. A press of Select then takes the next unit.
-- **CORE-36:** The keys replace the selection, also for a weapon that accepts more than one target.
-- **CORE-37:** If there is no symbol in that direction, nothing changes.
-
-### Questions
-
-1. Do we use the sounds of CORE-29? *Proposal: yes. We rejected a continuous tone during the lock, because it hides the other warnings.*
-2. Which keys? *Proposal: the arrow keys. In the current controls, the up and down arrows also move "Custom Axis 1".*
-3. Must the keys also operate on a joystick, for example on a hat switch? The settings window accepts keyboard keys only, so this needs more work.
+There are no open questions.

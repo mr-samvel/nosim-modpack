@@ -154,11 +154,17 @@ namespace NOSim.Core
                     conditionsSince = now;
                     lockChance = UnityEngine.Random.value;
                 }
-                if (now - conditionsSince >= Mathf.Lerp(check.ShortestTime, check.LongestTime, lockChance)) Locked = true;
+                if (now - conditionsSince >= Mathf.Lerp(check.ShortestTime, check.LongestTime, lockChance) && !Locked)
+                {
+                    Locked = true;
+                    if (IsLocal) Sounds.Play(SoundCue.Lock);
+                }
                 Cue = Locked ? LaunchCue.Lock : LaunchCue.Locking;
             }
             else if (now - lastGood > LockGrace)
             {
+                bool targetGone = target == null || target.disabled;
+                if (Locked && !targetGone && IsLocal) Sounds.Play(SoundCue.LockLost);
                 ResetLock();
                 Cue = check.Reason;
             }
@@ -241,6 +247,7 @@ namespace NOSim.Core
         {
             bool first = now - lastRefused > RefusedTime;
             lastRefused = now;
+            if (first) Sounds.Play(SoundCue.LaunchRefused);
             if (first && !Hud.IsPhysical && SceneSingleton<AircraftActionsReport>.i != null)
                 SceneSingleton<AircraftActionsReport>.i.ReportText(Cue.Text, 2f);
         }
