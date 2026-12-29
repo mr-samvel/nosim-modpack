@@ -24,7 +24,7 @@ namespace NOSim.Core
         private static Aircraft player;
         private static SimAircraft sim;
         private static WeaponStation station;
-        private static WeaponRules markRules; // Null if the selected targets are not marks
+        private static SightArea? sight;
         private static GlobalPosition playerPosition;
         private static float attackDistance;
 
@@ -97,13 +97,12 @@ namespace NOSim.Core
             {
                 station = current;
                 locked = sim.Locked;
-                WeaponRules rules = Weapons.Get(station);
-                markRules = rules != null && rules.TargetsAreMarks ? rules : null;
                 lockTarget = sim.LockTarget;
                 version++;
                 SymbolGroups.Invalidate();
             }
-            SymbolGroups.StartFrame(now);
+            sight = Weapons.Get(station)?.Sight;
+            SymbolGroups.StartFrame(now, sight);
             playerPosition = player.GlobalPosition();
             float range = station != null && station.WeaponInfo != null ? station.WeaponInfo.targetRequirements.maxRange : 0f;
             attackDistance = Mathf.Clamp(range * CorePlugin.AttackFactor.Value, CorePlugin.AttackMin.Value * Units.MetersPerKilometer, CorePlugin.AttackMax.Value * Units.MetersPerKilometer);
@@ -143,7 +142,7 @@ namespace NOSim.Core
 
             // The game makes a marker dim 4 seconds after the last detection. We make it dim only for an old position.
             if (symbol.KeepBright) marker.color.w = Mathf.Min(marker.color.w * 2f, 1f);
-            marker.iconIndex = selected && symbol.FilledSlice != 0 && markRules != null && markRules.IsInImpactArea(knownPos.ToLocalPosition()) ? symbol.FilledSlice : symbol.Slice;
+            marker.iconIndex = symbol.FilledSlice != 0 && sight.HasValue && sight.Value.IsInImpactArea(knownPos.ToLocalPosition()) ? symbol.FilledSlice : symbol.Slice;
             marker.isMinimized = 1; // The game then uses the size in pixels, with no change for distance.
             marker.baseIconSize = symbol.Size;
 
@@ -199,10 +198,12 @@ namespace NOSim.Core
             bool old = state == SensorState.OwnOld || state == SensorState.DatalinkOld;
             symbol.KeepBright = !selected && !symbol.Observed && !old;
 
-            if (selected && markRules != null)
+            bool full = selected || IsFull(unit, distance, state, symbol.Full);
+            if (full && symbol.NearSight)
             {
-                Set(symbol, own ? (old ? Body.OwnOld : Body.Own) : (old ? Body.DatalinkOld : Body.Datalink), mark, CorePlugin.WidthMark.Value);
-                symbol.FilledSlice = SymbolImages.Slice(own ? Body.FilledOwn : Body.FilledDatalink, mark);
+                Set(symbol, own ? (old ? Body.OwnOld : Body.Own) : (old ? Body.DatalinkOld : Body.Datalink), mark, CorePlugin.WidthNearSight.Value);
+                if (station.WeaponInfo.armorTierEffectiveness >= unit.definition.armorTier)
+                    symbol.FilledSlice = SymbolImages.Slice(own ? Body.FilledOwn : Body.FilledDatalink, mark);
             }
             else if (selected)
             {
@@ -211,7 +212,7 @@ namespace NOSim.Core
                     : (old ? Body.SelectedDatalinkOld : Body.SelectedDatalink);
                 Set(symbol, body, mark, CorePlugin.WidthSelected.Value);
             }
-            else if (IsFull(unit, distance, state, symbol.Full))
+            else if (full)
             {
                 Body body = own ? (old ? Body.OwnOld : Body.Own) : (old ? Body.DatalinkOld : Body.Datalink);
                 Set(symbol, body, mark, own ? CorePlugin.WidthOwn.Value : CorePlugin.WidthDatalink.Value);

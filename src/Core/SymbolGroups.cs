@@ -11,6 +11,7 @@ namespace NOSim.Core
         private const float Interval = 0.2f;
         private const float SideDistance = 1.7f, UpDistance = 1.3f; // Symbol widths
         private const float Stay = 1.25f;
+        private const float OpenSize = 1.6f; // The larger area near the sight. It also prevents that a group divides and comes back again and again.
         private const float HalfScreen = 540f; // The sizes are for a 1080p screen.
         private const int SymbolsPerFrame = 100;
 
@@ -19,7 +20,7 @@ namespace NOSim.Core
         private static readonly Queue<List<Symbol>> toGroup = new Queue<List<Symbol>>();
         private static readonly Dictionary<int, List<Symbol>> leaders = new Dictionary<int, List<Symbol>>();
         private static float next;
-        private static bool invalid;
+        private static bool invalid, openNearSight;
         private static int markersOfGame = -1;
 
         internal static int Frame { get; private set; }
@@ -42,7 +43,7 @@ namespace NOSim.Core
         /// Uses the symbols of the last frame. Thus it knows all of them before the HUD makes the first marker.
         /// The work has three parts: the positions, the groups and the layout. Each frame does a small quantity of it.
         /// </summary>
-        internal static void StartFrame(float now)
+        internal static void StartFrame(float now, SightArea? sight)
         {
             Frame = Time.frameCount;
             Camera camera = SceneSingleton<CameraStateManager>.i != null ? SceneSingleton<CameraStateManager>.i.mainCamera : null;
@@ -55,6 +56,7 @@ namespace NOSim.Core
                 {
                     invalid = false;
                     next = now + Interval;
+                    FindUnitsNearSight(sight);
                     FindPositions(camera.projectionMatrix * camera.worldToCameraMatrix, side, up);
                 }
                 else if (toGroup.Count > 0) MakeGroups();
@@ -63,6 +65,28 @@ namespace NOSim.Core
             shown.Clear();
         }
 
+        /// <summary>CORE-39. The first unit near the sight opens a larger area. Thus the units of a group divide at the same time.</summary>
+        private static void FindUnitsNearSight(SightArea? sight)
+        {
+            float size = openNearSight ? OpenSize : 1f;
+            openNearSight = false;
+            if (sight.HasValue)
+                foreach (Symbol symbol in shown)
+                    if (CanDivide(symbol) && sight.Value.IsNear(symbol.Position, size))
+                    {
+                        openNearSight = true;
+                        break;
+                    }
+            foreach (Symbol symbol in shown)
+            {
+                bool near = openNearSight && CanDivide(symbol) && sight.Value.IsNear(symbol.Position, OpenSize);
+                if (near == symbol.NearSight) continue;
+                symbol.NearSight = near;
+                symbol.Until = Symbol.Never; // The size changes.
+            }
+        }
+
+        private static bool CanDivide(Symbol symbol) => symbol.Full && symbol.Mode != FactionMode.Friendly;
         private static void FindPositions(Matrix4x4 view, float side, float up)
         {
             (shown, examined) = (examined, shown);
@@ -73,7 +97,7 @@ namespace NOSim.Core
             bool merge = CorePlugin.MergeSymbols.Value;
             foreach (Symbol symbol in examined)
             {
-                if (symbol.Selected || symbol.Hidden || !merge) symbol.LeaveGroup();
+                if (symbol.Selected || symbol.Hidden || symbol.NearSight || !merge) symbol.LeaveGroup();
                 else Same(sameSymbols, symbol.Key).Add(symbol);
                 Vector3 p = symbol.Position;
                 float depth = view.m30 * p.x + view.m31 * p.y + view.m32 * p.z + view.m33;

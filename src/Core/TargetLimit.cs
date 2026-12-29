@@ -3,11 +3,10 @@ using UnityEngine;
 
 namespace NOSim.Core
 {
-    /// <summary>The maximum number of selected targets (CORE-8, CORE-9, CORE-36 and CORE-39). The first target of the list is the newest one.</summary>
+    /// <summary>The maximum number of selected targets (CORE-8, CORE-9 and CORE-36). The first target of the list is the newest one.</summary>
     internal static class TargetLimit
     {
-        internal static int Of(WeaponStation station, WeaponRules rules) =>
-            rules.TargetsAreMarks ? rules.MaxTargets : Mathf.Clamp(station.Ammo, 1, rules.MaxTargets);
+        internal static int Of(WeaponStation station, WeaponRules rules) => Mathf.Clamp(station.Ammo, 1, rules.MaxTargets);
 
         private static int OfKeys(WeaponStation station)
         {

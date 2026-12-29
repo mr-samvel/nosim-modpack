@@ -59,7 +59,6 @@ Core does not change how sensors detect targets. It only shows the source and th
 | Trigger mode | *Single* or *ripple* |
 | Quantity for each launch | One weapon, or more at the same time |
 | Maximum number of targets | One selected target, or more |
-| Use of the targets | The weapon goes to them, or they are only *marks* |
 
 The trigger values can be different with and without a selected target.
 
@@ -74,9 +73,7 @@ The trigger values can be different with and without a selected target.
 - **CORE-9:** When you change to a module weapon, the game keeps only the last selected targets, up to the limit. A launch does not remove targets from the list.
 - **CORE-10:** From the HUD, you can select only units with a full symbol. You can select all known units from the map.
 
-- **CORE-39:** Marks are for area weapons. A mark only shows the pilot where a target is, and the weapon does not go to it. Thus the target limit does not depend on the quantity that you have left.
-- **CORE-40:** The symbol of a mark is smaller than the symbol of other selected targets, and it has no dot. It is filled while the mark is in the impact area of the weapon.
-- **CORE-41:** The newest target has a label with its type and its distance, as in the original game. The label of a mark goes away while it covers the sight of the weapon.
+- **CORE-41:** The newest target has a label with its type and its distance, as in the original game. The label goes away while it covers the sight of the weapon.
 
 ### Selection with keys
 
@@ -149,6 +146,13 @@ Symbols that are the same become one symbol when they are on top of each other o
 - **CORE-26:** Each short press of Select on a group selects one of its units. First it takes the units that you did not select before. A long press selects all units of the group, if the weapon accepts more than one target.
 - **CORE-27:** Different full symbols do not overlap. If they are at the same place, one of them moves to the nearest free place at a side, above or below. It does not move farther than the maximum in section 6.
 - **CORE-28:** Selected targets do not move. Then squares get their place first, and circles after them. A circle shows a target that you cannot see, so its accurate place is less important.
+
+### Units near the sight
+
+Some weapons have a sight that shows an impact area. Near this sight, the pilot must see each unit.
+
+- **CORE-39:** Enemy and neutral units near the sight are not in groups. Their full symbols are smaller, and they stay at their accurate places. When the sight moves away, the groups come back. The module gives the size of this area.
+- **CORE-40:** A symbol near the sight is filled while the unit is in the impact area, if the weapon can damage the unit.
 
 ### Launch text
 
@@ -225,7 +229,7 @@ You can change these values in the game with ConfigurationManager. If a new vers
 | Width: datalink | 11 pixels | The original icons are 30 pixels wide |
 | Width: own sensor | 15 pixels | A target that you can attack is easier to see |
 | Width: selected | 23 pixels | The most important symbol is the largest |
-| Width: mark | 11 pixels | Trucks that are 35 m apart are 17 pixels apart at 2.4 km. Larger symbols cover each other. |
+| Width: near the sight | 11 pixels | Trucks that are 35 m apart are 17 pixels apart at 2.4 km. Larger symbols cover each other. |
 | Group distance | 1.7 × the symbol width to the side, 1.3 × up and down | The number needs space at the side |
 | Maximum move of a symbol | 45 pixels | A symbol must stay near its target. If there is no free place, it overlaps. |
 | Group distance, to stay in a group | 25% more | It prevents a symbol that changes again and again at the limit |

@@ -15,11 +15,11 @@ namespace NOSim.Rockets
         // HUD units at the base distance of the HUD. One unit is approximately 12 pixels on a 1080p screen.
         private const float SmallestRing = 1.75f, RingSpace = 0.7f, ThinLine = 0.09f, Line = 0.13f, ArcLine = 0.28f;
         private const float MarkLength = 0.75f; // The two lines outside the ring
-        private const float SmallestCrossStart = 0.97f; // The lines of the cross are between the two circles. Without an inner circle, they have the same length.
+        private const float SmallestCrossStart = 0.97f; // The lines of the cross are between the two circles, but not longer than for the AGR-18.
         private const int CrossLines = 4;
-        private const float Dot = 0.16f, SmallestCircle = 0.5f;
+        private const float NearSize = 2.5f, NearHysteresis = 1.05f; // RKT-23. The size is in radii of the ring.
         private const float TextSpace = 1.5f, LineSpace = 2f;
-        private const float LabelSpace = 2.6f; // The label of a mark is above and below it. Thus it can cover the sight from outside the ring.
+        private const float LabelSpace = 2.6f; // The label of a target is above and below it. Thus it can cover the sight from outside the ring.
         private const float RingAlpha = 0.45f;
         private const float LargestAngle = 20f; // Degrees from the nose. Farther away, the sight is not on the HUD.
         private const int Corners = 64, ArcParts = 128, IndicesOfQuad = 12;
@@ -30,10 +30,9 @@ namespace NOSim.Rockets
 
         // The sight that the player sees now
         private static int lastFrame = -1000;
-        private static bool lastVisible;
+        private static bool lastVisible, lastNear;
         private static LaunchCue lastReason = LaunchCue.None; // Why there is no sight
-        private static Vector3 lastEye, lastDirection;
-        private static float lastAngle, lastLabelAngle;
+        private static SightArea lastArea, lastLabelArea;
 
         private readonly ImpactPoint impact = new ImpactPoint();
         private MeshRenderer sight, ring;
@@ -57,13 +56,11 @@ namespace NOSim.Rockets
         /// <summary>The sight replaces the launch text. Without a sight, the text gives the reason (RKT-14).</summary>
         internal static LaunchCue Cue => IsCurrent ? lastReason : LaunchCue.None;
 
-        /// <summary>RKT-23: the pilot sees this position in the circle.</summary>
-        internal static bool IsInCircle(Vector3 position) => IsNear(position, lastAngle);
+        /// <summary>RKT-23: the units near the sight have separate symbols only while the arc is not full.</summary>
+        internal static SightArea? Area => IsCurrent && lastVisible && lastNear ? lastArea : (SightArea?)null;
 
-        /// <summary>The label of a mark at this position covers the sight.</summary>
-        internal static bool IsUnderLabel(Vector3 position) => IsNear(position, lastLabelAngle);
-
-        private static bool IsNear(Vector3 position, float angle) => IsCurrent && lastVisible && Vector3.Angle(position - lastEye, lastDirection) <= angle;
+        /// <summary>The label of a target at this position covers the sight.</summary>
+        internal static bool IsUnderLabel(Vector3 position) => IsCurrent && lastVisible && lastLabelArea.IsInImpactArea(position);
 
         internal void Show(Aircraft aircraft, WeaponStation station, RocketRules rules, TextMeshPro hint, bool visible)
         {
@@ -82,11 +79,15 @@ namespace NOSim.Rockets
 
             lastFrame = Time.frameCount;
             lastVisible = visible;
-            lastEye = aircraft.transform.position;
-            lastDirection = impact.DirectionFrom(aircraft);
-            lastAngle = rules.CircleAngle * Mathf.Rad2Deg;
-            lastLabelAngle = Mathf.Atan((shape.Ring + LabelSpace) / SceneSingleton<PhysicalHUDRoot>.i.BaseCollimationDistance) * Mathf.Rad2Deg;
+            if (!visible) return;
+            lastNear = impact.Distance < RocketsPlugin.SightFull.Value * Units.MetersPerKilometer * (lastNear ? NearHysteresis : 1f);
+            Vector3 eye = aircraft.transform.position, direction = impact.DirectionFrom(aircraft);
+            lastArea = new SightArea(eye, direction, AngleOf(shape.Ring * NearSize), rules.CircleAngle * Mathf.Rad2Deg);
+            lastLabelArea = new SightArea(eye, direction, 0f, AngleOf(shape.Ring + LabelSpace));
         }
+
+        /// <summary>The angle of a distance on the HUD, in degrees.</summary>
+        private static float AngleOf(float hudUnits) => Mathf.Atan(hudUnits / SceneSingleton<PhysicalHUDRoot>.i.BaseCollimationDistance) * Mathf.Rad2Deg;
 
         /// <summary>The launch text is below the sight, where the pilot looks. Without a sight, it is at the place of the original game.</summary>
         private void PlaceLaunchText(TextMeshPro hint, bool belowSight)
@@ -185,11 +186,9 @@ namespace NOSim.Rockets
             triangles.Clear();
             for (int i = 0; i < Corners; i++)
             {
-                // RKT-12: the circle of the AGR-24 is too small to see, so it is a dot.
-                if (shape.Circle >= SmallestCircle) AddArcPart(points, triangles, i, Corners, shape.Circle, Line);
-                else AddQuad(points, triangles, Vector3.zero, OnCircle(i, Corners) * Dot, OnCircle(i + 1, Corners) * Dot, Vector3.zero);
+                AddArcPart(points, triangles, i, Corners, shape.Circle, Line); // RKT-12
             }
-            float crossStart = shape.Circle >= SmallestCircle ? shape.Circle : SmallestCrossStart;
+            float crossStart = Mathf.Max(shape.Circle, SmallestCrossStart);
             for (int i = 0; i < CrossLines; i++) AddLine(points, triangles, (float)i / CrossLines, crossStart, shape.Ring);
             AddLine(points, triangles, shape.Far, shape.Ring, shape.Ring + MarkLength);
             AddLine(points, triangles, shape.Near, shape.Ring, shape.Ring + MarkLength);

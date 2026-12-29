@@ -3,13 +3,13 @@
   <g fill="#8fa3a8"><text x="20" y="26">UNGUIDED</text><text x="400" y="26">GUIDED</text></g>
   <line x1="380" y1="12" x2="380" y2="348" stroke="#2c3a40"/>
 
-  <!-- Unguided: marks, impact sight with range arc -->
-  <g fill="none" stroke="#ffd84a" stroke-width="2.5">
+  <!-- Unguided: units near the sight, impact sight with range arc -->
+  <g fill="none" stroke="#ff5a4a" stroke-width="2.5">
     <rect x="58" y="112" width="24" height="24"/>
     <rect x="238" y="98" width="24" height="24"/>
     <rect x="72" y="196" width="24" height="24"/>
     <rect x="256" y="204" width="24" height="24"/>
-    <g fill="#ffd84a"><rect x="150" y="140" width="22" height="22"/><rect x="186" y="170" width="22" height="22"/></g>
+    <g fill="#ff5a4a"><rect x="150" y="140" width="22" height="22"/><rect x="186" y="170" width="22" height="22"/></g>
   </g>
   <g fill="none" stroke="#5dff8f" stroke-width="2">
     <circle cx="180" cy="165" r="70" opacity="0.5" stroke-width="1.4"/>

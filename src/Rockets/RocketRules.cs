@@ -8,7 +8,7 @@ namespace NOSim.Rockets
     internal struct RocketValues
     {
         internal bool Guided;
-        internal int Quantity, AiSalvo, Marks;
+        internal int Quantity, AiSalvo;
         internal float Interval, Spread, LittleArmorFactor, LightArmorFactor, HeavyArmorFactor;
         internal RocketMotor Motor; // Null: the motor of the original game
     }
@@ -36,7 +36,6 @@ namespace NOSim.Rockets
         internal ConfigEntry<float> LightArmorFactor { get; }
         internal ConfigEntry<float> HeavyArmorFactor { get; }
         internal ConfigEntry<int> AiSalvo { get; }
-        private readonly ConfigEntry<int> marks;
 
         private readonly RocketMotor motor;
         private readonly ConfigEntry<float> burnTime, push, drag;
@@ -54,7 +53,6 @@ namespace NOSim.Rockets
             LightArmorFactor = config.Bind(weapon, "Kill distance: light armored vehicles", values.LightArmorFactor, MultipleOfOriginal);
             HeavyArmorFactor = config.Bind(weapon, "Kill distance: heavy IFVs and anti-aircraft gun vehicles", values.HeavyArmorFactor, MultipleOfOriginal);
             AiSalvo = config.Bind(weapon, "Unguided ripple of AI pilots", values.AiSalvo, "Quantity of rockets.");
-            if (!Guided) marks = config.Bind(weapon, "Maximum number of marks", values.Marks, "Selected targets.");
             motor = values.Motor;
             if (motor == null) return;
             burnTime = config.Bind(weapon, "Motor: burn time", motor.BurnTime, "Seconds." + NeedsRestart);
@@ -66,10 +64,7 @@ namespace NOSim.Rockets
         public override LaunchCue NoTargetCue => ImpactSight.Cue;
         public override LaunchCue ReadyCue => Guided ? RocketCues.Shoot : ImpactSight.Cue;
 
-        // RKT-23
-        public override int MaxTargets => Guided ? base.MaxTargets : marks.Value;
-        public override bool TargetsAreMarks => !Guided;
-        public override bool IsInImpactArea(Vector3 position) => ImpactSight.IsInCircle(position);
+        public override SightArea? Sight => ImpactSight.Area; // RKT-23
         public override bool CanShowLabel(Vector3 position) => Guided || !ImpactSight.IsUnderLabel(position);
 
         public override TriggerValues Trigger(bool targetSelected) =>

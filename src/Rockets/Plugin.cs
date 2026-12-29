@@ -34,7 +34,7 @@ namespace NOSim.Rockets
 
             Weapons.Register(WeaponNames.Agr18, new RocketRules(Config, WeaponNames.Agr18, new RocketValues
             {
-                Quantity = 2, Interval = 0.2f, Spread = 5f, LittleArmorFactor = 2.2f, LightArmorFactor = 1.55f, HeavyArmorFactor = 1f, AiSalvo = 14, Marks = 16,
+                Quantity = 2, Interval = 0.2f, Spread = 5f, LittleArmorFactor = 2.2f, LightArmorFactor = 1.55f, HeavyArmorFactor = 1f, AiSalvo = 14,
                 Motor = new RocketMotor { BurnTime = 0.15f, Push = 0.55f, Drag = 2f, SlowestSpeed = 100f, MaximumArmorTier = 3f }
             }));
             Weapons.Register(WeaponNames.Agr24, new RocketRules(Config, WeaponNames.Agr24, new RocketValues

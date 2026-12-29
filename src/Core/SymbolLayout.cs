@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace NOSim.Core
 {
-    /// <summary>Moves full symbols that overlap to the side of each other (CORE-27 and CORE-28).</summary>
+    /// <summary>Moves full symbols that overlap to the side of each other (CORE-27, CORE-28 and CORE-39).</summary>
     internal static class SymbolLayout
     {
         // Pixels on a 1080p screen
@@ -93,7 +93,7 @@ namespace NOSim.Core
         /// <summary>CORE-28: the first symbols get the accurate places.</summary>
         private static int OrderOf(Symbol symbol)
         {
-            if (symbol.Selected) return 0;
+            if (symbol.Selected || symbol.NearSight) return 0;
             return symbol.Body == Body.Own || symbol.Body == Body.OwnOld || symbol.Body == Body.FriendlyAircraft ? 1 : LastOrder;
         }
 
@@ -107,7 +107,7 @@ namespace NOSim.Core
         {
             symbol.NumberSlice = symbol.Count > 1 ? SymbolImages.NumberSlice(symbol.Count) : 0;
             Cell cell = CellOf(symbol);
-            symbol.WantedMove = symbol.Selected ? Vector2.zero : FindMove(symbol, cell);
+            symbol.WantedMove = symbol.Selected || symbol.NearSight ? Vector2.zero : FindMove(symbol, cell);
             placed.Add(cell.Moved(symbol.WantedMove));
         }
 

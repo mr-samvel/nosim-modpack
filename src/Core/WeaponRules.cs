@@ -41,6 +41,27 @@ namespace NOSim.Core
         public static LockCheck Yes(float shortestTime, float longestTime) => new LockCheck { Ok = true, ShortestTime = shortestTime, LongestTime = longestTime };
     }
 
+    /// <summary>The place of a sight, as the pilot sees it. The angles are from its center, in degrees.</summary>
+    public readonly struct SightArea
+    {
+        private readonly Vector3 eye, direction;
+        private readonly float nearAngle, impactAngle;
+
+        public SightArea(Vector3 eye, Vector3 direction, float nearAngle, float impactAngle)
+        {
+            this.eye = eye;
+            this.direction = direction;
+            this.nearAngle = nearAngle;
+            this.impactAngle = impactAngle;
+        }
+
+        public bool IsNear(Vector3 position, float factor) => AngleOf(position) <= nearAngle * factor;
+
+        public bool IsInImpactArea(Vector3 position) => AngleOf(position) <= impactAngle;
+
+        private float AngleOf(Vector3 position) => Vector3.Angle(position - eye, direction);
+    }
+
     /// <summary>The values that a weapon module gives to Core (CORE-3).</summary>
     public abstract class WeaponRules
     {
@@ -48,10 +69,8 @@ namespace NOSim.Core
         public virtual bool HasLock => true;
         /// <summary>The target limit is this value, but not more than the quantity that the aircraft has left.</summary>
         public virtual int MaxTargets => 1;
-        /// <summary>CORE-39: the selected targets only show the pilot where the targets are. The weapon does not go to them.</summary>
-        public virtual bool TargetsAreMarks => false;
-        /// <summary>CORE-40: the position is in the impact area of the weapon of the player.</summary>
-        public virtual bool IsInImpactArea(Vector3 position) => false;
+        /// <summary>CORE-39: the sight of the player, or null if there is none or if the units near it must stay in groups.</summary>
+        public virtual SightArea? Sight => null;
         /// <summary>CORE-41: false if the label of the newest target, at this position, covers the sight of the weapon.</summary>
         public virtual bool CanShowLabel(Vector3 position) => true;
         public abstract TriggerValues Trigger(bool targetSelected);

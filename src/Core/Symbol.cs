@@ -16,7 +16,8 @@ namespace NOSim.Core
         internal Body Body;
         internal TypeMark Mark;
         internal int Slice;
-        internal int FilledSlice; // CORE-40: the image of a mark in the impact area, or 0
+        internal bool NearSight;  // CORE-39
+        internal int FilledSlice; // CORE-40: the image in the impact area, or 0
         internal float Width, Size;
 
         // The last marker on the HUD
