@@ -172,7 +172,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Risk | Action |
 |---|---|
 | The calculated flight is not the same as the real flight | We launch rockets without spread and compare the impact with the sight |
-| The sight costs frames | We measure it. The calculation occurs only when the sight shows. |
+| The sight costs frames or causes a stutter | The calculation occurs only when the sight shows. We spread its steps over many frames, and we measure the average cost and the largest one. |
 | A ripple with larger explosions costs frames | We compare it with the original game |
 | The game ignores a missile that has no target | A rocket that followed a laser keeps its target in the game data. Thus the defenses continue to shoot at it. |
 | Unguided salvos are too strong, because the defenses ignore them | We measure this. We do not change it before the balance work. |

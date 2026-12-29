@@ -239,6 +239,7 @@ The weapon ranges are the "AI range" values in the [game notes](01-game-notes.md
 | Risk | Action |
 |---|---|
 | A game update changes a function that we use | Each change loads separately. The log gives the name of a change that does not load. |
+| The game compiles each function at its first use, which can cause a stutter in flight | Core does this for all modules while the game starts, after all plugins are loaded |
 | The HUD examines hundreds of units in each frame | Core decides each symbol 5 times per second, and immediately after a change of selection, lock or weapon. We measure the cost with the mod on and off. |
 | Small type marks are difficult to see | We examine them in flight. If necessary, we make the small markers of threats larger. |
 | The flat HUD does not show our texts | The launch rules stay active. If a launch is refused, the game message area gives the reason. |

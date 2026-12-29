@@ -9,7 +9,8 @@ namespace NOSim.Rockets
     /// </summary>
     public sealed class ImpactPoint
     {
-        private const float Interval = 0.1f;
+        private const float Interval = 0.1f; // We spread the steps of one calculation over this time.
+        private const int MostSteps = 40;    // For each frame. With few frames per second, the calculation takes more time, but it does not make them slower.
         private const float Smoothing = 12f; // A larger value follows the calculation more quickly.
 
         private static readonly AccessTools.FieldRef<MountedMissile, float> railSpeed = AccessTools.FieldRefAccess<MountedMissile, float>(nameof(railSpeed));
@@ -20,7 +21,11 @@ namespace NOSim.Rockets
         private Vector3 podPosition, podDirection; // Relative to the aircraft
         private float podSpeed, podDelay; // The rocket needs some time to leave its rail.
 
-        private float lastTime = -1000f;
+        private RocketFlight.Fall fall;
+        private int steps = MostSteps; // Of the last calculation
+        private float lastStart = -1000f;
+        private GlobalPosition startPosition;
+        private Quaternion startAttitude;
         private Vector3 newDirection, direction;
         private float newDistance;
 
@@ -37,14 +42,11 @@ namespace NOSim.Rockets
             if (station != weaponStation)
             {
                 station = weaponStation;
+                fall = null;
                 Valid = false;
             }
-            float now = Time.timeSinceLevelLoad;
-            if (now - lastTime >= Interval)
-            {
-                lastTime = now;
-                Calculate(aircraft);
-            }
+            if (fall == null && Time.timeSinceLevelLoad - lastStart >= Interval) Begin(aircraft);
+            if (fall != null && fall.Advance(Mathf.Clamp(Mathf.CeilToInt(steps * Time.deltaTime / Interval), 1, MostSteps))) End();
             if (!Valid) return;
             float part = 1f - Mathf.Exp(-Smoothing * Time.deltaTime);
             direction = Vector3.Slerp(direction, newDirection, part);
@@ -66,23 +68,38 @@ namespace NOSim.Rockets
             podDelay = hasRail ? railLength(rocket) / railSpeed(rocket) : 0f;
         }
 
-        private void Calculate(Aircraft aircraft)
+        private void Begin(Aircraft aircraft)
         {
+            lastStart = Time.timeSinceLevelLoad;
             FindPod(aircraft);
             Transform frame = aircraft.transform;
+            startPosition = frame.position.ToGlobalPosition();
+            startAttitude = frame.rotation;
             Vector3 turnRate = aircraft.rb.angularVelocity;
             Quaternion turn = Quaternion.AngleAxis(turnRate.magnitude * podDelay * Mathf.Rad2Deg, turnRate); // Until the rocket leaves its rail
             Vector3 nose = turn * frame.TransformDirection(podDirection).normalized;
             Vector3 velocity = turn * aircraft.rb.linearVelocity;
+            fall = RocketFlight.Of(station.WeaponInfo).Begin(aircraft, frame.TransformPoint(podPosition) + velocity * podDelay, Quaternion.LookRotation(nose, frame.up),
+                velocity + nose * podSpeed, station.WeaponInfo.targetRequirements.maxRange);
+        }
+
+        private void End()
+        {
             bool wasValid = Valid;
-            Valid = RocketFlight.Of(station.WeaponInfo).FindImpact(aircraft, frame.TransformPoint(podPosition) + velocity * podDelay, Quaternion.LookRotation(nose, frame.up),
-                velocity + nose * podSpeed, station.WeaponInfo.targetRequirements.maxRange, out Vector3 impact, out _);
-            if (!Valid) return;
-            newDirection = frame.InverseTransformDirection(impact - frame.position).normalized;
-            newDistance = Vector3.Distance(impact, frame.position);
-            if (wasValid) return;
-            direction = newDirection;
-            Distance = newDistance;
+            steps = fall.Steps;
+            Valid = fall.Hits;
+            if (Valid)
+            {
+                Vector3 way = fall.Impact - startPosition;
+                newDirection = Quaternion.Inverse(startAttitude) * way.normalized;
+                newDistance = way.magnitude;
+                if (!wasValid)
+                {
+                    direction = newDirection;
+                    Distance = newDistance;
+                }
+            }
+            fall = null;
         }
     }
 }

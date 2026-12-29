@@ -23,11 +23,9 @@ namespace NOSim.Rockets
         private const float SoundWidth = 0.1f, SoundPeak = 0.15f;
 
         private static readonly AccessTools.FieldRef<Missile, float> mass = AccessTools.FieldRefAccess<Missile, float>(nameof(mass));
-
         private static readonly AccessTools.FieldRef<Missile, float> supersonicDrag = AccessTools.FieldRefAccess<Missile, float>(nameof(supersonicDrag));
         private static readonly AccessTools.FieldRef<Missile, AnimationCurve> liftCurve = AccessTools.FieldRefAccess<Missile, AnimationCurve>(nameof(liftCurve));
         private static readonly AccessTools.FieldRef<Missile, AnimationCurve> dragCurve = AccessTools.FieldRefAccess<Missile, AnimationCurve>(nameof(dragCurve));
-
         private static readonly AccessTools.FieldRef<LaserSeeker, float> selfDestructAtSpeed = AccessTools.FieldRefAccess<LaserSeeker, float>(nameof(selfDestructAtSpeed));
 
         private static readonly Dictionary<WeaponInfo, RocketFlight> all = new Dictionary<WeaponInfo, RocketFlight>();
@@ -45,7 +43,6 @@ namespace NOSim.Rockets
         }
 
         private readonly Motor[] motors;
-
         private readonly AnimationCurve lift, drag;
         private readonly float startMass, finArea, soundDrag, damping, slowest;
 
@@ -58,14 +55,11 @@ namespace NOSim.Rockets
         private RocketFlight(GameObject prefab)
         {
             Missile missile = prefab.GetComponent<Missile>();
-
             motors = ReadMotors(missile);
-
             lift = liftCurve(missile);
             drag = dragCurve(missile);
             startMass = mass(missile);
             finArea = missile.GetFinArea();
-
             soundDrag = supersonicDrag(missile);
             damping = prefab.GetComponent<Rigidbody>().linearDamping;
             slowest = selfDestructAtSpeed(prefab.GetComponent<LaserSeeker>());
@@ -88,22 +82,65 @@ namespace NOSim.Rockets
             return Quaternion.Slerp(attitude, path, 1f - Mathf.Exp(-time / FinTime));
         }
 
-        /// <summary>Returns false if the rocket does not hit something in the maximum distance.</summary>
-        public bool FindImpact(Aircraft aircraft, Vector3 start, Quaternion attitude, Vector3 velocity, float maximumDistance, out Vector3 impact, out float time)
+        /// <summary>
+        /// One calculation. It continues over many frames, because all steps in one frame can cause a stutter.
+        /// The positions are relative to the start, because the game can move the origin of the world between two frames.
+        /// </summary>
+        public sealed class Fall
         {
-            float step = Time.fixedDeltaTime;
-            Vector3 position = start, chunkStart = start;
-            LevelInfo level = NetworkSceneSingleton<LevelInfo>.i;
-            float weight = startMass, fuel = motors.Length > 0 ? motors[0].Fuel : 0f, nextTerrain = TerrainInterval;
-            int stage = 0;
+            private readonly RocketFlight flight;
+            private readonly Aircraft aircraft;
+            private readonly GlobalPosition start;
+            private readonly float maximumDistance;
 
-            impact = default;
+            private Vector3 position, chunkStart, velocity;
+            private Quaternion attitude;
+            private float time, weight, fuel, nextTerrain = TerrainInterval;
+            private int stage;
 
-            for (time = 0f; time < LongestTime; time += step)
+            public int Steps { get; private set; }
+            /// <summary>False if the rocket does not hit something in the maximum distance.</summary>
+            public bool Hits { get; private set; }
+            public GlobalPosition Impact { get; private set; }
+
+            internal Fall(RocketFlight flight, Aircraft aircraft, Vector3 start, Quaternion attitude, Vector3 velocity, float maximumDistance)
             {
-                float altitude = position.GlobalY(), speed = velocity.magnitude;
-                Vector3 force = Vector3.zero;
+                this.flight = flight;
+                this.aircraft = aircraft;
+                this.start = start.ToGlobalPosition();
+                this.attitude = attitude;
+                this.velocity = velocity;
+                this.maximumDistance = maximumDistance;
+                weight = flight.startMass;
+                fuel = flight.motors.Length > 0 ? flight.motors[0].Fuel : 0f;
+            }
 
+            /// <summary>Does some steps. Returns true when the calculation is complete.</summary>
+            public bool Advance(int steps)
+            {
+                float step = Time.fixedDeltaTime;
+                LevelInfo level = NetworkSceneSingleton<LevelInfo>.i;
+                Vector3 origin = start.ToLocalPosition();
+                for (int i = 0; i < steps; i++, time += step)
+                {
+                    Steps++;
+                    if (time > LongestTime || !Move(level, step)) return true;
+                    bool underSea = origin.y + position.y < Datum.LocalSeaY;
+                    if (time < nextTerrain && !underSea) continue;
+                    nextTerrain += TerrainInterval;
+                    if (HitsSomething(origin, underSea) || position.magnitude > maximumDistance) return true;
+                    chunkStart = position;
+                }
+                return false;
+            }
+
+            /// <summary>Returns false if the rocket destroys itself.</summary>
+            private bool Move(LevelInfo level, float step)
+            {
+                GlobalPosition place = start + position;
+                float speed = velocity.magnitude;
+                Vector3 force = Vector3.zero;
+                Motor[] motors = flight.motors;
                 if (stage < motors.Length)
                 {
                     if (fuel <= 0f)
@@ -119,43 +156,42 @@ namespace NOSim.Rockets
                         force = attitude * Vector3.forward * motors[stage].Thrust;
                     }
                 }
-                else if (speed < slowest) return false; // The rocket destroys itself.
+                else if (speed < flight.slowest) return false;
 
                 attitude = TurnToPath(attitude, velocity, step);
-                Vector3 nose = attitude * Vector3.forward;
-
-                // Air
-                Vector3 air = velocity - level.GetWind(position.ToGlobalPosition());
-                float angle = Vector3.Angle(nose, air) * Mathf.Deg2Rad;
-                float pressure = GameAssets.i.airDensityAltitude.Evaluate(altitude / Core.Units.MetersPerKilometer) * air.sqrMagnitude * 0.5f * finArea;
-                Vector3 side = Vector3.Cross(Vector3.Cross(nose, air), air).normalized;
-                force -= air.normalized * (drag.Evaluate(angle) * pressure * SoundFactor(speed, altitude)) + side * (lift.Evaluate(angle) * pressure);
-
-                // Movement
+                force += flight.AirForce(attitude * Vector3.forward, velocity - level.GetWind(place), speed, place.y);
                 velocity += (force / weight + Physics.gravity) * step;
-                velocity *= 1f - damping * step;
+                velocity *= 1f - flight.damping * step;
                 position += velocity * step;
+                return true;
+            }
 
-                bool underSea = position.y < Datum.LocalSeaY;
-                if (time < nextTerrain && !underSea) continue;
-                nextTerrain += TerrainInterval;
-                bool hit = HitsObject(aircraft, start, chunkStart, position, out impact);
+            private bool HitsSomething(Vector3 origin, bool underSea)
+            {
+                Vector3 from = origin + chunkStart, to = origin + position;
+                bool hit = HitsObject(aircraft, origin, from, to, out Vector3 impact);
                 if (!hit && underSea)
                 {
-                    impact = Vector3.Lerp(chunkStart, position, Mathf.InverseLerp(chunkStart.y, position.y, Datum.LocalSeaY));
+                    impact = Vector3.Lerp(from, to, Mathf.InverseLerp(from.y, to.y, Datum.LocalSeaY));
                     hit = true;
                 }
-                if (hit)
-                {
-                    time -= Vector3.Distance(impact, position) / Mathf.Max(velocity.magnitude, 1f);
-                    return FastMath.InRange(start, impact, maximumDistance);
-                }
-                if (!FastMath.InRange(start, position, maximumDistance)) return false;
-                chunkStart = position;
+                if (!hit) return false;
+                Impact = impact.ToGlobalPosition();
+                Hits = FastMath.InRange(origin, impact, maximumDistance);
+                return true;
             }
-            return false;
         }
 
+        public Fall Begin(Aircraft aircraft, Vector3 start, Quaternion attitude, Vector3 velocity, float maximumDistance) =>
+            new Fall(this, aircraft, start, attitude, velocity, maximumDistance);
+
+        private Vector3 AirForce(Vector3 nose, Vector3 air, float speed, float altitude)
+        {
+            float angle = Vector3.Angle(nose, air) * Mathf.Deg2Rad;
+            float pressure = GameAssets.i.airDensityAltitude.Evaluate(altitude / Core.Units.MetersPerKilometer) * air.sqrMagnitude * 0.5f * finArea;
+            Vector3 side = Vector3.Cross(Vector3.Cross(nose, air), air).normalized;
+            return -air.normalized * (drag.Evaluate(angle) * pressure * SoundFactor(speed, altitude)) - side * (lift.Evaluate(angle) * pressure);
+        }
         private float SoundFactor(float speed, float altitude)
         {
             if (soundDrag <= 0f) return 1f;

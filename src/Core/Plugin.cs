@@ -1,4 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -23,6 +28,8 @@ namespace NOSim.Core
         internal static ConfigEntry<float> WidthSmall, WidthFriend, WidthMissile, WidthDatalink, WidthOwn, WidthSelected;
         internal static ConfigEntry<float> StatusX, StatusY;
         internal static ConfigEntry<bool> MergeSymbols;
+
+        private static readonly List<(Assembly, ManualLogSource)> modules = new List<(Assembly, ManualLogSource)>();
 
         private void Awake()
         {
@@ -59,6 +66,12 @@ namespace NOSim.Core
         private void AddVolume(SoundCue cue, string name) =>
             Sounds.AddVolume(cue, Config.Bind(SoundsSection, name, 1f, new ConfigDescription("0 is off.", new AcceptableValueRange<float>(0f, 1f))));
 
+        private void Start()
+        {
+            foreach ((Assembly assembly, ManualLogSource log) in modules) CompileNow(assembly, log);
+            modules.Clear();
+        }
+
         private void Update() => TargetKeys.Update();
 
         private void LateUpdate() => MissileStatusPanel.Refresh();
@@ -82,6 +95,37 @@ namespace NOSim.Core
                 }
             }
             log.LogInfo($"{loaded} changes loaded, {failed} failed.");
+            modules.Add((inAssemblyOf.Assembly, log));
+        }
+
+        /// <summary>
+        /// The game compiles each function at its first use, which can cause a stutter during a flight. We do it while the game starts.
+        /// All plugins must be loaded before this. If not, our functions can contain a copy of a game function without the changes of the other plugins.
+        /// </summary>
+        private static void CompileNow(Assembly assembly, ManualLogSource log)
+        {
+            const BindingFlags own = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            Stopwatch clock = Stopwatch.StartNew();
+            int count = 0;
+            foreach (Type type in AccessTools.GetTypesFromAssembly(assembly))
+            {
+                if (type.ContainsGenericParameters) continue;
+                try
+                {
+                    RuntimeHelpers.RunClassConstructor(type.TypeHandle);
+                    foreach (MethodBase method in type.GetMethods(own).Cast<MethodBase>().Concat(type.GetConstructors(own)))
+                    {
+                        if (method.IsAbstract || method.ContainsGenericParameters) continue;
+                        method.MethodHandle.GetFunctionPointer();
+                        count++;
+                    }
+                }
+                catch (Exception e)
+                {
+                    log.LogWarning($"'{type.Name}' is not prepared: {(e.InnerException ?? e).Message}");
+                }
+            }
+            log.LogInfo($"{count} functions prepared in {clock.ElapsedMilliseconds} ms.");
         }
     }
 }

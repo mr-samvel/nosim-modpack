@@ -30,14 +30,15 @@ namespace NOSim.Rockets
 
         internal void Show(Aircraft aircraft, WeaponStation station, RocketRules rules, TextMeshPro hint, bool visible)
         {
-            if (visible && (sight != null || CreateSight()))
+            // We make the sight when the pilot selects the weapon, not in the dive.
+            if (sight == null && !CreateSight(rules)) return;
+            if (visible)
             {
                 impact.Update(aircraft, station);
                 visible = impact.Valid && Place(aircraft, rules);
             }
-            else visible = false;
-            if (sight != null) sight.enabled = visible;
-            if (text != null) text.enabled = visible;
+            sight.enabled = visible;
+            text.enabled = visible;
             PlaceLaunchText(hint, visible);
         }
 
@@ -60,7 +61,7 @@ namespace NOSim.Rockets
             Vector3 place = camera.WorldToCollimatedLocal(transform, impact.PositionFrom(aircraft), out bool inFront, root.CollimationDistance);
             if (!inFront) return false;
 
-            float newRadius = Mathf.Tan(rules.CircleAngle) * root.BaseCollimationDistance;
+            float newRadius = RadiusOf(rules, root);
             if (!Mathf.Approximately(newRadius, radius)) Draw(newRadius);
             Color color = ThemeManager.Active.ColorTheme.AllClear;
             sight.transform.localPosition = place;
@@ -72,7 +73,9 @@ namespace NOSim.Rockets
             return true;
         }
 
-        private bool CreateSight()
+        private static float RadiusOf(RocketRules rules, PhysicalHUDRoot root) => Mathf.Tan(rules.CircleAngle) * root.BaseCollimationDistance;
+
+        private bool CreateSight(RocketRules rules)
         {
             PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
             if (root == null || ThemeManager.Active == null) return false;
@@ -89,6 +92,9 @@ namespace NOSim.Rockets
             sight.sharedMaterials = line.sharedMaterials;
             sight.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             sight.receiveShadows = false;
+            Draw(RadiusOf(rules, root));
+            text.text = UnitConverter.DistanceReading(0f);
+            text.ForceMeshUpdate();
             return true;
         }
 
