@@ -91,6 +91,21 @@ namespace NOSim.Core
             ___maxRange = RangeScale.Shorter(aircraft, ___weaponStation, ___maxRange);
     }
 
+    /// <summary>CORE-41: the label with the type and the distance must not cover the sight.</summary>
+    [HarmonyPatch(typeof(PhysicalHMDCenter), GameMembers.UpdateTargetInfo)]
+    internal static class HideLabelOnSight
+    {
+        private static bool Prefix(TextMeshPro ___targetInfo)
+        {
+            if (!GameManager.GetLocalAircraft(out Aircraft aircraft) || aircraft.weaponManager == null || aircraft.NetworkHQ == null) return true;
+            WeaponRules rules = Weapons.Get(aircraft.weaponManager.currentWeaponStation);
+            List<Unit> targets = aircraft.weaponManager.GetTargetList();
+            if (rules == null || targets.Count == 0 || targets[0] == null || !aircraft.NetworkHQ.TryGetKnownPosition(targets[0], out GlobalPosition known)) return true;
+            if (rules.CanShowLabel(known.ToLocalPosition())) return true;
+            if (___targetInfo.enabled) ___targetInfo.enabled = false;
+            return false;
+        }
+    }
     /// <summary>One line for each missile of the player in flight.</summary>
     public static class MissileStatusPanel
     {

@@ -59,6 +59,7 @@ Core does not change how sensors detect targets. It only shows the source and th
 | Trigger mode | *Single* or *ripple* |
 | Quantity for each launch | One weapon, or more at the same time |
 | Maximum number of targets | One selected target, or more |
+| Use of the targets | The weapon goes to them, or they are only *marks* |
 
 The trigger values can be different with and without a selected target.
 
@@ -72,6 +73,10 @@ The trigger values can be different with and without a selected target.
 - **CORE-8:** The *target limit* of a module weapon is the maximum of CORE-3, but not more than the quantity of this weapon that you have left. A new target goes into the list. If the list is at the limit, the new target replaces the oldest one. With a limit of one, each selection thus replaces the previous one.
 - **CORE-9:** When you change to a module weapon, the game keeps only the last selected targets, up to the limit. A launch does not remove targets from the list.
 - **CORE-10:** From the HUD, you can select only units with a full symbol. You can select all known units from the map.
+
+- **CORE-39:** Marks are for area weapons. A mark only shows the pilot where a target is, and the weapon does not go to it. Thus the target limit does not depend on the quantity that you have left.
+- **CORE-40:** The symbol of a mark is smaller than the symbol of other selected targets, and it has no dot. It is filled while the mark is in the impact area of the weapon.
+- **CORE-41:** The newest target has a label with its type and its distance, as in the original game. The label of a mark goes away while it covers the sight of the weapon.
 
 ### Selection with keys
 
@@ -220,6 +225,7 @@ You can change these values in the game with ConfigurationManager. If a new vers
 | Width: datalink | 11 pixels | The original icons are 30 pixels wide |
 | Width: own sensor | 15 pixels | A target that you can attack is easier to see |
 | Width: selected | 23 pixels | The most important symbol is the largest |
+| Width: mark | 11 pixels | Trucks that are 35 m apart are 17 pixels apart at 2.4 km. Larger symbols cover each other. |
 | Group distance | 1.7 × the symbol width to the side, 1.3 × up and down | The number needs space at the side |
 | Maximum move of a symbol | 45 pixels | A symbol must stay near its target. If there is no free place, it overlaps. |
 | Group distance, to stay in a group | 25% more | It prevents a symbol that changes again and again at the limit |

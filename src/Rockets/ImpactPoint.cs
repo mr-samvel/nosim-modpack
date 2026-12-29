@@ -32,6 +32,8 @@ namespace NOSim.Rockets
 
         /// <summary>False if the rocket does not land in the maximum launch range (RKT-14).</summary>
         public bool Valid { get; private set; }
+        /// <summary>The last calculation is complete, and the rocket flies too far.</summary>
+        public bool TooFar { get; private set; }
         public float Distance { get; private set; }
 
         public Vector3 DirectionFrom(Aircraft aircraft) => aircraft.transform.TransformDirection(direction);
@@ -44,7 +46,7 @@ namespace NOSim.Rockets
             {
                 station = weaponStation;
                 fall = null;
-                Valid = false;
+                Valid = TooFar = false;
             }
             if (fall == null && Time.timeSinceLevelLoad - lastStart >= Interval) Begin(aircraft);
             if (fall != null && fall.Advance(Mathf.Clamp(Mathf.CeilToInt(steps * Time.deltaTime / Interval), 1, MostSteps))) End();
@@ -89,6 +91,7 @@ namespace NOSim.Rockets
             bool wasValid = Valid;
             steps = Mathf.Max(fall.Steps, UsualSteps);
             Valid = fall.Hits;
+            TooFar = !Valid;
             if (Valid)
             {
                 Vector3 way = fall.Impact - startPosition;

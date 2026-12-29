@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace NOSim.Core
 {
@@ -47,6 +48,12 @@ namespace NOSim.Core
         public virtual bool HasLock => true;
         /// <summary>The target limit is this value, but not more than the quantity that the aircraft has left.</summary>
         public virtual int MaxTargets => 1;
+        /// <summary>CORE-39: the selected targets only show the pilot where the targets are. The weapon does not go to them.</summary>
+        public virtual bool TargetsAreMarks => false;
+        /// <summary>CORE-40: the position is in the impact area of the weapon of the player.</summary>
+        public virtual bool IsInImpactArea(Vector3 position) => false;
+        /// <summary>CORE-41: false if the label of the newest target, at this position, covers the sight of the weapon.</summary>
+        public virtual bool CanShowLabel(Vector3 position) => true;
         public abstract TriggerValues Trigger(bool targetSelected);
         /// <summary>The launch text without a selected target.</summary>
         public virtual LaunchCue NoTargetCue => LaunchCue.NoTarget;

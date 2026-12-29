@@ -24,6 +24,7 @@ namespace NOSim.Core
         private static Aircraft player;
         private static SimAircraft sim;
         private static WeaponStation station;
+        private static WeaponRules markRules; // Null if the selected targets are not marks
         private static GlobalPosition playerPosition;
         private static float attackDistance;
 
@@ -96,6 +97,8 @@ namespace NOSim.Core
             {
                 station = current;
                 locked = sim.Locked;
+                WeaponRules rules = Weapons.Get(station);
+                markRules = rules != null && rules.TargetsAreMarks ? rules : null;
                 lockTarget = sim.LockTarget;
                 version++;
                 SymbolGroups.Invalidate();
@@ -140,7 +143,7 @@ namespace NOSim.Core
 
             // The game makes a marker dim 4 seconds after the last detection. We make it dim only for an old position.
             if (symbol.KeepBright) marker.color.w = Mathf.Min(marker.color.w * 2f, 1f);
-            marker.iconIndex = symbol.Slice;
+            marker.iconIndex = selected && symbol.FilledSlice != 0 && markRules != null && markRules.IsInImpactArea(knownPos.ToLocalPosition()) ? symbol.FilledSlice : symbol.Slice;
             marker.isMinimized = 1; // The game then uses the size in pixels, with no change for distance.
             marker.baseIconSize = symbol.Size;
 
@@ -196,7 +199,12 @@ namespace NOSim.Core
             bool old = state == SensorState.OwnOld || state == SensorState.DatalinkOld;
             symbol.KeepBright = !selected && !symbol.Observed && !old;
 
-            if (selected)
+            if (selected && markRules != null)
+            {
+                Set(symbol, own ? (old ? Body.OwnOld : Body.Own) : (old ? Body.DatalinkOld : Body.Datalink), mark, CorePlugin.WidthMark.Value);
+                symbol.FilledSlice = SymbolImages.Slice(own ? Body.FilledOwn : Body.FilledDatalink, mark);
+            }
+            else if (selected)
             {
                 Body body = locked && lockTarget == unit ? Body.Lock
                     : own ? (old ? Body.SelectedOwnOld : Body.SelectedOwn)
@@ -238,6 +246,7 @@ namespace NOSim.Core
             symbol.Mark = mark;
             symbol.Full = !SymbolImages.IsSmall(body);
             symbol.Slice = SymbolImages.Slice(body, mark);
+            symbol.FilledSlice = 0;
             symbol.Width = width;
             symbol.Size = width * (symbol.Full ? SymbolImages.FullScale : SymbolImages.SmallScale);
         }

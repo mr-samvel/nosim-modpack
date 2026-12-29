@@ -12,7 +12,6 @@ namespace NOSim.Rockets
     /// <summary>The launch texts that this module adds to the HUD (rockets.md, section 4).</summary>
     internal static class RocketCues
     {
-        internal static readonly LaunchCue Unguided = new LaunchCue("UNGUIDED");
         internal static readonly LaunchCue Shoot = new LaunchCue("SHOOT");
     }
 }

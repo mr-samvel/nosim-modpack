@@ -25,7 +25,7 @@ namespace NOSim.Core
 
         // Spec: core.md, section 6.
         internal static ConfigEntry<float> OwnSensorTime, ViewDistance, AttackFactor, AttackMin, AttackMax, ThreatFactor, FriendlyAircraft;
-        internal static ConfigEntry<float> WidthSmall, WidthFriend, WidthMissile, WidthDatalink, WidthOwn, WidthSelected;
+        internal static ConfigEntry<float> WidthSmall, WidthFriend, WidthMissile, WidthDatalink, WidthOwn, WidthSelected, WidthMark;
         internal static ConfigEntry<float> StatusX, StatusY;
         internal static ConfigEntry<bool> MergeSymbols;
 
@@ -48,6 +48,7 @@ namespace NOSim.Core
             WidthDatalink = Config.Bind(SymbolsSection, "Width: datalink", 11f, Pixels);
             WidthOwn = Config.Bind(SymbolsSection, "Width: own sensor", 15f, Pixels);
             WidthSelected = Config.Bind(SymbolsSection, "Width: selected", 23f, Pixels);
+            WidthMark = Config.Bind(SymbolsSection, "Width: mark", 11f, Pixels + " Marks are the selected targets of an area weapon.");
             StatusX = Config.Bind(StatusSection, "Position X", 19f, HudUnits);
             StatusY = Config.Bind(StatusSection, "Position Y", -23f, HudUnits);
 

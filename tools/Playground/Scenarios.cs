@@ -217,10 +217,11 @@ namespace NOSim.Playground
                 Title = "Rockets: AGR-18",
                 Steps = new[]
                 {
-                    "Do not select a target. Put the impact sight on the trucks and hold the trigger. The pairs must land in the circle.",
+                    "Hold Select on the trucks. Each truck gets a small mark, and the marks in the circle of the sight are filled.",
+                    "Dive at them. The arc of the sight becomes shorter. Fire between its two lines. The pairs must land in the circle.",
                     "Turn and dive with different angles. The sight must stay correct.",
                     "Compare the area of effect: trucks at the left, IFVs at the center, emplacements at the right.",
-                    "Select an IFV. The sight stays, and the rockets do not follow the laser.",
+                    "Mark the IFVs. The rockets do not follow the laser.",
                     "Attack the tanks behind the hill. The rockets have almost no effect."
                 },
                 Player = new Plane { Type = Planes.Compass, Weapons = compass18, Distance = 9000f, Height = 1500f, Speed = 200f },

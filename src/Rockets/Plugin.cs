@@ -11,12 +11,13 @@ namespace NOSim.Rockets
     {
         public const string Guid = "nosim.rockets";
         private const string Name = "NOSim Rockets";
-        private const string AllSection = "All rockets", AiSection = "AI pilots";
+        private const string AllSection = "All rockets", AiSection = "AI pilots", SightSection = "Impact sight", Kilometers = "Kilometers.";
 
         // Spec: rockets.md, section 6.
         internal static ConfigEntry<float> GuidedInterval, LaserViewAngle, AngleForKilometer;
         internal static ConfigEntry<int> AiGroup;
         internal static ConfigEntry<float> AiAreaFar, AiAreaNear;
+        internal static ConfigEntry<float> SightFull, SightFar, SightNear;
 
         private void Awake()
         {
@@ -25,12 +26,15 @@ namespace NOSim.Rockets
             LaserViewAngle = Config.Bind(AllSection, "Laser view angle", 10f, "Degrees from the nose of the rocket.");
             AngleForKilometer = Config.Bind(AllSection, "Launch angle at short range", 2f, "Degrees for each kilometer to the target. The text SHOOT uses it.");
             AiGroup = Config.Bind(AiSection, "Smallest group for an unguided ripple", 3, "Vehicles with little armor.");
-            AiAreaFar = Config.Bind(AiSection, "Unguided ripple: start", 2.5f, "Kilometers.");
-            AiAreaNear = Config.Bind(AiSection, "Unguided ripple: end", 0.8f, "Kilometers.");
+            AiAreaFar = Config.Bind(AiSection, "Unguided ripple: start", 2.5f, Kilometers);
+            AiAreaNear = Config.Bind(AiSection, "Unguided ripple: end", 0.8f, Kilometers);
+            SightFull = Config.Bind(SightSection, "Arc: full circle", 4f, Kilometers);
+            SightFar = Config.Bind(SightSection, "Arc: line at the start of an attack", 2.5f, Kilometers);
+            SightNear = Config.Bind(SightSection, "Arc: line at the end of an attack", 0.8f, Kilometers);
 
             Weapons.Register(WeaponNames.Agr18, new RocketRules(Config, WeaponNames.Agr18, new RocketValues
             {
-                Quantity = 2, Interval = 0.2f, Spread = 5f, LittleArmorFactor = 2.2f, LightArmorFactor = 1.55f, HeavyArmorFactor = 1f, AiSalvo = 14,
+                Quantity = 2, Interval = 0.2f, Spread = 5f, LittleArmorFactor = 2.2f, LightArmorFactor = 1.55f, HeavyArmorFactor = 1f, AiSalvo = 14, Marks = 16,
                 Motor = new RocketMotor { BurnTime = 0.15f, Push = 0.55f, Drag = 2f, SlowestSpeed = 100f, MaximumArmorTier = 3f }
             }));
             Weapons.Register(WeaponNames.Agr24, new RocketRules(Config, WeaponNames.Agr24, new RocketValues

@@ -26,10 +26,11 @@ We do not change:
 
 ### Unguided: attack an area
 
-1. You select the AGR-18. The HUD shows `UNGUIDED` and the impact sight.
-2. You dive at a group of trucks and put the sight on them. The sight shows 2.4 km.
-3. You hold the trigger. The rockets launch in pairs, fall as real rockets, and land in the circle of the sight.
-4. You pull the nose along the group, then you release the trigger and turn away.
+1. You select the AGR-18. The HUD shows the impact sight.
+2. You hold Select on a group of trucks. Each truck gets its own mark.
+3. You dive and put the sight on the marks. The marks in the circle become filled. The arc of the sight becomes shorter.
+4. The end of the arc goes past the first line, so the trucks are near enough. You hold the trigger. The rockets launch in pairs, fall as real rockets, and land in the circle.
+5. You pull the nose along the group, then you release the trigger and turn away.
 
 ### Guided: attack one target
 
@@ -73,9 +74,14 @@ These rules are for the AGR-24 only.
 ### Impact sight
 
 - **RKT-11:** The impact sight shows where a rocket lands if you launch it now. It includes terrain, buildings and the wind.
-- **RKT-12:** The circle of the sight has the size of the spread. Almost all rockets of a salvo land in it.
+- **RKT-12:** The dashed circle of the sight has the size of the spread. Almost all rockets of a salvo land in it. The AGR-24 has only the dot in the center, because its circle is too small to see.
+- **RKT-22:** The arc around the sight shows the distance to the impact point. It becomes shorter when you fly nearer. Two lines on it show the start and the end of a good attack.
 - **RKT-13:** The HUD shows the sight only when the next launch is unguided and the landing gear is up. For the AGR-18, a selected target does not change the sight.
-- **RKT-14:** If the impact point is farther than the maximum launch range, there is no sight. The launch is still possible.
+- **RKT-14:** If the impact point is farther than the maximum launch range, there is no sight, and the HUD shows `OUT OF RANGE`. If the impact point is more than 20Â° from the nose, it is not on the HUD, and the text is `OUT OF ARC`. The launch is still possible.
+
+### Marks
+
+- **RKT-23:** The selected targets of the AGR-18 are marks, as in [CORE-39 and CORE-40](core.md#selection). The impact area is the circle of the sight, as the pilot sees it.
 
 ### Explosion
 
@@ -85,9 +91,9 @@ These rules are for the AGR-24 only.
 
 ![Rocket HUD](images/rockets-hud.svg)
 
-The number below the sight is the distance to the impact point, and the launch text is below the number. The four short lines make a small circle easier to see.
+The number below the sight is also the distance to the impact point.
 
-For the AGR-18, and for the AGR-24 without a selected target, the launch text is `UNGUIDED`, or `FRIENDLY` if you selected a friend.
+For an unguided launch, the sight replaces the launch text. Only these texts can appear: the two texts of RKT-14, and `FRIENDLY` if the newest mark is a friend.
 For the AGR-24 with a selected target, the text is the first cause of the [Core list](core.md#launch-text) that applies. For rockets it is only advice: the launch is always possible.
 This module adds two texts:
 
@@ -131,6 +137,9 @@ These rules are for airplanes. In the original game, AI helicopters never launch
 | Speed at which the rocket destroys itself | 100 m/s | 200 m/s, original | With 200 m/s, the AGR-18 does not reach its maximum range |
 | Spread: half of the rockets land in | 5 m for each km | 1.5 m for each km | See below |
 | Circle of the sight | 10 m for each km | 3 m for each km | Two times the spread. 94% of the rockets land in it. |
+| Maximum number of marks | 16 | - | Sufficient for a large group |
+| Arc of the sight: full circle | 4 km | 4 km | Near the 12,000 ft of the A-10 |
+| Arc of the sight: the two lines | 2.5 and 0.8 km | 2.5 and 0.8 km | The distances of the AI ripple |
 | AI: smallest group for an unguided ripple | 1 | 3 | One guided rocket is better for one vehicle |
 | AI: quantity in an unguided ripple | 14 | 4 | One attack must not use all rockets |
 | AI: maximum armor tier in the game data | 3 | 7, original | Tier 3 includes light APCs and IFVs. Tier 4 and more are heavy IFVs, anti-aircraft gun vehicles and tanks. |
@@ -211,8 +220,11 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Press the trigger for a moment without a target. Two AGR-18 launch, or one AGR-24. | 1, 2 |
 | Hold the trigger without a target. The rockets launch until you release it, and they land in the circle. The circle of the AGR-24 is smaller. | 2, 8, 9, 12 |
 | Do the same in a turn, in wind, at a hill and at a building. The sight stays correct. | 11 |
-| Lift the nose until the impact point is too far. The sight goes away. | 14 |
-| Select a target with the AGR-18. The sight stays, and the rockets do not follow the laser. | 1, 13 |
+| Lift the nose until the impact point is too far. The sight goes away, and the HUD shows `OUT OF RANGE`. | 14 |
+| Hold Select on a group of trucks with the AGR-18. Each truck gets a small mark. The sight stays, and the rockets do not follow the laser. | 1, 13, 23 |
+| Move the sight across the marks. A mark is filled only while it is in the circle. | 23 |
+| Launch until only a few rockets are left. The marks stay. | 23 |
+| Dive at the marks. The arc becomes shorter and goes past the two lines. | 22 |
 | Compare the flight of the two rockets. The AGR-18 falls more. | 20 |
 | With the AGR-24, select a target at 5 km and hold the trigger. The sight goes away, and one rocket launches each second. | 1, 2, 13 |
 | Launch at a selected target behind a hill. The rocket launches and hits the hill. | 3, 10 |
@@ -232,6 +244,10 @@ After that, we measure the rockets again as in the [weapon tests](02-weapon-test
 |---|---|
 | The AGR-18 has no guidance | With guidance, the two rockets did the same job, and the AGR-18 was boring to use |
 | The AGR-24 does not change | In the flight checks, it already felt like a heavy and precise rocket |
+| The targets of the AGR-18 are marks | Each target in a group is easier to see, and the pilot can select many of them |
+| The sight has a range arc, as in the A-10 | The pilot sees the distance without reading a number |
+| We rejected brackets without an arc, and a fall line as for bombs | The brackets do not show the distance. We keep the fall line for the Bombs module. |
+| Marks in the circle are filled | The pilot sees how many targets the salvo can hit. Real sights do not have this. |
 | We rejected a constant motor for the guided AGR-24 | See the line above |
 | The selected target sets guided or unguided for the AGR-24 | A key for the mode is one more control, and the pilot can forget its position |
 | The rockets have no lock | They only follow the laser |

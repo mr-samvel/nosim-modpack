@@ -7,6 +7,7 @@ namespace NOSim.Core
     internal static class GameMembers
     {
         internal const string TargetSelect = "TargetSelect";                // CombatHUD
+        internal const string UpdateTargetInfo = "UpdateTargetInfo"; // PhysicalHMDCenter
         internal const string Awake = "Awake";                              // LaserDesignator
         internal const string GetAllSprites = "GetAllSprites";              // PhysicalHUDMarkerAtlas
         internal const string SetupMarkerForUnit = "SetupMarkerForUnit";    // PhysicalHUDMarkerManager

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace NOSim.Core
 {
-    internal enum Body { Datalink, DatalinkOld, Own, OwnOld, SelectedDatalink, SelectedDatalinkOld, SelectedOwn, SelectedOwnOld, Lock, FriendlyAircraft, Small, Friend, Missile }
+    internal enum Body { Datalink, DatalinkOld, Own, OwnOld, SelectedDatalink, SelectedDatalinkOld, SelectedOwn, SelectedOwnOld, FilledDatalink, FilledOwn, Lock, FriendlyAircraft, Small, Friend, Missile }
 
     internal enum TypeMark { None, Aircraft, AirDefense, Radar, Ship }
 
@@ -102,6 +102,8 @@ namespace NOSim.Core
             {
                 case Body.Datalink:
                 case Body.DatalinkOld: line = 9f; break;
+                case Body.FilledDatalink:
+                case Body.FilledOwn: line = 9f; break;
                 case Body.Own:
                 case Body.OwnOld:
                 case Body.FriendlyAircraft: line = 7f; break;
@@ -117,6 +119,8 @@ namespace NOSim.Core
                 case Body.SelectedDatalinkOld: c.DashedCircle(Half, line); c.Dot(5.5f); break;
                 case Body.SelectedOwn: c.Square(Half, line); c.Dot(5.5f); break;
                 case Body.SelectedOwnOld: c.DashedSquare(Half, line); c.Dot(5.5f); break;
+                case Body.FilledDatalink: c.Dot(Half + line / 2f); break;
+                case Body.FilledOwn: c.Box(0, 0, Half + line / 2f, Half + line / 2f); break;
                 case Body.Lock: c.Square(Half, line); c.Circle(0, 0, 19f, line); break;
                 case Body.FriendlyAircraft: c.HalfCircle(0, -Half / 2, Half, line, true); break;
             }
