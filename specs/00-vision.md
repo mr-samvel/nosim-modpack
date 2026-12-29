@@ -91,6 +91,7 @@ Gun and missile emplacements stay on the HUD, although the game includes them in
 | Weapons keep the maximum launch range of the original game | The work of the pilot sets the pace, not a shorter range |
 | Some weapons accept only one selected target. The module specs tell which ones. | The pilot supports one attack at a time |
 | A laser-guided weapon follows the laser, and the laser follows the selected target. If the pilot selects a different target, the weapon goes to that target. | The weapon can hit a target that moves, and the pilot can change the target in flight |
+| We measure all munitions before we balance them. The [weapon tests](02-weapon-tests.md) give the method and the results. | The specialty of each munition must agree with the real weapon and with its real strength in the game |
 | The targeting camera stays automatic | The pilot must not move the camera by hand |
 | Single-player first | We will change the mods for multiplayer only if other players want it |
 | 3D HUD first | It is the default HUD. The older flat HUD can come later. |

@@ -138,7 +138,7 @@ We calculated these flight times for an AGM-48 launched at 10 km. We did not do 
 |---|---|
 | The game ignores a missile that has no target: the AI launches again, and the air defenses do not attack it | In the laser phase, the missile keeps its target in the game data, also without a laser |
 | AI pilots fly to the target but do not get a lock | We examine this in the flight checks. If necessary, we adjust the AI. |
-| The air defenses stop too many missiles, because there are fewer missiles in flight | We decrease the fire of the defenses. We do not make the missiles stronger. |
+| The air defenses stop too many missiles, because there are fewer missiles in flight | The [weapon tests](02-weapon-tests.md) show that one CRAM stops most of them. We do not change this before all munitions have results. Then we prefer to decrease the fire of the defenses, not to make the missiles stronger. |
 
 ## 8. Flight checks
 
