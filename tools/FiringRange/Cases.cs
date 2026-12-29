@@ -20,7 +20,7 @@ namespace NOSim.FiringRange
         internal string Weapon, Plane;
         internal float Distance; // Meters from the launch to the target. Not used for Release.Drop.
         internal Release Release;
-        internal bool Helicopter, OnlyRadars;
+        internal bool Helicopter, OnlyRadars, Standoff;
 
         internal static readonly Munition[] AirToGround =
         {
@@ -40,6 +40,9 @@ namespace NOSim.FiringRange
             new Munition { Weapon = Arms.Arad116, Plane = Planes.Ifrit, Distance = 12000f, OnlyRadars = true }
         };
 
+        internal static readonly Munition[] LongRange = new[] { Arms.Agm99, Arms.AShM300, Arms.AlmC450, Arms.TuskoB, Arms.Piledriver }
+            .Select(weapon => new Munition { Weapon = weapon, Plane = Planes.Darkreach, Distance = 30000f, Standoff = true }).ToArray();
+
         /// <summary>The distance is the maximum range that the AI uses.</summary>
         internal static readonly Munition[] AirToAir =
         {
@@ -57,10 +60,24 @@ namespace NOSim.FiringRange
         internal string Name;
         internal string[] Units;
         internal int RadarIndex = -1; // The unit with the radar, or -1
+        internal bool AtSea;
 
         internal static readonly Formation None = new Formation { Name = "none", Units = new string[0] };
 
         internal static readonly Formation Tank = new Formation { Name = "tank", Units = new[] { Ground.Tank } };
+
+        internal static readonly Formation Factory = new Formation { Name = "large building", Units = new[] { Ground.Factory } };
+        private static readonly Formation bunker = new Formation { Name = "munitions bunker", Units = new[] { Ground.Bunker } };
+        internal static readonly Formation[] Structures = { Factory, bunker };
+
+        internal static readonly Formation[] Ships =
+        {
+            new Formation { Name = "corvette", Units = new[] { Sea.Corvette }, AtSea = true },
+            new Formation { Name = "frigate", Units = new[] { Sea.Frigate }, AtSea = true },
+            new Formation { Name = "destroyer", Units = new[] { Sea.Destroyer }, AtSea = true },
+            new Formation { Name = "carrier", Units = new[] { Sea.Carrier }, AtSea = true },
+            new Formation { Name = "destroyer and frigate", Units = new[] { Sea.Destroyer, Sea.Frigate }, AtSea = true }
+        };
 
         internal static readonly Formation[] Targets =
         {
@@ -69,7 +86,7 @@ namespace NOSim.FiringRange
             new Formation { Name = "truck", Units = new[] { Ground.Truck } },
             new Formation { Name = "five trucks", Units = Enumerable.Repeat(Ground.Truck, 5).ToArray() },
             new Formation { Name = "infrared SAM", Units = new[] { Ground.AntiAirMissile } },
-            new Formation { Name = "large building", Units = new[] { Ground.Factory } }
+            Factory
         };
 
         internal static readonly Formation[] Defenses =
@@ -98,6 +115,9 @@ namespace NOSim.FiringRange
         internal abstract string DefenseName { get; }
         internal virtual string Key => $"{Part}/{Munition.Weapon}/{Weapons}/{TargetName}/{DefenseName}";
 
+        /// <summary>The names of the columns that only this type of case has.</summary>
+        internal virtual string[] ExtraColumns => new string[0];
+
         internal abstract Trial Start(Site site, FactionHQ attackers, FactionHQ defenders);
     }
 
@@ -107,6 +127,7 @@ namespace NOSim.FiringRange
         internal bool TargetCanShoot;
         internal int AimAt; // Index of the unit in the target formation
 
+        internal override string[] ExtraColumns => Munition.Standoff ? new[] { "damage_percent" } : base.ExtraColumns;
         internal override string TargetName => Target.Name;
         internal override string DefenseName => Defense.Name;
         internal override Trial Start(Site site, FactionHQ attackers, FactionHQ defenders) => new GroundTrial(this, site, attackers, defenders);
@@ -124,6 +145,7 @@ namespace NOSim.FiringRange
         internal AirDefense Defense;
         internal int RangePercent;
 
+        internal override string[] ExtraColumns => new[] { "aspect", "range_percent", "flares_used", "strongest_jamming" };
         internal override string TargetName => TargetPlane.Replace('/', '-'); // The key uses "/" between its parts.
         internal override string DefenseName => Defense.ToString();
         internal override string Key => $"{base.Key}/{Aspect}/{RangePercent}";
@@ -134,8 +156,10 @@ namespace NOSim.FiringRange
     {
         internal const string Effect = "effect", Penetration = "penetration", Sead = "sead";
         internal const string AirReach = "air-reach", AirDefenses = "air-defense", AirTypes = "air-types";
+        internal const string Ships = "ships", Structures = "structures";
 
-        private const int Single = 1, Pair = 2, Salvo = 4;
+        private const int Single = 1, Pair = 2, Salvo = 4, LargeSalvo = 8, LargestSalvo = 16;
+        private static readonly string[] structureDefenses = { "CRAM", "laser", "radar SAM", "long-range SAM", "full site" };
         private const int HalfRange = 50;
         private static readonly Aspect[] aspects = { Aspect.HeadOn, Aspect.FromBehind };
 
@@ -146,6 +170,8 @@ namespace NOSim.FiringRange
                 case AirReach: return Munition.AirToAir.SelectMany(ReachOf);
                 case AirDefenses: return Munition.AirToAir.SelectMany(DefensesAgainst);
                 case AirTypes: return Munition.AirToAir.SelectMany(TypesFor);
+                case Ships: return Munition.LongRange.SelectMany(ShipsFor);
+                case Structures: return Munition.LongRange.SelectMany(StructuresFor);
                 default: return Munition.AirToGround.SelectMany(m => GroundCasesOf(part, m));
             }
         }
@@ -169,6 +195,23 @@ namespace NOSim.FiringRange
                         if (!munition.OnlyRadars || site.RadarIndex >= 0)
                             yield return new GroundCase { Part = part, Munition = munition, Weapons = Salvo, Target = site, TargetCanShoot = true, AimAt = munition.OnlyRadars ? site.RadarIndex : 0 };
                     break;
+            }
+        }
+
+        private static IEnumerable<Case> ShipsFor(Munition munition) =>
+            from ships in Formation.Ships
+            from weapons in new[] { Single, Salvo, LargeSalvo, LargestSalvo }
+            where weapons <= Armory.MostOf(Armory.FindPlane(munition.Plane), munition.Weapon)
+            select new GroundCase { Part = Ships, Munition = munition, Weapons = weapons, Target = ships, TargetCanShoot = true };
+
+        private static IEnumerable<Case> StructuresFor(Munition munition)
+        {
+            foreach (int weapons in new[] { Single, Salvo })
+            {
+                foreach (Formation target in Formation.Structures)
+                    yield return new GroundCase { Part = Structures, Munition = munition, Weapons = weapons, Target = target };
+                foreach (Formation defense in Formation.Defenses.Where(d => structureDefenses.Contains(d.Name)))
+                    yield return new GroundCase { Part = Structures, Munition = munition, Weapons = weapons, Target = Formation.Factory, Defense = defense, TargetCanShoot = true };
             }
         }
 

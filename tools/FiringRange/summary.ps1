@@ -1,7 +1,7 @@
 # Calculates the tables of specs\02-weapon-tests.md from the result files of measure.ps1.
 param(
     [string]$Results = "$PSScriptRoot\results",
-    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types')][string[]]$Part = @('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types'),
+    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures')][string[]]$Part = @('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures'),
     [ValidateSet('original', 'mod')][string[]]$Game = @('original', 'mod')
 )
 
@@ -14,6 +14,8 @@ function Format-Percent($part, $all) { if ($all -gt 0) { '{0:0}%' -f (100 * $par
 
 # A weapon that arrives after the target is gone did not fail, so it does not count.
 function Get-HitRate($rows) { Format-Percent (Get-Sum $rows arrived) ((Get-Sum $rows launched) - (Get-Sum $rows target_gone)) }
+
+function Get-Damage($rows) { '{0:0}%' -f ($rows | Measure-Object damage_percent -Average).Average }
 
 function Get-KillRate($rows) { Format-Percent (Get-Sum $rows target_destroyed) @($rows).Count }
 
@@ -67,6 +69,19 @@ foreach ($g in $Game) {
             }
             'air-types' {
                 Write-Table 'Target destroyed, AI pilot' $rows target { param($r) Get-KillRate $r }
+            }
+            'ships' {
+                foreach ($ship in $rows.target | Select-Object -Unique) {
+                    $some = Add-Condition @($rows | Where-Object target -eq $ship) { param($r) "$($r.weapons)" }
+                    Write-Table "Destroyed / damage, $ship, by number of missiles" $some condition { param($r) "$(Get-KillRate $r) / $(Get-Damage $r)" }
+                }
+                Write-Table 'Missiles that arrive, all ships, by number of missiles' (Add-Condition $rows { param($r) "$($r.weapons)" }) condition { param($r) Get-HitRate $r }
+            }
+            'structures' {
+                foreach ($n in $rows.weapons | Select-Object -Unique) {
+                    $some = Add-Condition @($rows | Where-Object weapons -eq $n) { param($r) if ($r.defense -eq 'none') { $r.target } else { "building, $($r.defense)" } }
+                    Write-Table "Target destroyed, $n in one attack" $some condition { param($r) Get-KillRate $r }
+                }
             }
             'sead' {
                 Write-Table 'Target destroyed' $rows target { param($r) Get-KillRate $r }

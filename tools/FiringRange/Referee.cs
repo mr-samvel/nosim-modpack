@@ -48,8 +48,24 @@ namespace NOSim.FiringRange
                 TrialOf(__instance)?.WeaponDestroyed(__instance, impactDamage > 0f ? null : NameOf(dealerID));
             }
 
-            private static string NameOf(PersistentID id) =>
+            internal static string NameOf(PersistentID id) =>
                 UnitRegistry.TryGetPersistentUnit(id, out PersistentUnit unit) && unit.definition != null ? unit.definition.unitName : null;
+        }
+
+        /// <summary>A weapon that flies into an interceptor explodes, but the game does not tell who destroyed it.</summary>
+        [HarmonyPatch(typeof(Missile), nameof(Missile.Detonate))]
+        private static class Collision
+        {
+            private const float ContactDistance = 50f; // Meters. The two missiles move fast between two pictures.
+
+            private static void Prefix(Missile __instance)
+            {
+                if (__instance.disabled) return;
+                Trial trial = TrialOf(__instance);
+                if (trial == null || !trial.IsFarFromTarget(__instance)) return;
+                Missile interceptor = trial.Interceptors.Find(i => i != null && FastMath.InRange(i.transform.position, __instance.transform.position, ContactDistance));
+                if (interceptor != null) trial.WeaponDestroyed(__instance, ShootDown.NameOf(interceptor.ownerID));
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using NuclearOption.SavedMission;
 
@@ -10,8 +11,8 @@ namespace NOSim.Tools
         internal static AircraftDefinition FindPlane(string code) =>
             Encyclopedia.i.aircraft.FirstOrDefault(a => a.code == code) ?? throw new ArgumentException($"The game has no aircraft '{code}'.");
 
-        internal static UnitDefinition FindGroundUnit(string name) =>
-            Encyclopedia.i.vehicles.Cast<UnitDefinition>().Concat(Encyclopedia.i.buildings).FirstOrDefault(d => d.unitName == name)
+        internal static UnitDefinition FindSurfaceUnit(string name) =>
+            Encyclopedia.i.vehicles.Cast<UnitDefinition>().Concat(Encyclopedia.i.buildings).Concat(Encyclopedia.i.ships).FirstOrDefault(d => d.unitName == name)
             ?? throw new ArgumentException($"The game has no unit '{name}'.");
 
         internal static HardpointSet[] PylonsOf(AircraftDefinition plane) => plane.unitPrefab.GetComponent<Aircraft>().weaponManager.hardpointSets;
@@ -19,11 +20,38 @@ namespace NOSim.Tools
         /// <summary>Each pylon gets the first weapon of the list that fits, with the largest quantity.</summary>
         internal static Loadout Load(AircraftDefinition plane, params string[] weapons)
         {
+            HardpointSet[] pylons = PylonsOf(plane);
+            // Some pylons block others, so the sequence can change the result.
+            int[] sequence = Enumerable.Range(0, pylons.Length).ToArray();
+            WeaponMount[] first = Fill(pylons, sequence, weapons), last = Fill(pylons, sequence.Reverse(), weapons);
+            WeaponMount[] best = Count(pylons, last) > Count(pylons, first) ? last : first;
             Loadout loadout = new Loadout();
-            foreach (HardpointSet set in PylonsOf(plane)) loadout.mounts.Add(new Loadout.Mount(ChooseMount(set, weapons)));
+            foreach (WeaponMount mount in best) loadout.mounts.Add(new Loadout.Mount(mount));
             return loadout;
         }
 
+        /// <summary>How many weapons of one type the aircraft can carry.</summary>
+        internal static int MostOf(AircraftDefinition plane, string weapon)
+        {
+            HardpointSet[] pylons = PylonsOf(plane);
+            int[] sequence = Enumerable.Range(0, pylons.Length).ToArray();
+            return Math.Max(Count(pylons, Fill(pylons, sequence, weapon)), Count(pylons, Fill(pylons, sequence.Reverse(), weapon)));
+        }
+
+        private static WeaponMount[] Fill(HardpointSet[] pylons, IEnumerable<int> sequence, params string[] weapons)
+        {
+            WeaponMount[] mounts = new WeaponMount[pylons.Length];
+            foreach (int i in sequence)
+            {
+                bool blocked = Enumerable.Range(0, pylons.Length).Any(other => mounts[other] != null
+                    && (pylons[i].precludingHardpointSets.Contains((byte)other) || pylons[other].precludingHardpointSets.Contains((byte)i)));
+                if (!blocked) mounts[i] = ChooseMount(pylons[i], weapons);
+            }
+            return mounts;
+        }
+
+        private static int Count(HardpointSet[] pylons, WeaponMount[] mounts) =>
+            Enumerable.Range(0, pylons.Length).Sum(i => mounts[i] == null ? 0 : mounts[i].ammo * pylons[i].hardpoints.Count);
         internal static WeaponMount ChooseMount(HardpointSet set, params string[] weapons)
         {
             foreach (string weapon in weapons)

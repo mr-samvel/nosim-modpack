@@ -5,7 +5,7 @@ namespace NOSim.Tools
     /// <summary>Finds places on the ground.</summary>
     internal static class Land
     {
-        private const float Probe = 5000f, Flat = 0.97f, Dry = 3f;
+        private const float Probe = 5000f, Flat = 0.97f, Dry = 3f, Draft = 20f;
 
         internal static Vector3 GroundAt(Vector3 point)
         {
@@ -28,6 +28,9 @@ namespace NOSim.Tools
             place = hit.point;
             return found && hit.normal.y >= Flat && place.ToGlobalPosition().y >= Dry;
         }
+
+        /// <summary>True if the sea is deep enough for a ship.</summary>
+        internal static bool IsDeepSea(Vector3 point) => !Find(point, out RaycastHit hit) || hit.point.ToGlobalPosition().y < -Draft;
 
         internal static bool InView(Vector3 from, Vector3 to) => !Physics.Linecast(from, to, PhysicsLayers.StaticsMask);
 

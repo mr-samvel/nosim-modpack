@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using NOSim.Tools;
 using UnityEngine;
 
@@ -10,11 +11,11 @@ namespace NOSim.FiringRange
     {
         protected const float RunIn = 5f;             // Seconds from the start to the launch distance
         protected const float PressInterval = 0.5f;   // Seconds from a launch to the next press of the trigger
-        private const float LongestTrial = 150f;
         private const float DatalinkInterval = 1f;
         private const float Fuel = 0.8f;
         private const float RemoveDelay = 3f;       // Seconds that a unit stays after the trial
 
+        private const string DamageField = "damageCredit"; // The game keeps it private.
         private const float NeighborTime = 1f, NeighborDistance = 30f;
 
         /// <summary>If it is off, the aircraft continues to the target after the launch.</summary>
@@ -26,6 +27,9 @@ namespace NOSim.FiringRange
         internal readonly Site Site;
         internal readonly List<Weapon> Weapons = new List<Weapon>();
         internal readonly List<Unit> TargetUnits = new List<Unit>(), DefenseUnits = new List<Unit>();
+
+        /// <summary>The missiles that the defenses launched.</summary>
+        internal readonly List<Missile> Interceptors = new List<Missile>();
 
         private readonly List<Missile> bomblets = new List<Missile>();
         private readonly FactionHQ attackers;
@@ -50,6 +54,12 @@ namespace NOSim.FiringRange
 
         /// <summary>Seconds from the last impact to the result.</summary>
         protected abstract float Settle { get; }
+
+        /// <summary>Seconds. A trial that is longer stops without a result for the weapons in flight.</summary>
+        protected virtual float LongestTrial => 150f;
+
+        /// <summary>The values for the columns that only some parts of the test plan have. The case gives the names.</summary>
+        internal virtual IEnumerable<object> ExtraValues => Enumerable.Empty<object>();
 
         protected Unit Target { get; private set; }
         protected Aircraft Shooter => aircraft;
@@ -121,6 +131,7 @@ namespace NOSim.FiringRange
             if (Finished) return;
             WatchTarget();
             foreach (Weapon weapon in Weapons) Watch(weapon);
+            ReportTargets();
             if (!AircraftLost) Fly();
 
             bool attackIsOver = (AircraftLost || turnedAway) && (Weapons.Count >= pressed || AircraftLost);
@@ -132,7 +143,20 @@ namespace NOSim.FiringRange
         private void WatchTarget()
         {
             if (Target != null && !Target.disabled) targetPosition = Target.GlobalPosition();
-            if (TargetIsDown && TargetDestroyedAt < 0f) TargetDestroyedAt = Now;
+            if (!TargetIsDown || TargetDestroyedAt >= 0f) return;
+            TargetDestroyedAt = Now;
+            if (!Weapons.Any(w => w.Arrived)) UnexpectedEnd = StateOfTarget();
+        }
+
+        /// <summary>If the target is destroyed before a weapon arrives, this tells why. The cause can be a fault of the test.</summary>
+        internal string UnexpectedEnd { get; private set; }
+
+        private string StateOfTarget()
+        {
+            if (Target == null) return "the target does not exist";
+            Dictionary<PersistentID, float> damage = Traverse.Create(Target).Field<Dictionary<PersistentID, float>>(DamageField).Value ?? new Dictionary<PersistentID, float>();
+            IEnumerable<string> sources = damage.Select(d => $"{(UnitRegistry.TryGetPersistentUnit(d.Key, out PersistentUnit unit) ? unit.definition.unitName : "unknown")} {d.Value:0}");
+            return $"{Now - start:0} s after the start, height {Target.GlobalPosition().y:0.0}, upright {Target.transform.up.y:0.00}, damage by [{string.Join("; ", sources)}]";
         }
 
         private void Watch(Weapon weapon)
@@ -159,15 +183,18 @@ namespace NOSim.FiringRange
             return (before + path * part).magnitude;
         }
 
+        /// <summary>Does the work of a scout: the attackers always know the positions.</summary>
+        private void ReportTargets()
+        {
+            if (Now < nextDatalink) return;
+            nextDatalink = Now + DatalinkInterval;
+            foreach (Unit unit in TargetUnits.Concat(DefenseUnits))
+                if (unit != null && !unit.disabled) attackers.RpcUpdateTrackingInfo(unit.persistentID);
+            if (!AircraftLost) Armory.RetractGear(aircraft);
+        }
+
         private void Fly()
         {
-            if (Now >= nextDatalink)
-            {
-                nextDatalink = Now + DatalinkInterval;
-                foreach (Unit unit in TargetUnits.Concat(DefenseUnits))
-                    if (unit != null && !unit.disabled) attackers.RpcUpdateTrackingInfo(unit.persistentID);
-                Armory.RetractGear(aircraft);
-            }
             if (turnedAway) return;
             Vector3 toTarget = targetPosition.ToLocalPosition() - aircraft.transform.position;
             bool allLaunched = pressed >= Case.Weapons;
@@ -219,6 +246,15 @@ namespace NOSim.FiringRange
             weapon.Destroyed = true;
             weapon.DestroyedBy = source;
         }
+
+        internal bool IsFarFromTarget(Missile missile)
+        {
+            Weapon weapon = Weapons.Find(w => w.Missile == missile);
+            return weapon != null && !weapon.CameNear;
+        }
+
+        /// <summary>The trial must know the missiles that this unit launches.</summary>
+        protected void WatchDefender(Unit unit) => unit.onRegisterMissile += Interceptors.Add;
 
         /// <summary>Weapons from one bay fly side by side. If a defense destroys one of them, the other one can hit its wreck.</summary>
         internal bool LostWithNeighbor(Weapon weapon) => weapon.Done && !weapon.Destroyed && !weapon.Arrived && Weapons.Any(other => other.Destroyed

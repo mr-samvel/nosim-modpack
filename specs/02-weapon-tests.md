@@ -97,11 +97,27 @@ The missiles are the IRM-S1, IRM-S2, MMR-S3, AAM-29 and AAM-36.
 | Turn | It turns across the path of the missile with 7 g in the last 10 seconds |
 | AI pilot | The AI pilot of the game uses all its methods |
 
+### Cruise, anti-ship and ballistic missiles
+
+The missiles are the AGM-99, AShM-300, ALM-C450, Tusko-B and Piledriver.
+
+- An SFB-81 launches them at 30 km from the target, at 4 km altitude and 900 km/h. All these missiles can reach a target at that distance.
+- An attack has 16 missiles only if the aircraft can carry them.
+- The ships do not move. They defend themselves with all their weapons.
+- We also measure the damage: the part of the structure that the target loses.
+- The other conditions are the same as for ground targets.
+
+| Case | Missiles in one attack | Target | Defenses |
+|---|---|---|---|
+| Ships | 1, 4, 8 and 16 | Shard Class Corvette, Argus Class Frigate, Dynamo Class Destroyer, Annex Class Carrier | The ship defends itself |
+| Ship group | 1, 4, 8 and 16 | Destroyer with a frigate at 400 m | The two ships |
+| Structures | 1 and 4 | Large factory, munitions bunker | None |
+| Defended structure | 1 and 4 | Large factory | CRAM, laser, radar SAM, long-range radar SAM, full site |
+
 ### Subsequent parts
 
 | Munitions | Targets |
 |---|---|
-| Cruise missiles, anti-ship missiles, Tusko-B, Piledriver | Ship, large building. Alone and with the defenses. |
 | Guns | The targets of the effect cases |
 
 Nuclear weapons are not in the tests. The CBO-400 and the ARAD-45 are also not in the tests, because the developers disabled them.
@@ -238,6 +254,54 @@ What the results show:
 - **Infrared missiles are weak in all cases with an AI pilot.** Large aircraft are hit more frequently, but usually not destroyed.
 
 Limits of this test: the pilot always knows the position of the target. All launches are at the same altitude and speed. The target has no weapons.
+
+### Cruise, anti-ship and ballistic missiles, 2026-12-29
+
+These are 1980 trials in the original game. The mod does not change these missiles.
+Each percentage comes from 12 trials.
+
+**Ships.** How frequently the ship is destroyed by 1, 4, 8 and 16 missiles. For the group, the ship is the destroyer. The aircraft carries only 8 Piledrivers.
+
+| Munition | corvette | frigate | destroyer | carrier | destroyer and frigate |
+|---|---|---|---|---|---|
+| AGM-99 | 0 / 42 / 100 / 100% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 8% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 0% |
+| AShM-300 | 0 / 0 / 75 / 100% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 0% |
+| ALM-C450 | 0 / 0 / 0 / 100% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 0% |
+| Tusko-B | 0 / 0 / 67 / 100% | 0 / 0 / 0 / 25% | 0 / 0 / 0 / 0% | 0 / 0 / 0 / 67% | 0 / 0 / 0 / 0% |
+| Piledriver | 0 / 100 / 100% | 67 / 92 / 92% | 75 / 83 / 75% | 0 / 0 / 67% | 83 / 100 / 100% |
+
+**Structures, one missile.** How frequently the target is destroyed. A defense always protects the large building:
+
+| Munition | large building, no defense | munitions bunker, no defense | CRAM | laser | radar SAM | long-range SAM | full site |
+|---|---|---|---|---|---|---|---|
+| AGM-99 | 100% | 0% | 8% | 8% | 8% | 17% | 0% |
+| AShM-300 | 100% | 42% | 0% | 8% | 17% | 33% | 0% |
+| ALM-C450 | 100% | 100% | 0% | 100% | 17% | 17% | 8% |
+| Tusko-B | 100% | 42% | 0% | 8% | 0% | 0% | 0% |
+| Piledriver | 100% | 100% | 100% | 100% | 25% | 83% | 50% |
+
+**Structures, four missiles:**
+
+| Munition | large building, no defense | munitions bunker, no defense | CRAM | laser | radar SAM | long-range SAM | full site |
+|---|---|---|---|---|---|---|---|
+| AGM-99 | 100% | 100% | 42% | 25% | 50% | 92% | 25% |
+| AShM-300 | 100% | 100% | 67% | 50% | 92% | 100% | 25% |
+| ALM-C450 | 100% | 100% | 33% | 100% | 75% | 100% | 17% |
+| Tusko-B | 100% | 100% | 100% | 100% | 0% | 0% | 0% |
+| Piledriver | 100% | 100% | 100% | 100% | 100% | 92% | 100% |
+
+What the results show:
+
+- **Without a defense, one missile destroys the large building.** For the munitions bunker, only the ALM-C450 and the Piledriver are sufficient alone.
+- **A frigate or a destroyer stops almost all cruise and anti-ship missiles**, also 16 at the same time. The frigate destroys most of them when the two ships are together.
+- **The corvette is the only ship that these missiles destroy regularly.** This takes 8 AGM-99, or 8 to 16 of the other types.
+- **The Piledriver is the exception.** One is frequently sufficient for a frigate or a destroyer, and the full site does not stop four of them. It is the most expensive missile. Its flight takes more than 4 minutes, and the defenses destroyed the launch aircraft in 107 of 180 attacks on ships.
+- **The Tusko-B goes through guns and lasers in a salvo**, but no Tusko-B went through a radar SAM. It is the fastest: 45 seconds for 30 km.
+- **The laser does not stop the ALM-C450.**
+- **Speed does not help the AShM-300 against ships.** It is faster than the AGM-99, but it is not better against them.
+- **The carrier has a weaker defense than its escorts**, but it needs many hits. 16 Tusko-B or 8 Piledrivers destroy it in two of three attacks.
+
+Limits of this test: all missiles come from one direction, and at the same time. The ships do not move. The launch distance is only 30 km, so the long range of these missiles has no effect.
 
 ### AI pilots, 2026-12-29
 

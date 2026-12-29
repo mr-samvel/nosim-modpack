@@ -2,8 +2,9 @@
 # A run continues the result file, so you can stop and start again. It does not change the game folder.
 param(
     [ValidateSet('original', 'mod')][string]$Game = 'original',
-    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types')][string]$Part = 'effect',
+    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures')][string]$Part = 'effect',
     [string[]]$Weapons = @(),    # Names from the game. Empty = all munitions.
+    [string[]]$Targets = @(),    # Names from the result files, such as 'carrier'. Empty = all targets.
     [int]$Sites = 12,            # Each site gives one trial for each case.
     [double]$Minutes = 1,
     [string]$Results = "$PSScriptRoot\tools\FiringRange\results",
@@ -29,6 +30,7 @@ $env:NOSIM_RANGE_PART = $Part
 $env:NOSIM_RANGE_FOLDER = $Results
 $env:NOSIM_RANGE_SITES = $Sites
 $env:NOSIM_RANGE_WEAPONS = $Weapons -join ','
+$env:NOSIM_RANGE_TARGETS = $Targets -join ','
 $env:NOSIM_RANGE_MINUTES = $Minutes.ToString([Globalization.CultureInfo]::InvariantCulture)
 $env:NOSIM_RANGE_PICTURES = $Pictures
 $env:NOSIM_RANGE_STRAIGHT = if ($Straight) { '1' } else { '' }

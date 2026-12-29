@@ -1,13 +1,16 @@
 using System.Collections.Generic;
+using System.Linq;
 using NOSim.Tools;
 using UnityEngine;
 
 namespace NOSim.FiringRange
 {
-    /// <summary>An attack on units on the ground.</summary>
+    /// <summary>An attack on units on the ground or on ships.</summary>
     internal sealed class GroundTrial : Trial
     {
         private const float PlaneHeight = 2000f, PlaneSpeed = 194f, HelicopterHeight = 300f, HelicopterSpeed = 50f;
+        private const float StandoffHeight = 4000f, StandoffSpeed = 250f;
+        private const float DropHeight = 1f, ShipSpacing = 400f, CleanRadius = 1500f;
         private const float GiveUpDistance = 1000f; // The aircraft turns away, also if it did not launch.
         private const float CrewSkill = 1f;
 
@@ -16,20 +19,24 @@ namespace NOSim.FiringRange
         private readonly bool targetIsLarge;
 
         protected override float ArriveDistance => 60f;
-        protected override float Settle => 4f;
+        protected override float Settle => test.Target.AtSea ? 30f : 4f; // A ship needs time to sink.
+        protected override float LongestTrial => test.Munition.Standoff ? 400f : base.LongestTrial;
+        internal override IEnumerable<object> ExtraValues => test.Munition.Standoff ? new object[] { DamageOf(Target) } : base.ExtraValues;
         internal override bool UnitsCanShoot => test.TargetCanShoot;
 
         internal GroundTrial(GroundCase test, Site site, FactionHQ attackers, FactionHQ defenders) : base(test, site, attackers)
         {
             this.test = test;
             this.defenders = defenders;
+            PutOutFires();
             SpawnFormation(test.Target, site.Center, TargetUnits);
             SpawnFormation(test.Defense, site.Center - site.Forward * Site.DefenseDistance, DefenseUnits);
             Unit target = TargetUnits[test.AimAt];
-            targetIsLarge = target is Building;
+            targetIsLarge = target is Building || target is Ship;
 
             Munition munition = test.Munition;
-            float height = munition.Helicopter ? HelicopterHeight : PlaneHeight, speed = munition.Helicopter ? HelicopterSpeed : PlaneSpeed;
+            float height = munition.Standoff ? StandoffHeight : munition.Helicopter ? HelicopterHeight : PlaneHeight;
+            float speed = munition.Standoff ? StandoffSpeed : munition.Helicopter ? HelicopterSpeed : PlaneSpeed;
             Vector3 aim = target.transform.position;
             Vector3 launch = aim - site.Forward * GroundDistance(munition, height, speed) + Vector3.up * height;
             Begin(target, launch, munition.Release == Release.Dive ? (aim - launch).normalized : site.Forward, speed);
@@ -39,18 +46,50 @@ namespace NOSim.FiringRange
         {
             for (int i = 0; i < formation.Units.Length; i++)
             {
-                UnitDefinition definition = Armory.FindGroundUnit(formation.Units[i]);
-                Vector3 place = Land.GroundAt(middle + Site.Right * ((i - (formation.Units.Length - 1) / 2f) * Site.Spacing));
-                Quaternion rotation = Quaternion.LookRotation(-Site.Forward);
-                Spawner spawner = NetworkSceneSingleton<Spawner>.i;
-                Unit unit = definition is BuildingDefinition
-                    ? (Unit)spawner.SpawnBuilding(definition.unitPrefab, place.ToGlobalPosition(), rotation, defenders, null, NewId(), false, null)
-                    : spawner.SpawnVehicle(definition.unitPrefab, (place + Vector3.up).ToGlobalPosition(), rotation, Vector3.zero, defenders, NewId(), CrewSkill, true, null);
+                float side = (i - (formation.Units.Length - 1) / 2f) * (formation.AtSea ? ShipSpacing : Site.Spacing);
+                Unit unit = Spawn(Armory.FindSurfaceUnit(formation.Units[i]), middle + Site.Right * side, Quaternion.LookRotation(-Site.Forward));
                 units.Add(unit);
+                WatchDefender(unit);
                 Referee.Add(unit, this);
             }
         }
 
+        private Unit Spawn(UnitDefinition definition, Vector3 position, Quaternion rotation)
+        {
+            Spawner spawner = NetworkSceneSingleton<Spawner>.i;
+            GlobalPosition place = (definition is ShipDefinition ? position : Land.GroundAt(position)).ToGlobalPosition();
+            switch (definition)
+            {
+                case BuildingDefinition _:
+                    return spawner.SpawnBuilding(definition.unitPrefab, place, rotation, defenders, null, NewId(), false, null);
+                case ShipDefinition _:
+                    place.y = definition.spawnOffset.y;
+                    Ship ship = spawner.SpawnShip(definition.unitPrefab, place, rotation, defenders, NewId(), CrewSkill, true);
+                    // The physics do not know the new position yet. Without this, the ship goes back to the height of its prefab.
+                    ship.rb.position = ship.transform.position;
+                    ship.rb.rotation = ship.transform.rotation;
+                    Physics.SyncTransforms();
+                    return ship;
+                default:
+                    place.y += DropHeight;
+                    return spawner.SpawnVehicle(definition.unitPrefab, place, rotation, Vector3.zero, defenders, NewId(), CrewSkill, true, null);
+            }
+        }
+
+        /// <summary>The wrecks of the previous trial can burn for a long time. The fire can destroy the subsequent target.</summary>
+        private void PutOutFires()
+        {
+            foreach (DamageParticles fire in Object.FindObjectsByType<DamageParticles>(FindObjectsSortMode.None))
+                if (Vector3.Distance(fire.transform.position, Site.Center) < CleanRadius) Object.Destroy(fire.gameObject);
+        }
+
+        /// <summary>The part of the structure that the unit lost, in percent.</summary>
+        private static float DamageOf(Unit unit)
+        {
+            const float whole = 100f;
+            if (unit == null) return whole;
+            return unit.partLookup.Average(part => part == null || part.IsDetached() ? whole : whole - Mathf.Clamp(part.hitPoints, 0f, whole));
+        }
         private float GroundDistance(Munition munition, float height, float speed) => munition.Release == Release.Drop
             ? speed * (Kinematics.FallTime(height, 0f) + HalfSalvo)
             : Mathf.Sqrt(munition.Distance * munition.Distance - height * height);

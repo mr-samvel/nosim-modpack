@@ -19,7 +19,7 @@ namespace NOSim.FiringRange
 
         // measure.ps1 sets these variables.
         private const string PartVariable = "NOSIM_RANGE_PART", FolderVariable = "NOSIM_RANGE_FOLDER", SitesVariable = "NOSIM_RANGE_SITES";
-        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER", PicturesVariable = "NOSIM_RANGE_PICTURES", StraightVariable = "NOSIM_RANGE_STRAIGHT";
+        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", TargetsVariable = "NOSIM_RANGE_TARGETS", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER", PicturesVariable = "NOSIM_RANGE_PICTURES", StraightVariable = "NOSIM_RANGE_STRAIGHT";
 
         private const string ModGuid = "nosim.core", OriginalGame = "original", GameWithMod = "mod";
         private const string MunitionsFile = "munitions.csv";
@@ -92,12 +92,18 @@ namespace NOSim.FiringRange
             string game = Chainloader.PluginInfos.ContainsKey(ModGuid) ? GameWithMod : OriginalGame;
             Results.WriteMunitions(Path.Combine(folder, MunitionsFile));
 
-            string[] weapons = (Setting(WeaponsVariable) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-            List<Case> cases = TestPlan.Of(part).Where(c => weapons.Length == 0 || weapons.Contains(c.Munition.Weapon)).ToList();
-            results = new Results(Path.Combine(folder, $"{game}-{part}.csv"), game, cases.Exists(c => c is AirCase));
-            foreach (Site site in Site.Find(int.Parse(Setting(SitesVariable))))
+            List<Case> cases = TestPlan.Of(part).Where(c => IsSelected(WeaponsVariable, c.Munition.Weapon) && IsSelected(TargetsVariable, c.TargetName)).ToList();
+            results = new Results(Path.Combine(folder, $"{game}-{part}.csv"), game, cases[0].ExtraColumns);
+            foreach (Site site in Site.Find(int.Parse(Setting(SitesVariable)), part == TestPlan.Ships, cases[0].Munition.Standoff))
                 lanes.Add(new Lane { Site = site, Cases = new Queue<Case>(cases.Where(c => !results.Has(c, site))) });
             Logger.LogInfo($"{game}, {part}: {cases.Count} cases, {lanes.Count} sites, {lanes.Sum(l => l.Cases.Count)} trials to do");
+        }
+
+        /// <summary>The variable is a list of names. If it is empty, all names are selected.</summary>
+        private static bool IsSelected(string variable, string name)
+        {
+            string list = Setting(variable);
+            return string.IsNullOrEmpty(list) || list.Split(',').Contains(name);
         }
 
         private void Step(Lane lane, bool timeIsOver)
@@ -112,6 +118,7 @@ namespace NOSim.FiringRange
             lane.Trial.Step();
             if (!lane.Trial.Finished) return;
             if (lane.Trial.Weapons.Count == 0) Logger.LogWarning($"No launch: {lane.Trial.Case.Key}, site {lane.Site.Number}, {lane.Trial.StateOfAircraft}");
+            if (lane.Trial.UnexpectedEnd != null) Logger.LogWarning($"Target destroyed without a hit: {lane.Trial.Case.Key}, site {lane.Site.Number}, {lane.Trial.UnexpectedEnd}");
             results.Write(lane.Trial);
             lane.Trial.Remove();
             lane.Trial = null;

@@ -22,6 +22,11 @@ namespace NOSim.Tools
         internal const string Atp1 = "ATP-1";
         internal const string At145 = "AT-145";
         internal const string Arad116 = "ARAD-116";
+        internal const string Agm99 = "AGM-99";
+        internal const string AShM300 = "AShM-300";
+        internal const string AlmC450 = "ALM-C450";
+        internal const string TuskoB = "Tusko-B (HE)";
+        internal const string Piledriver = "Piledriver TBM";
         internal const string Pab80Lr = "PAB-80LR";
         internal const string Pab250Lr = "PAB-250LR";
         internal const string Gbm500Lr = "GBM-500LR";
@@ -56,5 +61,14 @@ namespace NOSim.Tools
         internal const string Radar = "HLT Radar Truck";
         internal const string MissileEmplacement = "AT-145 Emplacement";
         internal const string Factory = "Large Factory";
+        internal const string Bunker = "Munitions Bunker";
+    }
+
+    internal static class Sea
+    {
+        internal const string Corvette = "Shard Class Corvette";
+        internal const string Frigate = "Argus Class Frigate";
+        internal const string Destroyer = "Dynamo Class Destroyer";
+        internal const string Carrier = "Annex Class Carrier";
     }
 }

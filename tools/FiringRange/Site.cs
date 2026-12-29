@@ -12,6 +12,7 @@ namespace NOSim.FiringRange
 
         private const float Grid = 4000f, Separation = 7000f, HalfWidth = 2.5f * Spacing, TargetHeight = 3f;
 
+        private const float OpenSea = 12000f, SeaStep = 500f, LaunchDistance = 32000f, CorridorWidth = 2500f;
         private const float LowestApproach = 2000f, FarthestHelicopter = 7000f, FreeAir = 100f; // The ground under a helicopter must be low.
 
         // Distance and height of the aircraft where the view to the target must be clear.
@@ -36,7 +37,7 @@ namespace NOSim.FiringRange
         }
 
         /// <summary>The search always uses the same sequence, so each run finds the same sites.</summary>
-        internal static List<Site> Find(int count)
+        internal static List<Site> Find(int count, bool atSea, bool longFlights)
         {
             List<Site> sites = new List<Site>();
             float half = NetworkSceneSingleton<LevelInfo>.i.mapSize / 2f;
@@ -45,23 +46,46 @@ namespace NOSim.FiringRange
                 {
                     if (sites.Count == count) return sites;
                     Vector3 point = new GlobalPosition(x, 0f, z).ToLocalPosition();
-                    if (!Land.TryFlatPlace(point, out Vector3 place) || sites.Exists(s => Vector3.Distance(s.Center, place) < Separation)) continue;
-                    if (TryDirection(place, out Vector3 forward)) sites.Add(new Site(sites.Count + 1, place, forward));
+                    Vector3 place = point;
+                    if (!(atSea ? Land.IsDeepSea(point) : Land.TryFlatPlace(point, out place)) || sites.Exists(s => Vector3.Distance(s.Center, place) < Separation)) continue;
+                    if (TryDirection(place, atSea, longFlights ? sites : new List<Site>(), out Vector3 forward)) sites.Add(new Site(sites.Count + 1, place, forward));
                 }
             return sites;
         }
 
-        private static bool TryDirection(Vector3 place, out Vector3 forward)
+        private static bool TryDirection(Vector3 place, bool atSea, List<Site> others, out Vector3 forward)
         {
             for (float bearing = 0f; bearing < 360f; bearing += 15f)
             {
                 forward = Quaternion.Euler(0f, bearing, 0f) * Vector3.forward;
-                if (HasClearView(place, forward) && HasRoom(place, forward) && HasRoom(place - forward * DefenseDistance, forward)) return true;
+                if (!(atSea ? HasOpenSea(place, forward) : HasClearView(place, forward) && HasRoom(place, forward) && HasRoom(place - forward * DefenseDistance, forward))) continue;
+                Vector3 direction = forward;
+                if (!others.Exists(o => IsInCorridor(o.Center, place, direction) || IsInCorridor(place, o.Center, o.Forward))) return true;
             }
             forward = default;
             return false;
         }
 
+        /// <summary>A missile that flies low can hit the target of a different site.</summary>
+        private static bool IsInCorridor(Vector3 point, Vector3 target, Vector3 forward)
+        {
+            Vector3 path = target - point;
+            float along = Vector3.Dot(path, forward);
+            return along > -CorridorWidth && along < LaunchDistance && (path - forward * along).magnitude < CorridorWidth;
+        }
+
+        /// <summary>The ships and the last part of the flight need open sea. The launch must be in the map.</summary>
+        private static bool HasOpenSea(Vector3 place, Vector3 forward)
+        {
+            Vector3 launch = (place - forward * LaunchDistance).ToGlobalPosition().AsVector3();
+            float half = NetworkSceneSingleton<LevelInfo>.i.mapSize / 2f;
+            if (Mathf.Abs(launch.x) > half || Mathf.Abs(launch.z) > half) return false;
+            Vector3 right = Vector3.Cross(Vector3.up, forward);
+            for (float distance = 0f; distance <= OpenSea; distance += SeaStep)
+                foreach (float side in new[] { -SeaStep, 0f, SeaStep })
+                    if (!Land.IsDeepSea(place - forward * distance + right * side)) return false;
+            return true;
+        }
         private static bool HasClearView(Vector3 place, Vector3 forward)
         {
             foreach (Vector2 point in viewpoints)

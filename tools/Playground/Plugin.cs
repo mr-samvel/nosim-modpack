@@ -167,7 +167,7 @@ namespace NOSim.Playground
                 Logger.LogWarning($"No hidden place for {group.Unit}.");
                 return;
             }
-            UnitDefinition definition = Armory.FindGroundUnit(group.Unit);
+            UnitDefinition definition = Armory.FindSurfaceUnit(group.Unit);
             int columns = Mathf.CeilToInt(Mathf.Sqrt(group.Count));
             for (int i = 0; i < group.Count; i++)
             {

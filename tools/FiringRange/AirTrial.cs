@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NOSim.Tools;
 using UnityEngine;
@@ -19,8 +20,10 @@ namespace NOSim.FiringRange
         private readonly int flaresAtStart;
         private bool aiFlies;
 
-        internal float StrongestJamming { get; private set; }
-        internal int FlaresUsed { get; private set; }
+        private float strongestJamming;
+        private int flaresUsed;
+
+        internal override IEnumerable<object> ExtraValues => new object[] { test.Aspect, test.RangePercent, flaresUsed, strongestJamming };
 
         protected override float ArriveDistance => 20f;
         protected override float Settle => 8f;
@@ -52,8 +55,8 @@ namespace NOSim.FiringRange
         {
             base.Step();
             if (Finished || TargetIsDown || Now < launchTime) return;
-            StrongestJamming = Mathf.Max(StrongestJamming, enemy.GetECMIntensity());
-            FlaresUsed = flaresAtStart - CountFlares();
+            strongestJamming = Mathf.Max(strongestJamming, enemy.GetECMIntensity());
+            flaresUsed = flaresAtStart - CountFlares();
             Armory.RetractGear(enemy);
             Missile threat = Weapons.Where(w => !w.Done && w.Missile != null).Select(w => w.Missile).OrderBy(TimeToImpact).FirstOrDefault();
             switch (test.Defense)
