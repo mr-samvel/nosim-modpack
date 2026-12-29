@@ -14,6 +14,11 @@ namespace NOSim.Rockets
         private const int MostSteps = 40;    // For each frame. With few frames per second, the calculation takes more time, but it does not make them slower.
         private const float Smoothing = 12f; // A larger value follows the calculation more quickly.
 
+        // A result is some tenths of a second old when the HUD shows it, and the impact point moves up while the aircraft flies nearer.
+        // Without a correction, the rockets land beyond the sight, and most of all in a shallow dive. Thus we continue the last movement.
+        private const float NewRate = 0.5f; // The part of the last movement in the average
+        private const float LargestRate = 0.03f, LargestDistanceRate = 800f; // For each second. A faster movement is a jump, for example from a hill to the ground behind it.
+
         private static readonly AccessTools.FieldRef<MountedMissile, float> railSpeed = AccessTools.FieldRefAccess<MountedMissile, float>(nameof(railSpeed));
         private static readonly AccessTools.FieldRef<MountedMissile, float> railLength = AccessTools.FieldRefAccess<MountedMissile, float>(nameof(railLength));
 
@@ -27,8 +32,8 @@ namespace NOSim.Rockets
         private float lastStart = -1000f;
         private GlobalPosition startPosition;
         private Quaternion startAttitude;
-        private Vector3 newDirection, direction;
-        private float newDistance;
+        private Vector3 newDirection, direction, directionRate;
+        private float newDistance, distanceRate, resultTime;
 
         /// <summary>False if the rocket does not land in the maximum launch range (RKT-14).</summary>
         public bool Valid { get; private set; }
@@ -52,8 +57,9 @@ namespace NOSim.Rockets
             if (fall != null && fall.Advance(Mathf.Clamp(Mathf.CeilToInt(steps * Time.deltaTime / Interval), 1, MostSteps))) End();
             if (!Valid) return;
             float part = 1f - Mathf.Exp(-Smoothing * Time.deltaTime);
-            direction = Vector3.Slerp(direction, newDirection, part);
-            Distance = Mathf.Lerp(Distance, newDistance, part);
+            float age = Time.timeSinceLevelLoad - resultTime + 1f / Smoothing; // The smoothing also has a delay.
+            direction = Vector3.Slerp(direction, (newDirection + directionRate * age).normalized, part);
+            Distance = Mathf.Lerp(Distance, newDistance + distanceRate * age, part);
         }
 
         /// <summary>The pods of some aircraft do not point in the same direction. We use the pod of the next rocket.</summary>
@@ -95,15 +101,28 @@ namespace NOSim.Rockets
             if (Valid)
             {
                 Vector3 way = fall.Impact - startPosition;
+                Vector3 lastDirection = newDirection;
+                float lastDistance = newDistance, time = lastStart - resultTime;
                 newDirection = Quaternion.Inverse(startAttitude) * way.normalized;
                 newDistance = way.magnitude;
-                if (!wasValid)
+                resultTime = lastStart;
+                if (wasValid) FindRates((newDirection - lastDirection) / time, (newDistance - lastDistance) / time);
+                else
                 {
                     direction = newDirection;
                     Distance = newDistance;
+                    directionRate = Vector3.zero;
+                    distanceRate = 0f;
                 }
             }
             fall = null;
+        }
+
+        private void FindRates(Vector3 newRate, float newDistanceRate)
+        {
+            bool jump = newRate.magnitude > LargestRate || Mathf.Abs(newDistanceRate) > LargestDistanceRate;
+            directionRate = jump ? Vector3.zero : Vector3.Lerp(directionRate, newRate, NewRate);
+            distanceRate = jump ? 0f : Mathf.Lerp(distanceRate, newDistanceRate, NewRate);
         }
     }
 }

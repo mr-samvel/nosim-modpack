@@ -16,7 +16,7 @@ namespace NOSim.Rockets
         private const float FinTime = 0.25f;        // In this time, the fins remove most of the angle between the nose and the direction of flight.
         private const float SlowestFinSpeed = 30f;  // Below this speed the fins have no effect.
         private const float LongestTime = 40f;
-        private const float TerrainInterval = 0.5f; // In this time, the path is almost a straight line.
+        private const float TerrainInterval = 0.25f; // In this time, the path is almost a straight line.
         private const int MostObjectsInTheWay = 8;
 
         // The original values of Missile.ApplyAero

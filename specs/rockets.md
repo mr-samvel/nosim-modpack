@@ -209,6 +209,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Risk | Action |
 |---|---|
 | The calculated flight is not the same as the real flight | We launch rockets without spread and compare the impact with the sight |
+| The sight is some tenths of a second late. The rockets then land beyond it, most of all in a shallow dive. | The sight continues its last movement. We compare it with the real impacts in dives of 4, 8 and 15 degrees, also while the nose moves. |
 | The sight costs frames or causes a stutter | The calculation occurs only when the sight shows. We spread its steps over many frames, and we measure the average cost and the largest one. |
 | A ripple with larger explosions costs frames | We compare it with the original game |
 | The game ignores a missile that has no target | A rocket that followed a laser keeps its target in the game data. Thus the defenses continue to shoot at it. |
@@ -221,6 +222,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Press the trigger for a moment without a target. Two AGR-18 launch, or one AGR-24. | 1, 2 |
 | Hold the trigger without a target. The rockets launch until you release it, and they land in the circle. The circle of the AGR-24 is smaller. | 2, 8, 9, 12 |
 | Do the same in a turn, in wind, at a hill and at a building. The sight stays correct. | 11 |
+| Do the same in a shallow dive. The rockets land before and behind the target in equal quantities. | 11, 12 |
 | Lift the nose until the impact point is too far. The sight goes away, and the HUD shows `OUT OF RANGE`. | 14 |
 | Select a target with the AGR-18. The sight stays, and the rockets do not follow the laser. | 1, 13 |
 | Move the sight to a group with a number. The group divides. Move the sight away, and the group comes back. | 23 |
