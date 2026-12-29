@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NOSim.Core</AssemblyName>
+    <RootNamespace>NOSim.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

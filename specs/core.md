@@ -1,0 +1,294 @@
+# Core
+
+**Status:** Agreed, 2026-12-28
+**Read first:** [Vision](00-vision.md) for the principles and the glossary. [Game notes](01-game-notes.md) for the original behavior.
+
+## 1. Purpose
+
+Core contains the parts that all weapon modules use:
+
+- the sensor state of each target
+- the permission to launch, the trigger and the selection of targets
+- the laser
+- the target symbols, the launch text and the missile status on the HUD
+
+Core does not contain rules for one specified weapon. The weapon modules contain those rules.
+Core does not change how sensors detect targets. It only shows the source and the age of the data.
+
+## 2. In the cockpit
+
+1. You see many small markers on the HUD. They show where the enemy and friendly areas are. One marker has the radar mark.
+2. You fly nearer. Some markers become circles, because your weapon can almost reach these targets.
+3. You select one circle. The camera turns to it, but a hill is in the way. The HUD shows `NO LOS`.
+4. You fly around the hill. The circle becomes a square, because your sensors now see the target.
+5. The weapon gets a lock. A circle comes into the square, and the HUD shows `LOCK`.
+6. You hold the trigger, and the missile launches. The missile status shows what guides it.
+7. You support the missile until the handoff. Then you select the next target.
+
+## 3. Rules
+
+"Module weapon" is a weapon that has a module.
+
+### Sensor states
+
+- **CORE-1:** The state shows the source and the age of the target data:
+
+| State | Condition |
+|---|---|
+| Own sensor | Your aircraft detected the target in the last 6 seconds, with its radar, its optical sensor, its laser or the seeker of the selected weapon. Or your aircraft has a *clear view* of the target. |
+| Datalink | Only other units of your faction detect the target now, and your aircraft has no clear view of it |
+| Own sensor, old position | No unit detects the target now. Your aircraft was the last one that detected it. |
+| Datalink, old position | No unit detects the target now. A different unit was the last one that detected it. |
+
+- **CORE-2:** The symbol of an old position stays at the last known position.
+- **CORE-20:** Your aircraft has a clear view of a target when these two conditions are satisfied. The direction is not important.
+  - There is line of sight to the target.
+  - The target is in the *view distance* of section 6. This distance is the same for all units.
+- **CORE-21:** A clear view changes only the symbol. It does not detect the target for your faction, and it does not keep an old position current.
+
+### Permission to launch
+
+- **CORE-3:** The module sets these values for each weapon:
+
+| Value | Meaning |
+|---|---|
+| Lock necessary | Yes: the weapon launches only with a lock. No: the weapon can also launch without guidance. |
+| Lock conditions | The conditions for a lock, such as line of sight or a laser on the target |
+| Lock time, shortest and longest | The time that the conditions must stay satisfied before the lock. Each time that a lock starts, the time is a random value between these two. |
+| Hold time | The time that you must hold the trigger before the launch |
+| Trigger mode | *Single* or *ripple* |
+| Targets | One selected target, or more |
+
+- **CORE-4:** If you change the target or the weapon, the lock starts again. An interruption of less than 0.4 seconds does not break the lock.
+- **CORE-5:** If you release the trigger, the hold time starts again. If a lock is necessary, the loss of the lock has the same effect.
+- **CORE-6:** In *single* mode, one press of the trigger launches one weapon. Release the trigger before the next launch.
+- **CORE-7:** In *ripple* mode, the aircraft launches again and again at a set interval while you hold the trigger. Rockets are an example.
+
+### Selection
+
+- **CORE-8:** If a weapon accepts one target, a new selection replaces the previous one.
+- **CORE-9:** When you change to a weapon that accepts one target, the game keeps only the last selected target.
+- **CORE-10:** From the HUD, you can select only units with a full symbol. You can select all known units from the map.
+
+### Laser
+
+- **CORE-11:** Each aircraft has one laser. It lases the selected target automatically, if the target is an enemy or a neutral unit, with the [limits of the original game](01-game-notes.md#5-lasers).
+- **CORE-12:** All module weapons that your laser guides follow it. If you select a different target, all of them go to that target.
+- **CORE-13:** If your aircraft does not lase a target, the weapon follows the laser of a teammate on its initial target.
+- **CORE-14:** If the laser stops after the launch, the weapon flies to the last lased point. If the laser comes back, the weapon follows it again.
+- **CORE-15:** If no laser is on a target at the launch, the weapon has no guidance for the full flight. This is possible only if a lock is not necessary.
+
+## 4. HUD
+
+### Symbols
+
+![Target symbols](images/core-symbols.svg)
+
+- A unit has a **full symbol** or a **small marker**. The full symbol shows the state. The small marker does not.
+- The type marks are the same on the two, and for enemy, friendly and neutral units:
+
+| Mark | Type | Units |
+|---|---|---|
+| Line on top | Aircraft | All aircraft, except friendly aircraft at 30 km or less |
+| Hat on top | Air defense | Vehicles and emplacements made to attack aircraft, with or without a radar |
+| Bowl on top | Radar | Radar vehicles and radar buildings, which have no weapons |
+| Line below | Ship | All ships |
+| No mark | Other | All other units |
+
+- The color shows if the unit is a friend or an enemy, as in the original game. Selected targets have the selection color. The colors in the picture are examples.
+- The shape of a small marker also shows the side: a block is an enemy or a neutral unit, and a dome is a friend.
+- A missile in flight is a small dot, for the two sides. It has no type mark. An incoming missile keeps the original warning icon.
+
+### Small marker or full symbol
+
+The HUD shows all known units at all distances, except most enemy buildings. Thus you can always see the threats, and the enemy and friendly areas.
+
+An enemy unit has a full symbol when one or more of these conditions apply:
+
+- You selected it.
+- Your weapon can almost reach it: the selected weapon can attack this unit, and the unit is in the *attack distance*.
+- It can almost reach you: you are in the *threat distance* of its anti-aircraft weapons.
+- It is an aircraft, and your sensors see it.
+
+| Unit | Symbol |
+|---|---|
+| Enemy buildings, except radars and emplacements | No symbol, or full symbol if you selected it |
+| Friendly aircraft, up to 30 km | Full symbol |
+| All other friendly units | Small marker |
+| Neutral units | Small marker. If you selected it, a full symbol with the state, as for an enemy unit. |
+
+- The small marker of an old position is dim.
+- If you set a unit type to off in the game menu "HUD options", its units get small markers. This has no effect on selected targets and on units that can almost reach you.
+
+### Groups
+
+Symbols that are the same become one symbol when they are on top of each other on the screen.
+
+- **CORE-22:** Symbols are the same when they have the same side, state, type mark and size. Different symbols do not merge. Thus the number tells you what you see: a square with `5` and a circle with `3` are five targets in view and three targets that you cannot see.
+- **CORE-23:** A full symbol shows the quantity of units with a number at its right side: `2` to `9`, then `9+`. A small marker has no number.
+- **CORE-24:** The place of a group is the place of one of its units. When you fly nearer or zoom in, the group divides.
+- **CORE-25:** A selected target and an incoming missile are never in a group.
+- **CORE-26:** Each short press of Select on a group selects one of its units. First it takes the units that you did not select before. A long press selects all units of the group, if the weapon accepts more than one target.
+- **CORE-27:** Different full symbols do not overlap. If they are at the same place, one of them moves to the nearest free place at a side, above or below. It does not move farther than the maximum in section 6.
+- **CORE-28:** Selected targets do not move. Then squares get their place first, and circles after them. A circle shows a target that you cannot see, so its accurate place is less important.
+
+### Launch text
+
+The HUD shows the first line that applies.
+
+| Text | Cause |
+|---|---|
+| `NO TARGET` | You did not select a target |
+| `FRIENDLY` | The target is on your side. A lock on it is not possible. |
+| `NO LOS` | There is no line of sight to the target |
+| `OLD POSITION` | No unit detects the target now |
+| `DATALINK ONLY` | Your sensors do not see the target |
+| `OUT OF RANGE` | The target is too far for a lock or for the missile |
+| `TOO CLOSE` | The target is nearer than the minimum range |
+| `OUT OF ARC` | The target is too far from the nose of the aircraft |
+| Text from the module | A condition of the weapon, such as `NO LASER` |
+| `LOCKING` | The lock time is not complete |
+| `LOCK` | You can launch |
+
+- The HUD shows only causes that are lock conditions of the selected weapon.
+- If a lock is not necessary and there is none, the HUD also shows `UNGUIDED`.
+- If you press the trigger and the launch is not permitted, the text changes to the warning color for a short time.
+- The range scale shows the shorter of two distances: the range of the missile and the range of the lock.
+
+### Missile status
+
+The HUD shows one line for each of your missiles in flight, to a maximum of five.
+Each line gives the weapon, the target, the guidance and a time.
+While you must support the missile, it is the time to the handoff. After that, it is the time to impact:
+
+```
+AGM-48 MBT  LASER   7s
+AGM-48 AFV  SEEKER  12s
+```
+
+The modules give the guidance words. You hear a tone at each handoff. A lost missile has the warning color.
+
+## 5. AI
+
+- **CORE-16:** AI pilots need the same lock as the player. They have no hold time.
+- **CORE-17:** With a module weapon, an AI pilot makes one launch or one ripple at one target. Then it examines the target again.
+- **CORE-18:** An AI pilot does not launch at a target that already has sufficient missiles in flight.
+- **CORE-19:** The laser of an AI pilot stays on the target until the handoff or the impact.
+
+## 6. Numbers
+
+You can change these values in the game with ConfigurationManager. The module specs give the values for each weapon.
+
+| Value | Default | Reason |
+|---|---|---|
+| Own sensor time | 6 s | A radar scans again after 4 to 5 seconds. A shorter time makes the symbol change between scans. |
+| View distance | 15 km | The range of the laser. Thus the symbol does not change when you select the target and your laser starts. |
+| Attack distance | Range of the selected weapon × 1.5 | It gives time to plan the attack |
+| Attack distance, limits | 10 km to 60 km | Guns have a very short range. Cruise missiles have a very long one. |
+| Threat distance | Range of the anti-aircraft weapon × 1.5 | You see the threat before it can attack |
+| Friendly aircraft, full symbol | 30 km | It helps to prevent a collision or an attack on a friend |
+| Width: small marker | 6 pixels, friends 8 pixels | Near the size in the original game. The dome must be larger, or its type mark is not clear. Sizes are for a 1080p screen. |
+| Width: missile | 4 pixels | It must not look like a unit on the ground |
+| Width: datalink | 11 pixels | The original icons are 30 pixels wide |
+| Width: own sensor | 15 pixels | A target that you can attack is easier to see |
+| Width: selected | 23 pixels | The most important symbol is the largest |
+| Group distance | 1.7 × the symbol width to the side, 1.3 × up and down | The number needs space at the side |
+| Maximum move of a symbol | 45 pixels | A symbol must stay near its target. If there is no free place, it overlaps. |
+| Group distance, to stay in a group | 25% more | It prevents a symbol that changes again and again at the limit |
+
+The weapon ranges are the "AI range" values in the [game notes](01-game-notes.md#6-weapon-data), unless a module gives a different range.
+
+## 7. Technical approach
+
+[Game notes, section 10](01-game-notes.md#10-where-to-make-changes) gives the parts of the game that Core changes.
+
+- **Modules:** each module gives Core the values of CORE-3 and its guidance words. Core does not need the modules to operate.
+- **Sensor states:** Core reads the detections of the game and the time of each one. It does not add or remove detections. Core tests the line of sight for a clear view itself, two times per second for each target, with a maximum of four tests in each frame.
+- **Laser:** Core gives each laser its own list of one target. The game then lases that target.
+- **Symbols:** Core draws the images when the game starts, and adds them to the images of the HUD.
+- **Groups:** Core compares the positions on the screen 5 times per second. It hides the markers of the other units in the group, and uses one of them to show the number.
+
+| Risk | Action |
+|---|---|
+| A game update changes a function that we use | Each change loads separately. The log gives the name of a change that does not load. |
+| The HUD examines hundreds of units in each frame | Core decides each symbol 5 times per second, and immediately after a change of selection, lock or weapon. We measure the cost with the mod on and off. |
+| Small type marks are difficult to see | We examine them in flight. If necessary, we make the small markers of threats larger. |
+| The flat HUD does not show our texts | The launch rules stay active. If a launch is refused, the game message area gives the reason. |
+
+## 8. Flight checks
+
+| Check | Rules |
+|---|---|
+| Select a target behind a hill, then get line of sight. The circle becomes a square, then a square with a circle. | 1, 3 |
+| Fly to a target in the open. The circle becomes a square at 15 km, without a selection. An emplacement does the same. | 1, 20 |
+| Fly behind a hill. The square becomes a circle after approximately one second. Your optical sensor can delay this by 6 seconds at short range. | 1, 20 |
+| Let your sensors lose a target that no teammate sees. The square becomes an old position and does not move. | 1, 2 |
+| Press the trigger without a necessary lock. Nothing launches, and the HUD gives the reason. | 3 to 5 |
+| Hold the trigger after a launch in *single* mode. A second weapon does not launch. | 6 |
+| Hold the trigger in *ripple* mode. The launches continue until you release it. | 7 |
+| Select a second target. The first selection goes away. | 8, 9 |
+| Fly to a group of vehicles. The small markers become circles, and then you can select them. | 10, section 4 |
+| Look at a group of vehicles from far away, then fly nearer. One symbol with a number becomes more symbols. | 22 to 24 |
+| Look at a group that a hill hides partly. The square and the circle are side by side, each with its number. Select the group: the symbol goes to the accurate place. | 27, 28 |
+| Press Select again and again on a group. Each press selects a different unit. | 25, 26 |
+| Look at your base from far away. Domes, type marks and missile dots are clear. | Section 4 |
+| Fly to an air defense with an air-to-air weapon selected. Its symbol becomes full before it can attack. | Section 4 |
+| Launch two laser-guided weapons, then select a different target. The two weapons go to it. | 11, 12 |
+| Let a teammate lase, stop the laser before impact, and launch without a laser. | 13 to 15 |
+| Watch an AI aircraft attack a group of vehicles. It makes one launch at a time. | 16 to 19 |
+| Look at an enemy factory. It has no symbol. Select it on the map, and its full symbol appears. | 10, section 4 |
+| Use a weapon that has no module. It operates as in the original game. | Vision, principle 7 |
+
+The laser and AI checks need the AGM module. The ripple check and the launch without a laser need the Rockets module.
+
+## 9. Decisions and questions
+
+| Decision | Reason |
+|---|---|
+| The limit of one laser also applies to guided rockets before the Rockets module is ready | An aircraft has the same laser for all weapons. This is an exception to principle 7 of the vision. |
+| Core does not change the gauges, such as speed and fuel. A separate HUD module will do this. | The gauges are not related to weapons |
+| Friends and enemies have different colors | This is the IFF of the game |
+| A clear view gives the state *own sensor* (CORE-20) | The optical sensor of the T/A-30 sees a tank only at 6 km or less. The pilot saw the target, but the symbol stayed a circle until the laser was on it. |
+| We rejected a shorter view distance for small units | An emplacement stayed a circle until 3 km, but it became a square when the pilot selected it. The launch text shows if the seeker is too far for a lock. |
+| A clear view does not detect targets for the faction (CORE-21) | Detection must stay as in the original game |
+| We rejected fixed distances for each unit type | The distance must agree with the weapons of the pilot and of the enemy |
+| Different symbols move to the side of each other (CORE-27) | In flight, squares and circles in the same area were not clear |
+| We rejected one column with a symbol for each unit | The column is long, and most symbols are far from their targets |
+| The pilot cannot select a small marker from the HUD | The HUD has many of them, and the pilot can select a far target on the map |
+| Most enemy buildings have no small marker | It decreases the clutter |
+
+The open questions are in section 10.
+
+## 10. Proposals
+
+**Status:** Draft, 2026-12-29. The rules in this section are not agreed, and there is no code for them.
+
+### Sounds
+
+- **CORE-29:** You hear a sound at each of these events. [Examples](sounds) are in the project.
+
+| Event | Sound |
+|---|---|
+| You select a target | The click of the original game. No change. |
+| Lock | One short high tone |
+| The lock breaks, but you did not change the target or the weapon | One low tone that falls |
+| You press the trigger and the launch is not permitted | Two short low tones |
+| Handoff | Two tones that rise, as now |
+
+- **CORE-30:** The same sound does not play again in less than one second. Thus a lock that comes and goes is not irritating.
+- **CORE-31:** Only your own aircraft makes these sounds. Each sound has a setting for its volume, and zero sets it to off.
+
+### Selection with keys
+
+- **CORE-32:** Four keys select a target: up, down, left and right. The new target is the nearest full symbol in that direction on the screen.
+- **CORE-33:** The search starts at the selected target. If there is no selected target in view, it starts at the center of the HUD.
+- **CORE-34:** The keys ignore friendly units, small markers, and symbols that are not on the screen.
+- **CORE-35:** A group is one symbol. The key selects one unit of the group, as in CORE-26. A press of Select then takes the next unit.
+- **CORE-36:** The keys replace the selection, also for a weapon that accepts more than one target.
+- **CORE-37:** If there is no symbol in that direction, nothing changes.
+
+### Questions
+
+1. Do we use the sounds of CORE-29? *Proposal: yes. We rejected a continuous tone during the lock, because it hides the other warnings.*
+2. Which keys? *Proposal: the arrow keys. In the current controls, the up and down arrows also move "Custom Axis 1".*
+3. Must the keys also operate on a joystick, for example on a hat switch? The settings window accepts keyboard keys only, so this needs more work.

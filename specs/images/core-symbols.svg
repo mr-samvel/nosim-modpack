@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 790" width="760" height="790" font-family="Consolas, monospace" font-size="13">
+  <rect width="760" height="790" fill="#10181c"/>
+  <g fill="#8fa3a8"><text x="20" y="26">FULL SYMBOL: STATE</text><text x="20" y="196">FULL SYMBOL: TYPE (added to each state)</text><text x="20" y="366">SMALL MARKER: ENEMY</text><text x="20" y="516">SMALL MARKER: FRIEND</text><text x="20" y="666">GROUP</text></g>
+  <g fill="none" stroke="#ff5a4a" stroke-width="3">
+    <circle cx="65" cy="75" r="20" opacity="0.8"/>
+    <circle cx="170" cy="75" r="20" stroke-dasharray="10.7 5" opacity="0.5"/>
+    <rect x="255" y="55" width="40" height="40"/>
+    <path d="M360 65V55H370 M390 55H400V65 M400 85V95H390 M370 95H360V85 M376 55H384 M400 71V79 M376 95H384 M360 71V79" opacity="0.55"/>
+  </g>
+  <g fill="none" stroke="#ffd84a" stroke-width="3">
+    <circle cx="485" cy="75" r="20"/><circle cx="485" cy="75" r="3" fill="#ffd84a"/>
+    <rect x="570" y="55" width="40" height="40"/><circle cx="590" cy="75" r="3" fill="#ffd84a"/>
+    <rect x="675" y="55" width="40" height="40"/><circle cx="695" cy="75" r="12"/>
+  </g>
+  <g fill="#d7e2e5" text-anchor="middle">
+    <text x="65" y="125">datalink</text>
+    <text x="170" y="125">datalink,</text><text x="170" y="141">old position</text>
+    <text x="275" y="125">own sensor</text>
+    <text x="380" y="125">own sensor,</text><text x="380" y="141">old position</text>
+    <text x="485" y="125">selected,</text><text x="485" y="141">datalink</text>
+    <text x="590" y="125">selected,</text><text x="590" y="141">own sensor</text>
+    <text x="695" y="125">lock</text>
+  </g>
+  <line x1="20" y1="166" x2="740" y2="166" stroke="#2c3a40"/>
+  <g fill="none" stroke="#ff5a4a" stroke-width="3">
+    <rect x="45" y="230" width="40" height="40"/>
+    <rect x="165" y="230" width="40" height="40"/><line x1="185" y1="230" x2="185" y2="212"/>
+    <rect x="285" y="230" width="40" height="40"/><polyline points="291,225 305,211 319,225"/>
+    <rect x="405" y="230" width="40" height="40"/><path d="M412 210A13 13 0 0 0 438 210"/>
+    <rect x="525" y="230" width="40" height="40"/><line x1="530" y1="279" x2="560" y2="279"/>
+  </g>
+  <path d="M645 258A20 20 0 0 1 685 258" fill="none" stroke="#4aa8ff" stroke-width="3"/>
+  <g fill="#d7e2e5" text-anchor="middle">
+    <text x="65" y="305">other</text><text x="185" y="305">aircraft</text><text x="305" y="305">air defense</text>
+    <text x="425" y="305">radar</text><text x="545" y="305">ship</text>
+    <text x="665" y="305">friendly</text><text x="665" y="321">aircraft</text>
+  </g>
+  <line x1="20" y1="336" x2="740" y2="336" stroke="#2c3a40"/>
+  <g fill="#ff5a4a">
+    <rect x="57" y="410" width="16" height="12"/>
+    <rect x="177" y="410" width="16" height="12"/><rect x="183.5" y="396" width="3" height="11"/>
+    <rect x="297" y="410" width="16" height="12"/><polygon points="295,407 305,395 315,407"/>
+    <rect x="417" y="410" width="16" height="12"/><path d="M415 396H435A10 10 0 0 1 415 396Z"/>
+    <rect x="537" y="410" width="16" height="12"/><rect x="535" y="426" width="20" height="3"/>
+  </g>
+  <circle cx="665" cy="416" r="5" fill="#ff5a4a"/>
+  <g fill="#d7e2e5" text-anchor="middle">
+    <text x="65" y="456">other</text><text x="185" y="456">aircraft</text><text x="305" y="456">air defense</text>
+    <text x="425" y="456">radar</text><text x="545" y="456">ship</text>
+    <text x="665" y="456">missile</text>
+  </g>
+  <line x1="20" y1="486" x2="740" y2="486" stroke="#2c3a40"/>
+  <g fill="#4aa8ff">
+    <path d="M55 572A10 10 0 0 1 75 572Z"/>
+    <path d="M175 572A10 10 0 0 1 195 572Z"/><rect x="183.5" y="546" width="3" height="12"/>
+    <path d="M295 572A10 10 0 0 1 315 572Z"/><polygon points="294,558 305,545 316,558"/>
+    <path d="M415 572A10 10 0 0 1 435 572Z"/><path d="M414 546H436A11 11 0 0 1 414 546Z"/>
+    <path d="M535 572A10 10 0 0 1 555 572Z"/><rect x="534" y="576" width="22" height="3"/>
+    <circle cx="665" cy="567" r="5"/>
+  </g>
+  <g fill="#d7e2e5" text-anchor="middle">
+    <text x="65" y="606">other</text><text x="185" y="606">aircraft</text><text x="185" y="622">(far)</text><text x="305" y="606">air defense</text>
+    <text x="425" y="606">radar</text><text x="545" y="606">ship</text><text x="665" y="606">missile</text>
+  </g>
+  <line x1="20" y1="636" x2="740" y2="636" stroke="#2c3a40"/>
+  <g fill="none" stroke="#ff5a4a" stroke-width="3">
+    <rect x="45" y="695" width="40" height="40"/>
+    <rect x="205" y="695" width="40" height="40"/><polyline points="211,690 225,676 239,690"/>
+    <circle cx="385" cy="715" r="20" opacity="0.8"/>
+  </g>
+  <g fill="#ff5a4a" font-size="24" font-weight="bold"><text x="93" y="723">8</text><text x="253" y="723">2</text><text x="413" y="723" opacity="0.8">9+</text></g>
+  <g fill="#d7e2e5" text-anchor="middle">
+    <text x="75" y="765">8 vehicles in view</text><text x="235" y="765">2 air defenses</text><text x="395" y="765">10 or more,</text><text x="395" y="781">datalink only</text>
+  </g>
+</svg>

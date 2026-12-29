@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\src\Directory.Build.props" />
+  <PropertyGroup>
+    <AssemblyName>NOSim.Playground</AssemblyName>
+    <RootNamespace>NOSim.Playground</RootNamespace>
+    <!-- Not in build\NOSim: this tool is not part of the mod. -->
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\build\Playground\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(Managed)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(Managed)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(Managed)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="UniTask" HintPath="$(Managed)\UniTask.dll" Private="false" />
+  </ItemGroup>
+</Project>

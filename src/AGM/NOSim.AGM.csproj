@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NOSim.AGM</AssemblyName>
+    <RootNamespace>NOSim.AGM</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\NOSim.Core.csproj" Private="false" />
+  </ItemGroup>
+</Project>

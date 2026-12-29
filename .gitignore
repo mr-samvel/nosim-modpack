@@ -1,0 +1,4 @@
+# Built files, and the BepInEx copy that play.ps1 makes
+build/
+bin/
+obj/
