@@ -15,7 +15,7 @@ namespace NOSim.Rockets
         // HUD units at the base distance of the HUD. One unit is approximately 12 pixels on a 1080p screen.
         private const float SmallestRing = 1.75f, RingSpace = 0.7f, ThinLine = 0.09f, Line = 0.13f, ArcLine = 0.28f;
         private const float MarkLength = 0.75f; // The two lines outside the ring
-        private const float CrossStart = 0.65f, SmallestCrossStart = 0.6f; // The cross starts inside the circle, at this part of its radius.
+        private const float SmallestCrossStart = 0.97f; // The lines of the cross are between the two circles. Without an inner circle, they have the same length.
         private const int CrossLines = 4;
         private const float Dot = 0.16f, SmallestCircle = 0.5f;
         private const float TextSpace = 1.5f, LineSpace = 2f;
@@ -185,11 +185,11 @@ namespace NOSim.Rockets
             triangles.Clear();
             for (int i = 0; i < Corners; i++)
             {
-                AddQuad(points, triangles, Vector3.zero, OnCircle(i, Corners) * Dot, OnCircle(i + 1, Corners) * Dot, Vector3.zero);
-                // RKT-12: the circle of the AGR-24 is too small to see.
+                // RKT-12: the circle of the AGR-24 is too small to see, so it is a dot.
                 if (shape.Circle >= SmallestCircle) AddArcPart(points, triangles, i, Corners, shape.Circle, Line);
+                else AddQuad(points, triangles, Vector3.zero, OnCircle(i, Corners) * Dot, OnCircle(i + 1, Corners) * Dot, Vector3.zero);
             }
-            float crossStart = Mathf.Max(shape.Circle * CrossStart, SmallestCrossStart);
+            float crossStart = shape.Circle >= SmallestCircle ? shape.Circle : SmallestCrossStart;
             for (int i = 0; i < CrossLines; i++) AddLine(points, triangles, (float)i / CrossLines, crossStart, shape.Ring);
             AddLine(points, triangles, shape.Far, shape.Ring, shape.Ring + MarkLength);
             AddLine(points, triangles, shape.Near, shape.Ring, shape.Ring + MarkLength);

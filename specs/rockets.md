@@ -74,7 +74,7 @@ These rules are for the AGR-24 only.
 ### Impact sight
 
 - **RKT-11:** The impact sight shows where a rocket lands if you launch it now. It includes terrain, buildings and the wind.
-- **RKT-12:** The inner circle of the sight has the size of the spread. Almost all rockets of a salvo land in it. The AGR-24 has no inner circle, because it is too small to see.
+- **RKT-12:** The inner circle of the sight has the size of the spread. Almost all rockets of a salvo land in it. For the AGR-24, this circle is too small to see, so it is a dot. The AGR-18 has no dot.
 - **RKT-22:** The arc around the sight shows the distance to the impact point. It becomes shorter when you fly nearer. Each quarter is 1 km. Two lines outside the arc show the start and the end of a good attack.
 - **RKT-13:** The HUD shows the sight only when the next launch is unguided and the landing gear is up. For the AGR-18, a selected target does not change the sight.
 - **RKT-14:** If the impact point is farther than the maximum launch range, there is no sight, and the HUD shows `OUT OF RANGE`. If the impact point is more than 20° from the nose, it is not on the HUD, and the text is `OUT OF ARC`. The launch is still possible.
@@ -246,7 +246,7 @@ After that, we measure the rockets again as in the [weapon tests](02-weapon-test
 | The AGR-24 does not change | In the flight checks, it already felt like a heavy and precise rocket |
 | The targets of the AGR-18 are marks | Each target in a group is easier to see, and the pilot can select many of them |
 | The sight has a range arc, as in the A-10 | The pilot sees the distance without reading a number |
-| The two circles and the cross are as in the ASP-17V sight of the Mi-24 | It is a known sight for rockets. Our outer circle is nearer: 1.8 times the inner one, and not 2.65 times. Thus the pilot sees all parts at the same time. |
+| The two circles and the cross are as in the ASP-17V sight of the Mi-24 | It is a known sight for rockets. Our outer circle is nearer: 1.8 times the inner one, and not 2.65 times. Thus the pilot sees all parts at the same time. The lines are only between the two circles, and there is no dot, because the center was cluttered. |
 | We rejected brackets without an arc, and a fall line as for bombs | The brackets do not show the distance. We keep the fall line for the Bombs module. |
 | Marks in the circle are filled | The pilot sees how many targets the salvo can hit. Real sights do not have this. |
 | We rejected a constant motor for the guided AGR-24 | See the line above |
