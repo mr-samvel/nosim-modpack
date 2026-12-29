@@ -1,0 +1,937 @@
+game,case,part,weapon,plane,weapons,target,defense,site,launched,launch_distance_m,arrived,shot_down,missed,target_gone,flight_time_s,target_destroyed,destroyed_after_s,target_units,target_units_destroyed,defense_units,defense_units_destroyed,aircraft_lost,time_over,outcomes,closest_m
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,6,1,4795.815,1,0,0,0,7.8,0,-1.0,1,0,0,0,0,0,arrived,1.931
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,8,1,4795.79,1,0,0,0,7.8,0,-1.0,1,0,0,0,0,0,arrived,1.863
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,10,1,4795.712,1,0,0,0,7.8,0,-1.0,1,0,0,0,0,0,arrived,1.727
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,4,1,4796.108,1,0,0,0,7.82,0,-1.0,1,0,0,0,0,0,arrived,1.956
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,5,1,4796.001,1,0,0,0,7.82,0,-1.0,1,0,0,0,0,0,arrived,1.88
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,7,1,4795.813,1,0,0,0,7.82,0,-1.0,1,0,0,0,0,0,arrived,1.933
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,11,1,4795.747,1,0,0,0,7.82,0,-1.0,1,0,0,0,0,0,arrived,1.981
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,1,1,4795.819,1,0,0,0,7.84,0,-1.0,1,0,0,0,0,0,arrived,1.924
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,3,1,4795.794,1,0,0,0,7.84,0,-1.0,1,0,0,0,0,0,arrived,1.931
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,9,1,4795.896,1,0,0,0,7.84,0,-1.0,1,0,0,0,0,0,arrived,1.919
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,12,1,4795.871,1,0,0,0,7.84,0,-1.0,1,0,0,0,0,0,arrived,1.89
+original,effect/AGR-18 Lynchpin/1/tank/none,effect,AGR-18 Lynchpin,T/A-30,1,tank,none,2,1,4792.269,1,0,0,0,7.84,0,-1.0,1,0,0,0,0,0,arrived,1.942
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,6,1,4793.908,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,2.323
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,8,1,4793.903,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,2.161
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,10,1,4793.857,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,1.816
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,11,1,4793.191,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,2.467
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,1,1,4793.268,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,2.342
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,3,1,4793.224,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,2.328
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,4,1,4793.555,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,2.362
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,5,1,4793.462,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,2.198
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,7,1,4793.256,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,2.345
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,9,1,4793.341,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,2.27
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,12,1,4793.319,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,2.228
+original,effect/AGR-18 Lynchpin/1/armored vehicle/none,effect,AGR-18 Lynchpin,T/A-30,1,armored vehicle,none,2,1,4792.297,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,2.363
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,6,1,4792.788,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,4.33
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,8,1,4792.889,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,4.032
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,10,1,4793.436,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,3.235
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,7,1,4792.415,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,4.538
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,11,1,4793.597,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,4.581
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,4,1,4794.792,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,3.847
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,5,1,4794.33,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,4.089
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,1,1,4792.347,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,4.347
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,3,1,4794.106,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,4.316
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,9,1,4794.144,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,4.241
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,12,1,4794.223,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,4.135
+original,effect/AGR-18 Lynchpin/1/truck/none,effect,AGR-18 Lynchpin,T/A-30,1,truck,none,2,1,4793.531,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,4.382
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,6,1,4794.777,1,0,0,0,7.8,1,7.8,5,1,0,0,0,0,arrived,4.09
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,8,1,4794.757,1,0,0,0,7.8,1,7.8,5,1,0,0,0,0,arrived,4.365
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,10,1,4794.759,1,0,0,0,7.8,1,7.8,5,1,0,0,0,0,arrived,4.369
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,11,1,4793.389,1,0,0,0,7.8,1,7.8,5,1,0,0,0,0,arrived,4.254
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,7,1,4793.452,1,0,0,0,7.82,1,7.82,5,1,0,0,0,0,arrived,4.335
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,5,1,4792.454,1,0,0,0,7.8,1,7.8,5,1,0,0,0,0,arrived,3.86
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,4,1,4792.5,1,0,0,0,7.82,1,7.82,5,1,0,0,0,0,arrived,3.85
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,1,1,4794.762,1,0,0,0,7.84,1,7.84,5,1,0,0,0,0,arrived,4.343
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,3,1,4794.841,1,0,0,0,7.84,1,7.84,5,1,0,0,0,0,arrived,4.805
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,9,1,4794.862,1,0,0,0,7.84,1,7.84,5,1,0,0,0,0,arrived,4.309
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,12,1,4794.829,1,0,0,0,7.84,1,7.84,5,1,0,0,0,0,arrived,4.086
+original,effect/AGR-18 Lynchpin/1/five trucks/none,effect,AGR-18 Lynchpin,T/A-30,1,five trucks,none,2,1,4793.773,1,0,0,0,7.82,1,7.82,5,1,0,0,0,0,arrived,4.373
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,8,1,4795.211,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,2.518
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,6,1,4792.787,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,2.072
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,10,1,4793.307,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,1.637
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,11,1,4795.701,1,0,0,0,7.8,1,7.8,1,1,0,0,0,0,arrived,2.033
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,5,1,4795.719,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,1.871
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,7,1,4794.474,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,1.962
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,4,1,4792.831,1,0,0,0,7.82,1,7.82,1,1,0,0,0,0,arrived,1.984
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,12,1,4794.74,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,1.802
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,1,1,4794.521,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,5.18
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,2,1,4794.842,1,0,0,0,7.84,1,7.84,1,1,0,0,0,0,arrived,5.122
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,9,1,4795.795,1,0,0,0,7.86,1,7.86,1,1,0,0,0,0,arrived,1.926
+original,effect/AGR-18 Lynchpin/1/infrared SAM/none,effect,AGR-18 Lynchpin,T/A-30,1,infrared SAM,none,3,1,4795.618,1,0,0,0,7.9,1,7.9,1,1,0,0,0,0,arrived,2.257
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,8,1,4794.748,1,0,0,0,7.76,0,-1.0,1,0,0,0,0,0,arrived,-100.494
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,6,1,4796.031,1,0,0,0,7.76,0,-1.0,1,0,0,0,0,0,arrived,-100.49
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,10,1,4794.742,1,0,0,0,7.76,0,-1.0,1,0,0,0,0,0,arrived,-100.494
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,11,1,4794.663,1,0,0,0,7.76,0,-1.0,1,0,0,0,0,0,arrived,-100.496
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,5,1,4794.301,1,0,0,0,7.76,0,-1.0,1,0,0,0,0,0,arrived,-100.499
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,7,1,4792.802,1,0,0,0,7.76,0,-1.0,1,0,0,0,0,0,arrived,-100.501
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,4,1,4794.402,1,0,0,0,7.76,0,-1.0,1,0,0,0,0,0,arrived,-100.497
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,1,1,4796.038,1,0,0,0,7.8,0,-1.0,1,0,0,0,0,0,arrived,-100.511
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,2,1,4792.451,1,0,0,0,7.78,0,-1.0,1,0,0,0,0,0,arrived,-100.51
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,12,1,4792.862,1,0,0,0,7.8,0,-1.0,1,0,0,0,0,0,arrived,-100.506
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,9,1,4794.853,1,0,0,0,7.78,0,-1.0,1,0,0,0,0,0,arrived,-100.511
+original,effect/AGR-18 Lynchpin/1/large building/none,effect,AGR-18 Lynchpin,T/A-30,1,large building,none,3,1,4793.556,1,0,0,0,7.78,0,-1.0,1,0,0,0,0,0,arrived,-100.509
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,8,1,6371.413,1,0,0,0,11.44,1,11.44,1,1,0,0,0,0,arrived,2.061
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,6,1,6370.844,1,0,0,0,11.44,1,11.44,1,1,0,0,0,0,arrived,2.101
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,10,1,6372.082,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,1.875
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,11,1,6371.888,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,2.239
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,5,1,6371.223,1,0,0,0,11.48,1,11.48,1,1,0,0,0,0,arrived,2.089
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,7,1,6369.652,1,0,0,0,11.48,1,11.48,1,1,0,0,0,0,arrived,2.173
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,4,1,6371.585,1,0,0,0,11.48,1,11.48,1,1,0,0,0,0,arrived,2.165
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,1,1,6371.594,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.164
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,2,1,6372.198,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.179
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,9,1,6371.175,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.156
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,3,1,6369.5,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.161
+original,effect/AGR-24 Kingpin/1/tank/none,effect,AGR-24 Kingpin,A-19,1,tank,none,12,1,6371.145,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,1.767
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,8,1,6371.367,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,2.685
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,6,1,6371.629,1,0,0,0,11.44,1,11.44,1,1,0,0,0,0,arrived,2.91
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,11,1,6371.164,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,3.018
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,10,1,6369.101,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,2.944
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,5,1,6370.023,1,0,0,0,11.48,1,11.48,1,1,0,0,0,0,arrived,2.738
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,7,1,6370.604,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,3.657
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,4,1,6370.079,1,0,0,0,11.48,1,11.48,1,1,0,0,0,0,arrived,2.557
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,1,1,6369.052,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.915
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,2,1,6369.63,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.927
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,3,1,6370.128,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.911
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,9,1,6371.906,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.851
+original,effect/AGR-24 Kingpin/1/armored vehicle/none,effect,AGR-24 Kingpin,A-19,1,armored vehicle,none,12,1,6371.706,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.78
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,8,1,6371.714,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,2.439
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,6,1,6371.784,1,0,0,0,11.44,1,11.44,1,1,0,0,0,0,arrived,4.529
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,11,1,6371.149,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,5.256
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,10,1,6368.975,1,0,0,0,11.44,1,11.44,1,1,0,0,0,0,arrived,6.598
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,5,1,6370.389,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,4.946
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,7,1,6371.139,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,5.298
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,4,1,6370.195,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,5.28
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,1,1,6372.508,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,5.307
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,2,1,6369.486,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,4.581
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,3,1,6370.589,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,4.92
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,9,1,6371.59,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,5.137
+original,effect/AGR-24 Kingpin/1/truck/none,effect,AGR-24 Kingpin,A-19,1,truck,none,12,1,6372.491,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,5.021
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,8,1,6372.232,1,0,0,0,11.44,1,11.44,5,1,0,0,0,0,arrived,3.544
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,6,1,6372.577,1,0,0,0,11.44,1,11.44,5,1,0,0,0,0,arrived,4.954
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,10,1,6369.188,1,0,0,0,11.44,1,11.44,5,1,0,0,0,0,arrived,5.287
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,5,1,6370.757,1,0,0,0,11.46,1,11.46,5,1,0,0,0,0,arrived,4.61
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,11,1,6372.771,1,0,0,0,11.46,1,11.46,5,1,0,0,0,0,arrived,5.217
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,7,1,6371.247,1,0,0,0,11.48,1,11.48,5,1,0,0,0,0,arrived,5.298
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,4,1,6369.913,1,0,0,0,11.48,1,11.48,5,1,0,0,0,0,arrived,4.754
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,1,1,6370.458,1,0,0,0,11.5,1,11.5,5,1,0,0,0,0,arrived,5.296
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,2,1,6369.725,1,0,0,0,11.5,1,11.5,5,1,0,0,0,0,arrived,5.286
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,9,1,6372.469,1,0,0,0,11.52,1,11.52,5,1,0,0,0,0,arrived,5.298
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,12,1,6371.53,1,0,0,0,11.52,1,11.52,5,1,0,0,0,0,arrived,4.95
+original,effect/AGR-24 Kingpin/1/five trucks/none,effect,AGR-24 Kingpin,A-19,1,five trucks,none,3,1,6369.613,1,0,0,0,11.52,1,11.52,5,1,0,0,0,0,arrived,3.816
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,8,1,6372.077,1,0,0,0,11.44,1,11.44,1,1,0,0,0,0,arrived,2.165
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,6,1,6371.009,1,0,0,0,11.44,1,11.44,1,1,0,0,0,0,arrived,4.726
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,10,1,6371.233,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,1.777
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,11,1,6372.124,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,2.463
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,5,1,6370.342,1,0,0,0,11.48,1,11.48,1,1,0,0,0,0,arrived,2.229
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,7,1,6368.998,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,2.344
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,4,1,6369.565,1,0,0,0,11.46,1,11.46,1,1,0,0,0,0,arrived,2.357
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,1,1,6371.59,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.331
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,2,1,6370.847,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.365
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,9,1,6371.669,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.285
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,12,1,6371.033,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,4.476
+original,effect/AGR-24 Kingpin/1/infrared SAM/none,effect,AGR-24 Kingpin,A-19,1,infrared SAM,none,3,1,6371.423,1,0,0,0,11.52,1,11.52,1,1,0,0,0,0,arrived,2.329
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,8,1,6372.263,1,0,0,0,11.36,0,-1.0,1,0,0,0,0,0,arrived,-93.007
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,6,1,6371.127,1,0,0,0,11.36,0,-1.0,1,0,0,0,0,0,arrived,-93.016
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,10,1,6370.701,1,0,0,0,11.38,0,-1.0,1,0,0,0,0,0,arrived,-93.009
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,11,1,6370.097,1,0,0,0,11.38,0,-1.0,1,0,0,0,0,0,arrived,-93.008
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,5,1,6369.477,1,0,0,0,11.38,0,-1.0,1,0,0,0,0,0,arrived,-93.02
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,7,1,6371.76,1,0,0,0,11.38,0,-1.0,1,0,0,0,0,0,arrived,-93.027
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,4,1,6372.354,1,0,0,0,11.38,0,-1.0,1,0,0,0,0,0,arrived,-93.015
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,1,1,6371.778,1,0,0,0,11.44,0,-1.0,1,0,0,0,0,0,arrived,-93.049
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,2,1,6371.692,1,0,0,0,11.42,0,-1.0,1,0,0,0,0,0,arrived,-93.05
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,9,1,6369.271,1,0,0,0,11.42,0,-1.0,1,0,0,0,0,0,arrived,-93.045
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,12,1,6371.854,1,0,0,0,11.44,0,-1.0,1,0,0,0,0,0,arrived,-93.047
+original,effect/AGR-24 Kingpin/1/large building/none,effect,AGR-24 Kingpin,A-19,1,large building,none,3,1,6369.16,1,0,0,0,11.44,0,-1.0,1,0,0,0,0,0,arrived,-93.049
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,10,1,3193.682,1,0,0,0,13.8,1,13.8,1,1,0,0,0,0,arrived,1.836
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,8,1,3195.445,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.151
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,6,1,3195.238,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.221
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,11,1,3195.776,1,0,0,0,13.92,0,-1.0,1,0,0,0,0,0,arrived,1.544
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,7,1,3195.251,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.22
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,4,1,3195.44,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,1.988
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,5,1,3195.123,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,1.797
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,1,1,3195.595,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,2.294
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,2,1,3195.963,1,0,0,0,13.94,0,-1.0,1,0,0,0,0,0,arrived,1.412
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,9,1,3195.139,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,2.215
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,12,1,3195.867,1,0,0,0,13.94,0,-1.0,1,0,0,0,0,0,arrived,2.701
+original,effect/AT-145/1/tank/none,effect,AT-145,UH-90,1,tank,none,3,1,3195.648,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,2.246
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,10,1,3195.038,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.294
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,8,1,3195.983,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.937
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,6,1,3195.407,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,4.083
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,11,1,3195.568,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,3.123
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,7,1,3195.094,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,3.05
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,4,1,3195.665,1,0,0,0,13.9,1,13.9,1,1,0,0,0,0,arrived,5.897
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,5,1,3195.334,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.951
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,1,1,3195.266,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,4.38
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,2,1,3195.586,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,3.019
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,9,1,3195.818,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,3.004
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,12,1,3195.576,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,6.916
+original,effect/AT-145/1/armored vehicle/none,effect,AT-145,UH-90,1,armored vehicle,none,3,1,3195.413,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,5.07
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,10,1,3195.266,1,0,0,0,13.9,1,13.9,1,1,0,0,0,0,arrived,4.122
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,8,1,3195.736,1,0,0,0,13.9,1,13.9,1,1,0,0,0,0,arrived,5.215
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,6,1,3195.889,1,0,0,0,13.9,1,13.9,1,1,0,0,0,0,arrived,5.223
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,11,1,3195.365,1,0,0,0,13.9,1,13.9,1,1,0,0,0,0,arrived,4.482
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,7,1,3195.25,1,0,0,0,13.9,1,13.9,1,1,0,0,0,0,arrived,5.424
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,5,1,3195.397,1,0,0,0,13.9,1,13.9,1,1,0,0,0,0,arrived,8.3
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,4,1,3195.425,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,3.093
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,1,1,3195.865,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,5.228
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,2,1,3195.452,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,5.214
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,9,1,3195.51,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,5.24
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,12,1,3195.47,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,5.298
+original,effect/AT-145/1/truck/none,effect,AT-145,UH-90,1,truck,none,3,1,3195.272,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,5.03
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,10,1,3195.045,1,0,0,0,13.9,1,13.9,5,1,0,0,0,0,arrived,5.219
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,8,1,3195.917,1,0,0,0,13.9,1,13.9,5,1,0,0,0,0,arrived,5.325
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,6,1,3195.466,1,0,0,0,13.9,1,13.9,5,1,0,0,0,0,arrived,5.253
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,11,1,3195.693,1,0,0,0,13.9,1,13.9,5,1,0,0,0,0,arrived,5.241
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,5,1,3195.185,1,0,0,0,13.9,1,13.9,5,1,0,0,0,0,arrived,5.278
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,7,1,3195.637,1,0,0,0,13.92,1,13.92,5,1,0,0,0,0,arrived,5.229
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,4,1,3195.099,1,0,0,0,13.92,1,13.92,5,1,0,0,0,0,arrived,5.163
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,1,1,3195.237,1,0,0,0,13.92,1,13.92,5,1,0,0,0,0,arrived,5.211
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,9,1,3195.165,1,0,0,0,13.92,1,13.92,5,1,0,0,0,0,arrived,5.378
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,2,1,3195.351,1,0,0,0,13.92,1,13.92,5,1,0,0,0,0,arrived,5.208
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,12,1,3195.246,1,0,0,0,13.92,1,13.92,5,1,0,0,0,0,arrived,5.265
+original,effect/AT-145/1/five trucks/none,effect,AT-145,UH-90,1,five trucks,none,3,1,3195.98,1,0,0,0,13.94,1,13.94,5,1,0,0,0,0,arrived,5.181
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,10,1,3195.628,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,1.918
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,8,1,3195.388,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.344
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,6,1,3195.553,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.598
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,5,1,3195.189,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.376
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,11,1,3195.457,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.729
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,7,1,3195.559,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.548
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,4,1,3195.431,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.552
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,1,1,3195.048,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,2.496
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,9,1,3196.022,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,2.439
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,2,1,3195.777,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,3.978
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,3,1,3195.219,1,0,0,0,13.92,1,13.92,1,1,0,0,0,0,arrived,2.527
+original,effect/AT-145/1/infrared SAM/none,effect,AT-145,UH-90,1,infrared SAM,none,12,1,3195.178,1,0,0,0,13.94,1,13.94,1,1,0,0,0,0,arrived,2.395
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,10,1,3195.582,1,0,0,0,13.72,0,-1.0,1,0,0,0,0,0,arrived,-80.379
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,8,1,3195.288,1,0,0,0,13.72,0,-1.0,1,0,0,0,0,0,arrived,-80.362
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,6,1,3195.119,1,0,0,0,13.72,0,-1.0,1,0,0,0,0,0,arrived,-80.364
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,5,1,3195.951,1,0,0,0,13.74,0,-1.0,1,0,0,0,0,0,arrived,-80.401
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,11,1,3195.774,1,0,0,0,13.72,0,-1.0,1,0,0,0,0,0,arrived,-80.354
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,7,1,3195.289,1,0,0,0,13.74,0,-1.0,1,0,0,0,0,0,arrived,-80.399
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,4,1,3195.291,1,0,0,0,13.72,0,-1.0,1,0,0,0,0,0,arrived,-80.397
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,1,1,3195.95,1,0,0,0,13.74,0,-1.0,1,0,0,0,0,0,arrived,-80.471
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,9,1,3195.669,1,0,0,0,13.74,0,-1.0,1,0,0,0,0,0,arrived,-80.46
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,2,1,3195.456,1,0,0,0,13.74,0,-1.0,1,0,0,0,0,0,arrived,-80.47
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,3,1,3195.523,1,0,0,0,13.74,0,-1.0,1,0,0,0,0,0,arrived,-80.451
+original,effect/AT-145/1/large building/none,effect,AT-145,UH-90,1,large building,none,12,1,3195.957,1,0,0,0,13.74,0,-1.0,1,0,0,0,0,0,arrived,-80.456
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,10,1,6387.563,1,0,0,0,24.36,1,24.36,1,1,0,0,0,0,arrived,1.686
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,8,1,6387.94,1,0,0,0,24.38,1,24.38,1,1,0,0,0,0,arrived,1.762
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,6,1,6387.716,1,0,0,0,24.36,1,24.36,1,1,0,0,0,0,arrived,1.879
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,5,1,6387.377,1,0,0,0,24.38,1,24.38,1,1,0,0,0,0,arrived,1.76
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,11,1,6388.156,1,0,0,0,24.38,1,24.38,1,1,0,0,0,0,arrived,1.877
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,7,1,6388.067,1,0,0,0,24.4,1,24.4,1,1,0,0,0,0,arrived,1.864
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,4,1,6387.167,1,0,0,0,24.38,1,24.38,1,1,0,0,0,0,arrived,1.84
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,1,1,6387.183,1,0,0,0,24.44,1,24.44,1,1,0,0,0,0,arrived,1.865
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,2,1,6387.893,1,0,0,0,24.42,1,24.42,1,1,0,0,0,0,arrived,1.847
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,3,1,6387.601,1,0,0,0,24.44,1,24.44,1,1,0,0,0,0,arrived,1.826
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,12,1,6388.041,1,0,0,0,24.46,1,24.46,1,1,0,0,0,0,arrived,1.787
+original,effect/ATP-1/1/tank/none,effect,ATP-1,SAH-46,1,tank,none,9,1,6388.067,1,0,0,0,24.44,1,24.44,1,1,0,0,0,0,arrived,1.803
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,10,1,6387.578,1,0,0,0,23.56,1,23.56,1,1,0,0,0,0,arrived,6.319
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,8,1,6387.691,1,0,0,0,23.58,1,23.58,1,1,0,0,0,0,arrived,5.725
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,6,1,6387.395,1,0,0,0,23.58,1,23.58,1,1,0,0,0,0,arrived,3.128
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,4,1,6387.252,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,2.536
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,11,1,6387.716,1,0,0,0,23.58,1,23.58,1,1,0,0,0,0,arrived,3.268
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,5,1,6387.942,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,3.048
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,7,1,6387.169,1,0,0,0,23.58,1,23.58,1,1,0,0,0,0,arrived,5.179
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,1,1,6387.788,1,0,0,0,23.64,1,23.64,1,1,0,0,0,0,arrived,3.154
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,2,1,6387.467,1,0,0,0,23.62,1,23.62,1,1,0,0,0,0,arrived,3.148
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,12,1,6387.366,1,0,0,0,23.64,1,23.64,1,1,0,0,0,0,arrived,3.071
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,3,1,6387.36,1,0,0,0,23.66,1,23.66,1,1,0,0,0,0,arrived,3.237
+original,effect/ATP-1/1/armored vehicle/none,effect,ATP-1,SAH-46,1,armored vehicle,none,9,1,6388.023,1,0,0,0,23.66,1,23.66,1,1,0,0,0,0,arrived,3.103
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,10,1,6387.616,1,0,0,0,23.56,1,23.56,1,1,0,0,0,0,arrived,4.544
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,8,1,6387.278,1,0,0,0,23.56,1,23.56,1,1,0,0,0,0,arrived,3.285
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,6,1,6387.492,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,1.789
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,4,1,6387.733,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,5.277
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,11,1,6388.093,1,0,0,0,23.56,1,23.56,1,1,0,0,0,0,arrived,4.978
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,5,1,6387.446,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,4.016
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,7,1,6387.309,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,5.205
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,1,1,6387.226,1,0,0,0,23.62,1,23.62,1,1,0,0,0,0,arrived,5.19
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,2,1,6387.295,1,0,0,0,23.64,1,23.64,1,1,0,0,0,0,arrived,5.192
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,3,1,6387.877,1,0,0,0,23.64,1,23.64,1,1,0,0,0,0,arrived,5.227
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,12,1,6388.024,1,0,0,0,23.64,1,23.64,1,1,0,0,0,0,arrived,5.216
+original,effect/ATP-1/1/truck/none,effect,ATP-1,SAH-46,1,truck,none,9,1,6387.474,1,0,0,0,23.66,1,23.66,1,1,0,0,0,0,arrived,1.529
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,10,1,6387.749,1,0,0,0,23.56,1,23.56,5,1,0,0,0,0,arrived,5.186
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,8,1,6388.112,1,0,0,0,23.56,1,23.56,5,1,0,0,0,0,arrived,5.192
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,6,1,6387.342,1,0,0,0,23.56,1,23.56,5,1,0,0,0,0,arrived,5.222
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,4,1,6387.362,1,0,0,0,23.58,1,23.58,5,1,0,0,0,0,arrived,5.265
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,5,1,6387.539,1,0,0,0,23.58,1,23.58,5,1,0,0,0,0,arrived,5.24
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,11,1,6387.664,1,0,0,0,23.58,1,23.58,5,1,0,0,0,0,arrived,5.211
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,7,1,6387.228,1,0,0,0,23.6,1,23.6,5,1,0,0,0,0,arrived,5.218
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,3,1,6387.349,1,0,0,0,23.62,1,23.62,5,1,0,0,0,0,arrived,5.19
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,1,1,6387.519,1,0,0,0,23.62,1,23.62,5,1,0,0,0,0,arrived,5.254
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,2,1,6387.532,1,0,0,0,23.64,1,23.64,5,1,0,0,0,0,arrived,5.193
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,12,1,6387.242,1,0,0,0,23.64,1,23.64,5,1,0,0,0,0,arrived,5.243
+original,effect/ATP-1/1/five trucks/none,effect,ATP-1,SAH-46,1,five trucks,none,9,1,6387.7,1,0,0,0,23.64,1,23.64,5,1,0,0,0,0,arrived,5.193
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,10,1,6387.843,1,0,0,0,23.58,1,23.58,1,1,0,0,0,0,arrived,2.03
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,8,1,6387.241,1,0,0,0,23.58,1,23.58,1,1,0,0,0,0,arrived,2.81
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,6,1,6387.226,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,4.045
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,4,1,6387.724,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,2.803
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,5,1,6388.015,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,2.565
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,11,1,6387.986,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,2.963
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,7,1,6388.147,1,0,0,0,23.6,1,23.6,1,1,0,0,0,0,arrived,2.768
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,3,1,6387.205,1,0,0,0,23.62,1,23.62,1,1,0,0,0,0,arrived,2.733
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,1,1,6388.024,1,0,0,0,23.64,1,23.64,1,1,0,0,0,0,arrived,2.767
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,2,1,6387.606,1,0,0,0,23.64,1,23.64,1,1,0,0,0,0,arrived,2.843
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,12,1,6388.046,1,0,0,0,23.66,1,23.66,1,1,0,0,0,0,arrived,2.628
+original,effect/ATP-1/1/infrared SAM/none,effect,ATP-1,SAH-46,1,infrared SAM,none,9,1,6387.924,1,0,0,0,23.66,1,23.66,1,1,0,0,0,0,arrived,2.684
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,10,1,6388.079,1,0,0,0,23.38,0,-1.0,1,0,0,0,0,0,arrived,-76.049
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,8,1,6387.909,1,0,0,0,23.38,0,-1.0,1,0,0,0,0,0,arrived,-75.97
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,6,1,6387.406,1,0,0,0,23.36,0,-1.0,1,0,0,0,0,0,arrived,-76.042
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,4,1,6388.083,1,0,0,0,23.38,0,-1.0,1,0,0,0,0,0,arrived,-76.087
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,11,1,6387.347,1,0,0,0,23.36,0,-1.0,1,0,0,0,0,0,arrived,-76.058
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,5,1,6387.375,1,0,0,0,23.38,0,-1.0,1,0,0,0,0,0,arrived,-76.086
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,7,1,6387.894,1,0,0,0,23.38,0,-1.0,1,0,0,0,0,0,arrived,-76.029
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,3,1,6387.212,1,0,0,0,23.42,0,-1.0,1,0,0,0,0,0,arrived,-76.21
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,1,1,6388.078,1,0,0,0,23.42,0,-1.0,1,0,0,0,0,0,arrived,-76.199
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,2,1,6387.571,1,0,0,0,23.42,0,-1.0,1,0,0,0,0,0,arrived,-76.06
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,12,1,6387.887,1,0,0,0,23.42,0,-1.0,1,0,0,0,0,0,arrived,-76.147
+original,effect/ATP-1/1/large building/none,effect,ATP-1,SAH-46,1,large building,none,9,1,6387.743,1,0,0,0,23.42,0,-1.0,1,0,0,0,0,0,arrived,-76.136
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,10,1,7995.908,1,0,0,0,17.92,0,-1.0,1,0,0,0,0,0,arrived,4.139
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,8,1,7994.096,1,0,0,0,17.88,1,17.88,1,1,0,0,0,0,arrived,2.026
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,4,1,7995.011,1,0,0,0,17.84,1,17.84,1,1,0,0,0,0,arrived,2.069
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,6,1,7995.276,1,0,0,0,17.92,1,17.92,1,1,0,0,0,0,arrived,1.983
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,11,1,7995.335,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,2.027
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,5,1,7994.362,1,0,0,0,17.9,1,17.9,1,1,0,0,0,0,arrived,2.008
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,7,1,7992.791,1,0,0,0,17.94,1,17.94,1,1,0,0,0,0,arrived,1.97
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,3,1,7992.613,1,0,0,0,17.7,1,17.7,1,1,0,0,0,0,arrived,2.174
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,1,1,7995.945,1,0,0,0,17.96,1,17.96,1,1,0,0,0,0,arrived,1.929
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,2,1,7995.052,1,0,0,0,18.0,1,18.0,1,1,0,0,0,0,arrived,2.05
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,12,1,7995.092,1,0,0,0,17.92,1,17.92,1,1,0,0,0,0,arrived,1.918
+original,effect/AGM-48/1/tank/none,effect,AGM-48,A-19,1,tank,none,9,1,7994.823,1,0,0,0,17.92,1,17.92,1,1,0,0,0,0,arrived,2.002
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,10,1,7995.902,1,0,0,0,17.8,1,17.8,1,1,0,0,0,0,arrived,1.971
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,8,1,7994.611,1,0,0,0,17.92,1,17.92,1,1,0,0,0,0,arrived,2.528
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,6,1,7994.672,1,0,0,0,17.66,1,17.66,1,1,0,0,0,0,arrived,2.978
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,4,1,7992.688,1,0,0,0,17.8,1,17.8,1,1,0,0,0,0,arrived,4.884
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,11,1,7992.678,1,0,0,0,17.98,1,17.98,1,1,0,0,0,0,arrived,2.774
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,5,1,7992.756,1,0,0,0,17.94,1,17.94,1,1,0,0,0,0,arrived,5.185
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,7,1,7995.056,1,0,0,0,17.78,1,17.78,1,1,0,0,0,0,arrived,2.921
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,3,1,7994.138,1,0,0,0,17.86,1,17.86,1,1,0,0,0,0,arrived,2.649
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,1,1,7995.519,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,2.51
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,2,1,7993.194,1,0,0,0,17.92,1,17.92,1,1,0,0,0,0,arrived,4.755
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,12,1,7995.12,1,0,0,0,17.94,1,17.94,1,1,0,0,0,0,arrived,3.041
+original,effect/AGM-48/1/armored vehicle/none,effect,AGM-48,A-19,1,armored vehicle,none,9,1,7995.44,1,0,0,0,17.8,1,17.8,1,1,0,0,0,0,arrived,3.163
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,10,1,7994.541,1,0,0,0,17.9,1,17.9,1,1,0,0,0,0,arrived,3.617
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,8,1,7994.685,1,0,0,0,17.86,1,17.86,1,1,0,0,0,0,arrived,4.721
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,4,1,7993.249,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,6.194
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,6,1,7995.539,1,0,0,0,18.0,1,18.0,1,1,0,0,0,0,arrived,3.367
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,11,1,7994.965,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,3.21
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,5,1,7992.585,1,0,0,0,17.86,1,17.86,1,1,0,0,0,0,arrived,3.559
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,7,1,7996.068,1,0,0,0,17.96,1,17.96,1,1,0,0,0,0,arrived,4.911
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,3,1,7994.699,1,0,0,0,17.9,1,17.9,1,1,0,0,0,0,arrived,4.708
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,1,1,7994.188,1,0,0,0,17.82,1,17.82,1,1,0,0,0,0,arrived,4.079
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,9,1,7996.042,1,0,0,0,17.64,1,17.64,1,1,0,0,0,0,arrived,3.56
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,12,1,7994.027,1,0,0,0,17.86,1,17.86,1,1,0,0,0,0,arrived,4.429
+original,effect/AGM-48/1/truck/none,effect,AGM-48,A-19,1,truck,none,2,1,7995.395,1,0,0,0,17.94,1,17.94,1,1,0,0,0,0,arrived,4.055
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,10,1,7993.539,1,0,0,0,17.82,1,17.82,5,1,0,0,0,0,arrived,5.201
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,8,1,7996.056,1,0,0,0,17.76,1,17.76,5,1,0,0,0,0,arrived,5.007
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,4,1,7993.022,1,0,0,0,17.72,1,17.72,5,1,0,0,0,0,arrived,4.353
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,6,1,7993.315,1,0,0,0,17.7,1,17.7,5,1,0,0,0,0,arrived,1.779
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,11,1,7994.701,1,0,0,0,17.82,1,17.82,5,1,0,0,0,0,arrived,4.404
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,5,1,7994.849,1,0,0,0,17.8,1,17.8,5,1,0,0,0,0,arrived,3.883
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,7,1,7995.784,1,0,0,0,17.84,1,17.84,5,1,0,0,0,0,arrived,4.558
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,3,1,7993.688,1,0,0,0,17.82,1,17.82,5,1,0,0,0,0,arrived,5.257
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,9,1,7995.501,1,0,0,0,17.66,1,17.66,5,1,0,0,0,0,arrived,4.828
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,1,1,7994.196,1,0,0,0,17.96,1,17.96,5,1,0,0,0,0,arrived,4.746
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,12,1,7992.802,1,0,0,0,17.92,1,17.92,5,1,0,0,0,0,arrived,4.627
+original,effect/AGM-48/1/five trucks/none,effect,AGM-48,A-19,1,five trucks,none,2,1,7996.126,1,0,0,0,18.08,1,18.08,5,1,0,0,0,0,arrived,1.593
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,10,1,7992.689,1,0,0,0,17.84,1,17.84,1,1,0,0,0,0,arrived,1.693
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,8,1,7995.558,1,0,0,0,17.8,1,17.8,1,1,0,0,0,0,arrived,1.888
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,6,1,7995.882,1,0,0,0,17.54,1,17.54,1,1,0,0,0,0,arrived,2.331
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,4,1,7994.999,1,0,0,0,17.84,1,17.84,1,1,0,0,0,0,arrived,1.937
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,11,1,7995.219,1,0,0,0,17.84,1,17.84,1,1,0,0,0,0,arrived,2.271
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,5,1,7992.828,1,0,0,0,17.88,1,17.88,1,1,0,0,0,0,arrived,2.497
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,7,1,7994.278,1,0,0,0,17.7,1,17.7,1,1,0,0,0,0,arrived,2.377
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,9,1,7994.731,1,0,0,0,17.62,1,17.62,1,1,0,0,0,0,arrived,2.175
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,3,1,7993.865,1,0,0,0,18.12,1,18.12,1,1,0,0,0,0,arrived,2.112
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,1,1,7994.875,1,0,0,0,17.86,1,17.86,1,1,0,0,0,0,arrived,2.224
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,12,1,7994.795,1,0,0,0,17.78,1,17.78,1,1,0,0,0,0,arrived,2.107
+original,effect/AGM-48/1/infrared SAM/none,effect,AGM-48,A-19,1,infrared SAM,none,2,1,7994.504,1,0,0,0,17.7,1,17.7,1,1,0,0,0,0,arrived,2.953
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,10,1,7992.901,1,0,0,0,17.58,0,-1.0,1,0,0,0,0,0,arrived,-93.812
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,6,1,7992.908,1,0,0,0,17.74,0,-1.0,1,0,0,0,0,0,arrived,-94.987
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,8,1,7994.833,1,0,0,0,17.86,0,-1.0,1,0,0,0,0,0,arrived,-98.826
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,4,1,7995.166,1,0,0,0,17.64,0,-1.0,1,0,0,0,0,0,arrived,-97.111
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,11,1,7996.019,1,0,0,0,17.54,0,-1.0,1,0,0,0,0,0,arrived,-93.401
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,7,1,7992.909,1,0,0,0,17.82,0,-1.0,1,0,0,0,0,0,arrived,-96.111
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,5,1,7992.632,1,0,0,0,17.92,0,-1.0,1,0,0,0,0,0,arrived,-96.914
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,9,1,7996.147,1,0,0,0,17.66,0,-1.0,1,0,0,0,0,0,arrived,-95.3
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,3,1,7995.019,1,0,0,0,17.8,0,-1.0,1,0,0,0,0,0,arrived,-94.472
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,12,1,7992.744,1,0,0,0,17.68,0,-1.0,1,0,0,0,0,0,arrived,-95.475
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,1,1,7994.793,1,0,0,0,17.88,0,-1.0,1,0,0,0,0,0,arrived,-95.344
+original,effect/AGM-48/1/large building/none,effect,AGM-48,A-19,1,large building,none,2,1,7992.673,1,0,0,0,17.6,0,-1.0,1,0,0,0,0,0,arrived,-94.639
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,10,1,11995.09,1,0,0,0,26.16,1,26.16,1,1,0,0,0,0,arrived,7.014
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,8,1,11995.21,1,0,0,0,26.16,1,26.16,1,1,0,0,0,0,arrived,2.183
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,6,1,11995.65,1,0,0,0,26.28,1,26.28,1,1,0,0,0,0,arrived,2.199
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,4,1,11995.17,1,0,0,0,26.32,1,26.32,1,1,0,0,0,0,arrived,2.019
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,11,1,11992.38,1,0,0,0,26.4,1,26.4,1,1,0,0,0,0,arrived,2.206
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,7,1,11993.66,1,0,0,0,26.28,1,26.28,1,1,0,0,0,0,arrived,2.182
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,5,1,11993.36,1,0,0,0,26.24,1,26.24,1,1,0,0,0,0,arrived,2.077
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,9,1,11995.7,1,0,0,0,26.4,1,26.4,1,1,0,0,0,0,arrived,2.104
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,12,1,11995.08,1,0,0,0,26.3,1,26.3,1,1,0,0,0,0,arrived,2.076
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,3,1,11993.14,1,0,0,0,26.26,1,26.26,1,1,0,0,0,0,arrived,2.122
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,2,1,11994.06,1,0,0,0,26.28,1,26.28,1,1,0,0,0,0,arrived,2.158
+original,effect/AGM-68/1/tank/none,effect,AGM-68,A-19,1,tank,none,1,1,11993.67,1,0,0,0,26.38,1,26.38,1,1,0,0,0,0,arrived,2.131
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,10,1,11995.67,1,0,0,0,26.34,1,26.34,1,1,0,0,0,0,arrived,2.375
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,6,1,11994.66,1,0,0,0,26.34,1,26.34,1,1,0,0,0,0,arrived,3.637
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,8,1,11996.14,1,0,0,0,26.44,1,26.44,1,1,0,0,0,0,arrived,2.923
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,4,1,11992.69,1,0,0,0,26.32,1,26.32,1,1,0,0,0,0,arrived,3.01
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,11,1,11994.82,1,0,0,0,26.18,1,26.18,1,1,0,0,0,0,arrived,2.982
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,7,1,11995.59,1,0,0,0,26.34,1,26.34,1,1,0,0,0,0,arrived,2.927
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,5,1,11994.38,1,0,0,0,26.3,1,26.3,1,1,0,0,0,0,arrived,2.734
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,9,1,11994.7,1,0,0,0,26.36,1,26.36,1,1,0,0,0,0,arrived,2.907
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,3,1,11993.19,1,0,0,0,26.26,1,26.26,1,1,0,0,0,0,arrived,2.952
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,12,1,11994.14,1,0,0,0,26.3,1,26.3,1,1,0,0,0,0,arrived,2.795
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,2,1,11992.87,1,0,0,0,26.32,1,26.32,1,1,0,0,0,0,arrived,2.98
+original,effect/AGM-68/1/armored vehicle/none,effect,AGM-68,A-19,1,armored vehicle,none,1,1,11992.41,1,0,0,0,26.28,1,26.28,1,1,0,0,0,0,arrived,2.904
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,10,1,11992.85,1,0,0,0,26.44,1,26.44,1,1,0,0,0,0,arrived,3.956
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,6,1,11995.45,1,0,0,0,26.4,1,26.4,1,1,0,0,0,0,arrived,6.49
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,8,1,11993.26,1,0,0,0,26.32,1,26.32,1,1,0,0,0,0,arrived,4.943
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,4,1,11995.62,1,0,0,0,26.3,1,26.3,1,1,0,0,0,0,arrived,4.724
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,11,1,11994.4,1,0,0,0,26.34,1,26.34,1,1,0,0,0,0,arrived,5.269
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,5,1,11994.31,1,0,0,0,26.26,1,26.26,1,1,0,0,0,0,arrived,5.22
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,7,1,11994.54,1,0,0,0,26.46,1,26.46,1,1,0,0,0,0,arrived,5.288
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,9,1,11994.44,1,0,0,0,26.36,1,26.36,1,1,0,0,0,0,arrived,5.276
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,3,1,11993.11,1,0,0,0,26.36,1,26.36,1,1,0,0,0,0,arrived,5.363
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,12,1,11992.37,1,0,0,0,26.4,1,26.4,1,1,0,0,0,0,arrived,3.168
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,2,1,11993.58,1,0,0,0,26.38,1,26.38,1,1,0,0,0,0,arrived,5.313
+original,effect/AGM-68/1/truck/none,effect,AGM-68,A-19,1,truck,none,1,1,11995.24,1,0,0,0,26.44,1,26.44,1,1,0,0,0,0,arrived,5.273
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,10,1,11995.46,1,0,0,0,26.18,1,26.18,5,1,0,0,0,0,arrived,5.296
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,8,1,11995.86,1,0,0,0,26.2,1,26.2,5,1,0,0,0,0,arrived,5.323
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,6,1,11994.49,1,0,0,0,26.3,1,26.3,5,1,0,0,0,0,arrived,5.061
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,4,1,11992.65,1,0,0,0,26.36,1,26.36,5,1,0,0,0,0,arrived,4.66
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,11,1,11994.32,1,0,0,0,26.3,1,26.3,5,1,0,0,0,0,arrived,5.263
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,5,1,11994.47,1,0,0,0,26.42,1,26.42,5,1,0,0,0,0,arrived,3.172
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,7,1,11995.85,1,0,0,0,26.38,1,26.38,5,1,0,0,0,0,arrived,5.111
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,9,1,11993.73,1,0,0,0,26.38,1,26.38,5,1,0,0,0,0,arrived,5.261
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,3,1,11994.59,1,0,0,0,26.32,1,26.32,5,1,0,0,0,0,arrived,5.218
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,12,1,11994.24,1,0,0,0,26.46,1,26.46,5,1,0,0,0,0,arrived,3.251
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,1,1,11992.52,1,0,0,0,26.38,1,26.38,5,1,0,0,0,0,arrived,5.288
+original,effect/AGM-68/1/five trucks/none,effect,AGM-68,A-19,1,five trucks,none,2,1,11992.87,1,0,0,0,26.5,1,26.5,5,1,0,0,0,0,arrived,5.294
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,10,1,11995.07,1,0,0,0,26.18,1,26.18,1,1,0,0,0,0,arrived,1.982
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,8,1,11993.07,1,0,0,0,26.28,1,26.28,1,1,0,0,0,0,arrived,2.161
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,6,1,11995.61,1,0,0,0,26.18,1,26.18,1,1,0,0,0,0,arrived,2.425
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,4,1,11992.58,1,0,0,0,26.36,1,26.36,1,1,0,0,0,0,arrived,2.261
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,11,1,11992.96,1,0,0,0,26.24,1,26.24,1,1,0,0,0,0,arrived,2.189
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,5,1,11994.02,1,0,0,0,26.4,1,26.4,1,1,0,0,0,0,arrived,2.139
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,7,1,11994.78,1,0,0,0,26.22,1,26.22,1,1,0,0,0,0,arrived,2.418
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,9,1,11993.26,1,0,0,0,26.2,1,26.2,1,1,0,0,0,0,arrived,6.561
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,3,1,11993.26,1,0,0,0,26.2,1,26.2,1,1,0,0,0,0,arrived,2.77
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,12,1,11996.03,1,0,0,0,26.26,1,26.26,1,1,0,0,0,0,arrived,2.156
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,1,1,11994.92,1,0,0,0,26.34,1,26.34,1,1,0,0,0,0,arrived,2.33
+original,effect/AGM-68/1/infrared SAM/none,effect,AGM-68,A-19,1,infrared SAM,none,2,1,11993.95,1,0,0,0,26.58,1,26.58,1,1,0,0,0,0,arrived,3.445
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,10,1,11994.88,1,0,0,0,26.24,0,-1.0,1,0,0,0,0,0,arrived,-91.214
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,8,1,11995.71,1,0,0,0,25.96,0,-1.0,1,0,0,0,0,0,arrived,-86.274
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,6,1,11995.08,1,0,0,0,26.22,0,-1.0,1,0,0,0,0,0,arrived,-91.192
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,4,1,11994.76,1,0,0,0,26.1,0,-1.0,1,0,0,0,0,0,arrived,-88.155
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,11,1,11992.47,1,0,0,0,26.22,0,-1.0,1,0,0,0,0,0,arrived,-92.684
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,5,1,11996.03,1,0,0,0,26.12,0,-1.0,1,0,0,0,0,0,arrived,-88.472
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,7,1,11996.17,1,0,0,0,26.2,0,-1.0,1,0,0,0,0,0,arrived,-91.886
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,3,1,11995.27,1,0,0,0,26.1,0,-1.0,1,0,0,0,0,0,arrived,-88.255
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,9,1,11995.14,1,0,0,0,26.32,0,-1.0,1,0,0,0,0,0,arrived,-90.156
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,12,1,11996.13,1,0,0,0,26.32,0,-1.0,1,0,0,0,0,0,arrived,-89.881
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,1,1,11995.66,1,0,0,0,26.3,0,-1.0,1,0,0,0,0,0,arrived,-91.001
+original,effect/AGM-68/1/large building/none,effect,AGM-68,A-19,1,large building,none,2,1,11994.13,1,0,0,0,26.42,0,-1.0,1,0,0,0,0,0,arrived,-91.078
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,10,1,7898.442,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.76
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,8,1,7898.655,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.919
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,6,1,7897.003,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.967
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,4,1,7895.938,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,1.991
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,11,1,7896.714,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.021
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,5,1,7897.0,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.906
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,7,1,7897.876,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.959
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,9,1,7896.129,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.955
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,3,1,7902.841,1,0,0,0,36.52,1,36.52,1,1,0,0,0,0,arrived,1.719
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,12,1,7897.038,1,0,0,0,36.38,1,36.38,1,1,0,0,0,0,arrived,1.915
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,1,1,7897.27,1,0,0,0,36.38,1,36.38,1,1,0,0,0,0,arrived,1.957
+original,effect/PAB-80LR/1/tank/none,effect,PAB-80LR,A-19,1,tank,none,2,1,7897.789,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,5.402
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,10,1,7897.947,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,5.414
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,8,1,7897.542,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.635
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,6,1,7897.253,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,5.113
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,4,1,7898.482,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.934
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,11,1,7895.305,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,2.64
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,5,1,7896.432,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,4.807
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,7,1,7897.299,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,5.236
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,9,1,7898.625,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,4.739
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,3,1,7898.597,1,0,0,0,36.38,1,36.38,1,1,0,0,0,0,arrived,2.448
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,12,1,7895.11,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,3.026
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,1,1,7898.341,1,0,0,0,36.38,1,36.38,1,1,0,0,0,0,arrived,3.456
+original,effect/PAB-80LR/1/armored vehicle/none,effect,PAB-80LR,A-19,1,armored vehicle,none,2,1,7895.63,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.517
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,10,1,7896.849,1,0,0,0,36.12,1,36.12,1,1,0,0,0,0,arrived,3.817
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,8,1,7898.513,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,4.48
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,6,1,7898.607,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,3.984
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,4,1,7895.274,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,3.277
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,11,1,7898.798,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,4.591
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,5,1,7895.144,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,4.305
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,7,1,7897.277,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,4.532
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,9,1,7898.798,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,4.432
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,3,1,7897.138,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,4.483
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,12,1,7895.547,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,3.812
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,1,1,7897.973,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,4.534
+original,effect/PAB-80LR/1/truck/none,effect,PAB-80LR,A-19,1,truck,none,2,1,7897.257,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,5.63
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,10,1,7895.711,1,0,0,0,36.34,1,36.34,5,1,0,0,0,0,arrived,4.556
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,8,1,7897.443,1,0,0,0,36.34,1,36.34,5,1,0,0,0,0,arrived,4.55
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,6,1,7896.42,1,0,0,0,36.34,1,36.34,5,1,0,0,0,0,arrived,4.296
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,4,1,7897.886,1,0,0,0,36.36,1,36.36,5,1,0,0,0,0,arrived,3.964
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,11,1,7897.532,1,0,0,0,36.36,1,36.36,5,1,0,0,0,0,arrived,4.403
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,5,1,7898.461,1,0,0,0,36.36,1,36.36,5,1,0,0,0,0,arrived,4.049
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,7,1,7898.357,1,0,0,0,36.38,1,36.38,5,1,0,0,0,0,arrived,2.681
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,9,1,7898.567,1,0,0,0,36.38,1,36.38,5,1,0,0,0,0,arrived,4.506
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,3,1,7897.111,1,0,0,0,36.38,1,36.38,5,1,0,0,0,0,arrived,2.061
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,12,1,7896.637,1,0,0,0,36.36,1,36.36,5,1,0,0,0,0,arrived,4.26
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,1,1,7898.604,1,0,0,0,36.38,1,36.38,5,1,0,0,0,0,arrived,1.547
+original,effect/PAB-80LR/1/five trucks/none,effect,PAB-80LR,A-19,1,five trucks,none,2,1,7895.535,1,0,0,0,36.36,1,36.36,5,1,0,0,0,0,arrived,4.223
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,10,1,7897.163,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.655
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,8,1,7896.75,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.886
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,6,1,7898.48,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.058
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,4,1,7896.975,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.049
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,11,1,7897.214,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.098
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,5,1,7897.62,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.905
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,7,1,7897.849,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,2.003
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,9,1,7896.161,1,0,0,0,36.36,1,36.36,1,1,0,0,0,0,arrived,1.983
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,3,1,7898.709,1,0,0,0,36.38,1,36.38,1,1,0,0,0,0,arrived,2.038
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,12,1,7897.973,1,0,0,0,36.38,1,36.38,1,1,0,0,0,0,arrived,3.646
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,1,1,7895.469,1,0,0,0,36.34,1,36.34,1,1,0,0,0,0,arrived,4.515
+original,effect/PAB-80LR/1/infrared SAM/none,effect,PAB-80LR,A-19,1,infrared SAM,none,2,1,7898.118,1,0,0,0,36.38,1,36.38,1,1,0,0,0,0,arrived,2.021
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,10,1,7896.757,1,0,0,0,36.24,0,-1.0,1,0,0,0,0,0,arrived,-98.742
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,8,1,7896.269,1,0,0,0,36.24,0,-1.0,1,0,0,0,0,0,arrived,-98.743
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,6,1,7898.009,1,0,0,0,36.24,0,-1.0,1,0,0,0,0,0,arrived,-98.717
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,4,1,7895.9,1,0,0,0,36.24,0,-1.0,1,0,0,0,0,0,arrived,-98.676
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,11,1,7896.752,1,0,0,0,36.24,0,-1.0,1,0,0,0,0,0,arrived,-98.743
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,5,1,7897.139,1,0,0,0,36.24,0,-1.0,1,0,0,0,0,0,arrived,-98.779
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,7,1,7897.381,1,0,0,0,36.26,0,-1.0,1,0,0,0,0,0,arrived,-98.773
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,9,1,7898.768,1,0,0,0,36.26,0,-1.0,1,0,0,0,0,0,arrived,-98.72
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,3,1,7897.617,1,0,0,0,36.26,0,-1.0,1,0,0,0,0,0,arrived,-98.745
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,12,1,7897.837,1,0,0,0,36.26,0,-1.0,1,0,0,0,0,0,arrived,-98.743
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,1,1,7898.647,1,0,0,0,36.26,0,-1.0,1,0,0,0,0,0,arrived,-98.689
+original,effect/PAB-80LR/1/large building/none,effect,PAB-80LR,A-19,1,large building,none,2,1,7897.145,1,0,0,0,36.26,0,-1.0,1,0,0,0,0,0,arrived,-98.757
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,10,1,7896.936,1,0,0,0,36.16,1,36.16,1,1,0,0,0,0,arrived,5.603
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,8,1,7896.065,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,1.891
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,6,1,7896.798,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.547
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,4,1,7895.191,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.0
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,11,1,7896.659,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.026
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,5,1,7896.946,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,1.905
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,7,1,7896.7,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,1.969
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,9,1,7898.063,1,0,0,0,36.22,1,36.22,1,1,0,0,0,0,arrived,1.966
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,3,1,7896.938,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,1.963
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,12,1,7897.112,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.963
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,1,1,7896.3,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,1.96
+original,effect/PAB-250LR/1/tank/none,effect,PAB-250LR,A-19,1,tank,none,2,1,7895.894,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,1.997
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,10,1,7897.383,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.841
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,8,1,7898.395,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.478
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,6,1,7895.556,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.481
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,4,1,7895.841,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,5.012
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,11,1,7895.896,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.501
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,5,1,7895.21,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.81
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,7,1,7898.154,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.941
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,9,1,7896.044,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.418
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,3,1,7898.045,1,0,0,0,36.22,1,36.22,1,1,0,0,0,0,arrived,2.475
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,12,1,7898.237,1,0,0,0,36.22,1,36.22,1,1,0,0,0,0,arrived,2.379
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,1,1,7898.54,1,0,0,0,36.22,1,36.22,1,1,0,0,0,0,arrived,2.491
+original,effect/PAB-250LR/1/armored vehicle/none,effect,PAB-250LR,A-19,1,armored vehicle,none,2,1,7896.259,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.908
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,10,1,7897.56,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.731
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,8,1,7895.715,1,0,0,0,36.16,1,36.16,1,1,0,0,0,0,arrived,4.199
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,6,1,7897.55,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.498
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,4,1,7897.977,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.256
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,11,1,7897.608,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.533
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,5,1,7896.452,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.236
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,7,1,7896.412,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.559
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,9,1,7896.274,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.41
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,3,1,7895.122,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.55
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,12,1,7898.848,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,4.353
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,1,1,7895.506,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,4.598
+original,effect/PAB-250LR/1/truck/none,effect,PAB-250LR,A-19,1,truck,none,2,1,7898.726,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,6.54
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,10,1,7897.317,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,4.601
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,8,1,7898.346,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,4.606
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,6,1,7898.483,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,3.469
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,4,1,7898.809,1,0,0,0,36.2,1,36.2,5,1,0,0,0,0,arrived,4.007
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,11,1,7895.501,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,4.5
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,5,1,7898.051,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,4.032
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,7,1,7895.364,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,3.946
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,9,1,7897.14,1,0,0,0,36.2,1,36.2,5,1,0,0,0,0,arrived,4.539
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,3,1,7896.899,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,5.049
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,12,1,7896.869,1,0,0,0,36.2,1,36.2,5,1,0,0,0,0,arrived,1.476
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,1,1,7896.752,1,0,0,0,36.18,1,36.18,5,1,0,0,0,0,arrived,4.549
+original,effect/PAB-250LR/1/five trucks/none,effect,PAB-250LR,A-19,1,five trucks,none,2,1,7897.351,1,0,0,0,36.2,1,36.2,5,1,0,0,0,0,arrived,4.596
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,10,1,7897.676,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.239
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,8,1,7897.382,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,4.312
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,6,1,7897.902,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.037
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,4,1,7897.649,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.029
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,11,1,7897.243,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.096
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,5,1,7897.633,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,1.929
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,7,1,7897.353,1,0,0,0,36.18,1,36.18,1,1,0,0,0,0,arrived,2.012
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,9,1,7898.516,1,0,0,0,36.22,1,36.22,1,1,0,0,0,0,arrived,2.003
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,3,1,7898.622,1,0,0,0,36.22,1,36.22,1,1,0,0,0,0,arrived,2.039
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,12,1,7897.921,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,1.948
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,1,1,7895.24,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.023
+original,effect/PAB-250LR/1/infrared SAM/none,effect,PAB-250LR,A-19,1,infrared SAM,none,2,1,7898.026,1,0,0,0,36.2,1,36.2,1,1,0,0,0,0,arrived,2.055
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,10,1,7897.43,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.707
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,8,1,7896.229,1,0,0,0,36.06,0,-1.0,1,0,0,0,0,0,arrived,-98.679
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,6,1,7895.562,1,0,0,0,36.06,0,-1.0,1,0,0,0,0,0,arrived,-98.613
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,4,1,7895.948,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.608
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,11,1,7895.536,1,0,0,0,36.06,0,-1.0,1,0,0,0,0,0,arrived,-98.613
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,5,1,7895.281,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.616
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,7,1,7895.565,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.618
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,9,1,7896.288,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.695
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,3,1,7896.416,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.69
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,12,1,7898.525,1,0,0,0,36.1,0,-1.0,1,0,0,0,0,0,arrived,-98.624
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,1,1,7895.573,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.634
+original,effect/PAB-250LR/1/large building/none,effect,PAB-250LR,A-19,1,large building,none,2,1,7895.951,1,0,0,0,36.08,0,-1.0,1,0,0,0,0,0,arrived,-98.632
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,10,1,7898.168,1,0,0,0,29.56,1,38.1,1,1,0,0,0,0,arrived,1825.595
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,8,1,7897.198,1,0,0,0,29.4,1,38.1,1,1,0,0,0,0,arrived,1858.985
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,6,1,7895.886,1,0,0,0,29.54,1,38.08,1,1,0,0,0,0,arrived,1827.542
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,4,1,7895.033,1,0,0,0,28.86,1,38.18,1,1,0,0,0,0,arrived,1976.466
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,11,1,7895.864,1,0,0,0,28.9,1,38.16,1,1,0,0,0,0,arrived,1968.388
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,5,1,7895.229,1,0,0,0,29.58,1,38.08,1,1,0,0,0,0,arrived,1818.349
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,7,1,7895.353,1,0,0,0,29.5,1,38.08,1,1,0,0,0,0,arrived,1836.315
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,9,1,7896.557,1,0,0,0,29.52,1,38.12,1,1,0,0,0,0,arrived,1835.394
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,3,1,7896.067,1,0,0,0,28.92,1,38.2,1,1,0,0,0,0,arrived,1967.211
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,12,1,7898.199,1,0,0,0,28.96,1,38.18,1,1,0,0,0,0,arrived,1960.309
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,1,1,7895.258,1,0,0,0,29.08,1,38.26,1,1,0,0,0,0,arrived,1930.648
+original,effect/GBM-500LR/1/tank/none,effect,GBM-500LR,KR-67,1,tank,none,2,1,7895.84,1,0,0,0,29.02,1,38.16,1,1,0,0,0,0,arrived,1944.896
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,10,1,7895.632,1,0,0,0,29.72,1,38.04,1,1,0,0,0,0,arrived,1787.475
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,8,1,7898.296,1,0,0,0,29.0,1,38.16,1,1,0,0,0,0,arrived,1949.125
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,6,1,7895.322,1,0,0,0,29.04,1,38.14,1,1,0,0,0,0,arrived,1937.804
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,4,1,7896.861,1,0,0,0,29.16,1,38.14,1,1,0,0,0,0,arrived,1912.905
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,11,1,7895.668,1,0,0,0,29.24,1,38.12,1,1,0,0,0,0,arrived,1893.932
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,5,1,7895.961,1,0,0,0,29.58,1,38.06,1,1,0,0,0,0,arrived,1819.397
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,7,1,7898.304,1,0,0,0,28.84,1,38.2,1,1,0,0,0,0,arrived,1985.896
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,9,1,7898.405,1,0,0,0,29.72,1,38.08,1,1,0,0,0,0,arrived,1793.931
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,3,1,7897.41,1,0,0,0,29.5,1,38.12,1,1,0,0,0,0,arrived,1841.188
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,12,1,7896.972,1,0,0,0,29.7,1,38.06,1,1,0,0,0,0,arrived,1796.188
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,1,1,7895.89,1,0,0,0,29.4,1,38.1,1,1,0,0,0,0,arrived,1861.289
+original,effect/GBM-500LR/1/armored vehicle/none,effect,GBM-500LR,KR-67,1,armored vehicle,none,2,1,7896.424,1,0,0,0,29.58,1,38.1,1,1,0,0,0,0,arrived,1821.812
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,10,1,7897.581,1,0,0,0,29.08,1,38.14,1,1,0,0,0,0,arrived,1930.7
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,8,1,7896.989,1,0,0,0,29.54,1,38.08,1,1,0,0,0,0,arrived,1829.179
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,6,1,7898.386,1,0,0,0,28.86,1,38.18,1,1,0,0,0,0,arrived,1979.038
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,4,1,7898.313,1,0,0,0,29.64,1,38.08,1,1,0,0,0,0,arrived,1807.916
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,11,1,7896.689,1,0,0,0,29.58,1,38.06,1,1,0,0,0,0,arrived,1819.286
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,5,1,7895.886,1,0,0,0,29.74,1,38.04,1,1,0,0,0,0,arrived,1784.249
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,7,1,7896.593,1,0,0,0,29.42,1,38.1,1,1,0,0,0,0,arrived,1855.092
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,9,1,7896.485,1,0,0,0,28.9,1,38.18,1,1,0,0,0,0,arrived,1972.227
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,3,1,7897.544,1,0,0,0,29.58,1,38.1,1,1,0,0,0,0,arrived,1823.852
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,12,1,7897.652,1,0,0,0,28.88,1,38.18,1,1,0,0,0,0,arrived,1977.968
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,1,1,7897.838,1,0,0,0,29.0,1,38.18,1,1,0,0,0,0,arrived,1952.048
+original,effect/GBM-500LR/1/truck/none,effect,GBM-500LR,KR-67,1,truck,none,2,1,7895.202,1,0,0,0,29.38,1,38.1,1,1,0,0,0,0,arrived,1864.618
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,10,1,7898.494,1,0,0,0,29.34,1,38.28,5,5,0,0,0,0,arrived,1873.37
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,8,1,7895.285,1,0,0,0,29.54,1,38.22,5,5,0,0,0,0,arrived,1825.647
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,6,1,7896.804,1,0,0,0,29.6,1,38.22,5,5,0,0,0,0,arrived,1814.762
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,4,1,7895.561,1,0,0,0,29.32,1,38.28,5,5,0,0,0,0,arrived,1876.094
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,11,1,7899.275,1,0,0,0,29.54,1,38.26,5,5,0,0,0,0,arrived,1833.928
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,5,1,7897.664,1,0,0,0,29.24,1,38.3,5,5,0,0,0,0,arrived,1895.246
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,7,1,7898.473,1,0,0,0,29.18,1,38.32,5,5,0,0,0,0,arrived,1909.887
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,9,1,7896.651,1,0,0,0,29.14,1,38.32,5,5,0,0,0,0,arrived,1918.868
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,3,1,7896.221,1,0,0,0,29.78,1,38.22,5,5,0,0,0,0,arrived,1778.071
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,12,1,7895.023,1,0,0,0,29.46,1,38.28,5,5,0,0,0,0,arrived,1846.854
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,1,1,7895.57,1,0,0,0,29.16,1,38.32,5,5,0,0,0,0,arrived,1912.935
+original,effect/GBM-500LR/1/five trucks/none,effect,GBM-500LR,KR-67,1,five trucks,none,2,1,7897.201,1,0,0,0,29.1,1,38.34,5,5,0,0,0,0,arrived,1928.004
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,10,1,7897.157,1,0,0,0,29.16,1,38.14,1,1,0,0,0,0,arrived,1912.412
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,8,1,7896.021,1,0,0,0,29.46,1,38.1,1,1,0,0,0,0,arrived,1844.758
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,6,1,7896.043,1,0,0,0,29.56,1,38.06,1,1,0,0,0,0,arrived,1822.021
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,4,1,7896.848,1,0,0,0,29.52,1,38.06,1,1,0,0,0,0,arrived,1829.215
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,11,1,7896.594,1,0,0,0,29.76,1,38.04,1,1,0,0,0,0,arrived,1779.762
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,5,1,7898.067,1,0,0,0,29.48,1,38.1,1,1,0,0,0,0,arrived,1843.237
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,7,1,7897.302,1,0,0,0,28.86,1,38.18,1,1,0,0,0,0,arrived,1979.484
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,9,1,7896.703,1,0,0,0,29.34,1,38.12,1,1,0,0,0,0,arrived,1875.301
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,3,1,7896.641,1,0,0,0,29.54,1,38.12,1,1,0,0,0,0,arrived,1831.257
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,12,1,7895.043,1,0,0,0,29.58,1,38.08,1,1,0,0,0,0,arrived,1820.515
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,1,1,7897.222,1,0,0,0,29.38,1,38.14,1,1,0,0,0,0,arrived,1867.178
+original,effect/GBM-500LR/1/infrared SAM/none,effect,GBM-500LR,KR-67,1,infrared SAM,none,2,1,7897.724,1,0,0,0,29.26,1,38.16,1,1,0,0,0,0,arrived,1895.773
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,10,1,7898.485,1,0,0,0,29.44,1,38.46,1,1,0,0,0,0,arrived,1723.764
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,8,1,7898.554,1,0,0,0,29.04,1,38.54,1,1,0,0,0,0,arrived,1811.673
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,6,1,7896.001,1,0,0,0,28.98,1,38.52,1,1,0,0,0,0,arrived,1821.805
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,4,1,7898.382,1,0,0,0,29.04,0,-1.0,1,0,0,0,0,0,arrived,1812.647
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,11,1,7897.888,1,0,0,0,29.38,0,-1.0,1,0,0,0,0,0,arrived,1735.938
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,5,1,7896.676,1,0,0,0,29.78,0,-1.0,1,0,0,0,0,0,arrived,1647.491
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,7,1,7895.436,1,0,0,0,29.74,1,38.4,1,1,0,0,0,0,arrived,1655.296
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,9,1,7895.453,1,0,0,0,29.04,0,-1.0,1,0,0,0,0,0,arrived,1811.634
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,3,1,7896.098,1,0,0,0,29.78,0,-1.0,1,0,0,0,0,0,arrived,1648.841
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,12,1,7896.475,1,0,0,0,29.54,0,-1.0,1,0,0,0,0,0,arrived,1702.52
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,1,1,7895.375,1,0,0,0,29.42,1,38.46,1,1,0,0,0,0,arrived,1727.847
+original,effect/GBM-500LR/1/large building/none,effect,GBM-500LR,KR-67,1,large building,none,2,1,7898.426,1,0,0,0,28.88,0,-1.0,1,0,0,0,0,0,arrived,1849.659
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,10,1,4388.323,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.075
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,8,1,4386.114,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,3.775
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,6,1,4387.852,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.432
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,4,1,4386.451,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.421
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,11,1,4388.384,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.496
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,5,1,4385.452,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.375
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,7,1,4389.006,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.412
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,9,1,4385.65,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.354
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,3,1,4387.957,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.392
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,12,1,4387.828,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.323
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,1,1,4386.119,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,5.012
+original,effect/PAB-125/1/tank/none,effect,PAB-125,A-19,1,tank,none,2,1,4388.525,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.401
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,10,1,4386.407,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,5.181
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,8,1,4387.694,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,5.198
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,6,1,4383.87,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,3.517
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,4,1,4387.433,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.73
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,11,1,4384.422,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,3.02
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,5,1,4387.921,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.979
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,7,1,4386.005,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,3.03
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,9,1,4381.793,1,0,0,0,20.86,1,20.86,1,1,0,0,0,0,arrived,4.179
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,3,1,4385.623,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.991
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,12,1,4381.872,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.958
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,1,1,4388.437,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,3.01
+original,effect/PAB-125/1/armored vehicle/none,effect,PAB-125,A-19,1,armored vehicle,none,2,1,4388.786,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,3.003
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,10,1,4387.162,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,3.952
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,8,1,4388.063,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,4.276
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,6,1,4386.393,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,4.473
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,4,1,4389.175,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,4.484
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,11,1,4382.907,1,0,0,0,20.86,1,20.86,1,1,0,0,0,0,arrived,4.922
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,5,1,4388.607,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,4.265
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,7,1,4387.704,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,4.474
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,9,1,4388.157,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,4.36
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,3,1,4387.349,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,4.407
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,12,1,4387.443,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,4.306
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,1,1,4385.118,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,4.432
+original,effect/PAB-125/1/truck/none,effect,PAB-125,A-19,1,truck,none,2,1,4383.117,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,4.274
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,10,1,4386.754,1,0,0,0,20.9,1,20.9,5,1,0,0,0,0,arrived,4.691
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,8,1,4388.113,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.515
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,6,1,4387.053,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,7.533
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,4,1,4386.922,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.1
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,11,1,4384.82,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.594
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,5,1,4388.82,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.113
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,7,1,4387.215,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.483
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,9,1,4385.667,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.804
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,3,1,4386.125,1,0,0,0,20.88,1,20.88,5,2,0,0,0,0,arrived,2.046
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,12,1,4387.068,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.255
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,1,1,4388.784,1,0,0,0,20.9,1,20.9,5,1,0,0,0,0,arrived,4.447
+original,effect/PAB-125/1/five trucks/none,effect,PAB-125,A-19,1,five trucks,none,2,1,4387.428,1,0,0,0,20.88,1,20.88,5,1,0,0,0,0,arrived,4.458
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,10,1,4385.693,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.861
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,8,1,4386.694,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.662
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,6,1,4388.454,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.806
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,4,1,4387.545,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,5.786
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,11,1,4387.749,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.888
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,5,1,4387.589,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.695
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,7,1,4386.63,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.788
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,9,1,4387.387,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.711
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,3,1,4387.801,1,0,0,0,20.9,1,20.9,1,1,0,0,0,0,arrived,2.743
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,12,1,4386.175,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.693
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,1,1,4386.646,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.734
+original,effect/PAB-125/1/infrared SAM/none,effect,PAB-125,A-19,1,infrared SAM,none,2,1,4387.342,1,0,0,0,20.88,1,20.88,1,1,0,0,0,0,arrived,2.793
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,10,1,4388.057,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.595
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,8,1,4388.065,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.596
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,6,1,4386.34,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.58
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,4,1,4388.963,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.576
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,11,1,4388.606,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.574
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,5,1,4388.383,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.577
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,7,1,4388.068,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.599
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,9,1,4387.01,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.653
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,3,1,4385.981,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.644
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,12,1,4388.724,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.609
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,1,1,4388.073,1,0,0,0,20.84,0,-1.0,1,0,0,0,0,0,arrived,-108.619
+original,effect/PAB-125/1/large building/none,effect,PAB-125,A-19,1,large building,none,2,1,4388.972,1,0,0,0,20.82,0,-1.0,1,0,0,0,0,0,arrived,-108.634
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,10,1,4319.144,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.213
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,8,1,4319.324,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.232
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,6,1,4317.545,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.352
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,4,1,4316.922,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,6.219
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,11,1,4316.373,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,2.441
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,5,1,4319.571,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.223
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,7,1,4319.23,1,0,0,0,20.66,1,20.66,1,1,0,0,0,0,arrived,2.346
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,9,1,4314.576,1,0,0,0,20.66,1,20.66,1,1,0,0,0,0,arrived,2.305
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,3,1,4317.008,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.291
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,12,1,4316.577,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,3.217
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,1,1,4317.465,1,0,0,0,20.66,1,20.66,1,1,0,0,0,0,arrived,2.296
+original,effect/PAB-250/1/tank/none,effect,PAB-250,A-19,1,tank,none,2,1,4316.734,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.321
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,10,1,4318.961,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,5.067
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,8,1,4318.794,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.89
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,6,1,4315.091,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,3.369
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,4,1,4318.677,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.972
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,11,1,4319.123,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,4.495
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,5,1,4314.28,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,3.988
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,7,1,4313.313,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,3.412
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,9,1,4319.384,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.936
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,3,1,4319.363,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,5.668
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,12,1,4314.821,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,3.253
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,1,1,4319.404,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.966
+original,effect/PAB-250/1/armored vehicle/none,effect,PAB-250,A-19,1,armored vehicle,none,2,1,4314.246,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,4.165
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,10,1,4317.887,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,3.598
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,8,1,4313.771,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,4.102
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,6,1,4317.156,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,4.253
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,4,1,4319.45,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,3.273
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,11,1,4316.212,1,0,0,0,20.62,1,20.62,1,1,0,0,0,0,arrived,4.415
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,5,1,4315.396,1,0,0,0,20.74,1,20.74,1,1,0,0,0,0,arrived,10.756
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,7,1,4317.764,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,4.384
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,9,1,4317.528,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,4.378
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,3,1,4319.301,1,0,0,0,20.66,1,20.66,1,1,0,0,0,0,arrived,2.221
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,12,1,4316.095,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,3.702
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,1,1,4319.479,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,4.337
+original,effect/PAB-250/1/truck/none,effect,PAB-250,A-19,1,truck,none,2,1,4314.604,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,4.353
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,10,1,4317.817,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,4.37
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,8,1,4317.913,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,3.696
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,6,1,4318.575,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,4.348
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,4,1,4318.576,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,4.044
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,11,1,4313.055,1,0,0,0,20.62,1,20.62,5,1,0,0,0,0,arrived,4.343
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,5,1,4316.457,1,0,0,0,20.62,1,20.62,5,1,0,0,0,0,arrived,4.152
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,7,1,4322.154,1,0,0,0,20.7,1,20.7,5,1,0,0,0,0,arrived,2.779
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,9,1,4315.858,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,4.306
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,3,1,4317.991,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,4.635
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,12,1,4315.647,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,4.176
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,1,1,4316.307,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,3.92
+original,effect/PAB-250/1/five trucks/none,effect,PAB-250,A-19,1,five trucks,none,2,1,4320.588,1,0,0,0,20.64,1,20.64,5,1,0,0,0,0,arrived,4.367
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,10,1,4319.764,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.304
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,8,1,4319.756,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.572
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,6,1,4317.51,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.72
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,4,1,4318.435,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.696
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,11,1,4317.454,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.835
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,5,1,4317.254,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.61
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,7,1,4317.855,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.749
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,9,1,4317.055,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.62
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,3,1,4319.888,1,0,0,0,20.66,1,20.66,1,1,0,0,0,0,arrived,2.649
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,12,1,4317.595,1,0,0,0,20.64,1,20.64,1,1,0,0,0,0,arrived,2.602
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,1,1,4318.097,1,0,0,0,20.66,1,20.66,1,1,0,0,0,0,arrived,2.669
+original,effect/PAB-250/1/infrared SAM/none,effect,PAB-250,A-19,1,infrared SAM,none,2,1,4319.583,1,0,0,0,20.66,1,20.66,1,1,0,0,0,0,arrived,2.69
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,10,1,4319.511,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.867
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,8,1,4319.51,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.847
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,6,1,4320.078,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.85
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,4,1,4318.128,1,0,0,0,20.56,0,-1.0,1,0,0,0,0,0,arrived,-108.861
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,11,1,4320.032,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.84
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,5,1,4319.821,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.892
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,7,1,4320.082,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.86
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,9,1,4319.602,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.881
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,3,1,4319.716,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.886
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,12,1,4320.158,1,0,0,0,20.6,0,-1.0,1,0,0,0,0,0,arrived,-108.876
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,1,1,4320.098,1,0,0,0,20.6,0,-1.0,1,0,0,0,0,0,arrived,-108.902
+original,effect/PAB-250/1/large building/none,effect,PAB-250,A-19,1,large building,none,2,1,4318.7,1,0,0,0,20.58,0,-1.0,1,0,0,0,0,0,arrived,-108.884
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,10,1,4317.915,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,1.839
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,8,1,4317.447,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,1.979
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,6,1,4318.07,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.053
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,4,1,4316.041,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.07
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,11,1,4318.117,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.1
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,5,1,4317.741,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,1.993
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,7,1,4318.051,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.049
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,9,1,4317.654,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.028
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,3,1,4317.825,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.042
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,12,1,4317.575,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.001
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,1,1,4317.521,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.022
+original,effect/GPO-500/1/tank/none,effect,GPO-500,A-19,1,tank,none,2,1,4316.132,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.046
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,10,1,4317.478,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,1.996
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,8,1,4317.996,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.266
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,6,1,4318.183,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.395
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,4,1,4316.142,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.417
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,11,1,4318.502,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,4.909
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,5,1,4318.419,1,0,0,0,20.78,1,20.8,1,1,0,0,0,0,arrived,5.48
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,7,1,4313.372,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.761
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,9,1,4317.396,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.337
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,3,1,4316.888,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.357
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,12,1,4317.789,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.327
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,1,1,4317.43,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.384
+original,effect/GPO-500/1/armored vehicle/none,effect,GPO-500,A-19,1,armored vehicle,none,2,1,4314.928,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,3.901
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,10,1,4318.345,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,2.589
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,8,1,4318.941,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,3.538
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,6,1,4320.339,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,3.732
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,4,1,4319.248,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,3.756
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,11,1,4315.15,1,0,0,0,20.78,1,20.8,1,1,0,0,0,0,arrived,3.881
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,5,1,4316.082,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,2.941
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,7,1,4318.348,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,3.742
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,9,1,4312.715,1,0,0,0,20.78,1,20.8,1,1,0,0,0,0,arrived,1.884
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,3,1,4314.587,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,3.692
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,12,1,4317.859,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,4.555
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,1,1,4317.667,1,0,0,0,20.82,1,20.82,1,1,0,0,0,0,arrived,3.711
+original,effect/GPO-500/1/truck/none,effect,GPO-500,A-19,1,truck,none,2,1,4315.579,1,0,0,0,20.8,1,20.8,1,1,0,0,0,0,arrived,3.735
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,10,1,4317.466,1,0,0,0,20.8,1,20.8,5,2,0,0,0,0,arrived,4.342
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,8,1,4316.958,1,0,0,0,20.82,1,20.84,5,2,0,0,0,0,arrived,1.918
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,6,1,4317.196,1,0,0,0,20.8,1,20.8,5,2,0,0,0,0,arrived,3.57
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,4,1,4317.051,1,0,0,0,20.8,1,20.8,5,2,0,0,0,0,arrived,3.406
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,11,1,4316.659,1,0,0,0,20.8,1,20.8,5,2,0,0,0,0,arrived,3.713
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,5,1,4316.049,1,0,0,0,20.8,1,20.8,5,2,0,0,0,0,arrived,3.927
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,7,1,4317.728,1,0,0,0,20.8,1,20.8,5,2,0,0,0,0,arrived,3.75
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,9,1,4318.632,1,0,0,0,20.82,1,20.82,5,2,0,0,0,0,arrived,3.703
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,3,1,4318.952,1,0,0,0,20.82,1,20.82,5,2,0,0,0,0,arrived,4.016
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,12,1,4315.008,1,0,0,0,20.8,1,20.8,5,1,0,0,0,0,arrived,3.52
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,2,1,4316.289,1,0,0,0,20.8,1,20.8,5,2,0,0,0,0,arrived,4.079
+original,effect/GPO-500/1/five trucks/none,effect,GPO-500,A-19,1,five trucks,none,1,1,4319.966,1,0,0,0,21.16,1,21.18,5,1,0,0,0,0,arrived,3.69
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,10,1,4317.45,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.164
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,8,1,4316.32,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.013
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,6,1,4318.625,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.126
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,4,1,4316.664,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.124
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,11,1,4316.272,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.192
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,5,1,4317.772,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.034
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,7,1,4319.195,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.123
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,9,1,4317.557,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.085
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,3,1,4318.762,1,0,0,0,20.82,1,20.84,1,1,0,0,0,0,arrived,2.099
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,12,1,4318.219,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,5.281
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,2,1,4316.126,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.128
+original,effect/GPO-500/1/infrared SAM/none,effect,GPO-500,A-19,1,infrared SAM,none,1,1,4316.351,1,0,0,0,20.8,1,20.82,1,1,0,0,0,0,arrived,2.098
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,10,1,4318.32,1,0,0,0,20.74,1,20.76,1,1,0,0,0,0,arrived,-109.561
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,8,1,4320.04,1,0,0,0,20.74,1,20.76,1,1,0,0,0,0,arrived,-109.551
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,6,1,4319.473,1,0,0,0,20.76,1,20.78,1,1,0,0,0,0,arrived,-109.561
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,4,1,4316.955,1,0,0,0,20.74,1,20.76,1,1,0,0,0,0,arrived,-109.565
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,11,1,4316.562,1,0,0,0,20.74,1,20.76,1,1,0,0,0,0,arrived,-109.576
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,5,1,4318.604,1,0,0,0,20.74,1,20.76,1,1,0,0,0,0,arrived,-109.575
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,7,1,4319.488,1,0,0,0,20.76,1,20.78,1,1,0,0,0,0,arrived,-109.554
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,9,1,4317.836,1,0,0,0,20.76,1,20.78,1,1,0,0,0,0,arrived,-109.586
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,3,1,4319.116,1,0,0,0,20.76,1,20.78,1,1,0,0,0,0,arrived,-109.577
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,12,1,4318.928,1,0,0,0,20.76,1,20.78,1,1,0,0,0,0,arrived,-109.576
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,2,1,4319.824,1,0,0,0,20.76,1,20.78,1,1,0,0,0,0,arrived,-109.597
+original,effect/GPO-500/1/large building/none,effect,GPO-500,A-19,1,large building,none,1,1,4320.059,1,0,0,0,20.76,1,20.78,1,1,0,0,0,0,arrived,-109.575
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,10,1,4317.444,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,4.175
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,8,1,4319.109,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.794
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,6,1,4318.069,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,4.818
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,4,1,4318.934,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.126
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,11,1,4318.615,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,7.486
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,5,1,4317.585,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,7.594
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,7,1,4318.066,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,5.194
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,9,1,4318.94,1,0,0,0,21.84,1,21.86,1,1,0,0,0,0,arrived,3.301
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,3,1,4317.628,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.4
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,12,1,4317.379,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.235
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,2,1,4314.894,1,0,0,0,21.36,1,21.38,1,1,0,0,0,0,arrived,2.468
+original,effect/GPO-2P Auger/1/tank/none,effect,GPO-2P Auger,A-19,1,tank,none,1,1,4318.637,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,7.253
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,10,1,4317.496,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,3.908
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,8,1,4319.318,1,0,0,0,21.4,1,21.42,1,1,0,0,0,0,arrived,0.814
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,6,1,4318.759,1,0,0,0,21.26,1,21.28,1,1,0,0,0,0,arrived,0.851
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,4,1,4319.0,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.063
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,11,1,4315.75,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,6.237
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,5,1,4318.391,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,7.263
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,7,1,4318.154,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,5.598
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,9,1,4318.776,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,7.224
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,3,1,4317.598,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.544
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,12,1,4317.44,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.05
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,2,1,4316.217,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,7.164
+original,effect/GPO-2P Auger/1/armored vehicle/none,effect,GPO-2P Auger,A-19,1,armored vehicle,none,1,1,4318.965,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,7.174
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,10,1,4317.88,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,6.516
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,8,1,4320.117,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.007
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,6,1,4316.838,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,4.308
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,4,1,4319.247,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,5.791
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,11,1,4316.089,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,4.232
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,5,1,4318.821,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,5.983
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,7,1,4318.374,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,5.774
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,9,1,4319.833,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,5.883
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,3,1,4318.001,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,5.825
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,12,1,4313.639,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,5.939
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,2,1,4319.516,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,5.785
+original,effect/GPO-2P Auger/1/truck/none,effect,GPO-2P Auger,A-19,1,truck,none,1,1,4314.383,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,5.796
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,10,1,4317.65,1,0,0,0,21.8,1,21.82,5,2,0,0,0,0,arrived,5.772
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,8,1,4316.528,1,0,0,0,21.8,1,21.82,5,2,0,0,0,0,arrived,5.773
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,6,1,4316.231,1,0,0,0,21.8,1,21.82,5,2,0,0,0,0,arrived,6.155
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,4,1,4318.403,1,0,0,0,21.82,1,21.84,5,2,0,0,0,0,arrived,6.157
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,11,1,4319.193,1,0,0,0,21.82,1,21.84,5,2,0,0,0,0,arrived,6.949
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,5,1,4319.277,1,0,0,0,21.82,1,21.84,5,2,0,0,0,0,arrived,6.138
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,7,1,4319.248,1,0,0,0,21.8,1,21.82,5,1,0,0,0,0,arrived,5.77
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,9,1,4317.125,1,0,0,0,21.8,1,21.82,5,2,0,0,0,0,arrived,5.81
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,3,1,4317.58,1,0,0,0,21.8,1,21.82,5,2,0,0,0,0,arrived,5.471
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,12,1,4318.229,1,0,0,0,21.82,1,21.84,5,2,0,0,0,0,arrived,5.97
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,2,1,4319.932,1,0,0,0,21.82,1,21.84,5,2,0,0,0,0,arrived,5.777
+original,effect/GPO-2P Auger/1/five trucks/none,effect,GPO-2P Auger,A-19,1,five trucks,none,1,1,4318.787,1,0,0,0,21.82,1,21.84,5,2,0,0,0,0,arrived,5.807
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,10,1,4318.614,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,7.787
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,8,1,4316.344,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,3.708
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,6,1,4319.166,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,7.246
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,4,1,4316.08,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,7.467
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,5,1,4318.97,1,0,0,0,21.44,1,21.46,1,1,0,0,0,0,arrived,1.791
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,11,1,4315.718,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,6.111
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,7,1,4319.204,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,7.452
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,9,1,4318.711,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,7.499
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,3,1,4317.554,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,6.178
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,12,1,4316.105,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,5.266
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,2,1,4316.126,1,0,0,0,21.8,1,21.82,1,1,0,0,0,0,arrived,7.454
+original,effect/GPO-2P Auger/1/infrared SAM/none,effect,GPO-2P Auger,A-19,1,infrared SAM,none,1,1,4318.713,1,0,0,0,21.82,1,21.84,1,1,0,0,0,0,arrived,7.477
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,10,1,4319.484,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-121.166
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,8,1,4319.485,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.437
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,6,1,4319.485,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.449
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,4,1,4319.821,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.875
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,5,1,4318.604,1,0,0,0,21.74,1,21.76,1,1,0,0,0,0,arrived,-121.211
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,11,1,4319.427,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.274
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,7,1,4319.496,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.929
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,9,1,4318.994,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.762
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,3,1,4317.964,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.944
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,12,1,4318.186,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-121.225
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,2,1,4319.821,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.324
+original,effect/GPO-2P Auger/1/large building/none,effect,GPO-2P Auger,A-19,1,large building,none,1,1,4318.91,1,0,0,0,21.76,1,21.78,1,1,0,0,0,0,arrived,-120.752

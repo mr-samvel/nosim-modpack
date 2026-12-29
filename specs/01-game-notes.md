@@ -108,6 +108,7 @@ More facts:
 | AAM-29 | 35 km | 19 | AIM-120 AMRAAM |
 | AAM-36 | 100 km | 25 | Meteor |
 
+- The developers disabled the CBO-400 cluster bomb and the ARAD-45. No aircraft can carry them.
 - The AT-145 is a small anti-tank missile. The only aircraft that can carry it is the UH-90 Ibis, with four on each side pylon. Ground emplacements also launch it.
 
 Comparison of the light weapons:

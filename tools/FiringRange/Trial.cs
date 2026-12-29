@@ -22,6 +22,9 @@ namespace NOSim.FiringRange
 
         private const float NeighborTime = 1f, NeighborDistance = 30f;
 
+        /// <summary>If it is off, the aircraft continues to the target after the launch.</summary>
+        internal static bool TurnAway = true;
+
         private static int unitNumber;
 
         internal readonly Case Case;
@@ -48,6 +51,15 @@ namespace NOSim.FiringRange
         internal float LaunchDistance { get; private set; }
         internal float TargetDestroyedAt { get; private set; } = -1f;
         internal bool UnitsCanShoot => Case.TargetCanShoot;
+        internal string StateOfAircraft
+        {
+            get
+            {
+                if (AircraftLost) return "aircraft lost";
+                WeaponStation station = aircraft.weaponManager.currentWeaponStation;
+                return station == null ? "no weapon" : $"{station.WeaponInfo.weaponName}, ammunition {station.Ammo}, safety {station.SafetyIsOn(aircraft)}, ready {station.Ready()}";
+            }
+        }
         internal bool AircraftLost => aircraft == null || aircraft.disabled;
 
         private static float Now => Time.timeSinceLevelLoad;
@@ -177,7 +189,7 @@ namespace NOSim.FiringRange
             {
                 turnedAway = true;
                 if (Case.Munition.Helicopter) rails.Hover();
-                else rails.Heading = Site.Right;
+                else if (TurnAway) rails.Heading = Site.Right;
                 return;
             }
             if (aircraft.weaponManager.GetTargetList().Count == 0)

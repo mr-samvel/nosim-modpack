@@ -37,7 +37,6 @@ namespace NOSim.FiringRange
             new Munition { Weapon = Arms.Pab250, Plane = Planes.Brawler, Release = Release.Drop },
             new Munition { Weapon = Arms.Gpo500, Plane = Planes.Brawler, Release = Release.Drop },
             new Munition { Weapon = Arms.Gpo2P, Plane = Planes.Brawler, Release = Release.Drop },
-            new Munition { Weapon = Arms.Cbo400, Plane = Planes.Brawler, Release = Release.Drop },
             new Munition { Weapon = Arms.Arad116, Plane = Planes.Ifrit, Distance = 12000f, OnlyRadars = true }
         };
     }

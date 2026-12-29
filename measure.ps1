@@ -7,6 +7,8 @@ param(
     [int]$Sites = 12,            # Each site gives one trial for each case.
     [double]$Minutes = 1,
     [string]$Results = "$PSScriptRoot\tools\FiringRange\results",
+    [int]$Pictures = 50,         # Pictures for each second of the game. The physics of the game use 50.
+    [switch]$Straight,           # The aircraft does not turn away after the launch.
     [switch]$Together            # Also lets the other units of the map shoot.
 )
 
@@ -16,8 +18,8 @@ $startSeconds = 60               # The longest time that the game needs to start
 if (-not (Get-Process steam -ErrorAction SilentlyContinue)) { Write-Host 'Steam is not running. Start it first.'; exit 1 }
 
 # Each run has its own BepInEx folder, so that two runs can operate at the same time.
-$profile = "$PSScriptRoot\build\range\$Game-$Part"
-$bepInEx = "$profile\BepInEx"
+$runFolder = "$PSScriptRoot\build\range\$Game-$Part-$PID"
+$bepInEx = "$runFolder\BepInEx"
 New-Item -ItemType Directory -Force "$bepInEx\core", "$bepInEx\plugins\NOSim", $Results | Out-Null
 Copy-Item "$gameFolder\BepInEx\core\*" "$bepInEx\core" -Recurse -Force
 Copy-Item "$PSScriptRoot\build\FiringRange\*.dll" "$bepInEx\plugins" -Force
@@ -28,9 +30,11 @@ $env:NOSIM_RANGE_FOLDER = $Results
 $env:NOSIM_RANGE_SITES = $Sites
 $env:NOSIM_RANGE_WEAPONS = $Weapons -join ','
 $env:NOSIM_RANGE_MINUTES = $Minutes.ToString([Globalization.CultureInfo]::InvariantCulture)
+$env:NOSIM_RANGE_PICTURES = $Pictures
+$env:NOSIM_RANGE_STRAIGHT = if ($Straight) { '1' } else { '' }
 $env:NOSIM_RANGE_TOGETHER = if ($Together) { '1' } else { '' }
 
-$arguments = '-batchmode', '-nographics', '-logFile', "`"$profile\player.log`"",
+$arguments = '-batchmode', '-nographics', '-logFile', "`"$runFolder\player.log`"",
     '--doorstop-enabled', 'true', '--doorstop-target-assembly', "`"$bepInEx\core\BepInEx.Preloader.dll`"",
     '-socket', 'Offline', '-state', 'SinglePlayer', '-mission', '"Free Flight"', '-autoHost'
 $process = Start-Process "$gameFolder\NuclearOption.exe" -WorkingDirectory $gameFolder -ArgumentList $arguments -PassThru

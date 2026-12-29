@@ -19,13 +19,12 @@ namespace NOSim.FiringRange
 
         // measure.ps1 sets these variables.
         private const string PartVariable = "NOSIM_RANGE_PART", FolderVariable = "NOSIM_RANGE_FOLDER", SitesVariable = "NOSIM_RANGE_SITES";
-        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER";
+        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER", PicturesVariable = "NOSIM_RANGE_PICTURES", StraightVariable = "NOSIM_RANGE_STRAIGHT";
 
         private const string ModGuid = "nosim.core", OriginalGame = "original", GameWithMod = "mod";
         private const string MunitionsFile = "munitions.csv";
         private const float StartTime = 3f;     // Seconds of the mission before the first trial
         private const float Pause = 4f;         // Seconds between two trials at one site
-        private const float TimeStep = 0.02f;   // Each picture is 1/50 s of the game, on all computers.
         private const float ReportInterval = 15f;
 
         private sealed class Lane
@@ -53,6 +52,7 @@ namespace NOSim.FiringRange
                 enabled = false; // Somebody installed this file in the usual game. It must do nothing there.
                 return;
             }
+            Trial.TurnAway = string.IsNullOrEmpty(Setting(StraightVariable));
             Referee.KeepApart = string.IsNullOrEmpty(Setting(TogetherVariable));
             new Harmony(Guid).PatchAll(typeof(FiringRangePlugin).Assembly);
             deadline = Time.realtimeSinceStartup + float.Parse(Setting(MinutesVariable)) * 60f;
@@ -86,7 +86,7 @@ namespace NOSim.FiringRange
             prepared = true;
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = -1;
-            Time.captureDeltaTime = TimeStep;
+            Time.captureDeltaTime = 1f / int.Parse(Setting(PicturesVariable)); // The time of the game does not depend on the computer.
 
             string folder = Setting(FolderVariable);
             string game = Chainloader.PluginInfos.ContainsKey(ModGuid) ? GameWithMod : OriginalGame;
@@ -111,6 +111,7 @@ namespace NOSim.FiringRange
             }
             lane.Trial.Step();
             if (!lane.Trial.Finished) return;
+            if (lane.Trial.Weapons.Count == 0) Logger.LogWarning($"No launch: {lane.Trial.Case.Key}, site {lane.Site.Number}, {lane.Trial.StateOfAircraft}");
             results.Write(lane.Trial);
             lane.Trial.Remove();
             lane.Trial = null;
