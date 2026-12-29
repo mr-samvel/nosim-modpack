@@ -1,0 +1,208 @@
+# Rockets
+
+**Status:** Agreed, 2026-12-29
+**Read first:** [Core](core.md) for the trigger, the laser and the HUD. [Game notes](01-game-notes.md#rockets) for the original behavior.
+
+## 1. Purpose
+
+This module gives two uses to the AGR-18 and the AGR-24: guided shots at one target, and an unguided salvo at an area.
+The [vision](00-vision.md#5-weapon-roles) gives the two roles.
+
+In the original game, the second use does not exist. Rockets without a laser fly almost straight and all hit the same point, and the HUD does not show that point.
+
+The two rockets are different. The AGR-18 is like the S-8 and the Hydra 70: many small rockets for an area. The AGR-24 is like the S-13 and the Zuni: few large rockets, more precise.
+
+We do not change:
+
+- the maximum launch range
+- the damage, the penetration and the motor
+- the quantity of rockets that an aircraft can carry
+- the defenses, which do not shoot at a rocket without a target
+
+## 2. In the cockpit
+
+### Unguided: attack an area
+
+1. You select the AGR-18, but no target. The HUD shows `UNGUIDED` and the impact sight.
+2. You dive at a group of trucks and put the sight on them. The sight shows 2.4 km.
+3. You hold the trigger. The rockets launch in pairs, fall as real rockets, and land in the circle of the sight.
+4. You pull the nose along the group, then you release the trigger and turn away.
+
+### Guided: attack one target
+
+1. You select an armored vehicle. Your laser starts to lase it, and the impact sight goes away.
+2. You point the nose at it. The HUD shows `SHOOT`.
+3. You press the trigger. One rocket launches, and the status shows `LASER 8s`. If you hold the trigger, one more rocket launches each second.
+4. You keep line of sight to the target until the impact. Then you select the next target.
+
+## 3. Rules
+
+### Guided or unguided
+
+- **RKT-1:** With a selected target, the launch is guided. Without a selected target, it is unguided.
+- **RKT-2:** The trigger operates in *ripple* mode. The first rockets launch immediately, without a hold time:
+
+| Launch | AGR-18 | AGR-24 |
+|---|---|---|
+| Unguided, one short press | 2 rockets, one from each side | 1 rocket |
+| Unguided, held trigger | 2 more rockets at each short interval | 1 more rocket at each short interval |
+| Guided, one short press | 1 rocket | 1 rocket |
+| Guided, held trigger | 1 more rocket at each long interval | 1 more rocket at each long interval |
+
+- **RKT-3:** There is no lock. The rocket always launches, also without a laser and without line of sight.
+
+### Laser guidance
+
+- **RKT-4:** A rocket follows only the laser of your aircraft. It does not use the laser of a teammate. Thus CORE-13 does not apply.
+- **RKT-5:** Each rocket in flight looks for your laser. When it sees the laser, it follows it. It is not important if the laser was on at the launch.
+- **RKT-6:** The rocket follows the laser until the impact, as in [CORE-12 and CORE-14](core.md#laser). It has no seeker phase.
+- **RKT-7:** If the lased target is not in the laser view angle of the rocket, the rocket has no laser guidance.
+
+### Flight
+
+- **RKT-8:** Before a rocket sees a laser, it does not steer. It falls as a real rocket.
+- **RKT-9:** Each rocket gets a random error in its direction, the *spread*. The AGR-18 has a larger spread than the AGR-24.
+- **RKT-10:** If an obstacle is in the way, the rocket hits it.
+
+### Impact sight
+
+- **RKT-11:** The impact sight shows where a rocket lands if you launch it now. It includes terrain, buildings and the wind.
+- **RKT-12:** The circle of the sight has the size of the spread. Almost all rockets of a salvo land in it.
+- **RKT-13:** The HUD shows the sight only when the next launch is unguided and the landing gear is up.
+- **RKT-14:** If the impact point is farther than the maximum launch range, there is no sight. The launch is still possible.
+
+### Explosion
+
+- **RKT-15:** The explosion has a larger area of effect. The *kill distance* of section 6 replaces the original one for units with little armor. The maximum damage and the penetration do not change, so tanks, ships and bunkers are not easier to destroy.
+
+## 4. HUD
+
+![Rocket HUD](images/rockets-hud.svg)
+
+The number below the sight is the distance to the impact point. The four short lines make a small circle easier to see.
+
+Without a selected target, the launch text is only `UNGUIDED`.
+With a selected target, the text is the first cause of the [Core list](core.md#launch-text) that applies. For rockets it is only advice: the launch is always possible.
+This module adds two texts:
+
+| Text | Cause |
+|---|---|
+| `NO LASER` | Your laser is not on the target. It comes after `OLD POSITION` in the list. |
+| `SHOOT` | Your laser is on the target, and the rocket can follow it. It replaces `LOCK`. |
+
+There is no lock symbol and no lock sound.
+
+The missile status shows only rockets that you launched with a selected target. The time is always the time to impact.
+
+| Word | Meaning | Work for the pilot |
+|---|---|---|
+| `LASER` | The rocket follows the laser | Keep line of sight to the target |
+| `NO LASER` | The rocket falls, or it flies to the last lased point. Warning color. | Lase the target again |
+
+## 5. AI
+
+- **RKT-16:** An AI pilot can do the two attacks. It launches guided rockets only when the HUD of a player would show `SHOOT`.
+- **RKT-17:** In a guided attack, it launches the quantity that the original game calculates for the target. It goes to the next target after the last impact.
+- **RKT-18:** It launches an unguided ripple at a group of vehicles with little armor. An AI pilot without a laser uses rockets only in this way.
+
+RKT-18 is new behavior for the AI. If it does not operate correctly in the flight checks, we move it to a later version.
+
+## 6. Numbers
+
+| Value | AGR-18 | AGR-24 | Reason |
+|---|---|---|---|
+| Maximum launch range | 6 km | 8 km | Original value |
+| Minimum launch range, guided | 0.5 km | 0.5 km | Original value, for the launch text |
+| Unguided interval | 0.2 s for each pair | 0.3 s | AGR-18: the same quantity in each second as in the original game |
+| Guided interval | 1 s | 1 s | The pilot can see the result and stop. It also prevents that a rocket hits the wreck of the previous one. |
+| Launch angle for `SHOOT` | 8°, at short range 2° for each km | the same | Original value |
+| Laser view angle | 10° | 10° | Original value |
+| Spread: half of the rockets land in | 3 m for each km | 1.5 m for each km | See below |
+| Circle of the sight | 6 m for each km | 3 m for each km | Two times the spread. 94% of the rockets land in it. |
+| AI: smallest group for an unguided ripple | 3 vehicles | 3 vehicles | One guided rocket is better for one vehicle |
+
+### Kill distance
+
+This is the distance at which the explosion destroys the unit. The first number is the original game, the second one is this module.
+
+| Unit | AGR-18 | AGR-24 |
+|---|---|---|
+| Trucks, trailers and emplacements | 6 → 10 m | 10 → 21 m |
+| Armored vehicles | 5 m, no change | 8 → 12 m |
+| Tanks, ships, bunkers | No change | No change |
+
+### Real weapons
+
+| Data | Source and use |
+|---|---|
+| S-8: spread of 3 m for each km | Articles, not an official document. We use it for the AGR-18. |
+| S-13 and Zuni: spread | We found no number. Half of the S-8 is our assumption. |
+| Hydra 70, M151 warhead: blast radius 10 m, fragments up to 50 m | [Hydra 70](https://en.wikipedia.org/wiki/Hydra_70). 50 m is for persons, so we use 10 m for vehicles. |
+| Zuni, Mk 32 warhead: fragments damage light vehicles up to 21 m | [Zuni](https://en.wikipedia.org/wiki/Zuni_(rocket)). We use it for trucks. |
+| S-13OF: 450 fragments of 23 to 35 g | [S-13](https://en.wikipedia.org/wiki/S-13_rocket). They go through light armor. The 12 m for armored vehicles is our assumption. |
+| S-24: warhead of 123 kg, fragments up to 300 to 400 m | [S-24](https://en.wikipedia.org/wiki/S-24_rocket). The full AGR-24 has a mass of only 58 kg, so we do not use the S-24. |
+
+### Expected result
+
+We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10°. The trucks are 30 m apart, and the pilot does not move the sight.
+
+| Salvo | Original explosion | This module |
+|---|---|---|
+| 2 AGR-18 | 0.5 | 1.0 |
+| 14 AGR-18 | 2.0 | 2.7 |
+| 28 AGR-18 | 2.6 | 3.0 |
+| 1 AGR-24 | 0.7 | 1.3 |
+| 4 AGR-24 | 1.3 | 2.2 |
+| 8 AGR-24 | 1.5 | 2.7 |
+
+## 7. Technical approach
+
+- **Core:** the trigger values of [CORE-3](core.md#permission-to-launch) can be different with and without a selected target.
+- **Laser guidance:** the AGM-48 already follows the laser with the same rules. We move this part from the AGM module to Core, and the two modules use it.
+- **Fall:** the original rocket always steers. Without a laser, we stop the steering, and the rocket turns its nose into its direction of flight.
+- **Impact sight:** the bomb sight of the original game gives the method: it calculates the flight 10 times per second, finds the terrain, and moves the sight smoothly between the results. A bomb has no motor, so we calculate the flight of the rocket ourselves. By our calculation, the impact point is 2° to 3.5° below the nose.
+- **Explosion:** the damage of the original game decreases with the distance. We make this decrease slower for the explosions of the two rockets only, with a factor for each armor class.
+- **HUD:** the game has its own HUD part for laser-guided weapons. We put the texts of Core on it, and we keep its circle and its range scale.
+- **AI:** the game has a function for attacks with fixed guns. We try to use it for the unguided ripple, with the impact point of the rocket.
+
+| Risk | Action |
+|---|---|
+| The calculated flight is not the same as the real flight | We launch rockets without spread and compare the impact with the sight |
+| The sight costs frames | We measure it. The calculation occurs only when the sight shows. |
+| A ripple with larger explosions costs frames | We compare it with the original game |
+| The game ignores a missile that has no target | A rocket that followed a laser keeps its target in the game data. Thus the defenses continue to shoot at it. |
+| Unguided salvos are too strong, because the defenses ignore them | We measure this. We do not change it before the balance work. |
+
+## 8. Flight checks
+
+| Check | Rules |
+|---|---|
+| Press the trigger for a moment without a target. Two AGR-18 launch, or one AGR-24. | 1, 2 |
+| Hold the trigger without a target. The rockets launch until you release it, and they land in the circle. The circle of the AGR-24 is smaller. | 2, 8, 9, 12 |
+| Do the same in a turn, in wind, at a hill and at a building. The sight stays correct. | 11 |
+| Lift the nose until the impact point is too far. The sight goes away. | 14 |
+| Select a target at 5 km and hold the trigger. The sight goes away, and one rocket launches each second. | 1, 2, 13 |
+| Launch at a selected target behind a hill. The rocket launches and hits the hill. | 3, 10 |
+| Launch before the laser is on the target. The rocket falls, then it follows the laser. | 5, 8 |
+| Launch a guided rocket, then hide behind a hill. The status shows `NO LASER`. | 6 |
+| Launch three guided rockets, then select a different target near the first one. The rockets go to it. | 6 |
+| Do the same with a target far to the side. The rockets do not go to it. | 7 |
+| Launch at a target that only a teammate lases. The rocket falls. | 4 |
+| Launch at trucks, armored vehicles and tanks. Compare the kill distances. | 15 |
+| Watch AI aircraft attack one tank and a group of trucks. | 16 to 18 |
+
+After that, we measure the rockets again as in the [weapon tests](02-weapon-tests.md). We add a case for an unguided ripple at a group of trucks.
+
+## 9. Decisions and questions
+
+| Decision | Reason |
+|---|---|
+| The selected target sets guided or unguided | A key for the mode is one more control, and the pilot can forget its position |
+| The rockets have no lock | They only follow the laser |
+| The rockets do not use the laser of a teammate | The pilot must support the attack. The AGM-48 can still use it. |
+| Unguided rockets fall as real ones | It gives work to the pilot, and the impact sight helps |
+| A held trigger launches more AGR-24 rockets, also without a target | A short press always launches one only |
+| A rocket that you launched without a target also follows the laser, if it sees it (RKT-5) | All rockets thus have the same rule |
+| The kill distance of the AGR-24 against armored vehicles is 12 m | It is an estimate. The flight checks and the measurements can change it. |
+
+There are no open questions.

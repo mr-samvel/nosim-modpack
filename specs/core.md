@@ -52,15 +52,18 @@ Core does not change how sensors detect targets. It only shows the source and th
 
 | Value | Meaning |
 |---|---|
-| Lock necessary | Yes: the weapon launches only with a lock. No: the weapon can also launch without guidance. |
+| Lock | Yes: the weapon launches only with a lock. No: the weapon has no lock, and it always launches. |
 | Lock conditions | The conditions for a lock, such as line of sight or a laser on the target |
 | Lock time, shortest and longest | The time that the conditions must stay satisfied before the lock. Each time that a lock starts, the time is a random value between these two. |
 | Hold time | The time that you must hold the trigger before the launch |
 | Trigger mode | *Single* or *ripple* |
+| Quantity for each launch | One weapon, or more at the same time |
 | Maximum number of targets | One selected target, or more |
 
+The trigger values can be different with and without a selected target.
+
 - **CORE-4:** If you change the target or the weapon, the lock starts again. An interruption of less than 0.4 seconds does not break the lock.
-- **CORE-5:** If you release the trigger, the hold time starts again. If a lock is necessary, the loss of the lock has the same effect.
+- **CORE-5:** If you release the trigger, the hold time starts again. The loss of the lock has the same effect.
 - **CORE-6:** In *single* mode, one press of the trigger launches one weapon. Release the trigger before the next launch.
 - **CORE-7:** In *ripple* mode, the aircraft launches again and again at a set interval while you hold the trigger. Rockets are an example.
 
@@ -86,7 +89,7 @@ Core does not change how sensors detect targets. It only shows the source and th
 - **CORE-12:** All module weapons that your laser guides follow it. If you select a different target, all of them go to that target.
 - **CORE-13:** If your aircraft does not lase a target, the weapon follows the laser of a teammate on its initial target.
 - **CORE-14:** If the laser stops after the launch, the weapon flies to the last lased point. If the laser comes back, the weapon follows it again.
-- **CORE-15:** If no laser is on a target at the launch, the weapon has no guidance for the full flight. This is possible only if a lock is not necessary.
+- **CORE-15:** A module can give different rules for a weapon that launches without a laser, or that does not use the laser of a teammate.
 
 ## 4. HUD
 
@@ -161,7 +164,7 @@ The HUD shows the first line that applies.
 | `LOCK` | You can launch |
 
 - The HUD shows only causes that are lock conditions of the selected weapon.
-- If a lock is not necessary and there is none, the HUD also shows `UNGUIDED`.
+- For a weapon without a lock, the text is only advice. The module gives the texts that replace `NO TARGET` and `LOCK`.
 - If you press the trigger and the launch is not permitted, the text changes to the warning color for a short time.
 - The range scale shows the shorter of two distances: the range of the missile and the range of the lock.
 
@@ -195,7 +198,7 @@ The modules give the guidance words. You hear a tone at each handoff. A lost mis
 
 ## 5. AI
 
-- **CORE-16:** AI pilots need the same lock as the player. They have no hold time.
+- **CORE-16:** AI pilots need the same lock as the player. For a weapon without a lock, they need the conditions for guidance. They have no hold time.
 - **CORE-17:** With a module weapon, an AI pilot makes one launch or one ripple at one target. Then it examines the target again.
 - **CORE-18:** An AI pilot does not launch at a target that already has sufficient missiles in flight.
 - **CORE-19:** The laser of an AI pilot stays on the target until the handoff or the impact.
@@ -261,12 +264,12 @@ The weapon ranges are the "AI range" values in the [game notes](01-game-notes.md
 | Look at your base from far away. Domes, type marks and missile dots are clear. | Section 4 |
 | Fly to an air defense with an air-to-air weapon selected. Its symbol becomes full before it can attack. | Section 4 |
 | Launch two laser-guided weapons, then select a different target. The two weapons go to it. | 11, 12 |
-| Let a teammate lase, stop the laser before impact, and launch without a laser. | 13 to 15 |
+| Let a teammate lase, and stop the laser before the impact. | 13, 14 |
 | Watch an AI aircraft attack a group of vehicles. It makes one launch at a time. | 16 to 19 |
 | Look at an enemy factory. It has no symbol. Select it on the map, and its full symbol appears. | 10, section 4 |
 | Use a weapon that has no module. It operates as in the original game. | Vision, principle 7 |
 
-The laser and AI checks need the AGM module. The ripple check and the launch without a laser need the Rockets module.
+The laser and AI checks need the AGM module. The ripple check needs the Rockets module.
 
 ## 9. Decisions and questions
 

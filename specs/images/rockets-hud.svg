@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Consolas, monospace" font-size="13">
+  <rect width="760" height="360" fill="#10181c"/>
+  <g fill="#8fa3a8"><text x="20" y="26">UNGUIDED</text><text x="400" y="26">GUIDED</text></g>
+  <line x1="380" y1="12" x2="380" y2="348" stroke="#2c3a40"/>
+
+  <!-- Unguided: trucks, impact sight, launch text -->
+  <g fill="none" stroke="#ff5a4a" stroke-width="2">
+    <rect x="146" y="186" width="13" height="13"/>
+    <rect x="183" y="180" width="13" height="13"/>
+    <rect x="222" y="188" width="13" height="13"/>
+  </g>
+  <g fill="none" stroke="#5dff8f" stroke-width="2">
+    <circle cx="190" cy="187" r="26"/>
+    <path d="M190 157V149 M190 217V225 M160 187H152 M220 187H228"/>
+  </g>
+  <circle cx="190" cy="187" r="2.5" fill="#5dff8f"/>
+  <g fill="#5dff8f" text-anchor="middle">
+    <text x="190" y="244">2.4 km</text>
+    <text x="190" y="274">UNGUIDED</text>
+  </g>
+  <g fill="#d7e2e5">
+    <text x="240" y="140">impact sight:</text>
+    <text x="240" y="156">size = spread</text>
+    <text x="20" y="318">No target selected.</text>
+    <text x="20" y="336">Short press: 2 AGR-18 or 1 AGR-24. Hold: ripple.</text>
+  </g>
+
+  <!-- Guided: one lased target original circle and range scale -->
+  <g fill="none" stroke="#5dff8f" stroke-width="2">
+    <circle cx="570" cy="180" r="78" opacity="0.35"/>
+    <path d="M570 102A78 78 0 1 1 492 180"/>
+  </g>
+  <g fill="none" stroke="#ffd84a" stroke-width="2.5">
+    <rect x="574" y="152" width="24" height="24"/>
+    <circle cx="586" cy="164" r="2" fill="#ffd84a"/>
+  </g>
+  <g fill="#5dff8f">
+    <text x="570" y="280" text-anchor="middle">SHOOT</text>
+    <text x="400" y="60">AGR-18 AFV LASER 7s</text>
+  </g>
+  <g fill="#d7e2e5">
+    <text x="400" y="318">Target selected and lased.</text>
+    <text x="400" y="336">Short press: 1 rocket. Hold: 1 each second.</text>
+  </g>
+</svg>

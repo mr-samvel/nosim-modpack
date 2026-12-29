@@ -37,8 +37,8 @@ All modules need Core.
 |---|---|---|
 | 1 | Core | Sensor states, permission to launch, HUD symbols, status of missiles in flight |
 | 1 | AGM | AGM-68, AGM-48, ATP-1, AT-145 |
+| 2 | Rockets | AGR-18 and AGR-24, guided and unguided |
 | Later | HUD | Gauges, such as speed, altitude, fuel and throttle |
-| Later | Rockets | AGR-18 and AGR-24, guided and unguided |
 | Later | Bombs | Guided, unguided and glide bombs |
 | Later | Air-to-air | Radar and infrared missiles |
 | Later | Anti-radiation | ARAD-116 |

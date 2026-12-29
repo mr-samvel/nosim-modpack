@@ -68,6 +68,20 @@ More facts:
 - The AAM-36 follows the source of a jamming signal. This applies to the jamming pod, not to the jammer that protects the aircraft.
 - When the AAM radar gets a lock, the missile state changes to `activeLock`. The HUD can show this as "pitbull".
 
+### Rockets
+
+- A rocket without a laser at the launch follows a different lased target, if there is one in its field of view.
+- If there is none, the rocket steers to a fixed point 10 km in front of the aircraft. Thus it does not fall as an unguided rocket does.
+- We calculated where it lands: 0.1° to 0.6° below the nose. The random error is 0.1° or less, which is 4 m at 3 km.
+- A held trigger launches a rocket each 0.1 seconds.
+- The *kill distance* is the distance at which the explosion alone destroys the unit. We calculated it from the armor data:
+
+| Unit | AGR-18 | AGR-24 |
+|---|---|---|
+| Trucks | 6 m | 10 m |
+| Armored vehicles | 5 m | 8 m |
+| Emplacements | 6 m | 9 m |
+
 ## 5. Lasers
 
 - An aircraft lases its first selected targets automatically, in all directions. The limits are 15 km and line of sight.
