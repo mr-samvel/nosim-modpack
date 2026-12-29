@@ -205,7 +205,7 @@ The modules give the guidance words. You hear a tone at each handoff. A lost mis
 
 ## 6. Numbers
 
-You can change these values in the game with ConfigurationManager. The module specs give the values for each weapon.
+You can change these values in the game with ConfigurationManager. If a new version has a new default, it applies only to the values that you did not change. The module specs give the values for each weapon.
 
 | Value | Default | Reason |
 |---|---|---|

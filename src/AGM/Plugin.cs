@@ -20,6 +20,7 @@ namespace NOSim.AGM
 
         private void Awake()
         {
+            SavedSettings saved = SavedSettings.Read(Config);
             SeekerFactor = Config.Bind(AllSection, "Seeker factor", 3f, "Seeker range = visibility of the target x this factor.");
             SeekerMinimum = Config.Bind(AllSection, "Minimum seeker range", 3f, "Kilometers.");
             LockAngle = Config.Bind(AllSection, "Lock angle", 30f, "Degrees from the nose of the aircraft.");
@@ -34,6 +35,7 @@ namespace NOSim.AGM
             Register(WeaponNames.Atp1, false);
             Register(WeaponNames.At145, false);
 
+            saved.UseNewDefaults(Config);
             CorePlugin.PatchAll(new Harmony(Guid), typeof(AgmPlugin), Logger);
         }
 

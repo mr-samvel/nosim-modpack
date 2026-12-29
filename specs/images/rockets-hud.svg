@@ -21,7 +21,7 @@
   <g fill="#d7e2e5">
     <text x="240" y="140">impact sight:</text>
     <text x="240" y="156">size = spread</text>
-    <text x="20" y="318">No target selected.</text>
+    <text x="20" y="318">AGR-18, or no target selected.</text>
     <text x="20" y="336">Short press: 2 AGR-18 or 1 AGR-24. Hold: ripple.</text>
   </g>
 
@@ -36,10 +36,10 @@
   </g>
   <g fill="#5dff8f">
     <text x="570" y="280" text-anchor="middle">SHOOT</text>
-    <text x="400" y="60">AGR-18 AFV LASER 7s</text>
+    <text x="400" y="60">AGR-24 AFV LASER 7s</text>
   </g>
   <g fill="#d7e2e5">
-    <text x="400" y="318">Target selected and lased.</text>
+    <text x="400" y="318">AGR-24, target selected and lased.</text>
     <text x="400" y="336">Short press: 1 rocket. Hold: 1 each second.</text>
   </g>
 </svg>

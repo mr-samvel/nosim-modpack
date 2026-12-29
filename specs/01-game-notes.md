@@ -82,6 +82,7 @@ More facts:
 | Armored vehicles | 5 m | 8 m |
 | Emplacements | 5 m | 8 m |
 
+- An explosion pushes the missiles and rockets that fly near it. The push changes their speed by up to 30 m/s. In a ripple, a few rockets thus land far from the others.
 - AI helicopters never launch rockets. Their combat code has no part for laser-guided weapons.
 
 ## 5. Lasers

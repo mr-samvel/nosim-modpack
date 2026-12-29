@@ -11,8 +11,8 @@ namespace NOSim.Rockets
     /// </summary>
     internal static class RocketBlast
     {
-        // Limits of the blast armor in the game data: trucks and emplacements have 100 or less, armored vehicles 120 to 400, tanks 450 or more.
-        private const float LittleArmor = 100f, Armored = 400f;
+        // Limits of the blast armor in the game data: trucks and emplacements have 100 or less, light APCs and IFVs 120 to 200, heavy ones 300 to 400, tanks 450 or more.
+        private const float LittleArmor = 100f, LightArmor = 200f, HeavyArmor = 400f;
 
         private static readonly Dictionary<PersistentID, RocketRules> rockets = new Dictionary<PersistentID, RocketRules>();
         private static RocketRules exploding;
@@ -34,13 +34,14 @@ namespace NOSim.Rockets
             ArmorProperties armor = damageable.GetArmorProperties();
             if (armor == null) return 1f;
             if (armor.blastArmor <= LittleArmor) return exploding.LittleArmorFactor.Value;
-            return vehicle && armor.blastArmor <= Armored ? exploding.ArmoredFactor.Value : 1f;
+            if (!vehicle || armor.blastArmor > HeavyArmor) return 1f;
+            return armor.blastArmor <= LightArmor ? exploding.LightArmorFactor.Value : exploding.HeavyArmorFactor.Value;
         }
 
-        /// <summary>A unit whose main part has little armor.</summary>
-        internal static bool HasLittleArmor(Unit unit) =>
+        /// <summary>An unguided ripple can destroy the unit. The AGR-24 has a better way for armored vehicles: the laser.</summary>
+        internal static bool IsAreaTarget(Unit unit, RocketRules rules) =>
             (unit is GroundVehicle || UnitTypes.IsEmplacement(unit))
-            && unit.partLookup.Count > 0 && unit.partLookup[0] != null && unit.partLookup[0].GetArmorProperties()?.blastArmor <= LittleArmor;
+            && unit.partLookup.Count > 0 && unit.partLookup[0] != null && unit.partLookup[0].GetArmorProperties()?.blastArmor <= (rules.Guided ? LittleArmor : LightArmor);
     }
 
     [HarmonyPatch(typeof(DamageEffects), nameof(DamageEffects.BlastFrag))]

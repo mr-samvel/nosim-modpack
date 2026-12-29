@@ -219,9 +219,9 @@ namespace NOSim.Playground
                 {
                     "Do not select a target. Put the impact sight on the trucks and hold the trigger. The pairs must land in the circle.",
                     "Turn and dive with different angles. The sight must stay correct.",
-                    "Select an IFV (center). The sight goes away. One press launches one rocket, and a held trigger launches one each second.",
-                    "Launch, then select a different IFV. The rocket must go to it.",
-                    "Launch before the laser is on the target, or at a target behind the hill."
+                    "Compare the area of effect: trucks at the left, IFVs at the center, emplacements at the right.",
+                    "Select an IFV. The sight stays, and the rockets do not follow the laser.",
+                    "Attack the tanks behind the hill. The rockets have almost no effect."
                 },
                 Player = new Plane { Type = Planes.Compass, Weapons = compass18, Distance = 9000f, Height = 1500f, Speed = 200f },
                 Groups = new[]
@@ -239,7 +239,9 @@ namespace NOSim.Playground
                 {
                     "Without a target, one press launches one rocket. The circle is smaller than the one of the AGR-18.",
                     "Compare the area of effect: trucks at the left, armored vehicles at the center, tanks at the right.",
-                    "Lase a tank and launch one rocket at it.",
+                    "Select a tank. The sight goes away. One press launches one rocket, and a held trigger launches one each second.",
+                    "Launch, then select a different tank. The rocket must go to it.",
+                    "Launch before the laser is on the target, or at a target behind the hill.",
                     "A teammate also attacks with rockets. Watch how it attacks the trucks."
                 },
                 Player = new Plane { Type = Planes.Brawler, Weapons = brawler24, Distance = 9000f, Height = 1500f, Speed = 180f },
@@ -248,7 +250,8 @@ namespace NOSim.Playground
                 {
                     new Group { Unit = Ground.Truck, Count = 9, Spacing = 40f, Right = -900f },
                     new Group { Unit = Ground.Carrier, Count = 9, Spacing = 40f },
-                    new Group { Unit = Ground.Tank, Count = 4, Spacing = 100f, Right = 900f }
+                    new Group { Unit = Ground.Tank, Count = 4, Spacing = 100f, Right = 900f },
+                    new Group { Unit = Ground.Tank, Count = 2, Place = Place.BehindHill, Spacing = 60f }
                 }
             },
             new Scenario
@@ -258,7 +261,7 @@ namespace NOSim.Playground
                 {
                     "Hover or fly slowly, and put the impact sight on the trucks.",
                     "Lift the nose until the sight goes away. The rocket then flies farther than its maximum range.",
-                    "Attack one vehicle at a time with the laser."
+                    "Attack the IFVs. Use more rockets for each one, or fly nearer."
                 },
                 Player = new Plane { Type = Planes.Chicane, Weapons = chicane18, Distance = 5000f, Height = 200f, Speed = 50f },
                 Groups = new[]

@@ -17,13 +17,15 @@ namespace NOSim.Rockets
 
         private const float GroupRadius = 100f;
         private const float AimingAngle = 20f;       // Above this angle, the pilot first turns to the target and follows the terrain.
-        private const float LongestAreaError = 8f;   // Meters between the impact point and the center of the group
-        private const float AreaDive = 0.25f;        // Height / distance at the start of the ripple. This is a dive of 14 degrees.
+        private const float LongestAreaError = 12f;  // Meters between the impact point and the center of the group, at the first launch
+        private const float ContinueFactor = 2.5f;   // After the first launch, a larger error does not stop the ripple.
+        private const float AimDistance = 1300f;     // The pilot starts the dive before the ripple, and uses this distance to aim.
+        private const float AreaDive = 0.23f;        // Height / distance at the start of the dive: 13 degrees
         private const float ClimbStep = 200f;
         private const float LongestWait = 3f;        // Seconds without the conditions for the next guided rocket
-        private const float ShortestStart = 2000f, AwayUntil = 4000f; // The pilot does not start an attack too near the target.
-        private const float AwayDistance = 5000f, AwayTurn = 80f * Mathf.Deg2Rad;
-        private const float CorrectionSpeed = 0.8f, LargestCorrection = 0.1f, CorrectionAngle = 10f;
+        private const float ShortestStart = 2000f, AwayUntil = 5000f; // The pilot does not start an attack too near the target.
+        private const float AwayDistance = 5000f, LargestTurn = 80f;
+        private const float CorrectionSpeed = 0.4f, LargestCorrection = 0.05f, CorrectionAngle = 3f;
 
         private static readonly List<Unit> nearby = new List<Unit>();
 
@@ -84,14 +86,25 @@ namespace NOSim.Rockets
                     if (!FastMath.InRange(known, aircraft.GlobalPosition(), AwayUntil)) Reset();
                     break;
             }
+            TurnToSide(ref flight);
         }
 
-        /// <summary>A destination directly behind the aircraft makes the autopilot slow. Thus the pilot turns to the side first.</summary>
+        /// <summary>If the destination is directly behind the aircraft, the autopilot does not find a side for the turn and flies straight. Thus we select the side.</summary>
+        private void TurnToSide(ref AiFlight flight)
+        {
+            Vector3 heading = Vector3.ProjectOnPlane(aircraft.transform.forward, Vector3.up).normalized;
+            Vector3 course = Vector3.ProjectOnPlane(flight.Destination - aircraft.GlobalPosition(), Vector3.up);
+            float turn = Vector3.SignedAngle(heading, course, Vector3.up);
+            if (Mathf.Abs(turn) <= LargestTurn) return;
+            // An aircraft that already turns to one side continues to that side.
+            if (Mathf.Abs(turn) > 180f - LargestTurn / 2f) turn = aircraft.transform.right.y > 0f ? -LargestTurn : LargestTurn;
+            flight.Destination = aircraft.GlobalPosition() + Quaternion.AngleAxis(Mathf.Clamp(turn, -LargestTurn, LargestTurn), Vector3.up) * heading * AwayDistance;
+        }
+
         private void FlyAway(ref AiFlight flight, GlobalPosition known)
         {
             Vector3 away = Vector3.ProjectOnPlane(aircraft.GlobalPosition() - known, Vector3.up).normalized;
-            Vector3 heading = Vector3.ProjectOnPlane(aircraft.transform.forward, Vector3.up).normalized;
-            flight.Destination = aircraft.GlobalPosition() + Vector3.RotateTowards(heading, away, AwayTurn, 0f) * AwayDistance;
+            flight.Destination = aircraft.GlobalPosition() + away * AwayDistance;
             flight.FollowTerrain = true;
             flight.AimWithPath = true;
             flight.CanChangeTarget = false;
@@ -108,8 +121,8 @@ namespace NOSim.Rockets
                 return;
             }
             lastReady = Time.timeSinceLevelLoad;
-            int group = FindGroup();
-            if (group >= RocketsPlugin.AiGroup.Value || (group > 0 && aircraft.GetLaserDesignator() == null))
+            int group = FindGroup(rules);
+            if (!rules.Guided || group >= RocketsPlugin.AiGroup.Value || (group > 0 && aircraft.GetLaserDesignator() == null))
             {
                 attack = Attack.Area;
                 rocketsLeft = rules.AiSalvo.Value;
@@ -119,16 +132,18 @@ namespace NOSim.Rockets
             rocketsLeft = Mathf.Max(Mathf.FloorToInt(station.WeaponInfo.CalcAttacksNeeded(target)), 1); // The quantity of the original game
         }
 
-        /// <summary>Returns the number of units with little armor near the target, and sets their center. It is 0 if the target has more armor.</summary>
-        private int FindGroup()
+        /// <summary>Returns the number of area targets near the target, and sets their center. It is 0 if the target itself is not an area target.</summary>
+        private int FindGroup(RocketRules rules)
         {
-            if (!RocketBlast.HasLittleArmor(target) || !aircraft.NetworkHQ.TryGetKnownPosition(target, out GlobalPosition start)) return 0;
+            if (!aircraft.NetworkHQ.TryGetKnownPosition(target, out GlobalPosition start)) return 0;
+            groupCenter = start;
+            if (!RocketBlast.IsAreaTarget(target, rules)) return 0;
             int count = 0;
             Vector3 sum = Vector3.zero;
             BattlefieldGrid.GetUnitsInRangeNonAlloc(start, GroupRadius, nearby);
             foreach (Unit unit in nearby)
             {
-                if (unit == null || unit.disabled || unit.NetworkHQ != target.NetworkHQ || !RocketBlast.HasLittleArmor(unit)) continue;
+                if (unit == null || unit.disabled || unit.NetworkHQ != target.NetworkHQ || !RocketBlast.IsAreaTarget(unit, rules)) continue;
                 if (!aircraft.NetworkHQ.TryGetKnownPosition(unit, out GlobalPosition known) || !FastMath.InRange(known, start, GroupRadius)) continue;
                 count++;
                 sum += known - start;
@@ -184,9 +199,10 @@ namespace NOSim.Rockets
 
             SelectTarget(null); // RKT-1: without a selected target, the launch is unguided.
             Vector3 toGroup = groupCenter - aircraft.GlobalPosition();
-            bool far = distance > RocketsPlugin.AiAreaFar.Value * Units.MetersPerKilometer;
+            float launchDistance = RocketsPlugin.AiAreaFar.Value * Units.MetersPerKilometer, diveDistance = launchDistance + AimDistance;
+            bool far = distance > diveDistance;
             // Rockets that arrive at a flat angle land too far from each other. Thus the pilot climbs before the dive.
-            float missing = RocketsPlugin.AiAreaFar.Value * Units.MetersPerKilometer * AreaDive + toGroup.y;
+            float missing = diveDistance * AreaDive + toGroup.y;
             if (far && missing > 0f)
             {
                 flight.Destination = aircraft.GlobalPosition() + Vector3.ProjectOnPlane(toGroup, Vector3.up).normalized * (ClimbStep * 5f) + Vector3.up * Mathf.Min(missing, ClimbStep);
@@ -207,7 +223,8 @@ namespace NOSim.Rockets
                 correction = Vector3.ClampMagnitude(correction + (groupDirection - impactDirection) * (CorrectionSpeed * Time.fixedDeltaTime), LargestCorrection);
             Vector3 aim = Quaternion.FromToRotation(impactDirection, aircraft.transform.forward) * groupDirection + correction;
             flight.Destination = aircraft.GlobalPosition() + aim * distance;
-            if (!far && angle * Mathf.Deg2Rad * distance < LongestAreaError + rules.CircleAngle * distance) Fire(ref flight, station);
+            float largestError = (LongestAreaError + rules.CircleAngle / 2f * distance) * (launched ? ContinueFactor : 1f);
+            if (distance < launchDistance && angle * Mathf.Deg2Rad * distance < largestError) Fire(ref flight, station);
         }
 
         // ---- Both ----

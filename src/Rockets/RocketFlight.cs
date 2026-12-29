@@ -65,13 +65,31 @@ namespace NOSim.Rockets
             slowest = selfDestructAtSpeed(prefab.GetComponent<LaserSeeker>());
         }
 
-        /// <summary>The motor of a missile is a private type of the game.</summary>
-        private static Motor[] ReadMotors(Missile missile)
+        // The motor of a missile is a private type of the game. The compiler cannot examine these names.
+        private const string MotorThrust = "thrust", MotorBurnTime = "burnTime", MotorFuel = "fuelMass";
+
+        private static IEnumerable<Traverse> MotorsOf(Missile missile) =>
+            ((Array)AccessTools.Field(typeof(Missile), nameof(motors)).GetValue(missile)).Cast<object>().Select(Traverse.Create);
+
+        private static Motor[] ReadMotors(Missile missile) => MotorsOf(missile)
+            .Select(motor => new Motor(motor.Field<float>(MotorThrust).Value, motor.Field<float>(MotorBurnTime).Value, motor.Field<float>(MotorFuel).Value)).ToArray();
+
+        /// <summary>RKT-20: changes the data of all rockets of this type, before the first one launches.</summary>
+        internal static void ChangeRocket(GameObject prefab, float burnTime, float push, float drag, float slowestSpeed)
         {
-            const string thrust = "thrust", burnTime = "burnTime", fuelMass = "fuelMass";
-            Array all = (Array)AccessTools.Field(typeof(Missile), nameof(motors)).GetValue(missile);
-            return all.Cast<object>().Select(Traverse.Create)
-                .Select(motor => new Motor(motor.Field<float>(thrust).Value, motor.Field<float>(burnTime).Value, motor.Field<float>(fuelMass).Value)).ToArray();
+            Missile missile = prefab.GetComponent<Missile>();
+            // The motor burns in complete physics steps. Half a step less gives a clear number of steps.
+            float steps = Mathf.Max(Mathf.Round(burnTime / Time.fixedDeltaTime), 1f);
+            foreach (Traverse motor in MotorsOf(missile))
+            {
+                Traverse<float> thrust = motor.Field<float>(MotorThrust), time = motor.Field<float>(MotorBurnTime);
+                thrust.Value *= push * time.Value / (steps * Time.fixedDeltaTime);
+                time.Value = (steps - 0.5f) * Time.fixedDeltaTime;
+            }
+            AnimationCurve curve = dragCurve(missile);
+            dragCurve(missile) = new AnimationCurve(Array.ConvertAll(curve.keys, key =>
+                new Keyframe(key.time, key.value * drag, key.inTangent * drag, key.outTangent * drag, key.inWeight, key.outWeight) { weightedMode = key.weightedMode }));
+            selfDestructAtSpeed(prefab.GetComponent<LaserSeeker>()) = slowestSpeed;
         }
 
         /// <summary>The fins turn the nose into the direction of flight, as on an arrow.</summary>
@@ -192,6 +210,7 @@ namespace NOSim.Rockets
             Vector3 side = Vector3.Cross(Vector3.Cross(nose, air), air).normalized;
             return -air.normalized * (drag.Evaluate(angle) * pressure * SoundFactor(speed, altitude)) - side * (lift.Evaluate(angle) * pressure);
         }
+
         private float SoundFactor(float speed, float altitude)
         {
             if (soundDrag <= 0f) return 1f;

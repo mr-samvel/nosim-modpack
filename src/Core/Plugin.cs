@@ -33,6 +33,7 @@ namespace NOSim.Core
 
         private void Awake()
         {
+            SavedSettings saved = SavedSettings.Read(Config);
             OwnSensorTime = Config.Bind(SensorsSection, "Own sensor time", 6f, "Seconds that a target keeps the state 'own sensor' after a detection.");
             ViewDistance = Config.Bind(SensorsSection, "View distance", 15f, "Kilometers. A target in line of sight and in this distance has the state 'own sensor'.");
             AttackFactor = Config.Bind(SymbolsSection, "Attack distance factor", 1.5f, "Full symbols appear inside: range of the selected weapon x this factor.");
@@ -60,6 +61,7 @@ namespace NOSim.Core
                 (new ControlBinding(Config, KeysSection, "Left"), Vector2.left),
                 (new ControlBinding(Config, KeysSection, "Right"), Vector2.right));
 
+            saved.UseNewDefaults(Config);
             PatchAll(new Harmony(Guid), typeof(CorePlugin), Logger);
         }
 

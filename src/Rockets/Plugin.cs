@@ -20,6 +20,7 @@ namespace NOSim.Rockets
 
         private void Awake()
         {
+            SavedSettings saved = SavedSettings.Read(Config);
             GuidedInterval = Config.Bind(AllSection, "Guided interval", 1f, "Seconds between two guided rockets while you hold the trigger.");
             LaserViewAngle = Config.Bind(AllSection, "Laser view angle", 10f, "Degrees from the nose of the rocket.");
             AngleForKilometer = Config.Bind(AllSection, "Launch angle at short range", 2f, "Degrees for each kilometer to the target. The text SHOOT uses it.");
@@ -29,13 +30,14 @@ namespace NOSim.Rockets
 
             Weapons.Register(WeaponNames.Agr18, new RocketRules(Config, WeaponNames.Agr18, new RocketValues
             {
-                Quantity = 2, Interval = 0.2f, Spread = 3f, LittleArmorFactor = 1.6f, ArmoredFactor = 1f, AiSalvo = 14
+                Quantity = 2, Interval = 0.2f, Spread = 5f, LittleArmorFactor = 2.2f, LightArmorFactor = 1.55f, HeavyArmorFactor = 1f, AiSalvo = 14,
+                Motor = new RocketMotor { BurnTime = 0.15f, Push = 0.55f, Drag = 2f, SlowestSpeed = 100f, MaximumArmorTier = 3f }
             }));
             Weapons.Register(WeaponNames.Agr24, new RocketRules(Config, WeaponNames.Agr24, new RocketValues
             {
-                Quantity = 1, Interval = 0.3f, Spread = 1.5f, LittleArmorFactor = 2.1f, ArmoredFactor = 1.45f, AiSalvo = 4
+                Guided = true, Quantity = 1, Interval = 0.3f, Spread = 1.5f, LittleArmorFactor = 2.1f, LightArmorFactor = 1.45f, HeavyArmorFactor = 1.45f, AiSalvo = 4
             }));
-
+            saved.UseNewDefaults(Config);
             CorePlugin.PatchAll(new Harmony(Guid), typeof(RocketsPlugin), Logger);
         }
     }

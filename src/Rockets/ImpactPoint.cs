@@ -10,6 +10,7 @@ namespace NOSim.Rockets
     public sealed class ImpactPoint
     {
         private const float Interval = 0.1f; // We spread the steps of one calculation over this time.
+        private const int UsualSteps = 300;  // A flight of 5 seconds. A short calculation must not make the next one slow.
         private const int MostSteps = 40;    // For each frame. With few frames per second, the calculation takes more time, but it does not make them slower.
         private const float Smoothing = 12f; // A larger value follows the calculation more quickly.
 
@@ -22,7 +23,7 @@ namespace NOSim.Rockets
         private float podSpeed, podDelay; // The rocket needs some time to leave its rail.
 
         private RocketFlight.Fall fall;
-        private int steps = MostSteps; // Of the last calculation
+        private int steps = UsualSteps; // Of the last calculation
         private float lastStart = -1000f;
         private GlobalPosition startPosition;
         private Quaternion startAttitude;
@@ -86,7 +87,7 @@ namespace NOSim.Rockets
         private void End()
         {
             bool wasValid = Valid;
-            steps = fall.Steps;
+            steps = Mathf.Max(fall.Steps, UsualSteps);
             Valid = fall.Hits;
             if (Valid)
             {

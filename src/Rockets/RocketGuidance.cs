@@ -25,7 +25,7 @@ namespace NOSim.Rockets
 
         private Missile missile;
         private LaserSeeker seeker;
-        private LaserReceiver receiver;
+        private LaserReceiver receiver; // Null for a rocket without guidance
         private float topSpeed;
 
         private Unit target; // The lased target, or the selected target of the launch
@@ -52,6 +52,11 @@ namespace NOSim.Rockets
             RocketBlast.Add(missile, rules);
             SetAttitude(rules);
 
+            if (!rules.Guided)
+            {
+                missile.SetTarget(null);
+                return;
+            }
             SimAircraft launcher = SimAircraft.Get(aircraft);
             receiver = new LaserReceiver(missile, launcher, null); // RKT-4: no laser of a teammate
             if (!UnitRegistry.TryGetUnit(missile.targetID, out target)) target = null;
@@ -85,7 +90,7 @@ namespace NOSim.Rockets
         /// <summary>Replaces the guidance of the original game.</summary>
         internal void Guide()
         {
-            if (Time.timeSinceLevelLoad - lastCheck > CheckInterval) LookForLaser();
+            if (receiver != null && Time.timeSinceLevelLoad - lastCheck > CheckInterval) LookForLaser();
             else if (lased && (target == null || target.disabled)) StopFollowing();
 
             if (lased) TargetCalc.GetLeadFromMaxTargetSpeed(target, target.transform, missile.transform, point, maxTargetSpeed(seeker), out point, out pointVelocity);

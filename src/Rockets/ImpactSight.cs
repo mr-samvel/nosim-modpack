@@ -151,11 +151,15 @@ namespace NOSim.Rockets
     [HarmonyPriority(Priority.Low)] // Core shows its text first, and we copy the style of that text.
     internal static class ShowImpactSight
     {
-        private static void Postfix(PhysicalHUDLaserGuidedState __instance, Aircraft aircraft, List<Unit> targetList, WeaponStation ___weaponStation, TextMeshPro ___hint)
+        private static void Postfix(PhysicalHUDLaserGuidedState __instance, Aircraft aircraft, List<Unit> targetList, WeaponStation ___weaponStation, TextMeshPro ___hint,
+            MeshRenderer ___outerCircle, MeshRenderer ___innerCircle, TextMeshPro ___maxRangeText)
         {
             if (!(Weapons.Get(___weaponStation) is RocketRules rules) || !GameManager.IsLocalAircraft(aircraft)) return;
             if (!__instance.TryGetComponent(out ImpactSight sight)) sight = __instance.gameObject.AddComponent<ImpactSight>();
-            sight.Show(aircraft, ___weaponStation, rules, ___hint, targetList.Count == 0 && ___weaponStation.Ammo > 0 && !aircraft.gearDeployed); // RKT-13
+            bool unguided = !rules.Guided || targetList.Count == 0;
+            sight.Show(aircraft, ___weaponStation, rules, ___hint, unguided && ___weaponStation.Ammo > 0 && !aircraft.gearDeployed); // RKT-13
+            // The circle and the range of the game are for a guided launch.
+            if (!rules.Guided) ___outerCircle.enabled = ___innerCircle.enabled = ___maxRangeText.enabled = false;
         }
     }
 }

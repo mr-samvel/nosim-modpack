@@ -24,6 +24,7 @@ namespace NOSim.Core
         internal readonly List<Unit> LaserList = new List<Unit>(1);
         private readonly List<ILaserUser> laserUsers = new List<ILaserUser>();
 
+        private int preparedStations;
         private WeaponStation lockStation;
         private Unit lockTarget;
         private float lastCheck = -1000f, conditionsSince = -1f, lastGood = -1000f;
@@ -60,6 +61,7 @@ namespace NOSim.Core
         private void Update()
         {
             if (Aircraft == null || Aircraft.disabled || Aircraft.weaponManager == null) return;
+            PrepareWeapons();
             UpdateLaser();
             if (!IsLocal) return;
 
@@ -71,6 +73,14 @@ namespace NOSim.Core
                 lastLaserNote = Time.timeSinceLevelLoad;
                 Sensors.NoteOwn(Aircraft, LasedTarget);
             }
+        }
+
+        /// <summary>The modules can change weapon data. This must occur before an AI pilot compares its weapons.</summary>
+        private void PrepareWeapons()
+        {
+            if (preparedStations == Aircraft.weaponStations.Count) return;
+            preparedStations = Aircraft.weaponStations.Count;
+            foreach (WeaponStation station in Aircraft.weaponStations) Weapons.Get(station);
         }
 
         // ---- Laser ----
