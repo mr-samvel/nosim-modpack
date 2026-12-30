@@ -79,8 +79,8 @@ namespace NOSim.Core
             return mark;
         }
 
-        /// <summary>Buildings without a symbol: all, except radars and emplacements.</summary>
-        private static bool IsPlainBuilding(Unit unit)
+        /// <summary>Structures: all buildings, except radars and emplacements.</summary>
+        private static bool IsStructure(Unit unit)
         {
             if (unit is Scenery) return true;
             return unit is Building && !UnitTypes.IsEmplacementOrRadar(unit);
@@ -202,22 +202,23 @@ namespace NOSim.Core
                 if (selected) Set(symbol, Body.SelectedDatalink, TypeMark.None, CorePlugin.WidthSelected.Value);
                 else if (friend && unit is Aircraft && distance < CorePlugin.FriendlyAircraft.Value * Units.MetersPerKilometer)
                     Set(symbol, Body.FriendlyAircraft, TypeMark.None, CorePlugin.WidthOwn.Value);
-                else if (!friend && IsPlainBuilding(unit)) Hide(symbol);
+                else if (!friend && IsStructure(unit)) Hide(symbol);
                 else if (unit is Missile) Set(symbol, Body.Missile, TypeMark.None, CorePlugin.WidthMissile.Value);
                 else if (friend) Set(symbol, Body.Friend, MarkOf(unit), CorePlugin.WidthFriend.Value);
                 else Set(symbol, Body.Small, MarkOf(unit), CorePlugin.WidthSmall.Value);
                 return;
             }
-            bool structure = IsPlainBuilding(unit), attackable = false;
+            bool structure = IsStructure(unit), attackable = false;
             if (structure && !selected)
             {
                 // CORE-47 and CORE-48
-                if (!attacksStructures || unit is Scenery || distance >= attackDistance * (symbol.Hidden ? 1f : Hysteresis))
+                if (unit is Scenery)
                 {
                     Hide(symbol);
                     return;
                 }
-                attackable = station.WeaponInfo.armorTierEffectiveness >= unit.definition.armorTier;
+                attackable = attacksStructures && distance < attackDistance * (symbol.Full ? Hysteresis : 1f)
+                    && station.WeaponInfo.armorTierEffectiveness >= unit.definition.armorTier;
             }
 
             SensorState state = Sensors.GetState(player, unit, symbol.Observed);

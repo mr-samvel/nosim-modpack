@@ -130,7 +130,7 @@ Core changes the strength of defenses, because all weapon modules need the same 
 ### Structures
 
 - **CORE-47:** While the selected weapon can attack structures, enemy structures in the attack distance have a full symbol, and you can select them from the HUD. A structure is a wide box. A hard structure also has a thick roof. With datalink only, the box is round at its ends.
-- **CORE-48:** A structure that the selected weapon cannot destroy has a small marker.
+- **CORE-48:** An enemy structure that you cannot select with the current weapon has a small marker. This includes a structure that is too far away, or too hard for the weapon.
 - Hard structures are aircraft shelters, munitions bunkers, underground hangars and dams.
 - Pillboxes, infantry bunkers, emplacements and radars keep the symbols of units.
 
@@ -144,7 +144,7 @@ Core changes the strength of defenses, because all weapon modules need the same 
 
 ### Small marker or full symbol
 
-The HUD shows all known units at all distances, except most enemy buildings. Thus you can always see the threats, and the enemy and friendly areas.
+The HUD shows all known units at all distances. Thus you can always see the threats, and the enemy and friendly areas.
 
 An enemy unit has a full symbol when one or more of these conditions apply:
 
@@ -155,7 +155,8 @@ An enemy unit has a full symbol when one or more of these conditions apply:
 
 | Unit | Symbol |
 |---|---|
-| Enemy buildings, except radars and emplacements | No symbol, or full symbol if you selected it. See also CORE-47. |
+| Enemy structures | Full symbol if you selected it, or as in CORE-47. If not, a small marker. |
+| Neutral structures, and buildings that are only scenery | No symbol. If you selected it, a full symbol. |
 | Friendly aircraft, up to 30 km | Full symbol |
 | All other friendly units | Small marker |
 | Neutral units | Small marker. If you selected it, a full symbol with the state, as for an enemy unit. |
@@ -329,7 +330,7 @@ The average is 58%, a little below the goal. Slow glide bombs and the AGM-68 are
 | Launch two laser-guided weapons, then select a different target. The two weapons go to it. | 11, 12 |
 | Let a teammate lase, and stop the laser before the impact. | 13, 14 |
 | Watch an AI aircraft attack a group of vehicles. It makes one launch at a time. | 16 to 19 |
-| Look at an enemy factory. It has no symbol. Select it on the map, and its full symbol appears. | 10, section 4 |
+| Look at an enemy factory with a missile for vehicles selected. It has a small marker. Select a large bomb and fly nearer: the marker becomes a wide box. | 47, 48 |
 | Use a weapon that has no module. It operates as in the original game. | Vision, principle 7 |
 
 The laser and AI checks need the AGM module. The ripple check needs the Rockets module.
@@ -351,6 +352,6 @@ The laser and AI checks need the AGM module. The ripple check needs the Rockets 
 | The lock sound is a growl | It is different from the tones of the game. Clean tones sounded like a telephone. |
 | We rejected a continuous tone during the lock | It hides the other warnings |
 | The pilot cannot select a small marker from the HUD | The HUD has many of them, and the pilot can select a far target on the map |
-| Most enemy buildings have no small marker | It decreases the clutter |
+| Enemy structures always have a small marker. Before, they had no symbol. | In flight, the structures disappeared when the pilot changed the weapon |
 
 There are no open questions.
