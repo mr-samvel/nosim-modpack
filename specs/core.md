@@ -93,6 +93,19 @@ The trigger values can be different with and without a selected target.
 - **CORE-14:** If the laser stops after the launch, the weapon flies to the last lased point. If the laser comes back, the weapon follows it again.
 - **CORE-15:** A module can give different rules for a weapon that launches without a laser, or that does not use the laser of a teammate.
 
+### Balance
+
+Core changes the strength of defenses, because all weapon modules need the same defenses. The modules change only their own weapons.
+
+- **CORE-42:** The shells of the CRAM explode only when they hit. In the original game, each shell explodes at the nearest point to the weapon.
+- **CORE-43:** The range of the CRAM is shorter, as for the real one.
+- **CORE-44:** A bomb has a steel case and withstands some hits of small shells. Missiles do not change.
+- **CORE-45:** The goal is that one CRAM stops 60 to 70% of the weapons that come alone, as the real one does.
+
+### Aim of AI pilots
+
+- **CORE-46:** AI pilots make errors when they aim unguided weapons, as a person does. Each attack gets a random error. A pilot with less skill gets a larger one.
+
 ## 4. HUD
 
 ### Symbols
@@ -114,6 +127,21 @@ The trigger values can be different with and without a selected target.
 - The shape of a small marker also shows the side: a block is an enemy or a neutral unit, and a dome is a friend.
 - A missile in flight is a small dot, for the two sides. It has no type mark. An incoming missile keeps the original warning icon.
 
+### Structures
+
+- **CORE-47:** While the selected weapon can attack structures, enemy structures in the attack distance have a full symbol, and you can select them from the HUD. A structure is a wide box. A hard structure also has a thick roof. With datalink only, the box is round at its ends.
+- **CORE-48:** A structure that the selected weapon cannot destroy has a small marker.
+- Hard structures are aircraft shelters, munitions bunkers, underground hangars and dams.
+- Pillboxes, infantry bunkers, emplacements and radars keep the symbols of units.
+
+![Structures: option A](images/bombs-3-structures.png)
+
+### Laser mark
+
+- **CORE-49:** A lased unit has a mark: a short beam that ends in a diamond on its corner. It is blue for the laser of a teammate and green for your own laser. The mark of a teammate shows only if the selected weapon can use this laser.
+
+![Laser mark: option E](images/bombs-4-laser-mark.png)
+
 ### Small marker or full symbol
 
 The HUD shows all known units at all distances, except most enemy buildings. Thus you can always see the threats, and the enemy and friendly areas.
@@ -127,7 +155,7 @@ An enemy unit has a full symbol when one or more of these conditions apply:
 
 | Unit | Symbol |
 |---|---|
-| Enemy buildings, except radars and emplacements | No symbol, or full symbol if you selected it |
+| Enemy buildings, except radars and emplacements | No symbol, or full symbol if you selected it. See also CORE-47. |
 | Friendly aircraft, up to 30 km | Full symbol |
 | All other friendly units | Small marker |
 | Neutral units | Small marker. If you selected it, a full symbol with the state, as for an enemy unit. |
@@ -142,7 +170,7 @@ Symbols that are the same become one symbol when they are on top of each other o
 - **CORE-22:** Symbols are the same when they have the same side, state, type mark and size. Different symbols do not merge. Thus the number tells you what you see: a square with `5` and a circle with `3` are five targets in view and three targets that you cannot see.
 - **CORE-23:** A full symbol shows the quantity of units with a number at its right side: `2` to `9`, then `9+`. A small marker has no number.
 - **CORE-24:** The place of a group is the place of one of its units. When you fly nearer or zoom in, the group divides.
-- **CORE-25:** A selected target and an incoming missile are never in a group.
+- **CORE-25:** A selected target, a lased unit and an incoming missile are never in a group.
 - **CORE-26:** Each short press of Select on a group selects one of its units. First it takes the units that you did not select before. A long press selects all units of the group, if the weapon accepts more than one target.
 - **CORE-27:** Different full symbols do not overlap. If they are at the same place, one of them moves to the nearest free place at a side, above or below. It does not move farther than the maximum in section 6.
 - **CORE-28:** Selected targets do not move. Then squares get their place first, and circles after them. A circle shows a target that you cannot see, so its accurate place is less important.
@@ -286,6 +314,7 @@ The laser and AI checks need the AGM module. The ripple check needs the Rockets 
 
 | Decision | Reason |
 |---|---|
+| Core contains the balance of the defenses | The rules of the weapon modules only operate well with it, so it cannot be optional. |
 | The limit of one laser also applies to guided rockets before the Rockets module is ready | An aircraft has the same laser for all weapons. This is an exception to principle 7 of the vision. |
 | Core does not change the gauges, such as speed and fuel. A separate HUD module will do this. | The gauges are not related to weapons |
 | Friends and enemies have different colors | This is the IFF of the game |

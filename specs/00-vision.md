@@ -26,7 +26,7 @@ Thus a pilot can attack many targets at long range, one immediately after the ot
 4. **The HUD shows the reason.** If the pilot cannot launch, the HUD tells the pilot why.
 5. **The HUD shows less.** It shows only the data that the pilot needs for the current task.
 6. **AI pilots obey the same rules.**
-7. **Unchanged means unchanged.** If we have no module for a weapon, it operates as in the original game.
+7. **Unchanged means unchanged.** If we have no module for a weapon, it operates as in the original game. Only the defenses of Core are different.
 
 ## 4. Modules
 
@@ -35,11 +35,11 @@ All modules need Core.
 
 | Order | Module | Contents |
 |---|---|---|
-| 1 | Core | Sensor states, permission to launch, HUD symbols, status of missiles in flight |
+| 1 | Core | Sensor states, permission to launch, HUD symbols, status of missiles in flight, balance of the defenses |
 | 1 | AGM | AGM-68, AGM-48, ATP-1, AT-145 |
 | 2 | Rockets | AGR-18 (unguided) and AGR-24 (guided and unguided) |
 | Later | HUD | Gauges, such as speed, altitude, fuel and throttle |
-| Later | Bombs | Guided, unguided and glide bombs |
+| 3 | Bombs | Unguided, glide, laser-guided and nuclear bombs |
 | Later | Air-to-air | Radar and infrared missiles |
 | Later | Anti-radiation | ARAD-116 |
 | Later | Standoff | Cruise, anti-ship and ballistic missiles |
@@ -88,7 +88,8 @@ Gun and missile emplacements stay on the HUD, although the game includes them in
 | Decision | Reason |
 |---|---|
 | Some weapons launch only after the pilot holds the trigger for a set time. The AGMs are the first ones. | The launch becomes a deliberate action |
-| Weapons keep the maximum launch range of the original game | The work of the pilot sets the pace, not a shorter range |
+| Weapons keep the maximum launch range of the original game. Glide bombs are an exception. | The work of the pilot sets the pace, not a shorter range. Glide bombs flew two times as far as real ones. |
+| Bombs with a stored position can use the datalink | The position does not change after the drop, so a target that moves can escape |
 | Some weapons accept only one selected target. The module specs tell which ones. | The pilot supports one attack at a time |
 | A laser-guided weapon follows the laser, and the laser follows the selected target. If the pilot selects a different target, the weapon goes to that target. | The weapon can hit a target that moves, and the pilot can change the target in flight |
 | We measure all munitions before we balance them. The [weapon tests](02-weapon-tests.md) give the method and the results. | The specialty of each munition must agree with the real weapon and with its real strength in the game |
