@@ -2,7 +2,7 @@
 # A run continues the result file, so you can stop and start again. It does not change the game folder.
 param(
     [ValidateSet('original', 'mod')][string]$Game = 'original',
-    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures')][string]$Part = 'effect',
+    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures', 'area')][string]$Part = 'effect',
     [string[]]$Weapons = @(),    # Names from the game. Empty = all munitions.
     [string[]]$Targets = @(),    # Names from the result files, such as 'carrier'. Empty = all targets.
     [int]$Sites = 12,            # Each site gives one trial for each case.

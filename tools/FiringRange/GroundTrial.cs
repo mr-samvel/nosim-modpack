@@ -13,10 +13,12 @@ namespace NOSim.FiringRange
         private const float DropHeight = 1f, ShipSpacing = 400f, CleanRadius = 1500f;
         private const float GiveUpDistance = 1000f; // The aircraft turns away, also if it did not launch.
         private const float CrewSkill = 1f;
+        private const float RippleDive = 15f * Mathf.Deg2Rad;
 
         private readonly GroundCase test;
         private readonly FactionHQ defenders;
         private readonly bool targetIsLarge;
+        private readonly ImpactSight sight; // Only for a ripple with the mod
 
         protected override float ArriveDistance => 60f;
         protected override float Settle => test.Target.AtSea ? 30f : 4f; // A ship needs time to sink.
@@ -36,18 +38,25 @@ namespace NOSim.FiringRange
 
             Munition munition = test.Munition;
             float height = munition.Standoff ? StandoffHeight : munition.Helicopter ? HelicopterHeight : PlaneHeight;
+            if (munition.Release == Release.Ripple)
+            {
+                height = munition.Distance * Mathf.Sin(RippleDive);
+                sight = ImpactSight.TryCreate();
+            }
             float speed = munition.Standoff ? StandoffSpeed : munition.Helicopter ? HelicopterSpeed : PlaneSpeed;
             Vector3 aim = target.transform.position;
             Vector3 launch = aim - site.Forward * GroundDistance(munition, height, speed) + Vector3.up * height;
-            Begin(target, launch, munition.Release == Release.Dive ? (aim - launch).normalized : site.Forward, speed);
+            Begin(target, launch, munition.Release == Release.Dive || HoldsTrigger ? (aim - launch).normalized : site.Forward, speed);
         }
 
         private void SpawnFormation(Formation formation, Vector3 middle, List<Unit> units)
         {
+            int inRow = formation.Units.Length / formation.Rows;
+            float spacing = formation.AtSea ? ShipSpacing : formation.Spacing;
             for (int i = 0; i < formation.Units.Length; i++)
             {
-                float side = (i - (formation.Units.Length - 1) / 2f) * (formation.AtSea ? ShipSpacing : Site.Spacing);
-                Unit unit = Spawn(Armory.FindSurfaceUnit(formation.Units[i]), middle + Site.Right * side, Quaternion.LookRotation(-Site.Forward));
+                float side = (i % inRow - (inRow - 1) / 2f) * spacing, ahead = (i / inRow - (formation.Rows - 1) / 2f) * spacing;
+                Unit unit = Spawn(Armory.FindSurfaceUnit(formation.Units[i]), middle + Site.Right * side + Site.Forward * ahead, Quaternion.LookRotation(-Site.Forward));
                 units.Add(unit);
                 WatchDefender(unit);
                 Referee.Add(unit, this);
@@ -103,6 +112,14 @@ namespace NOSim.FiringRange
             Vector3 velocity = Shooter.rb.linearVelocity;
             return Flat(toTarget) / Flat(velocity) <= Kinematics.FallTime(-toTarget.y, velocity.y) + HalfSalvo;
         }
+
+        protected override bool HoldsTrigger => test.Munition.Release == Release.Ripple;
+
+        /// <summary>An unguided ripple has no selected target. In the original game, the pilot selects the full group for the laser.</summary>
+        protected override IEnumerable<Unit> TargetsToSelect => !HoldsTrigger ? base.TargetsToSelect
+            : sight != null ? Enumerable.Empty<Unit>() : TargetUnits.Where(unit => unit != null && !unit.disabled);
+
+        protected override Vector3? HeadingFor(Vector3 toTarget) => !HoldsTrigger ? (Vector3?)null : sight != null ? sight.HeadingTo(Shooter, toTarget) : toTarget;
 
         protected override bool MustGiveUp(Vector3 toTarget) => Flat(toTarget) < GiveUpDistance;
 

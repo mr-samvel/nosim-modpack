@@ -55,6 +55,11 @@ With them, we give each munition a specialty that agrees with its use in the rea
 | Effect | 1 | Tank, armored vehicle, truck, group of five trucks, infrared SAM, large building | None. The targets cannot shoot. |
 | Penetration | 1 and 4 | Tank | Each defense in the table below |
 | SEAD and DEAD | 4 | The first unit of each defense | The defense protects itself |
+| Ripple at an area | AGR-18: 14 and 28. AGR-24: 4 and 8. | Nine parked trucks and nine parked armored vehicles, in three rows, 30 m apart | None |
+| Ripple near a defense | AGR-18: 14. AGR-24: 4. | The nine trucks, and the defense itself | CRAM, laser, gun, infrared SAM, radar SAM |
+
+For a ripple, the aircraft dives at 15° and holds the trigger from a distance of 2.5 km. With the mod, the launch is unguided, with the impact sight on the middle of the group. In the original game, the pilot selects the full group, and the rockets follow the laser.
+With the mod, the AGR-18 has no guidance. Thus we measure it only in the ripple cases.
 
 The munitions are the guided rockets, the AGMs, the ATP-1, the AT-145, the glide bombs and the free-fall bombs. The ARAD-116 is only in the SEAD and DEAD cases with a radar.
 
@@ -130,7 +135,7 @@ Nuclear weapons are not in the tests. The CBO-400 and the ARAD-45 are also not i
 
 ### Ground attack, 2026-12-29
 
-The results come from 7392 trials. All data is in `tools\FiringRange\results`.
+The results come from 7824 trials. All data is in `tools\FiringRange\results`.
 Each percentage comes from 12 trials, so a difference of less than 30 points can be chance.
 
 **Tank with a defense, attack with four weapons, original game.** How frequently the tank is destroyed:
@@ -176,6 +181,7 @@ Each percentage comes from 12 trials, so a difference of less than 30 points can
 |---|---|---|---|
 | AT-145 | 8% / 8% | 26% / 22% | 28% / 29% |
 | ATP-1 | 3% / 3% | 31% / 33% | 24% / 23% |
+| AGR-24, guided | 13% / 10% | 42% / 31% | 30% / 30% |
 | AGM-48 | 6% / 1% | 58% / 56% | 36% / 34% |
 | AGM-68 | 2% / 3% | 39% / 35% | 23% / 22% |
 
@@ -195,6 +201,40 @@ What the results show:
 - **A higher cost or mass does not always give a better weapon.** The PAB-125 is the least expensive weapon and one of the best.
 
 Limits of this test: the launch distance is not the same for all munitions. The pilot always knows the position of the target. The targets do not move.
+
+### Ripples of rockets, 2026-12-29
+
+These are 672 trials. The first number is the original game, the second one is the mod.
+
+**Vehicles destroyed**, of nine, without a defense:
+
+| Attack | Trucks | Armored vehicles |
+|---|---|---|
+| 14 AGR-18 | 1.1 → 4.4 | 1.1 → 2.3 |
+| 28 AGR-18 | 1.0 → 5.2 | 1.1 → 3.5 |
+| 4 AGR-24 | 3.3 → 3.5 | 3.6 → 1.7 |
+| 8 AGR-24 | 4.3 → 5.0 | 4.3 → 1.3 |
+
+**Near a defense**, attack with 14 AGR-18 or 4 AGR-24:
+
+| Value | Munition | CRAM | laser | gun | infrared SAM | radar SAM |
+|---|---|---|---|---|---|---|
+| Trucks destroyed, of nine | AGR-18 | 2.6 → 4.3 | 1.2 → 4.5 | 1.8 → 3.9 | 1.3 → 4.3 | 1.0 → 3.8 |
+| Trucks destroyed, of nine | AGR-24 | 3.8 → 3.6 | 3.4 → 3.5 | 3.3 → 3.3 | 3.6 → 3.3 | 3.3 → 3.5 |
+| Defense destroyed | AGR-18 | 83% → 92% | 100% → 100% | 83% → 33% | 100% → 92% | 100% → 42% |
+| Defense destroyed | AGR-24 | 67% → 92% | 100% → 92% | 100% → 83% | 100% → 100% | 100% → 100% |
+| Aircraft lost | AGR-18 | 50% → 50% | 0% → 0% | 33% → 4% | 8% → 0% | 4% → 0% |
+| Aircraft lost | AGR-24 | 50% → 29% | 0% → 0% | 46% → 17% | 4% → 0% | 0% → 0% |
+
+What the results show:
+
+- **The AGR-18 is now an area weapon.** A ripple destroys four times as many trucks as before. In the original game, all rockets follow one laser and hit one vehicle.
+- **The AGR-18 is weak against armor**, as we planned. The gun and the radar SAM usually stay alive.
+- **The AGR-24 is a weapon for single targets.** An unguided ripple at one point destroys fewer armored vehicles than guided rockets do.
+- **The defenses do not stop unguided rockets.** With the mod, they shot down 1% or less. The CRAM is still dangerous for the aircraft: it destroys up to half of them at this distance.
+- **A slower guided AGR-24 is easier to stop.** With the mod, the interval is one second. Four of them destroy the tank less frequently, most of all behind a CRAM with an infrared SAM.
+
+Limits of this test: the pilot keeps the sight on one point and does not move it along the group. The vehicles do not move.
 
 ### Air-to-air missiles, 2026-12-29
 

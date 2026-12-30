@@ -211,9 +211,9 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | The calculated flight is not the same as the real flight | We launch rockets without spread and compare the impact with the sight |
 | The sight is some tenths of a second late. The rockets then land beyond it, most of all in a shallow dive. | The sight continues its last movement. We compare it with the real impacts in dives of 4, 8 and 15 degrees, also while the nose moves. |
 | The sight costs frames or causes a stutter | The calculation occurs only when the sight shows. We spread its steps over many frames, and we measure the average cost and the largest one. |
-| A ripple with larger explosions costs frames | We compare it with the original game |
+| A ripple with larger explosions costs frames | We compared 28 AGR-18 with the original game. The slowest frames are the same. Each explosion costs 0.04 ms more. |
 | The game ignores a missile that has no target | A rocket that followed a laser keeps its target in the game data. Thus the defenses continue to shoot at it. |
-| Unguided salvos are too strong, because the defenses ignore them | We measure this. We do not change it before the balance work. |
+| Unguided salvos are too strong, because the defenses ignore them | We [measured](02-weapon-tests.md#ripples-of-rockets-2026-12-29) this: the defenses stop 1% or less. We do not change it before the balance work. |
 
 ## 8. Flight checks
 
@@ -240,7 +240,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Launch at trucks, armored vehicles and tanks. Compare the kill distances. | 15 |
 | Watch AI aircraft attack one tank and a group of trucks. | 16 to 21 |
 
-After that, we measure the rockets again as in the [weapon tests](02-weapon-tests.md). We add a case for an unguided ripple at a group of trucks.
+The pilot did these checks on 2026-12-29. After that, we measured the rockets again: see the [weapon tests](02-weapon-tests.md#ripples-of-rockets-2026-12-29).
 
 ## 9. Decisions and questions
 

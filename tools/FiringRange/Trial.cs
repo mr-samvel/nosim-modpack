@@ -68,6 +68,14 @@ namespace NOSim.FiringRange
 
         protected abstract bool InLaunchZone(Vector3 toTarget);
         protected virtual bool MustGiveUp(Vector3 toTarget) => false;
+
+        /// <summary>The pilot holds the trigger and does not stop when the first target is destroyed.</summary>
+        protected virtual bool HoldsTrigger => false;
+        protected virtual IEnumerable<Unit> TargetsToSelect => new[] { Target };
+
+        /// <summary>The new direction of the nose, or null if the aircraft continues on its path.</summary>
+        protected virtual Vector3? HeadingFor(Vector3 toTarget) => null;
+
         internal string StateOfAircraft
         {
             get
@@ -198,7 +206,8 @@ namespace NOSim.FiringRange
             if (turnedAway) return;
             Vector3 toTarget = targetPosition.ToLocalPosition() - aircraft.transform.position;
             bool allLaunched = pressed >= Case.Weapons;
-            if (allLaunched || TargetDestroyedAt >= 0f || MustGiveUp(toTarget))
+            if (allLaunched && HoldsTrigger && Weapons.Count < pressed) return; // The last rocket is still on its rail.
+            if (allLaunched || (TargetDestroyedAt >= 0f && !HoldsTrigger) || MustGiveUp(toTarget))
             {
                 turnedAway = true;
                 if (Case.Munition.Helicopter) rails.Hover();
@@ -208,8 +217,9 @@ namespace NOSim.FiringRange
             if (aircraft.weaponManager.GetTargetList().Count == 0)
             {
                 Armory.SelectWeapon(aircraft, Case.Munition.Weapon);
-                aircraft.weaponManager.AddTargetList(Target);
+                foreach (Unit unit in TargetsToSelect.ToList()) aircraft.weaponManager.AddTargetList(unit);
             }
+            rails.Heading = HeadingFor(toTarget) ?? rails.Heading;
             if (Now >= nextPress && InLaunchZone(toTarget)) Press();
         }
 
@@ -217,9 +227,10 @@ namespace NOSim.FiringRange
         {
             int before = aircraft.weaponManager.currentWeaponStation.Ammo;
             aircraft.weaponManager.Fire();
-            if (aircraft.weaponManager.currentWeaponStation.Ammo >= before) return; // With the mod, the pilot must hold the trigger.
-            pressed++;
-            nextPress = Now + PressInterval;
+            int launched = before - aircraft.weaponManager.currentWeaponStation.Ammo;
+            if (launched <= 0) return; // With the mod, the pilot must hold the trigger.
+            pressed += launched;
+            nextPress = HoldsTrigger ? Now : Now + PressInterval;
         }
 
         private void OnLaunch(Missile missile)

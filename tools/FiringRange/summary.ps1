@@ -1,7 +1,7 @@
 # Calculates the tables of specs\02-weapon-tests.md from the result files of measure.ps1.
 param(
     [string]$Results = "$PSScriptRoot\results",
-    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures')][string[]]$Part = @('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures'),
+    [ValidateSet('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures', 'area')][string[]]$Part = @('effect', 'penetration', 'sead', 'air-reach', 'air-defense', 'air-types', 'ships', 'structures', 'area'),
     [ValidateSet('original', 'mod')][string[]]$Game = @('original', 'mod')
 )
 
@@ -82,6 +82,13 @@ foreach ($g in $Game) {
                     $some = Add-Condition @($rows | Where-Object weapons -eq $n) { param($r) if ($r.defense -eq 'none') { $r.target } else { "building, $($r.defense)" } }
                     Write-Table "Target destroyed, $n in one attack" $some condition { param($r) Get-KillRate $r }
                 }
+            }
+            'area' {
+                Write-Table 'Units destroyed in one attack, no defense' (Add-Condition @($rows | Where-Object { $_.defense -eq 'none' -and $_.target -like 'nine*' }) { param($r) "$($r.target), $($r.weapons)" }) condition { param($r) '{0:0.0}' -f ((Get-Sum $r target_units_destroyed) / $r.Count) }
+                Write-Table 'Trucks destroyed behind a defense' @($rows | Where-Object defense -ne 'none') defense { param($r) '{0:0.0}' -f ((Get-Sum $r target_units_destroyed) / $r.Count) }
+                Write-Table 'Defense destroyed' @($rows | Where-Object { $_.defense -eq 'none' -and $_.target -notlike 'nine*' }) target { param($r) Get-KillRate $r }
+                Write-Table 'Aircraft lost, near a defense' (Add-Condition @($rows | Where-Object { $_.defense -ne 'none' -or $_.target -notlike 'nine*' }) { param($r) if ($r.defense -ne 'none') { $r.defense } else { $r.target } }) condition { param($r) Format-Percent (Get-Sum $r aircraft_lost) $r.Count }
+                Write-Table 'Rockets shot down, near a defense' (Add-Condition @($rows | Where-Object { $_.defense -ne 'none' -or $_.target -notlike 'nine*' }) { param($r) if ($r.defense -ne 'none') { $r.defense } else { $r.target } }) condition { param($r) Format-Percent (Get-Sum $r shot_down) (Get-Sum $r launched) }
             }
             'sead' {
                 Write-Table 'Target destroyed' $rows target { param($r) Get-KillRate $r }

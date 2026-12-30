@@ -11,7 +11,9 @@ namespace NOSim.FiringRange
         /// <summary>The same, but the aircraft dives at the target.</summary>
         Dive,
         /// <summary>The aircraft flies straight and releases when the bomb falls on the target.</summary>
-        Drop
+        Drop,
+        /// <summary>The aircraft dives at a group, and the pilot holds the trigger. With the mod, the impact sight is on the middle of the group.</summary>
+        Ripple
     }
 
     /// <summary>One munition, the aircraft that carries it, and how the pilot uses it.</summary>
@@ -43,6 +45,13 @@ namespace NOSim.FiringRange
         internal static readonly Munition[] LongRange = new[] { Arms.Agm99, Arms.AShM300, Arms.AlmC450, Arms.TuskoB, Arms.Piledriver }
             .Select(weapon => new Munition { Weapon = weapon, Plane = Planes.Darkreach, Distance = 30000f, Standoff = true }).ToArray();
 
+        /// <summary>The distance is the start of the range arc in the Rockets module.</summary>
+        internal static readonly Munition[] AreaWeapons =
+        {
+            new Munition { Weapon = Arms.Agr18, Plane = Planes.Compass, Distance = 2500f, Release = Release.Ripple },
+            new Munition { Weapon = Arms.Agr24, Plane = Planes.Brawler, Distance = 2500f, Release = Release.Ripple }
+        };
+
         /// <summary>The distance is the maximum range that the AI uses.</summary>
         internal static readonly Munition[] AirToAir =
         {
@@ -61,6 +70,8 @@ namespace NOSim.FiringRange
         internal string[] Units;
         internal int RadarIndex = -1; // The unit with the radar, or -1
         internal bool AtSea;
+        internal int Rows = 1;
+        internal float Spacing = Site.Spacing; // Meters between two units, also between two rows
 
         internal static readonly Formation None = new Formation { Name = "none", Units = new string[0] };
 
@@ -78,6 +89,11 @@ namespace NOSim.FiringRange
             new Formation { Name = "carrier", Units = new[] { Sea.Carrier }, AtSea = true },
             new Formation { Name = "destroyer and frigate", Units = new[] { Sea.Destroyer, Sea.Frigate }, AtSea = true }
         };
+
+        /// <summary>Parked vehicles, for the area weapons.</summary>
+        internal static readonly Formation Trucks = new Formation { Name = "nine trucks", Units = Enumerable.Repeat(Ground.Truck, 9).ToArray(), Rows = 3, Spacing = 30f };
+        private static readonly Formation fightingVehicles = new Formation { Name = "nine armored vehicles", Units = Enumerable.Repeat(Ground.FightingVehicle, 9).ToArray(), Rows = 3, Spacing = 30f };
+        internal static readonly Formation[] Groups = { Trucks, fightingVehicles };
 
         internal static readonly Formation[] Targets =
         {
@@ -156,10 +172,12 @@ namespace NOSim.FiringRange
     {
         internal const string Effect = "effect", Penetration = "penetration", Sead = "sead";
         internal const string AirReach = "air-reach", AirDefenses = "air-defense", AirTypes = "air-types";
-        internal const string Ships = "ships", Structures = "structures";
+        internal const string Ships = "ships", Structures = "structures", Area = "area";
 
         private const int Single = 1, Pair = 2, Salvo = 4, LargeSalvo = 8, LargestSalvo = 16;
         private static readonly string[] structureDefenses = { "CRAM", "laser", "radar SAM", "long-range SAM", "full site" };
+        private static readonly string[] singleDefenses = { "CRAM", "laser", "gun", "infrared SAM", "radar SAM" };
+        private const int SmallRipple = 14, LargeRipple = 28; // AGR-18. The AGR-24 has 4 and 8.
         private const int HalfRange = 50;
         private static readonly Aspect[] aspects = { Aspect.HeadOn, Aspect.FromBehind };
 
@@ -172,6 +190,7 @@ namespace NOSim.FiringRange
                 case AirTypes: return Munition.AirToAir.SelectMany(TypesFor);
                 case Ships: return Munition.LongRange.SelectMany(ShipsFor);
                 case Structures: return Munition.LongRange.SelectMany(StructuresFor);
+                case Area: return Munition.AreaWeapons.SelectMany(AreaCasesFor);
                 default: return Munition.AirToGround.SelectMany(m => GroundCasesOf(part, m));
             }
         }
@@ -195,6 +214,20 @@ namespace NOSim.FiringRange
                         if (!munition.OnlyRadars || site.RadarIndex >= 0)
                             yield return new GroundCase { Part = part, Munition = munition, Weapons = Salvo, Target = site, TargetCanShoot = true, AimAt = munition.OnlyRadars ? site.RadarIndex : 0 };
                     break;
+            }
+        }
+
+        private static IEnumerable<Case> AreaCasesFor(Munition munition)
+        {
+            bool small = munition.Weapon == Arms.Agr18;
+            int ripple = small ? SmallRipple : Salvo;
+            foreach (int weapons in new[] { ripple, small ? LargeRipple : LargeSalvo })
+                foreach (Formation group in Formation.Groups)
+                    yield return new GroundCase { Part = Area, Munition = munition, Weapons = weapons, Target = group, AimAt = group.Units.Length / 2 };
+            foreach (Formation defense in Formation.Defenses.Where(d => singleDefenses.Contains(d.Name)))
+            {
+                yield return new GroundCase { Part = Area, Munition = munition, Weapons = ripple, Target = Formation.Trucks, Defense = defense, TargetCanShoot = true, AimAt = Formation.Trucks.Units.Length / 2 };
+                yield return new GroundCase { Part = Area, Munition = munition, Weapons = ripple, Target = defense, TargetCanShoot = true };
             }
         }
 
