@@ -1,4 +1,4 @@
-# Records a clip in two hidden games without sound: the original game and the mod. Then it puts them side by side.
+# Records a clip in two hidden games without sound: the base game and the mod. Then it puts them side by side.
 # See specs\03-clips.md. It does not change the game folder.
 param(
     [Parameter(Mandatory)][string[]]$Clip,
@@ -8,7 +8,7 @@ param(
 )
 
 $gameFolder = 'J:\Steam\steamapps\common\Nuclear Option'
-$versions = 'original', 'mod'
+$versions = 'base', 'mod'
 
 if (-not (Get-Process steam -ErrorAction SilentlyContinue)) { Write-Host 'Steam is not running. Start it first.'; exit 1 }
 
@@ -43,7 +43,8 @@ foreach ($run in $runs) {
 }
 
 New-Item -ItemType Directory -Force $Output | Out-Null
-foreach ($name in $Clip) {
-    $folders = $runs | Where-Object Clip -eq $name | ForEach-Object { "$($_.Folder)\pictures" }
-    & $Python -I "$PSScriptRoot\tools\Clips\join.py" $name $folders[0] $folders[1] $Output
+$joins = foreach ($name in $Clip) {
+    $folders = $runs | Where-Object Clip -eq $name | ForEach-Object { "`"$($_.Folder)\pictures`"" }
+    Start-Process $Python -ArgumentList (@('-I', "`"$PSScriptRoot\tools\Clips\join.py`"", $name) + $folders + "`"$Output`"") -NoNewWindow -PassThru
 }
+$joins | Wait-Process
