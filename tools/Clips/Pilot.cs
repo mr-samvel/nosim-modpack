@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -24,7 +25,7 @@ namespace NOSim.Clips
         private const float Aligned = 3f, ExpectedDrop = 0.08f, RollInLead = 16f, AimBeyond = 0.17f; // Degrees, and the part of the distance that the pilot aims above the target during the roll-in
         private const float NearTeammate = 15000f, Battle = 20000f; // Meters. The map has more units, far from the clip.
         private const float LogInterval = 1f;
-        private const float WidestLook = 125f, ForwardLook = 35f, LowestForward = -8f, LowestSide = -22f; // Degrees: what the pilot can see out of the cockpit
+        private const float WidestLook = 125f, ForwardLook = 35f, LowestForward = -16f, LowestSide = -26f; // Degrees: what the pilot can see out of the cockpit
         private const float LookTime = 4f, CheckTime = 1.6f; // Seconds: at the target, then forward to the instruments
 
         private static readonly AccessTools.FieldRef<CameraCockpitState, float> panView = AccessTools.FieldRefAccess<CameraCockpitState, float>(nameof(panView));
@@ -43,6 +44,8 @@ namespace NOSim.Clips
         internal bool HasMod { get; private set; }
         internal bool Trigger { get; set; }
         internal int Launched { get; private set; }
+        /// <summary>The part of the clip that runs now.</summary>
+        internal int Part { get; set; }
         internal IEnumerable<Missile> InFlight => weapons.Where(w => w != null && !w.disabled);
         /// <summary>Degrees between the sight and the target, for AimAt.</summary>
         internal float AimError { get; private set; } = float.MaxValue;
@@ -92,6 +95,9 @@ namespace NOSim.Clips
 
         internal float DistanceTo(Unit unit) => (unit.transform.position - aircraft.transform.position).magnitude;
 
+        /// <summary>The first selected target, or null.</summary>
+        internal Unit Selected => aircraft.weaponManager.GetTargetList().FirstOrDefault(u => u != null && !u.disabled);
+
         internal void Select(params Unit[] units)
         {
             aircraft.weaponManager.GetTargetList().Clear();
@@ -109,8 +115,8 @@ namespace NOSim.Clips
             yield return new WaitForSeconds(release);
         }
 
-        /// <summary>True if the HUD shows this text.</summary>
-        internal bool HudShows(string text) => FindObjectsByType<TextMeshPro>(FindObjectsSortMode.None).Any(t => t.enabled && t.text.Contains(text));
+        /// <summary>True if the HUD shows this text. Only full words count: LOCK is not LOCKING.</summary>
+        internal bool HudShows(string text) => FindObjectsByType<TextMeshPro>(FindObjectsSortMode.None).Any(t => t.enabled && Regex.IsMatch(t.text, $@"\b{text}\b"));
 
         /// <summary>The same calculation as in the original sight for a level drop.</summary>
         internal float TimeToDrop(Vector3 target)
@@ -128,12 +134,23 @@ namespace NOSim.Clips
         // ---- View ----
 
         /// <summary>The pilot turns the head to this unit when it is in view, and frequently looks forward.</summary>
-        internal Unit LooksAt { private get; set; }
+        internal Unit LooksAt
+        {
+            private get => looksAt;
+            set
+            {
+                looksAt = value;
+                lookStart = Time.time;
+            }
+        }
+
+        private Unit looksAt;
+        private float lookStart;
 
         private void TurnHead()
         {
             Vector2 look = Vector2.zero;
-            if (LooksAt != null && Mathf.Repeat(Time.time, LookTime + CheckTime) < LookTime)
+            if (LooksAt != null && Mathf.Repeat(Time.time - lookStart, LookTime + CheckTime) < LookTime)
             {
                 Vector3 way = aircraft.transform.InverseTransformPoint(LooksAt.transform.position).normalized;
                 float side = Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg, up = Mathf.Asin(way.y) * Mathf.Rad2Deg;
@@ -242,6 +259,16 @@ namespace NOSim.Clips
         {
             Vector3 goal = Quaternion.Euler(0f, degrees, 0f) * Heading;
             Steer(() => Vector3.RotateTowards(Heading, goal, HardLead * Mathf.Deg2Rad, 0f) + Vector3.up * slope, false, HardBank);
+        }
+
+        /// <summary>Turns away from the unit only so far that the pilot still sees it at the side.</summary>
+        /// <param name="degrees">Positive: the unit is at the left.</param>
+        /// <param name="climb">Meters</param>
+        internal void KeepInView(Unit unit, float degrees, float climb = 0f)
+        {
+            height = aircraft.GlobalPosition().y + climb;
+            GlobalPosition place = unit.GlobalPosition(); // The unit can be destroyed.
+            Steer(() => Level(Quaternion.Euler(0f, degrees, 0f) * Flat(place.ToLocalPosition() - aircraft.transform.position)));
         }
 
         /// <summary>Flies around the unit, with the unit at the left or at the right side.</summary>

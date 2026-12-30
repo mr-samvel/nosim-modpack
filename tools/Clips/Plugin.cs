@@ -70,15 +70,19 @@ namespace NOSim.Clips
             Pilot pilot = Pilot.Take(PlaygroundPlugin.PlayerAircraft, Chainloader.PluginInfos.ContainsKey(ModGuid));
             pilot.HoldCourse();
             yield return new WaitForSeconds(Preparation);
-            List<Unit> all = pilot.Enemies(clip.Watched); // The map can have more of them at a different place.
-            Unit[] watched = all.Where(u => FastMath.InRange(u.transform.position, all[0].transform.position, OneGroup)).ToArray();
+            List<Unit> watched = new List<Unit>();
+            foreach (string type in clip.Parts.Select(p => p.Watched).Distinct())
+            {
+                List<Unit> all = pilot.Enemies(type); // The map can have more of them at a different place.
+                watched.AddRange(all.Where(u => FastMath.InRange(u.transform.position, all[0].transform.position, OneGroup)));
+            }
             string folder = Environment.GetEnvironmentVariable(FolderVariable);
-            File.WriteAllText(Path.Combine(folder, CaptionFile), pilot.HasMod ? clip.Added : clip.Base);
-            Recorder recorder = Recorder.Begin(folder, GameRate / PictureRate, pilot, watched, clip);
+            File.WriteAllLines(Path.Combine(folder, CaptionFile), clip.Parts.Select(p => pilot.HasMod ? p.Added : p.Base));
+            Recorder recorder = Recorder.Begin(folder, GameRate / PictureRate, pilot, watched.ToArray(), clip);
             yield return clip.Fly(pilot);
             yield return new WaitForSeconds(Ending);
             recorder.End();
-            Logger.LogInfo($"Clip {clip.Name}, mod {pilot.HasMod}: {pilot.Launched} weapons, {watched.Count(u => u == null || u.disabled)} of {watched.Length} targets destroyed");
+            Logger.LogInfo($"Clip {clip.Name}, mod {pilot.HasMod}: {pilot.Launched} weapons, {watched.Count(u => u == null || u.disabled)} of {watched.Count} targets destroyed");
             yield return new WaitForSecondsRealtime(LogDelay);
             Application.Quit();
         }

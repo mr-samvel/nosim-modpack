@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 RATE = 15  # Pictures for each second, the same as in Plugin.cs
 WIDTH, BAR, GAP = 640, 34, 6
 LOWER = 200  # The height of the second view, the same as in Recorder.cs
+LENS = (176, 110)  # The same as in Recorder.cs
 RED = (255, 70, 60)
 BACK, TEXT, OFF, ON = (15, 22, 26), (230, 236, 238), (62, 74, 80), (90, 255, 140)
 TITLES = ("Base game", "NOSim")
@@ -32,9 +33,9 @@ def load(folder):
 
 
 def read(line):
-    trigger, speed, targets, weapons = line.split("|")
+    trigger, speed, part, lens, targets, weapons = line.split("|")
     places = lambda text: [tuple(map(int, p.split(","))) for p in text.split(";") if p]
-    return trigger == "1", int(speed), places(targets), places(weapons)
+    return trigger == "1", int(speed), int(part), lens == "1", places(targets), places(weapons)
 
 
 def mark(image, targets, weapons):
@@ -51,18 +52,20 @@ def mark(image, targets, weapons):
 def frame(sides, captions, number, fonts):
     pictures = [side[min(number, len(side) - 1)] for side in sides]
     images = [Image.open(path) for path, *_ in pictures]
-    for image, (_, _, _, targets, weapons) in zip(images, pictures):
+    for image, (_, _, _, _, lens, targets, weapons) in zip(images, pictures):
         mark(image, targets, weapons)
+        if lens:
+            ImageDraw.Draw(image).rectangle((0, 0, LENS[0], LENS[1]), outline=TEXT, width=2)
     width, height = images[0].size
     canvas = Image.new("RGB", (width * 2 + GAP, height + BAR * 2), BACK)
     draw = ImageDraw.Draw(canvas)
-    for i, (image, title, caption, (_, pressed, speed, *_)) in enumerate(zip(images, TITLES, captions, pictures)):
+    for i, (image, title, lines, (_, pressed, speed, part, *_)) in enumerate(zip(images, TITLES, captions, pictures)):
         left = i * (width + GAP)
         canvas.paste(image, (left, BAR))
         draw.text((left + 10, BAR / 2), title, TEXT, fonts[0], anchor="lm")
         if speed > 1:
             draw.text((left + width / 2, BAR / 2), f"speed x{speed}", TEXT, fonts[1], anchor="mm")
-        draw.text((left + 10, BAR + height + BAR / 2), caption, TEXT, fonts[1], anchor="lm")
+        draw.text((left + 10, BAR + height + BAR / 2), lines[part], TEXT, fonts[1], anchor="lm")
         # The viewer cannot see the hand of the pilot.
         color = ON if pressed else OFF
         draw.ellipse((left + width - 22, BAR / 2 - 6, left + width - 10, BAR / 2 + 6), color)
@@ -73,9 +76,9 @@ def frame(sides, captions, number, fonts):
 def main():
     name, original, mod, output = sys.argv[1:5]
     sides = [load(original), load(mod)]
-    captions = [(Path(folder) / "caption.txt").read_text(encoding="utf-8") for folder in (original, mod)]
+    captions = [(Path(folder) / "caption.txt").read_text(encoding="utf-8-sig").splitlines() for folder in (original, mod)]
     fonts = font(20), font(15)
-    for caption in captions:
+    for caption in captions[0] + captions[1]:
         if fonts[1].getlength(caption) > WIDTH - 20:
             print(f"{name}: this caption is too long: {caption}")
     count = max(map(len, sides))

@@ -13,6 +13,7 @@ namespace NOSim.Clips
     internal sealed class Recorder : MonoBehaviour
     {
         private const int Width = 640, PilotHeight = 400, TargetHeight = 200, Quality = 95;
+        private const int LensWidth = 176, LensHeight = 110, LensPixels = 130; // The lens shows this part of the full picture, larger than the clip.
         private const float PilotPart = 0.5f;     // The width of the picture that the clip shows. The HUD is at the center.
         private const float PilotCenter = 0.45f;  // The height of the center of the clip in the picture
         private const float TargetView = 32f;    // Degrees
@@ -31,7 +32,8 @@ namespace NOSim.Clips
         private Pilot pilot;
         private Unit[] watched;
         private Camera targetCamera;
-        private GlobalPosition place, firstPlace;
+        private readonly List<(GlobalPosition Place, Quaternion Rotation)> views = new List<(GlobalPosition, Quaternion)>(); // One for each part of the clip
+        private GlobalPosition firstPlace;
         private Texture2D picture;
         private RenderTexture targetView;
         private StreamWriter notes; // For join.py: the trigger, the targets, and the weapons in the second view
@@ -48,7 +50,12 @@ namespace NOSim.Clips
             recorder.start = Time.time;
             recorder.picture = new Texture2D(Width, PilotHeight + TargetHeight, TextureFormat.RGB24, false);
             recorder.notes = new StreamWriter(Path.Combine(folder, NotesFile));
-            recorder.MakeCamera(pilot.Middle(watched), clip.CameraPlace);
+            recorder.MakeCamera();
+            foreach (Part part in clip.Parts)
+            {
+                Unit[] units = watched.Where(u => u.definition.unitName == part.Watched).ToArray();
+                recorder.AddView(units, part.CameraPlace);
+            }
             recorder.StartCoroutine(recorder.Record());
             return recorder;
         }
@@ -59,7 +66,7 @@ namespace NOSim.Clips
             notes.Dispose();
         }
 
-        private void MakeCamera(Vector3 middle, Vector3 cameraPlace)
+        private void MakeCamera()
         {
             targetCamera = new GameObject("Target camera").AddComponent<Camera>();
             targetCamera.CopyFrom(SceneSingleton<CameraStateManager>.i.mainCamera);
@@ -67,13 +74,16 @@ namespace NOSim.Clips
             targetCamera.targetTexture = targetView = new RenderTexture(Width * 2, TargetHeight * 2, 24);
             targetCamera.fieldOfView = TargetView;
             targetCamera.GetUniversalAdditionalCameraData().renderPostProcessing = true;
-            Vector3 forward = Vector3.ProjectOnPlane(middle - pilot.transform.position, Vector3.up).normalized;
+        }
+
+        private void AddView(Unit[] units, Vector3 cameraPlace)
+        {
+            Vector3 middle = pilot.Middle(units), forward = Vector3.ProjectOnPlane(middle - pilot.transform.position, Vector3.up).normalized;
             Vector3 start = Quaternion.LookRotation(forward) * cameraPlace;
             Vector3 eye = Enumerable.Range(0, Directions).Select(i => middle + Quaternion.Euler(0f, 360f / Directions * i, 0f) * start)
-                .OrderByDescending(p => watched.Count(u => !Physics.Linecast(p, u.transform.position + Vector3.up * UnitHeight, PhysicsLayers.StaticsMask))).First();
-            place = eye.ToGlobalPosition();
-            firstPlace = middle.ToGlobalPosition();
-            targetCamera.transform.rotation = Quaternion.LookRotation(middle - eye);
+                .OrderByDescending(p => units.Count(u => !Physics.Linecast(p, u.transform.position + Vector3.up * UnitHeight, PhysicsLayers.StaticsMask))).First();
+            if (views.Count == 0) firstPlace = middle.ToGlobalPosition();
+            views.Add((eye.ToGlobalPosition(), Quaternion.LookRotation(middle - eye)));
         }
 
         private bool IsFast => Time.time - start >= clip.FastFrom && Time.time - start < clip.FastTo;
@@ -101,15 +111,17 @@ namespace NOSim.Clips
             eyes.targetTexture = before;
             float height = PilotPart * view.width / view.height * PilotHeight / Width;
             Copy(view, new Rect((1f - PilotPart) / 2f, PilotCenter - height / 2f, PilotPart, height), PilotHeight, TargetHeight);
+            bool lens = clip.HasLens && CopyLens(eyes, view);
             RenderTexture.ReleaseTemporary(view);
 
-            targetCamera.transform.position = place.ToLocalPosition();
+            (GlobalPosition place, Quaternion rotation) = views[pilot.Part];
+            targetCamera.transform.SetPositionAndRotation(place.ToLocalPosition(), rotation);
             if (clip.CameraFollows && watched[0] != null) targetCamera.transform.rotation = Quaternion.LookRotation((watched[0].transform.position + firstPlace.ToLocalPosition()) / 2f - targetCamera.transform.position); // Between the start of the unit and its place now
             targetCamera.Render();
             Copy(targetView, new Rect(0f, 0f, 1f, 1f), TargetHeight, 0);
 
             File.WriteAllBytes(Path.Combine(folder, string.Format(PictureName, count++)), picture.EncodeToJPG(Quality));
-            notes.WriteLine(string.Join("|", pilot.Trigger ? 1 : 0, IsFast ? FastFactor : 1, Places(watched.Where(u => u != null && !u.disabled)), Places(pilot.InFlight)));
+            notes.WriteLine(string.Join("|", pilot.Trigger ? 1 : 0, IsFast ? FastFactor : 1, pilot.Part, lens ? 1 : 0, Places(watched.Where(u => u != null && !u.disabled)), Places(pilot.InFlight)));
         }
 
         /// <summary>The places of the units in the second view, in pixels from its top left corner.</summary>
@@ -142,12 +154,26 @@ namespace NOSim.Clips
             RenderTexture.ReleaseTemporary(turned);
         }
 
-        private void Copy(RenderTexture from, Rect part, int height, int bottom)
+        /// <summary>The symbol of the selected target, in the top left corner. In the clip itself, it is too small to read.</summary>
+        private bool CopyLens(Camera eyes, RenderTexture view)
         {
-            RenderTexture small = RenderTexture.GetTemporary(Width, height, 0, RenderTextureFormat.ARGB32);
+            Unit target = pilot.Selected;
+            if (target == null) return false;
+            Vector3 center = eyes.WorldToViewportPoint(target.transform.position);
+            if (center.z <= 0f || center.x < 0f || center.x > 1f || center.y < 0f || center.y > 1f) return false;
+            Vector2 size = new Vector2((float)LensPixels / view.width, (float)LensPixels * LensHeight / LensWidth / view.height);
+            Copy(view, new Rect((Vector2)center - size / 2f, size), LensWidth, LensHeight, 0, TargetHeight + PilotHeight - LensHeight);
+            return true;
+        }
+
+        private void Copy(RenderTexture from, Rect part, int height, int bottom) => Copy(from, part, Width, height, 0, bottom);
+
+        private void Copy(RenderTexture from, Rect part, int width, int height, int left, int bottom)
+        {
+            RenderTexture small = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
             Graphics.Blit(from, small, part.size, part.position);
             RenderTexture.active = small;
-            picture.ReadPixels(new Rect(0, 0, Width, height), 0, bottom);
+            picture.ReadPixels(new Rect(0, 0, width, height), left, bottom);
             RenderTexture.active = null;
             RenderTexture.ReleaseTemporary(small);
         }

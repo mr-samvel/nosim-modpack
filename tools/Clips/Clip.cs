@@ -9,6 +9,17 @@ using Plane = NOSim.Playground.Plane;
 
 namespace NOSim.Clips
 {
+    /// <summary>A clip can have more than one part. Each part has its own lines, and its own place for the second camera.</summary>
+    internal sealed class Part
+    {
+        /// <summary>One line below each side: what the base game does, and what the feature adds. Only facts (specs\03-clips.md).</summary>
+        internal string Base, Added;
+        /// <summary>The type of the units that the second camera looks at.</summary>
+        internal string Watched;
+        /// <summary>The place of the second camera from the watched units: meters to the right, up, and forward, as the pilot sees it. The recorder turns it if something is in the way.</summary>
+        internal Vector3 CameraPlace;
+    }
+
     /// <summary>One feature of the mod: a battle, and what the pilot does in it. The same clip runs in the base game and with the mod.</summary>
     internal sealed class Clip
     {
@@ -16,16 +27,13 @@ namespace NOSim.Clips
         private const float LongestFlight = 120f;
 
         internal string Name;
-        /// <summary>One line below each side: what the base game does, and what the feature adds. Only facts (specs\03-clips.md).</summary>
-        internal string Base, Added;
         internal Plane Player;
         internal Plane Teammate;
         internal Group[] Groups;
-        /// <summary>The type of the units that the second camera looks at.</summary>
-        internal string Watched;
-        /// <summary>The place of the second camera from the watched units: meters to the right, up, and forward, as the pilot sees it. The recorder turns it if something is in the way.</summary>
-        internal Vector3 CameraPlace;
+        internal Part[] Parts;
         internal bool CameraFollows;
+        /// <summary>Shows the symbol of the selected target larger, in a corner.</summary>
+        internal bool HasLens;
         /// <summary>The part of the clip that plays faster, in seconds from its start.</summary>
         internal float FastFrom, FastTo;
         internal Func<Pilot, IEnumerator> Fly;
@@ -39,8 +47,6 @@ namespace NOSim.Clips
             new Clip
             {
                 Name = "core-symbols",
-                Base = "One symbol shape for all enemy ground units.",
-                Added = "The shape shows the type and the sensor. A number shows a group. Far units are small.",
                 Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 }, Distance = 17000f, Height = 2000f, Speed = 200f },
                 Groups = new[]
                 {
@@ -53,117 +59,199 @@ namespace NOSim.Clips
                     new Group { Unit = Ground.Tank, Count = 3, Right = 4500f, Forward = -3000f, Owner = Side.Friend },
                     new Group { Unit = Ground.Truck, Count = 3, Right = -3000f, Forward = -2000f, Owner = Side.Neutral }
                 },
-                Watched = Ground.FightingVehicle,
-                CameraPlace = new Vector3(330f, 90f, -120f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "One symbol shape for all enemy ground units.",
+                        Added = "The shape shows the type and the sensor. A number shows a group. Far units are small.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(330f, 90f, -120f)
+                    }
+                },
                 FastFrom = 2f, FastTo = 38f,
                 Fly = Approach
             },
             new Clip
             {
                 Name = "agm-68",
-                Base = "No lock is necessary. The datalink guides the missile to the target.",
-                Added = "The seeker must lock the target before the launch. The datalink does not guide the missile.",
+                HasLens = true,
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Agm68, Arms.IrmS2 }, Distance = 9500f, Height = 1500f, Speed = 180f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.Tank, Count = 4, Spacing = 100f, Right = Field } },
-                Watched = Ground.Tank,
-                CameraPlace = new Vector3(160f, 45f, -80f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "No lock is necessary. The datalink guides the missile to the target.",
+                        Added = "The seeker must lock the target before the launch. The datalink does not guide the missile.",
+                        Watched = Ground.Tank,
+                        CameraPlace = new Vector3(160f, 45f, -80f)
+                    }
+                },
                 Fly = SeekerMissiles
             },
             new Clip
             {
                 Name = "agm-48",
-                Base = "No lock is necessary. The datalink guides the missile to the target.",
-                Added = "The laser of the aircraft guides the missile until HANDOFF. Then its seeker finds the target.",
-                Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 }, Distance = 9600f, Height = 1500f, Speed = 200f, Side = Field - 1500f },
+                HasLens = true,
+                Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 }, Distance = 11400f, Height = 1500f, Speed = 200f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 100f, Right = Field } },
-                Watched = Ground.FightingVehicle,
-                CameraPlace = new Vector3(160f, 45f, -80f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "No lock is necessary. The datalink guides the missile to the target.",
+                        Added = "The laser of the aircraft guides the missile until HANDOFF. Then its seeker finds the target.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(160f, 45f, -80f)
+                    }
+                },
                 Fly = LaserMissiles
             },
             new Clip
             {
                 Name = "rockets-agr18",
-                Base = "The rockets fly straight. The HUD does not show the impact point.",
-                Added = "The rockets fall with a spread. The HUD shows the impact point and the spread.",
                 Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agr18, Arms.MmrS3 }, Distance = 5000f, Height = 900f, Speed = 190f, Side = Field - 900f },
                 Groups = new[] { new Group { Unit = Ground.Truck, Count = 9, Spacing = 35f, Right = Field } },
-                Watched = Ground.Truck,
-                CameraPlace = new Vector3(130f, 40f, -90f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The rockets fly straight. The HUD does not show the impact point.",
+                        Added = "The rockets fall with a spread. The HUD shows the impact point and the spread.",
+                        Watched = Ground.Truck,
+                        CameraPlace = new Vector3(130f, 40f, -90f)
+                    }
+                },
                 Fly = pilot => DiveAttack(pilot, Ground.Truck, 2100f, 1f, 14f)
             },
             new Clip
             {
                 Name = "rockets-agr24",
-                Base = "While the trigger is held, one rocket launches each 0.1 seconds.",
-                Added = "While the trigger is held, one rocket launches each 0.7 seconds.",
-                Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Agr24, Arms.IrmS2 }, Distance = 5200f, Height = 1000f, Speed = 180f, Side = Field },
-                Groups = new[] { new Group { Unit = Ground.Tank, Count = 4, Spacing = 90f, Right = Field } },
-                Watched = Ground.Tank,
-                CameraPlace = new Vector3(130f, 40f, -90f),
-                Fly = GuidedRockets
+                Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Agr24, Arms.IrmS2 }, Distance = 6000f, Height = 1300f, Speed = 180f, Side = Field },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 35f, Right = Field },
+                    new Group { Unit = Ground.Tank, Count = 2, Spacing = 130f, Right = Field, Forward = 2300f }
+                },
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "Without a target: the rockets fly straight. The HUD does not show the impact point.",
+                        Added = "Without a target: the rockets fall freely. The HUD shows the impact point.",
+                        Watched = Ground.Truck,
+                        CameraPlace = new Vector3(130f, 40f, -90f)
+                    },
+                    new Part
+                    {
+                        Base = "With a target: one rocket launches each 0.1 seconds.",
+                        Added = "With a target: one rocket launches each 0.7 seconds.",
+                        Watched = Ground.Tank,
+                        CameraPlace = new Vector3(170f, 50f, -110f)
+                    },
+                    new Part
+                    {
+                        Base = "New target: the rockets in flight lose the laser and drift from the first target.",
+                        Added = "New target: the rockets in flight follow the laser to it.",
+                        Watched = Ground.Tank,
+                        CameraPlace = new Vector3(170f, 50f, -110f)
+                    }
+                },
+                Fly = AllRocketModes
             },
             new Clip
             {
                 Name = "bombs-dive",
-                Base = "The bomb steers to the impact point of the sight during the full fall.",
-                Added = "The bomb falls without guidance. In the last 3 seconds, a seeker corrects 40 m or less.",
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Pab250, Arms.IrmS2 }, Distance = 6000f, Height = 2300f, Speed = 190f, Side = Field - 900f },
                 Groups = new[] { new Group { Unit = Ground.Truck, Count = 9, Spacing = 40f, Right = Field } },
-                Watched = Ground.Truck,
-                CameraPlace = new Vector3(190f, 55f, -110f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The bomb steers to the impact point of the sight during the full fall.",
+                        Added = "The bomb falls without guidance. In the last 3 seconds, a seeker corrects 40 m or less.",
+                        Watched = Ground.Truck,
+                        CameraPlace = new Vector3(190f, 55f, -110f)
+                    }
+                },
                 Fly = pilot => DiveAttack(pilot, Ground.Truck, 2900f, 0.05f, 28f)
             },
             new Clip
             {
                 Name = "bombs-level",
-                Base = "One release time for all selected targets. The bombs steer to the targets.",
-                Added = "One release time for each selected target. One bomb drops for each target.",
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Pab250, Arms.IrmS2 }, Distance = 4500f, Height = 600f, Speed = 200f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.Truck, Count = 6, Spacing = 90f, InRow = true, Right = Field } },
-                Watched = Ground.Truck,
-                CameraPlace = new Vector3(330f, 90f, -120f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "One release time for all selected targets. The bombs steer to the targets.",
+                        Added = "One release time for each selected target. One bomb drops for each target.",
+                        Watched = Ground.Truck,
+                        CameraPlace = new Vector3(330f, 90f, -120f)
+                    }
+                },
                 Fly = LevelDrop
             },
             new Clip
             {
                 Name = "bombs-loft",
-                Base = "The HUD shows the time to the release.",
-                Added = "The HUD shows the pull-up time and the climb angle for a loft. The release is automatic.",
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Pab250, Arms.IrmS2 }, Distance = 9000f, Height = 300f, Speed = 250f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 60f, Right = Field } },
-                Watched = Ground.FightingVehicle,
-                CameraPlace = new Vector3(190f, 55f, -110f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The HUD shows the time to the release.",
+                        Added = "The HUD shows the pull-up time and the climb angle for a loft. The release is automatic.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(190f, 55f, -110f)
+                    }
+                },
                 FastFrom = 19f, FastTo = 40f,
                 Fly = Loft
             },
             new Clip
             {
                 Name = "bombs-glide",
-                Base = "The datalink gives the target position to the bomb during the flight.",
-                Added = "The HUD shows how many targets are in reach. Each bomb gets one position at the drop.",
                 Player = new Plane { Type = Planes.Ifrit, Weapons = new[] { Arms.Cannon35, Arms.Pab250Lr, Arms.MmrS3 }, Distance = 9000f, Height = 1500f, Speed = 250f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 130f, Right = Field } },
-                Watched = Ground.FightingVehicle,
-                CameraPlace = new Vector3(230f, 65f, -130f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The datalink gives the target position to the bomb during the flight.",
+                        Added = "The HUD shows how many targets are in reach. Each bomb gets one position at the drop.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(230f, 65f, -130f)
+                    }
+                },
                 FastFrom = 7f, FastTo = 38f,
                 Fly = GlideDrop
             },
             new Clip
             {
                 Name = "bombs-laser",
-                Base = "The GPO-500 steers to the selected target without a laser.",
-                Added = "The GPO-500 falls without guidance. It follows a laser in the last 10 seconds.",
+                HasLens = true,
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Gpo500, Arms.IrmS2 }, Distance = 5700f, Height = 1500f, Speed = 200f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.Tank, Right = Field } },
-                Watched = Ground.Tank,
-                CameraPlace = new Vector3(110f, 35f, -80f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The GPO-500 steers to the selected target without a laser.",
+                        Added = "The GPO-500 falls without guidance. It follows a laser in the last 10 seconds.",
+                        Watched = Ground.Tank,
+                        CameraPlace = new Vector3(110f, 35f, -80f)
+                    }
+                },
                 Fly = LaserBomb
             },
             new Clip
             {
                 Name = "core-structures",
-                Base = "Structures have the same symbol as other units.",
-                Added = "Structures have wide symbols. A thick roof shows a hard structure.",
+                HasLens = true,
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Gpo500, Arms.IrmS2 }, Distance = 9000f, Height = 1300f, Speed = 200f, Side = Field },
                 Groups = new[]
                 {
@@ -172,15 +260,22 @@ namespace NOSim.Clips
                     new Group { Unit = Ground.Bunker, Right = Field - 600f, Forward = 300f },
                     new Group { Unit = Ground.FightingVehicle, Count = 2, Spacing = 100f, Right = Field, Forward = -400f }
                 },
-                Watched = Ground.Factory,
-                CameraPlace = new Vector3(430f, 150f, -330f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "Structures have the same symbol as other units.",
+                        Added = "Structures have wide symbols. A thick roof shows a hard structure.",
+                        Watched = Ground.Factory,
+                        CameraPlace = new Vector3(430f, 150f, -330f)
+                    }
+                },
                 Fly = SelectStructures
             },
             new Clip
             {
                 Name = "core-keys",
-                Base = "The pilot selects a target with the designator at the center of the view.",
-                Added = "Four keys also select the next target: up, down, left or right.",
+                HasLens = true,
                 Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 }, Distance = 9500f, Height = 1500f, Speed = 190f, Side = Field },
                 Groups = new[]
                 {
@@ -189,52 +284,86 @@ namespace NOSim.Clips
                     new Group { Unit = Ground.Radar, Right = Field, Forward = 900f },
                     new Group { Unit = Ground.Truck, Right = Field + 700f }
                 },
-                Watched = Ground.FightingVehicle,
-                CameraPlace = new Vector3(60f, 20f, -50f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The pilot selects a target with the designator at the center of the view.",
+                        Added = "Four keys also select the next target: up, down, left or right.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(60f, 20f, -50f)
+                    }
+                },
                 Fly = SelectInTurn
             },
             new Clip
             {
                 Name = "agm-hidden",
-                Base = "A launch at a hidden target is possible. The datalink position is sufficient.",
-                Added = "A launch at a hidden target is not possible. The seeker must see the target.",
+                HasLens = true,
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Agm68, Arms.IrmS2 }, Distance = 10000f, Height = 900f, Speed = 190f },
                 Groups = new[] { new Group { Unit = Ground.Tank, Count = 2, Place = Place.BehindHill, Spacing = 60f } },
-                Watched = Ground.Tank,
-                CameraPlace = new Vector3(110f, 45f, -80f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "A launch at a hidden target is possible. The datalink position is sufficient.",
+                        Added = "A launch at a hidden target is not possible. The seeker must see the target.",
+                        Watched = Ground.Tank,
+                        CameraPlace = new Vector3(110f, 45f, -80f)
+                    }
+                },
                 Fly = HiddenTarget
             },
             new Clip
             {
                 Name = "agm-48-switch",
-                Base = "The missile keeps the target that was selected at the launch.",
-                Added = "Before HANDOFF, the missile follows the laser to a new target.",
-                Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 }, Distance = 10200f, Height = 1500f, Speed = 200f, Side = Field - 1000f },
+                HasLens = true,
+                Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 }, Distance = 11600f, Height = 1500f, Speed = 200f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.FightingVehicle, Count = 2, Spacing = 220f, Right = Field } },
-                Watched = Ground.FightingVehicle,
-                CameraPlace = new Vector3(200f, 60f, -140f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The missile keeps the target that was selected at the launch.",
+                        Added = "Before HANDOFF, the missile follows the laser to a new target.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(200f, 60f, -140f)
+                    }
+                },
                 Fly = SwitchTarget
             },
             new Clip
             {
                 Name = "bombs-steer",
-                Base = "The HUD shows a line to the target and the time to the release.",
-                Added = "If the course is wrong, the HUD shows the angle and the side of the turn.",
                 Player = new Plane { Type = Planes.Brawler, Weapons = new[] { Arms.Cannon35, Arms.Pab250, Arms.IrmS2 }, Distance = 5600f, Height = 700f, Speed = 200f, Side = Field - 1500f },
                 Groups = new[] { new Group { Unit = Ground.FightingVehicle, Right = Field } },
-                Watched = Ground.FightingVehicle,
-                CameraPlace = new Vector3(110f, 35f, -80f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The HUD shows a line to the target and the time to the release.",
+                        Added = "If the course is wrong, the HUD shows the angle and the side of the turn.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(110f, 35f, -80f)
+                    }
+                },
                 Fly = CorrectCourse
             },
             new Clip
             {
                 Name = "bombs-moving",
-                Base = "The bomb follows a target that moves.",
-                Added = "The bomb glides to the position that the target had at the drop.",
                 Player = new Plane { Type = Planes.Ifrit, Weapons = new[] { Arms.Cannon35, Arms.Pab250Lr, Arms.MmrS3 }, Distance = 7000f, Height = 1800f, Speed = 230f, Side = Field - 800f },
                 Groups = new[] { new Group { Unit = Ground.FastTruck, Right = Field, Moves = true } },
-                Watched = Ground.FastTruck,
-                CameraPlace = new Vector3(420f, 130f, 250f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The bomb follows a target that moves.",
+                        Added = "The bomb glides to the position that the target had at the drop.",
+                        Watched = Ground.FastTruck,
+                        CameraPlace = new Vector3(420f, 130f, 250f)
+                    }
+                },
                 CameraFollows = true,
                 FastFrom = 9f, FastTo = 20f,
                 Fly = MovingTarget
@@ -242,38 +371,57 @@ namespace NOSim.Clips
             new Clip
             {
                 Name = "bombs-submunitions",
-                Base = "The GBM-500LR opens 2.5 km from the target.",
-                Added = "The GBM-500LR opens 1 km from the target. The circle shows the search area.",
                 Player = new Plane { Type = Planes.Ifrit, Weapons = new[] { Arms.Cannon35, Arms.Gbm500Lr, Arms.MmrS3 }, Distance = 8500f, Height = 2000f, Speed = 240f, Side = Field - 800f },
                 Groups = new[] { new Group { Unit = Ground.Truck, Count = 9, Spacing = 60f, Right = Field } },
-                Watched = Ground.Truck,
-                CameraPlace = new Vector3(230f, 80f, -160f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The GBM-500LR opens 2.5 km from the target.",
+                        Added = "The GBM-500LR opens 1 km from the target. The circle shows the search area.",
+                        Watched = Ground.Truck,
+                        CameraPlace = new Vector3(230f, 80f, -160f)
+                    }
+                },
                 FastFrom = 9f, FastTo = 27f,
                 Fly = Submunitions
             },
             new Clip
             {
                 Name = "bombs-nuclear",
-                Base = "The GPO-N steers to the target.",
-                Added = "The GPO-N falls without guidance. The HUD shows if the aircraft is far enough away.",
                 Player = new Plane { Type = Planes.Ifrit, Weapons = new[] { Arms.Cannon35, Arms.GpoN, Arms.MmrS3 }, Distance = 9000f, Height = 2600f, Speed = 260f, Side = Field },
                 Groups = new[] { new Group { Unit = Ground.Tank, Count = 9, Spacing = 120f, Right = Field } },
-                Watched = Ground.Tank,
-                CameraPlace = new Vector3(1500f, 420f, -700f),
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The GPO-N steers to the target.",
+                        Added = "The GPO-N falls without guidance. The HUD shows if the aircraft is far enough away.",
+                        Watched = Ground.Tank,
+                        CameraPlace = new Vector3(1500f, 420f, -700f)
+                    }
+                },
                 FastFrom = 12f, FastTo = 26f,
                 Fly = Nuclear
             },
             new Clip
             {
                 Name = "bombs-teammate",
-                Base = "The GPO-500 steers to the selected target without a laser.",
-                Added = "The GPO-500 can follow the laser of a teammate. A blue mark shows this target.",
-                Player = new Plane { Type = Planes.Darkreach, Weapons = new[] { Arms.Gpo500, Arms.Gpo500 }, Distance = 7600f, Height = 2200f, Speed = 200f, Side = Field },
+                HasLens = true,
+                Player = new Plane { Type = Planes.Darkreach, Weapons = new[] { Arms.Gpo500, Arms.Gpo500 }, Distance = 8300f, Height = 1500f, Speed = 200f, Side = Field },
                 Teammate = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.MmrS3 }, Distance = 5200f, Height = 2600f, Speed = 190f, Side = Field + 900f },
                 Groups = new[] { new Group { Unit = Ground.Tank, Right = Field } },
-                Watched = Ground.Tank,
-                CameraPlace = new Vector3(110f, 35f, -80f),
-                FastFrom = 13f, FastTo = 23f,
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "The GPO-500 steers to the selected target without a laser.",
+                        Added = "The GPO-500 can follow the laser of a teammate. A blue mark shows this target.",
+                        Watched = Ground.Tank,
+                        CameraPlace = new Vector3(110f, 35f, -80f)
+                    }
+                },
+                FastFrom = 18f, FastTo = 28f,
                 Fly = TeammateLaser
             }
         };
@@ -311,7 +459,9 @@ namespace NOSim.Clips
             yield return new WaitForSeconds(3f);
             foreach (string type in new[] { Ground.Factory, Ground.Shelter, Ground.Bunker })
             {
-                pilot.Select(pilot.Enemies(type)[0]);
+                Unit structure = pilot.Enemies(type)[0];
+                pilot.Select(structure);
+                pilot.LooksAt = structure;
                 yield return new WaitForSeconds(3f);
             }
         }
@@ -374,14 +524,15 @@ namespace NOSim.Clips
             yield return new WaitForSeconds(1.5f);
             if (pilot.HasMod) yield return new WaitUntil(() => pilot.HudShows(locked) || Time.time > end);
             yield return pilot.Press(pilot.HasMod ? 0.4f : 0.05f);
-            pilot.Orbit(vehicles[0], 5000f, true);
+            pilot.KeepInView(vehicles[0], 30f);
+            yield return new WaitForSeconds(1f);
+            pilot.LooksAt = vehicles[0];
             yield return new WaitForSeconds(2f);
             pilot.Select(vehicles[1]);
             pilot.LooksAt = vehicles[1];
             if (pilot.HasMod) yield return new WaitUntil(() => pilot.HudShows(handoff) || Time.time > end + longestWait);
             yield return new WaitForSeconds(1f);
-            pilot.LooksAt = null;
-            pilot.Break(80f, 0f);
+            yield return pilot.WaitForWeapons(6f);
             yield return pilot.WaitForWeapons(LongestFlight);
         }
 
@@ -403,7 +554,8 @@ namespace NOSim.Clips
             pilot.FlyLevel(center.transform.position);
             yield return new WaitForSeconds(3f);
             yield return pilot.Press(pilot.HasMod ? 0.3f : 0.05f);
-            pilot.Break(120f, 0f);
+            pilot.KeepInView(center, 45f);
+            pilot.LooksAt = center;
             yield return pilot.WaitForWeapons(LongestFlight);
         }
 
@@ -433,7 +585,15 @@ namespace NOSim.Clips
             teammate.Orbit(target, 3500f, true);
             pilot.Select(target);
             pilot.FlyLevel(target.transform.position);
-            yield return HoldForDrop(pilot, () => target.transform.position, 1, () => pilot.Break(100f, 0f));
+            yield return new WaitForSeconds(0.5f);
+            pilot.LooksAt = target; // The mark of the laser
+            yield return new WaitForSeconds(3.8f);
+            pilot.LooksAt = null;
+            yield return HoldForDrop(pilot, () => target.transform.position, 1, () =>
+            {
+                pilot.KeepInView(target, 50f);
+                pilot.LooksAt = target;
+            });
         }
 
         private static IEnumerator DiveAttack(Pilot pilot, string type, float distance, float press, float depression)
@@ -451,16 +611,28 @@ namespace NOSim.Clips
             yield return pilot.WaitForWeapons(LongestFlight);
         }
 
-        private static IEnumerator GuidedRockets(Pilot pilot)
+        /// <summary>Unguided at the trucks, then guided at a tank behind them, then a second tank while the rockets are in flight.</summary>
+        private static IEnumerator AllRocketModes(Pilot pilot)
         {
-            Unit tank = pilot.Enemies(Ground.Tank)[0];
-            pilot.Select(tank);
-            pilot.PointAt(tank);
-            yield return new WaitUntil(() => pilot.DistanceTo(tank) < 3000f);
-            yield return pilot.Press(2.3f);
-            // The laser must stay on the target until the impact.
-            pilot.Orbit(tank, 1500f, true);
-            pilot.LooksAt = tank;
+            const float unguidedDistance = 2700f, guidedDistance = 3300f, goodAim = 0.2f;
+            List<Unit> trucks = pilot.Enemies(Ground.Truck), tanks = pilot.Enemies(Ground.Tank);
+            Unit center = trucks.OrderBy(u => (u.transform.position - pilot.Middle(trucks)).sqrMagnitude).First();
+            pilot.AimAt(center);
+            yield return new WaitUntil(() => pilot.DistanceTo(center) < unguidedDistance && pilot.AimError < goodAim || pilot.DistanceTo(center) < unguidedDistance * 0.7f);
+            yield return pilot.Press(1f);
+            yield return new WaitForSeconds(1.5f);
+
+            pilot.Part = 1;
+            pilot.Select(tanks[0]);
+            pilot.PointAt(tanks[0]);
+            yield return new WaitForSeconds(1.5f);
+            yield return new WaitUntil(() => pilot.DistanceTo(tanks[0]) < guidedDistance);
+            yield return pilot.Press(1.6f);
+
+            pilot.Part = 2;
+            pilot.Select(tanks[1]);
+            pilot.KeepInView(tanks[1], 25f, 300f); // The laser must stay on the target until the impact.
+            pilot.LooksAt = tanks[1];
             yield return pilot.WaitForWeapons(LongestFlight);
         }
 
@@ -509,7 +681,7 @@ namespace NOSim.Clips
                 if (pilot.HasMod) yield return new WaitUntil(() => pilot.HudShows(locked) || Time.time > end);
                 yield return pilot.Press(pilot.HasMod ? press : 0.05f);
                 if (!pilot.HasMod) continue;
-                pilot.Orbit(target, 5000f, true);
+                pilot.KeepInView(target, 25f);
                 yield return new WaitForSeconds(1.5f);
                 pilot.LooksAt = target;
                 yield return new WaitUntil(() => pilot.HudShows(handoff) || Time.time > end + longestWait);
