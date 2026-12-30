@@ -59,7 +59,7 @@ We do not change:
 - **BMB-42:** The moment when you press the trigger selects the way to drop. If you press it before `HOLD`, you get a loft: the HUD tells you when to pull up, and to which angle, and the bomb drops in the climb. If you press it at `HOLD` or later, you get a level drop. If you release the trigger, the loft stops.
 - **BMB-44:** If you asked for a loft but stay level, the computer drops the bomb as in a level drop.
 - **BMB-4:** For the drop, the datalink is sufficient. Line of sight and own sensors are not necessary.
-- **BMB-5:** The calculation includes terrain, wind and the drag of the bomb.
+- **BMB-5:** The calculation includes terrain, wind and the drag of the bomb. It also includes how the speed and the climb of the aircraft change until the bomb leaves its rack.
 - **BMB-6:** A bomb does not explode if it falls for less than its arming time. The HUD shows `TOO LOW` before the drop. The drop is still possible.
 
 ### PAB
