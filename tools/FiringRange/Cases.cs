@@ -39,8 +39,12 @@ namespace NOSim.FiringRange
             new Munition { Weapon = Arms.Pab250, Plane = Planes.Brawler, Release = Release.Drop },
             new Munition { Weapon = Arms.Gpo500, Plane = Planes.Brawler, Release = Release.Drop },
             new Munition { Weapon = Arms.Gpo2P, Plane = Planes.Brawler, Release = Release.Drop },
+            new Munition { Weapon = Arms.Demolition, Plane = Planes.Darkreach, Release = Release.Drop },
             new Munition { Weapon = Arms.Arad116, Plane = Planes.Ifrit, Distance = 12000f, OnlyRadars = true }
         };
+
+        private static readonly string[] bombNames = { Arms.Pab80Lr, Arms.Pab250Lr, Arms.Gbm500Lr, Arms.Pab125, Arms.Pab250, Arms.Gpo500, Arms.Gpo2P, Arms.Demolition };
+        internal static readonly Munition[] Bombs = AirToGround.Where(munition => bombNames.Contains(munition.Weapon)).ToArray();
 
         internal static readonly Munition[] LongRange = new[] { Arms.Agm99, Arms.AShM300, Arms.AlmC450, Arms.TuskoB, Arms.Piledriver }
             .Select(weapon => new Munition { Weapon = weapon, Plane = Planes.Darkreach, Distance = 30000f, Standoff = true }).ToArray();
@@ -104,6 +108,10 @@ namespace NOSim.FiringRange
             new Formation { Name = "infrared SAM", Units = new[] { Ground.AntiAirMissile } },
             Factory
         };
+
+        /// <summary>For the preferred target of each bomb. Use one game for each target, because destroyed buildings change the site.</summary>
+        internal static readonly Formation[] BombTargets = new[] { Ground.Truck, Ground.FightingVehicle, Ground.Tank, Ground.Pillbox, Ground.InfantryBunker, Ground.Hangar, Ground.Factory, Ground.Shelter, Ground.Bunker }
+            .Select(unit => new Formation { Name = unit, Units = new[] { unit } }).ToArray();
 
         internal static readonly Formation[] Defenses =
         {
@@ -172,7 +180,7 @@ namespace NOSim.FiringRange
     {
         internal const string Effect = "effect", Penetration = "penetration", Sead = "sead";
         internal const string AirReach = "air-reach", AirDefenses = "air-defense", AirTypes = "air-types";
-        internal const string Ships = "ships", Structures = "structures", Area = "area";
+        internal const string Ships = "ships", Structures = "structures", Area = "area", Bombs = "bombs";
 
         private const int Single = 1, Pair = 2, Salvo = 4, LargeSalvo = 8, LargestSalvo = 16;
         private static readonly string[] structureDefenses = { "CRAM", "laser", "radar SAM", "long-range SAM", "full site" };
@@ -191,6 +199,7 @@ namespace NOSim.FiringRange
                 case Ships: return Munition.LongRange.SelectMany(ShipsFor);
                 case Structures: return Munition.LongRange.SelectMany(StructuresFor);
                 case Area: return Munition.AreaWeapons.SelectMany(AreaCasesFor);
+                case Bombs: return Munition.Bombs.SelectMany(BombCasesFor);
                 default: return Munition.AirToGround.SelectMany(m => GroundCasesOf(part, m));
             }
         }
@@ -216,6 +225,11 @@ namespace NOSim.FiringRange
                     break;
             }
         }
+
+        private static IEnumerable<Case> BombCasesFor(Munition munition) =>
+            from target in Formation.BombTargets
+            from weapons in new[] { Single, Salvo }
+            select new GroundCase { Part = Bombs, Munition = munition, Weapons = weapons, Target = target };
 
         private static IEnumerable<Case> AreaCasesFor(Munition munition)
         {

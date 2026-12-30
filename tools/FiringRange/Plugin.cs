@@ -19,7 +19,7 @@ namespace NOSim.FiringRange
 
         // measure.ps1 sets these variables.
         private const string PartVariable = "NOSIM_RANGE_PART", FolderVariable = "NOSIM_RANGE_FOLDER", SitesVariable = "NOSIM_RANGE_SITES";
-        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", TargetsVariable = "NOSIM_RANGE_TARGETS", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER", PicturesVariable = "NOSIM_RANGE_PICTURES", StraightVariable = "NOSIM_RANGE_STRAIGHT";
+        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", TargetsVariable = "NOSIM_RANGE_TARGETS", DefensesVariable = "NOSIM_RANGE_DEFENSES", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER", PicturesVariable = "NOSIM_RANGE_PICTURES", StraightVariable = "NOSIM_RANGE_STRAIGHT";
 
         private const string ModGuid = "nosim.core", OriginalGame = "original", GameWithMod = "mod";
         private const string MunitionsFile = "munitions.csv";
@@ -92,7 +92,7 @@ namespace NOSim.FiringRange
             string game = Chainloader.PluginInfos.ContainsKey(ModGuid) ? GameWithMod : OriginalGame;
             Results.WriteMunitions(Path.Combine(folder, MunitionsFile));
 
-            List<Case> cases = TestPlan.Of(part).Where(c => IsSelected(WeaponsVariable, c.Munition.Weapon) && IsSelected(TargetsVariable, c.TargetName)).ToList();
+            List<Case> cases = TestPlan.Of(part).Where(c => IsSelected(WeaponsVariable, c.Munition.Weapon) && IsSelected(TargetsVariable, c.TargetName) && IsSelected(DefensesVariable, c.DefenseName)).ToList();
             results = new Results(Path.Combine(folder, $"{game}-{part}.csv"), game, cases[0].ExtraColumns);
             foreach (Site site in Site.Find(int.Parse(Setting(SitesVariable)), part == TestPlan.Ships, cases[0].Munition.Standoff))
                 lanes.Add(new Lane { Site = site, Cases = new Queue<Case>(cases.Where(c => !results.Has(c, site))) });

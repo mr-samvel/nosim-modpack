@@ -40,6 +40,7 @@ namespace NOSim.FiringRange
         private GlobalPosition targetPosition;
         private float nextPress, nextDatalink, lastEvent;
         private bool turnedAway;
+        private int ammoAtStart;
         private int pressed; // Weapons that the aircraft released. A weapon in a bay appears later.
 
         internal bool Finished { get; private set; }
@@ -218,20 +219,31 @@ namespace NOSim.FiringRange
             {
                 Armory.SelectWeapon(aircraft, Case.Munition.Weapon);
                 foreach (Unit unit in TargetsToSelect.ToList()) aircraft.weaponManager.AddTargetList(unit);
+                ammoAtStart = aircraft.weaponManager.currentWeaponStation.Ammo;
+                // The AI pilots of the game also put a target into the list one time for each bomb.
+                if (HasDropComputer) aircraft.weaponManager.GetTargetList().AddRange(Enumerable.Repeat(Target, Case.Weapons - 1));
             }
+            CountLaunches();
             rails.Heading = HeadingFor(toTarget) ?? rails.Heading;
             if (Now >= nextPress && InLaunchZone(toTarget)) Press();
         }
 
         private void Press()
         {
-            int before = aircraft.weaponManager.currentWeaponStation.Ammo;
-            aircraft.weaponManager.Fire();
-            int launched = before - aircraft.weaponManager.currentWeaponStation.Ammo;
-            if (launched <= 0) return; // With the mod, the pilot must hold the trigger.
-            pressed += launched;
+            aircraft.weaponManager.Fire(); // With the mod, the pilot must hold the trigger, and a bomb can fall some time after the press.
+            CountLaunches();
+        }
+
+        private void CountLaunches()
+        {
+            int launched = ammoAtStart - aircraft.weaponManager.currentWeaponStation.Ammo;
+            if (launched <= pressed) return;
+            pressed = launched;
             nextPress = HoldsTrigger ? Now : Now + PressInterval;
         }
+
+        /// <summary>The Bombs module drops the bombs at the correct moment.</summary>
+        protected virtual bool HasDropComputer => false;
 
         private void OnLaunch(Missile missile)
         {

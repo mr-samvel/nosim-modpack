@@ -202,6 +202,27 @@ What the results show:
 
 Limits of this test: the launch distance is not the same for all munitions. The pilot always knows the position of the target. The targets do not move.
 
+### Bombs with the mod, 2026-12-30
+
+The AI pilots of this test aim without an error, because the test measures the weapons. Each number comes from 12 trials.
+[Bombs, section 6](bombs.md#6-numbers) gives the effect on each target type. How frequently a tank with a defense is destroyed:
+
+| Munition | CRAM | laser | gun | infrared SAM | radar SAM | long-range SAM |
+|---|---|---|---|---|---|---|
+| PAB-80LR, four | 100% | 0% | 100% | 100% | 0% | 0% |
+| PAB-250LR, four | 100% | 0% | 83% | 100% | 0% | 0% |
+| GBM-500LR, four | 100% | 0% | 100% | 100% | 17% | 0% |
+| PAB-125, four | 100% | 0% | 0% | 100% | 50% | 100% |
+| PAB-250, four | 92% | 17% | 42% | 100% | 42% | 100% |
+| GPO-500, one | 42% | 100% | 100% | 100% | 0% | 0% |
+| GPO-2P, one | 50% | 100% | 100% | 100% | 0% | 0% |
+
+- **Each defense has its own weakness.** Rows of PABs go through a CRAM. A heavy bomb goes through a laser and a gun.
+- **Radar SAMs stop glide bombs and single heavy bombs.** The ARAD-116 must come first.
+- **A destroyed bomb pushed the other bombs of its row more than 100 m away.** This is now much weaker (BMB-37).
+- **Ruins of a destroyed building protect the subsequent target.** The tool now removes them. For buildings, use one game for each target type.
+- The results of the AGMs, the ATP-1 and the AGR-24 near a CRAM are new, because the CRAM is weaker. The results of the AT-145 and all SEAD results are from before this change.
+
 ### Ripples of rockets, 2026-12-29
 
 These are 672 trials. The first number is the original game, the second one is the mod.

@@ -67,6 +67,7 @@ namespace NOSim.Tools
         internal const string Shelter = "Hardened Aircraft Shelter";
         internal const string Hangar = "Medium Aircraft Hangar";
         internal const string Pillbox = "Pillbox";
+        internal const string InfantryBunker = "Infantry Bunker";
     }
 
     internal static class Sea

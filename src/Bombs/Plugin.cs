@@ -17,6 +17,8 @@ namespace NOSim.Bombs
         // Spec: bombs.md, section 6.
         internal static ConfigEntry<float> SeekerTime, CorrectionLimit, LaserTime, OpenDistance, LoftAngle, FullTime, AiError;
 
+        internal static ConfigEntry<int> AiRow, AiLongRow;
+
         private void Awake()
         {
             SavedSettings saved = SavedSettings.Read(Config);
@@ -27,6 +29,9 @@ namespace NOSim.Bombs
             LoftAngle = Config.Bind(AllSection, "Loft: climb angle", 30f, "Degrees.");
             FullTime = Config.Bind(AllSection, "Sight: full line", 10f, "Seconds until the drop.");
             AiError = Config.Bind(AiSection, "Aim error", 25f, "Average in meters, for an AI pilot with full skill. The error is larger with less skill.");
+
+            AiRow = Config.Bind(AiSection, "Row of PABs", 3, "Bombs for each target.");
+            AiLongRow = Config.Bind(AiSection, "Row of PABs, large load", 6, "Bombs for each target, for an aircraft with 24 bombs or more.");
 
             BombValues pab = new BombValues { Type = BombType.Seeker, Ripples = true, Fortification = 0.55f };
             Add(WeaponNames.Pab125, With(pab, 0.15f, 1.53f, 0.62f));

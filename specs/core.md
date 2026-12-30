@@ -229,6 +229,7 @@ The modules give the guidance words. You hear a tone at each handoff. A lost mis
 | The lock breaks, but you did not change the target or the weapon, and the target is not destroyed | A [lower growl](sounds/lock-lost.wav) that falls |
 | You press the trigger and the launch is not permitted | [Two short low tones](sounds/launch-refused.wav) |
 | Handoff | [Two tones that rise](sounds/handoff.wav) |
+| Loft: two seconds before the pull-up, and at the pull-up | Two fast tones that rise |
 
 - **CORE-30:** Each lock gives its own sound, without a minimum time between them. With more than one target, the pilot thus hears how many locks there are, and how quickly they come.
 - **CORE-31:** Only your own aircraft makes these sounds. Each sound has a setting for its volume, and zero sets it to off.
@@ -251,6 +252,7 @@ You can change these values in the game with ConfigurationManager. If a new vers
 | Attack distance | Range of the selected weapon × 1.5 | It gives time to plan the attack |
 | Attack distance, limits | 10 km to 60 km | Guns have a very short range. Cruise missiles have a very long one. |
 | Threat distance | Range of the anti-aircraft weapon × 1.5 | You see the threat before it can attack |
+| Weapons that attack structures | 200 kg of explosive or more | Smaller weapons cannot destroy most structures |
 | Friendly aircraft, full symbol | 30 km | It helps to prevent a collision or an attack on a friend |
 | Width: small marker | 6 pixels, friends 8 pixels | Near the size in the original game. The dome must be larger, or its type mark is not clear. Sizes are for a 1080p screen. |
 | Width: missile | 4 pixels | It must not look like a unit on the ground |
@@ -277,7 +279,14 @@ The CRAM stops all weapons that come alone, and most salvos. The real Centurion 
 
 The causes: each shell explodes at the nearest point to the weapon, one hit destroys each bomb, and glide bombs fly slowly and straight. Radar SAMs and lasers also stop most GBM-500LR that open late. Thus we change the CRAM and the bombs together.
 
-We set the final values with measurements.
+Final values: the shells explode only on a hit, the spread is 16 (original 3), the range is 2 km (original 3 km), and a bomb withstands approximately 5 shells.
+With these values, one CRAM stops this part of single weapons, 12 trials for each:
+
+| PAB-125 | GBM-500LR | PAB-250 | AGM-48 | GPO-2P | GPO-500 | AGR-24 | ATP-1 | PAB-80LR | AGM-68 | PAB-250LR |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 8% | 25% | 33% | 50% | 50% | 58% | 58% | 75% | 92% | 92% | 100% |
+
+The average is 58%, a little below the goal. Slow glide bombs and the AGM-68 are easy targets. Fast free-fall bombs are difficult ones.
 
 ## 7. Technical approach
 

@@ -24,7 +24,7 @@ namespace NOSim.Core
         private const string Kilometers = "Kilometers.", Pixels = "Pixels on a 1080p screen.", HudUnits = "HUD units from the center.";
 
         // Spec: core.md, section 6.
-        internal static ConfigEntry<float> OwnSensorTime, ViewDistance, AttackFactor, AttackMin, AttackMax, ThreatFactor, FriendlyAircraft, StructureYield;
+        internal static ConfigEntry<float> OwnSensorTime, ViewDistance, AttackFactor, AttackMin, AttackMax, ThreatFactor, FriendlyAircraft, StructureYield, BlastPush;
         internal static ConfigEntry<float> WidthSmall, WidthFriend, WidthMissile, WidthDatalink, WidthOwn, WidthSelected, WidthNearSight;
         internal static ConfigEntry<float> StatusX, StatusY;
         internal static ConfigEntry<bool> MergeSymbols;
@@ -65,6 +65,7 @@ namespace NOSim.Core
                 (new ControlBinding(Config, KeysSection, "Right"), Vector2.right));
 
             Balance.Bind(Config);
+            Balance.BindPush(Config);
             saved.UseNewDefaults(Config);
             PatchAll(new Harmony(Guid), typeof(CorePlugin), Logger);
         }

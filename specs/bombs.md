@@ -91,7 +91,7 @@ We do not change:
 
 ### Other bombs
 
-- **BMB-26:** The GBM-500LR glides to one stored position. It opens at the original distance. Each submunition looks for its own vehicle in the *search area*, and each takes a different one.
+- **BMB-26:** The GBM-500LR glides to one stored position. It opens at 1 km. Each submunition looks for its own vehicle in the *search area*, and each takes a different one.
 - **BMB-27:** The Demolition Bomb guides itself to one stored position. It has no seeker. It explodes above the ground.
 - **BMB-28:** The GPO-N has no guidance. It uses BMB-1 to BMB-6, one bomb for each drop, and the hold time of section 6.
 - **BMB-29:** After the drop of a GPO-N, the HUD shows the time to the explosion and if you are far enough away.
@@ -99,6 +99,11 @@ We do not change:
 ### Damage
 
 - **BMB-30:** Each bomb has a preferred target. The table in section 6 gives the result that we want.
+
+### Interception
+
+- **BMB-37:** A bomb that a defense destroys explodes. The explosion pushes the bombs near it with a realistic strength.
+- **BMB-38:** This explosion never sets off other bombs from the same aircraft. Thus there is no chain reaction in a row.
 
 ## 4. HUD
 
@@ -114,7 +119,7 @@ We selected option B: the thick part of the line becomes shorter.
 
 | Case | Symbols |
 |---|---|
-| Dive (CCIP) | A fall line from the flight path marker to the impact point, with a circle at its end |
+| Dive (CCIP) | A fall line from the flight path marker to the impact point, with a circle at its end. The circle is also visible on the instrument panel, because the impact point is frequently 13 to 15 degrees below the path. Farther down, the line is dashed and has no circle. |
 | Level (CCRP) | The same circle around the target, and the fall line above it. The thick part of the line shows the time to the drop. At 10 seconds or more, the full line is thick. |
 | Target out of view, also in a loft | The line hangs below the flight path marker and shows the time in the same way |
 | Loft, 2 seconds before | A thick ring flashes around the flight path marker, with a count and a tone |
@@ -171,11 +176,13 @@ For the PAB, only the unit that the next bomb will take has a filled symbol. Thu
 | Other values | Default | Reason |
 |---|---|---|
 | Laser time, GPO-500 | 10 s | Real bombs of this type fall short if the laser is on too early |
-| GBM-500LR: distance at which it opens | 2.5 km | Original value. It becomes 1 km when the defenses are weaker. See the test below. |
+| GBM-500LR: distance at which it opens | 1 km | The original value is 2.5 km. A later opening gives the defenses more time. See the test below. |
 | GBM-500LR: search area | 300 m | It was 400 m |
 | Hold time, GPO-N | 1 s | The drop is a deliberate action |
 | Aim error of an AI pilot with full skill | 25 m on average | Estimate. We compare it with the drops of the player. |
+| Row of an AI pilot | 3 PABs for each target, or 6 with a load of 24 or more | A row compensates for the aim error |
 | Arming time | 3 to 4 s, GPO-N 8 or 16 s | Original values |
+| Push of an explosion on a falling bomb | 0.7 m/s for a PAB-250 at 27 m from another one | Estimate, not from published data. The original value is 12.6 m/s, which moves the bomb more than 100 m. It increases with the explosive^(2/3) and the side area of the bomb, and decreases with the distance and the mass. |
 
 ### GBM-500LR: opening distance
 
@@ -187,7 +194,7 @@ Four bombs attack a defended tank in the original game. How frequently the tank 
 | 1.2 km | 83% | 17% | 83% | 100% | 17% | 0% | 0% |
 | 0.6 km | 100% | 0% | 100% | 100% | 0% | 0% | 0% |
 
-Thus the bomb must open early while the defenses have their original strength. We want 1 km, but only together with the [balance of Core](core.md#balance).
+Thus the original bomb must open early. With the [balance of Core](core.md#balance), it opens at 1 km: a CRAM then stops 25% of single bombs, and four bombs always destroyed the tank.
 
 ### Explosion
 
@@ -195,11 +202,13 @@ The *kill distance* is the distance at which the explosion alone destroys the un
 
 | Kill distance | AGR-18 | AGR-24 | PAB-80LR | PAB-125 | PAB-250 | GPO-500 | GPO-2P |
 |---|---|---|---|---|---|---|---|
-| Trucks, now | 15 m | 21 m | 20 m | 22 m | 27 m | 34 m | 43 m |
-| Trucks, proposal | - | - | 28 m | 33 m | 42 m | 55 m | 58 m |
+| Trucks, original | 15 m | 21 m | 20 m | 22 m | 27 m | 34 m | 43 m |
+| Trucks, goal | - | - | 28 m | 33 m | 42 m | 55 m | 58 m |
+| Trucks, measured | - | - | 28 m | 32 m | 40 m | 50 m | 55 m |
 | Armored vehicles, now | 8 m | 12 m | 17 m | 18 m | 23 m | 29 m | 36 m |
-| Tanks, now | 0 m | 0 m | 10 m | 11 m | 13 m | 17 m | 22 m |
-| Tanks, proposal | - | - | 3 m | 3 m | 6 m | 12 m | 15 m |
+| Tanks, original | 0 m | 0 m | 10 m | 11 m | 13 m | 17 m | 22 m |
+| Tanks, goal | - | - | 3 m | 3 m | 6 m | 12 m | 15 m |
+| Tanks, measured | - | - | 6 m | 6 m | 6 m | 12 m | 14 m |
 
 The relation between the bombs is real: the distance increases with the cube root of the explosive. The real bombs have 44 kg (Mk 81), 87 kg (Mk 82), 202 kg (GBU-16) and 240 kg (BLU-109, the penetrator of the GBU-50). The game gives the GPO-2P two times the explosive of the GPO-500. We decrease it to the real relation.
 The start value of 42 m for the PAB-250 is our estimate. Armored vehicles keep their values.
@@ -224,8 +233,25 @@ Thus the game already protects the hardest structures from small bombs. But the 
 | Armored vehicles | Good | Good | Good | Good, but expensive |
 | Tanks | Direct hit only | Direct hit, or very near | Good | Good, but expensive |
 | Pillboxes, infantry bunkers | Weak: 3 to 4 bombs | Direct hit: 1 to 2 bombs | Good | Good |
-| Hangars, factories | Weak | 3 to 4 bombs | Good: 1 to 2 bombs | Good |
+| Hangars | Good: 1 bomb | Good: 1 bomb | Good | Good |
+| Factories | Weak | 3 to 4 bombs | Good: 1 to 2 bombs | Good |
 | Aircraft shelters, munitions bunkers, underground hangars | No effect | No effect | Almost no effect | Good: 1 bomb |
+
+With the mod, 12 trials for each number. How frequently one bomb / four bombs destroy the target. The GPOs and the Demolition Bomb always drop one bomb.
+
+| Bomb | Vehicles | Pillbox | Infantry bunker | Hangar | Large factory | Shelter, munitions bunker |
+|---|---|---|---|---|---|---|
+| PAB-80LR | 100% / 100% | 0% / 67% | 0% / 58% | 100% / 100% | 0% / 42% | 0% / 0% |
+| PAB-125 | 95% / 97% | 0% / 67% | 0% / 50% | 100% / 100% | 0% / 42% | 0% / 0% |
+| PAB-250 | 100% / 92% | 42% / 100% | 50% / 58% | 100% / 100% | 0% / 100% | 0% / 0% |
+| PAB-250LR | 97% / 97% | 42% / 100% | 58% / 58% | 100% / 100% | 0% / 100% | 0% / 0% |
+| GBM-500LR | 100% / 100% | 100% / 100% | 67% / 58% | 100% / 100% | 42% / 100% | 0% / 0% |
+| GPO-500 | 100% | 100% | 100% | 100% | 100% | 0% |
+| GPO-2P, Demolition Bomb | 100% | 100% | 100% | 100% | 100% | 100% |
+
+### Performance
+
+At 120 FPS, a frame has 8.3 ms. The bomb sight costs 0.02 ms for each frame, and 36 falling bombs together cost 0.04 ms.
 
 ## 7. Technical approach
 

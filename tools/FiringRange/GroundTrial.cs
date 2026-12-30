@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using NOSim.Tools;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace NOSim.FiringRange
 {
@@ -88,8 +90,29 @@ namespace NOSim.FiringRange
         /// <summary>The wrecks of the previous trial can burn for a long time. The fire can destroy the subsequent target.</summary>
         private void PutOutFires()
         {
+            RemoveRuins();
             foreach (DamageParticles fire in Object.FindObjectsByType<DamageParticles>(FindObjectsSortMode.None))
                 if (Vector3.Distance(fire.transform.position, Site.Center) < CleanRadius) Object.Destroy(fire.gameObject);
+        }
+
+        /// <summary>The ruins of a building stay after the building is removed. They protect the subsequent target.</summary>
+        private void RemoveRuins()
+        {
+            const float radius = 200f;
+            const string made = "(Clone)"; // The name of all objects that the game made after the start
+            HashSet<GameObject> ruins = new HashSet<GameObject>();
+            foreach (Collider part in Physics.OverlapSphere(Site.Center, radius))
+            {
+                Transform top = part.transform;
+                while (top.parent != null && top.parent != Datum.origin) top = top.parent;
+                if (part.GetComponentInParent<Unit>() == null && part.sharedMaterial != GameAssets.i.terrainMaterial && top.name.EndsWith(made)) ruins.Add(top.gameObject);
+            }
+            foreach (GameObject ruin in ruins)
+            {
+                ruin.SetActive(false);
+                Object.Destroy(ruin);
+            }
+            Physics.SyncTransforms();
         }
 
         /// <summary>The part of the structure that the unit lost, in percent.</summary>
@@ -104,7 +127,7 @@ namespace NOSim.FiringRange
             : Mathf.Sqrt(munition.Distance * munition.Distance - height * height);
 
         /// <summary>The middle of a stick of bombs must fall on the target.</summary>
-        private float HalfSalvo => (test.Weapons - 1) * PressInterval / 2f;
+        private float HalfSalvo => HasDropComputer ? PressEarly : (test.Weapons - 1) * PressInterval / 2f;
 
         protected override bool InLaunchZone(Vector3 toTarget)
         {
@@ -112,6 +135,12 @@ namespace NOSim.FiringRange
             Vector3 velocity = Shooter.rb.linearVelocity;
             return Flat(toTarget) / Flat(velocity) <= Kinematics.FallTime(-toTarget.y, velocity.y) + HalfSalvo;
         }
+
+        private const string BombsModule = "NOSim.Bombs";
+        private const float PressEarly = 2f; // Seconds. The AI pilots of the game press the trigger before the correct moment.
+        private static readonly bool hasBombsModule = AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetName().Name == BombsModule);
+
+        protected override bool HasDropComputer => hasBombsModule && Munition.Bombs.Contains(test.Munition);
 
         protected override bool HoldsTrigger => test.Munition.Release == Release.Ripple;
 

@@ -32,6 +32,9 @@ namespace NOSim.Core
             bombHits = config.Bind(Section, "Bombs: hits of small shells", 5f, "A bomb withstands approximately this quantity of 20 mm shells. The original value is 1." + NeedsRestart);
         }
 
+        internal static void BindPush(ConfigFile config) =>
+            CorePlugin.BlastPush = config.Bind(Section, "Bombs: push of an explosion", 200f, "The strength of the push on a falling bomb. 0 is off. The original push is approximately 20 times stronger.");
+
         internal static void Apply(Encyclopedia data)
         {
             foreach (VehicleDefinition vehicle in data.vehicles)

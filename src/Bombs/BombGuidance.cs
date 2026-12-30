@@ -504,4 +504,14 @@ namespace NOSim.Bombs
     {
         private static bool Prefix(MissileSeeker __instance) => GuideFreeFallBomb.Prefix(__instance);
     }
+
+    /// <summary>BMB-38: the game keeps the body of a destroyed bomb for 2 seconds. The other bombs of the row must not hit it.</summary>
+    [HarmonyPatch(typeof(Missile), nameof(Missile.Detonate))]
+    internal static class RemoveBody
+    {
+        private static void Postfix(Missile __instance)
+        {
+            if (__instance.TryGetComponent(out BombGuidance _)) __instance.SetTangible(false);
+        }
+    }
 }

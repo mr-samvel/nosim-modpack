@@ -39,7 +39,9 @@ namespace NOSim.Bombs
         private const float FirstWait = 0.3f;     // A short press drops one bomb.
         private const float AfterLastTarget = 1f; // BMB-13: the pilot has this time to release the trigger.
         private const float NewPass = 1500f;      // Meters. The target can get one more bomb in the next pass.
-        private const float AiPatience = 6f;      // Seconds that an AI pilot waits for the correct moment
+        private const int BomberLoad = 24; // Bombs
+        private const float AiPatience = 3.5f;    // Seconds that an AI pilot waits for the correct moment. Then the pilot of the game turns away.
+        private const float SteadyTurn = 0.2f;    // Radians for each second. An AI pilot does not drop bombs in a fast turn or roll.
         private const float TurnLoad = 1.5f;      // For the distance that a glide bomb loses in a turn, in g
         private const float ShortestGlide = 800f, LongestView = 30000f, SlowestClosing = 20f;
 
@@ -374,9 +376,15 @@ namespace NOSim.Bombs
         private float DelayInRow(in Aim aim)
         {
             served.TryGetValue(aim.Unit, out int dropped);
-            int all = 0;
-            foreach (Aim other in aims) if (other.Unit == aim.Unit) all++;
-            return (dropped - (all - 1) / 2f) * rules.Interval;
+            return (dropped - (AiBombsFor(aim.Unit) - 1) / 2f) * rules.Interval;
+        }
+
+        /// <summary>BMB-33: an AI pilot drops a row, because it also makes errors. The list of the game can contain a target more than one time.</summary>
+        private int AiBombsFor(Unit unit)
+        {
+            int count = 0;
+            foreach (Aim aim in aims) if (aim.Unit == unit) count++;
+            return rules.Ripples && !rules.Glides ? Mathf.Max(count, station.FullAmmo >= BomberLoad ? BombsPlugin.AiLongRow.Value : BombsPlugin.AiRow.Value) : count;
         }
 
         private void DropAt(in Aim aim)
@@ -385,13 +393,11 @@ namespace NOSim.Bombs
             Drop(aim.Unit, aim.Place);
         }
 
-        /// <summary>An AI pilot can want more than one bomb for the same target. Its list then has the target more than one time.</summary>
         private bool IsServed(in Aim aim)
         {
-            if (!served.TryGetValue(aim.Unit, out int count)) return false;
-            if (sim.IsLocal) return true;
-            foreach (Aim other in aims) if (other.Unit == aim.Unit) count--;
-            return count >= 0;
+            // An AI pilot of the game selects a full group, also with a bomb for one target.
+            if (!sim.IsLocal && !rules.Ripples && served.Count > 0) return true;
+            return served.TryGetValue(aim.Unit, out int count) && (sim.IsLocal || count >= AiBombsFor(aim.Unit));
         }
 
         private void DropGlide()
@@ -431,6 +437,7 @@ namespace NOSim.Bombs
         {
             Refresh(newStation, newRules);
             if (Time.timeSinceLevelLoad < aiUntil) return;
+            served.Clear(); // A new attack
             aiUntil = Time.timeSinceLevelLoad + AiPatience;
             aiError = AiAim.RandomError(aircraft, BombsPlugin.AiError.Value);
         }
@@ -446,7 +453,7 @@ namespace NOSim.Bombs
             Refresh(station, rules);
             if (!station.Ready() || Time.timeSinceLevelLoad - lastDrop < rules.Interval || !AiCanGuide()) return;
             if (Mode == DropMode.Glide) DropGlide();
-            else DropIfDue();
+            else if (aircraft.rb.angularVelocity.magnitude < SteadyTurn) DropIfDue();
         }
 
         /// <summary>BMB-32</summary>

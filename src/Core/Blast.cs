@@ -78,6 +78,42 @@ namespace NOSim.Core
             pressure = LargestPressure / (distance * distance * distance);
         }
 
+        // ---- Push on falling bombs (BMB-37) ----
+
+        /// <summary>
+        /// The speed in m/s that an explosion gives to a bomb: impulse x side area / mass.
+        /// The original push is approximately 20 times stronger, so one interception moves all bombs of a row away from their targets.
+        /// </summary>
+        private static float PushOn(Missile bomb, Vector3 origin, float yield)
+        {
+            const float powerOfYield = 2f / 3f, nearest = 1f; // Meters
+            float distance = Mathf.Max(Vector3.Distance(origin, bomb.transform.position), nearest);
+            float impulse = CorePlugin.BlastPush.Value * Mathf.Pow(yield, powerOfYield) / distance;
+            return impulse * bomb.definition.length * bomb.definition.width / bomb.rb.mass;
+        }
+
+        private static bool IsBomb(Missile missile)
+        {
+            WeaponInfo info = missile.GetWeaponInfo();
+            return info != null && (info.bomb || info.glideBomb);
+        }
+
+        /// <summary>Explosions up to 200 kg. Returns false if the missile is not a bomb.</summary>
+        internal static bool Push(Missile missile, Vector3 origin, float blastPower)
+        {
+            if (!IsBomb(missile)) return false;
+            float yield = blastPower * blastPower * blastPower;
+            missile.rb.linearVelocity += (missile.transform.position - origin).normalized * PushOn(missile, origin, yield);
+            return true;
+        }
+
+        /// <summary>Larger explosions. The game limits the impulse of a shock wave to: this limit x yield. We use the limit to set the impulse.</summary>
+        internal static void LimitPush(IDamageable damageable, Vector3 origin, ref float yield)
+        {
+            const float limit = 200f;
+            if (damageable is Missile missile && missile != null && IsBomb(missile)) yield = PushOn(missile, origin, yield) * missile.rb.mass / limit;
+        }
+
         internal static float FactorFor(Collider part)
         {
             if (exploding == null || !part.TryGetComponent(out IDamageable damageable)) return 1f;
@@ -148,7 +184,16 @@ namespace NOSim.Core
     {
         private static MethodBase TargetMethod() => AccessTools.Method(AccessTools.Inner(typeof(Shockwave), GameMembers.InfluencedObject), GameMembers.HasShockwaveReached);
 
-        private static void Prefix(Collider ___collider, Vector3 blastOrigin, float blastPropagation, ref float overpressure, ref float blastPower) =>
+        private static void Prefix(Collider ___collider, IDamageable ___damageable, Vector3 blastOrigin, float blastPropagation, ref float overpressure, ref float blastYield, ref float blastPower)
+        {
             Blast.ChangePressure(___collider, blastOrigin, blastPropagation, ref overpressure, ref blastPower);
+            Blast.LimitPush(___damageable, blastOrigin, ref blastYield);
+        }
+    }
+
+    [HarmonyPatch(typeof(Missile), nameof(Missile.TakeShockwave))]
+    internal static class ChangePushOnBomb
+    {
+        private static bool Prefix(Missile __instance, Vector3 origin, float blastPower) => !Blast.Push(__instance, origin, blastPower);
     }
 }
