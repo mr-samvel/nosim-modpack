@@ -264,6 +264,21 @@ You can change these values in the game with ConfigurationManager. If a new vers
 
 The weapon ranges are the "AI range" values in the [game notes](01-game-notes.md#6-weapon-data), unless a module gives a different range.
 
+### CRAM
+
+The CRAM stops all weapons that come alone, and most salvos. The real Centurion C-RAM has the same gun, but it reaches 2 km and stops 60 to 70%. We tested one weapon and four weapons, with the GBM-500LR at 1 km:
+
+| CRAM | One weapon shot down | Four weapons shot down | Tank destroyed by four GBM-500LR |
+|---|---|---|---|
+| Original | 100% | 86% | 8% |
+| Shorter range (2.5 km) | 100% | 82% | 8% |
+| Shells explode only on a hit | 90% | 71% | 0% |
+| The same, with 5 times the spread and 2 km | 93% | 54% | 42% |
+
+The causes: each shell explodes at the nearest point to the weapon, one hit destroys each bomb, and glide bombs fly slowly and straight. Radar SAMs and lasers also stop most GBM-500LR that open late. Thus we change the CRAM and the bombs together.
+
+We set the final values with measurements.
+
 ## 7. Technical approach
 
 [Game notes, section 10](01-game-notes.md#10-where-to-make-changes) gives the parts of the game that Core changes.
