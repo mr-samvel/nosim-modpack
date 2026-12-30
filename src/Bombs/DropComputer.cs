@@ -31,6 +31,25 @@ namespace NOSim.Bombs
             internal bool InReach;
         }
 
+        /// <summary>How the aircraft flies to its next target (BMB-40 and BMB-41).</summary>
+        internal struct Approach
+        {
+            internal bool Valid;
+            internal Aim Aim;
+            /// <summary>The bomb can reach the target if the aircraft continues on this course.</summary>
+            internal bool OnCourse;
+            /// <summary>The drop is near, or a glide bomb can reach the target now.</summary>
+            internal bool InWindow;
+            internal bool TooClose;
+            /// <summary>Degrees to the target. Positive is to the right.</summary>
+            internal float Turn;
+            /// <summary>Meters to the target, and meters until the drop is possible.</summary>
+            internal float Distance, Missing;
+        }
+
+        private const float CourseTolerance = 5f, GlideTolerance = 15f; // Degrees
+        private const float SmallestGlideGain = 1.15f, KeepLoft = 0.97f; // BMB-43
+
         private const float LongestFall = 120f, CalculationInterval = 0.1f, LongestDistance = 60000f;
         private const int StepSize = 3, StepsPerFrame = 120;
         private const float NewRate = 0.5f, LargestRate = 1500f; // Meters for each second. A larger rate is an error of the calculation.
@@ -52,6 +71,8 @@ namespace NOSim.Bombs
         };
         private readonly GlideRange glide = new GlideRange();
         private readonly LoftPlan loft = new LoftPlan();
+        private readonly LoftFall loftFall = new LoftFall();
+        private readonly GlideRange loftGlide = new GlideRange();
         private readonly List<Aim> aims = new List<Aim>();
         private readonly Dictionary<Unit, int> served = new Dictionary<Unit, int>();
         private readonly Queue<(GlobalPosition Place, float Time)> storedPlaces = new Queue<(GlobalPosition, float)>();
@@ -71,7 +92,11 @@ namespace NOSim.Bombs
 
         private const float PressEnds = 0.1f; // Seconds without a call from the trigger
         private float lastPull = -1000f;
+        private int lastPullFrame = -1000;
         private DropMode pressMode; // BMB-39
+        private bool pressIsLoft;   // BMB-42
+        private Approach approach;
+        private float levelWindow; // Meters. Nearer than this, the player can drop without a loft.
 
         private int droppedInPress;
         private bool lastHadTarget;
@@ -84,7 +109,11 @@ namespace NOSim.Bombs
         internal IReadOnlyList<Aim> Aims => aims;
         internal float FallTime { get; private set; }
         internal Vector3 EndVelocity => Mode == DropMode.Dive ? impact.EndVelocity : endVelocity;
-        internal float GlideDistance => glide.Result;
+        internal ref readonly Approach Next => ref approach;
+        /// <summary>Meters on the ground that a bomb reaches if it drops now.</summary>
+        internal float Reach => Mode == DropMode.Glide ? glide.Result : ReachNow.magnitude;
+        /// <summary>The same with a loft, or 0 if a loft does not help.</summary>
+        internal float LoftReach { get; private set; }
         /// <summary>The place where the nose points, for a glide bomb without a target.</summary>
         internal GlobalPosition? NosePlace { get; private set; }
 
@@ -148,6 +177,7 @@ namespace NOSim.Bombs
                 rules = newRules;
                 served.Clear();
                 glide.Reset();
+                loftGlide.Reset();
                 ForgetResults();
             }
             ReadTargets();
@@ -162,12 +192,14 @@ namespace NOSim.Bombs
                 case DropMode.Level:
                     Calculate();
                     if (HasSolution) CompareTargets();
-                    if (Sim.IsLocal) loft.Update(Aircraft, rail, station, rules, this);
                     break;
                 case DropMode.Glide:
                     FindGlideTargets();
                     break;
             }
+            if (!Sim.IsLocal) return;
+            FindApproach();
+            UpdateLoft();
         }
 
         private void ForgetResults()
@@ -176,6 +208,8 @@ namespace NOSim.Bombs
             resultTime = -1000f;
             FallTime = 0f;
             loft.Reset();
+            loftFall.Reset();
+            LoftReach = 0f;
         }
 
         /// <summary>BMB-4: the datalink is sufficient.</summary>
@@ -262,6 +296,75 @@ namespace NOSim.Bombs
             if (nextAim >= 0) nextAltitude = aims[nextAim].Place.y + rules.Airburst;
         }
 
+        // ---- Approach and loft ----
+
+        private void FindApproach()
+        {
+            approach = default;
+            if (Mode == DropMode.Dive || (Mode == DropMode.Level && !HasSolution)) return;
+            int index = nextAim >= 0 ? nextAim : NearestAim();
+            if (index < 0) return;
+            approach.Valid = true;
+            Aim aim = approach.Aim = aims[index];
+            Vector3 way = aim.Place - Aircraft.GlobalPosition();
+            way.y = 0f;
+            approach.Distance = way.magnitude;
+            approach.Turn = Vector3.SignedAngle(Path, way, Vector3.up);
+            if (Mode == DropMode.Glide)
+            {
+                approach.InWindow = aim.InReach;
+                approach.TooClose = approach.Distance <= ShortestGlide;
+                approach.OnCourse = aim.InReach || Mathf.Abs(approach.Turn) <= GlideTolerance;
+                approach.Missing = approach.Distance + TurnLoss(way) - glide.Result;
+                return;
+            }
+            if (nextAim < 0) return; // The aircraft already passed the target.
+            approach.Turn = Mathf.Atan2(aim.Side, Mathf.Max(approach.Distance, 1f)) * Mathf.Rad2Deg; // With the wind
+            approach.OnCourse = Mathf.Abs(aim.Side) <= rules.SideLimit + Mathf.Max(aim.Along, 0f) * Mathf.Tan(CourseTolerance * Mathf.Deg2Rad);
+            approach.InWindow = approach.OnCourse && TimeToDrop(aim) <= BombsPlugin.FullTime.Value;
+            approach.Missing = aim.Along;
+        }
+
+        private int NearestAim()
+        {
+            int nearest = -1;
+            for (int i = 0; i < aims.Count; i++)
+                if (!IsServed(aims[i]) && (nearest < 0 || aims[i].Distance < aims[nearest].Distance)) nearest = i;
+            return nearest;
+        }
+
+        private void UpdateLoft()
+        {
+            Vector3 velocity = Aircraft.rb.linearVelocity;
+            float speed = Mathf.Max(velocity.magnitude, 1f), climb = Mathf.Asin(Mathf.Clamp(velocity.y / speed, -1f, 1f)) * Mathf.Rad2Deg;
+            if (!approach.Valid) LoftReach = 0f;
+            else if (!loft.IsPulling)
+            {
+                levelWindow = Reach + (Mode == DropMode.Level ? BombsPlugin.FullTime.Value * speed : 0f);
+                FindLoftReach(speed);
+            }
+            bool wanted = pressIsLoft && IsPressed && droppedInPress == 0 && LoftReach > 0f && approach.OnCourse;
+            loft.Update(wanted, (approach.Distance - LoftReach) / speed, climb, approach.Distance < levelWindow);
+        }
+
+        /// <summary>A loft helps if the pull-up starts before the window for a level drop, or if a glide bomb goes much farther.</summary>
+        private void FindLoftReach(float speed)
+        {
+            float altitude = approach.Aim.Place.y + rules.Airburst, result, needed = levelWindow;
+            if (Mode == DropMode.Glide)
+            {
+                loftGlide.Update(rules.Flight, Aircraft, altitude, afterPullUp: true);
+                result = loftGlide.Result;
+                needed *= SmallestGlideGain;
+            }
+            else
+            {
+                loftFall.Update(Aircraft, rail, station, rules, altitude);
+                result = loftFall.Result;
+            }
+            LoftReach = result > needed * (LoftReach > 0f ? KeepLoft : 1f) ? result : 0f;
+        }
+
         // ---- Glide bombs ----
 
         private void FindGlideTargets()
@@ -289,10 +392,12 @@ namespace NOSim.Bombs
         {
             Vector3 way = place - Aircraft.GlobalPosition();
             way.y = 0f;
-            float distance = way.magnitude, speed = Aircraft.speed;
-            float turn = Vector3.Angle(way, Path) * Mathf.Deg2Rad * speed * speed / (TurnLoad * -Physics.gravity.y);
-            return distance > ShortestGlide && distance + turn < glide.Result;
+            return way.magnitude > ShortestGlide && way.magnitude + TurnLoss(way) < glide.Result;
         }
+
+        /// <summary>The distance that a bomb loses while it turns into this direction.</summary>
+        private float TurnLoss(Vector3 way) =>
+            Vector3.Angle(way, Path) * Mathf.Deg2Rad * Aircraft.speed * Aircraft.speed / (TurnLoad * -Physics.gravity.y);
 
         private void FindNosePlace()
         {
@@ -302,7 +407,8 @@ namespace NOSim.Bombs
 
         // ---- Trigger ----
 
-        private bool IsPressed => Sim.IsLocal && Time.timeSinceLevelLoad - lastPull < PressEnds;
+        /// <summary>A slow frame does not end the press.</summary>
+        private bool IsPressed => Sim.IsLocal && (Time.timeSinceLevelLoad - lastPull < PressEnds || Time.frameCount - lastPullFrame <= 1);
 
         internal void Pull(WeaponStation newStation, BombRules newRules, in TriggerPull pull)
         {
@@ -313,10 +419,12 @@ namespace NOSim.Bombs
             }
             Refresh(newStation, newRules);
             lastPull = Time.timeSinceLevelLoad;
+            lastPullFrame = Time.frameCount;
             if (pull.Starts)
             {
                 droppedInPress = 0;
                 pressMode = Mode;
+                pressIsLoft = approach.Valid && !approach.InWindow;
             }
             if (Mode != pressMode) return;
             if (pull.Held < rules.HoldTime || (droppedInPress > 0 && !rules.Ripples) || !station.Ready()) return;

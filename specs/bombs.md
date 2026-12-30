@@ -53,7 +53,11 @@ We do not change:
 - **BMB-2:** With a selected target, and level or in a climb, the HUD shows a line to the target (CCRP). You hold the trigger, and the computer drops the bomb at the correct moment. If you release the trigger, nothing drops.
 - **BMB-39:** While you hold the trigger, the way to drop does not change. If the nose goes down during CCRP, the computer still waits for the correct moment.
 - **BMB-3:** The computer calculates the drop from the current speed and climb. Thus a drop in a climb (loft) goes farther.
-- **BMB-34:** When the target comes into loft range, the HUD tells the pilot to pull up, and to which angle. The pilot holds the trigger, and the bomb drops in the climb. The pilot can also ignore this and continue level.
+- **BMB-40:** If the bomb cannot reach the target from the current course, the HUD shows `STEER`, the angle and the side. There is no `HOLD` and no time. Far from the target, 5° of error are permitted. Near the drop, the course must be accurate.
+- **BMB-41:** A range scale shows the target and the limits of the bomb early: `DROP` for a level drop, `MAX` for a glide bomb, and `LOFT`.
+- **BMB-34:** `HOLD` and the thick line appear 10 seconds before the drop. Until then, the HUD shows how far the target is out of range.
+- **BMB-42:** The moment when you press the trigger selects the way to drop. If you press it before `HOLD`, you get a loft: the HUD tells you when to pull up, and to which angle, and the bomb drops in the climb. If you press it at `HOLD` or later, you get a level drop. If you release the trigger, the loft stops.
+- **BMB-44:** If you asked for a loft but stay level, the computer drops the bomb as in a level drop.
 - **BMB-4:** For the drop, the datalink is sufficient. Line of sight and own sensors are not necessary.
 - **BMB-5:** The calculation includes terrain, wind and the drag of the bomb.
 - **BMB-6:** A bomb does not explode if it falls for less than its arming time. The HUD shows `TOO LOW` before the drop. The drop is still possible.
@@ -74,6 +78,7 @@ We do not change:
 - **BMB-15:** The bomb does not get a new position in flight. A target that drives away escapes.
 - **BMB-16:** While you hold the trigger, one bomb goes to each selected target that the bombs can reach, in all directions.
 - **BMB-17:** The range depends on height and speed, as for the real bomb.
+- **BMB-43:** If you press the trigger while the target is out of range, you also get a loft. The bomb leaves as soon as it can reach the target. The scale shows `LOFT` only if a loft gives 15% more range or more, thus at low height and high speed.
 
 ### GPO-500
 
@@ -118,12 +123,16 @@ We selected option B: the thick part of the line becomes shorter.
 
 ![The other cases](images/bombs-2-other.png)
 
+![Steering, range scale and loft](images/bombs-6-steering.png)
+
 | Case | Symbols |
 |---|---|
 | Dive (CCIP) | A fall line from the flight path marker to the impact point, with a circle at its end. The circle is also visible on the instrument panel, because the impact point is frequently 13 to 15 degrees below the path. Farther down, the line is dashed and has no circle. |
-| Level (CCRP) | The same circle around the target, and the fall line above it. The thick part of the line shows the time to the drop. At 10 seconds or more, the full line is thick. |
+| Level (CCRP) | The same circle around the target, and the fall line above it. The thick part of the line shows the time to the drop. It appears at 10 seconds. |
+| Wrong course | The line is dashed and shows where to fly. Three arrows show the side. |
+| Range scale | At the right side. The arrow is the target. The aircraft is at the lower end. |
 | Target out of view, also in a loft | The line hangs below the flight path marker and shows the time in the same way |
-| Loft, 2 seconds before | A thick ring flashes around the flight path marker, with a count and a tone |
+| Loft, 2 seconds before the pull-up | A thick ring flashes around the flight path marker, with a count and a tone |
 | Loft, pull up | Three wide arrows that move, the text `PULL UP`, and a gate at the climb angle |
 | Row of targets | The circle goes from target to target. A target that is too far to the side is dim. |
 | Glide bomb | A circle around each target that the bomb can reach, and the maximum range now |
@@ -142,10 +151,12 @@ For the PAB, only the unit that the next bomb will take has a filled symbol. Thu
 | Text | Cause |
 |---|---|
 | `TOO LOW` | The bomb would not explode (BMB-6) |
-| `OUT OF RANGE` | A glide bomb cannot reach the position |
+| `OUT OF RANGE` | A glide bomb without a selected target cannot reach the position |
+| `STEER` | The course does not go to the target. With the angle and the side. |
+| `TOO FAR` | The distance until the drop is possible. With `OR LOFT` if a loft reaches the target now. |
 | `NO LASER` | GPO-500: no laser can be on the target at the impact. It falls without guidance. |
 | `HOLD` | CCRP: the computer drops the bomb if you hold the trigger. With the time to the drop, or the quantity of targets left. |
-| `LOFT` | The target is in loft range. With the time to the drop. |
+| `LOFT` | You hold the trigger for a loft. With the time until the pull-up. |
 | `IN RANGE` | Glide bomb: the quantity of selected targets that it can reach |
 | `TOO CLOSE`, `SAFE` | GPO-N after the drop: your distance from the explosion, and the time to it |
 
@@ -184,6 +195,19 @@ For the PAB, only the unit that the next bomb will take has a filled symbol. Thu
 | Row of an AI pilot | 3 PABs for each target, or 6 with a load of 24 or more | A row compensates for the aim error |
 | Arming time | 3 to 4 s, GPO-N 8 or 16 s | Original values |
 | Push of an explosion on a falling bomb | 0.7 m/s for a PAB-250 at 27 m from another one | Estimate, not from published data. The original value is 12.6 m/s, which moves the bomb more than 100 m. It increases with the explosive^(2/3) and the side area of the bomb, and decreases with the distance and the mass. |
+
+### Loft of a glide bomb
+
+How much farther a glide bomb goes with a loft of 30°. The smaller number is for the PAB-80LR:
+
+| Height | 200 m/s | 270 m/s |
+|---|---|---|
+| 300 m | 8 to 16% | 27 to 35% |
+| 1000 m | 3 to 13% | 19 to 26% |
+| 2000 m | 1 to 6% | 14 to 20% |
+| 4000 m | -4 to 5% | 6 to 12% |
+
+A loft has a price: the bomb arrives slowly, at 60 to 140 m/s, and flies for approximately 2 minutes. Thus it is an easy target for the defenses.
 
 ### GBM-500LR: opening distance
 
@@ -278,6 +302,10 @@ At 120 FPS, a frame has 8.3 ms. The bomb sight costs 0.02 ms for each frame, and
 | Select the farther truck and drop one bomb. It takes the selected truck. | 10 |
 | Select five vehicles along your path and hold the trigger. One bomb falls for each. | 2, 13 |
 | Drop in level flight, then in a climb of 30°. The second bomb lands farther away. | 3 |
+| Fly beside a target. The HUD shows `STEER` until the course is correct. | 40 |
+| Press the trigger far from the target and follow the loft cues. Then do it again, but wait for `HOLD` and stay level. | 34, 42 |
+| Hold the trigger at `HOLD` and push the nose down. The bomb does not leave early. | 39 |
+| Fly low and fast at a target that a PAB-250LR cannot reach. Hold the trigger and pull up. | 43 |
 | Fly very low. The HUD shows `TOO LOW`, and the bomb does not explode. | 6 |
 | Drop two glide bombs at two targets in different directions. | 14, 16 |
 | Drop a glide bomb at a truck that drives. The truck escapes. | 15 |
@@ -312,29 +340,7 @@ At 120 FPS, a frame has 8.3 ms. The bomb sight costs 0.02 ms for each frame, and
 | The correction is small, and the HUD shows it | The PABs must feel like dumb bombs |
 | The GPO-N has no guidance | The older B61 bombs also have none, and an error of 100 m is not important for this yield |
 | The bomb sight has a line that becomes shorter | It gives our HUD its own identity |
+| The pilot selects the loft with the moment of the press | Before, the computer started the loft cues, and the pilot confused them with a level drop |
 | The datalink is sufficient for the drop | The computer and the stored position need only a position |
 
-### Proposal after the first test flight
-
-The pilot flew scenarios 11 to 15. The weapons were good, but three things were not clear: when a loft starts, what to do with a glide bomb that is out of range, and `HOLD` on a course that does not go to the target.
-
-![Steering, range scale and loft](images/bombs-6-steering.png)
-
-- **BMB-40:** `HOLD` and the time show only if the bomb can reach the target from the current course. If not, the HUD shows `STEER`, the angle and the side. The line shows where to fly.
-- **BMB-41:** A range scale shows the target and the limits of the bomb before they are important: `LOFT` and `DROP`, or `MAX` for a glide bomb.
-- **BMB-42:** Only the pilot starts a loft, with a climb of more than 5°, between the marks `LOFT` and `DROP`. The large cues appear only then. This replaces BMB-34, where the computer started the cues.
-- **BMB-43:** A glide bomb also has a `LOFT` mark, but only if a loft gives 15% more range or more. While the pilot holds the trigger, the bomb leaves as soon as it can reach the target. If the target is too far, the text tells the missing distance.
-
-How much farther a glide bomb goes with a loft of 30°:
-
-| Height | 200 m/s | 270 m/s |
-|---|---|---|
-| 300 m | 8 to 16% | 27 to 35% |
-| 1000 m | 3 to 13% | 19 to 26% |
-| 2000 m | 1 to 6% | 14 to 20% |
-| 4000 m | -4 to 5% | 6 to 12% |
-
-| Open question | Proposal |
-|---|---|
-| Who starts the loft? | The pilot, as in BMB-42 |
-| Does the ring with `LOFT 2` stay? | No. It comes also if the pilot wants to fly level. The gate, the arrows and `PULL UP` stay. |
+There are no open questions.

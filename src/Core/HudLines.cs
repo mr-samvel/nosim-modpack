@@ -104,6 +104,14 @@ namespace NOSim.Core
             drawing.Quad(center + Vector3.up * size, center + Vector3.right * size, center + Vector3.down * size, center + Vector3.left * size);
         }
 
+        /// <summary>A filled arrow.</summary>
+        /// <param name="halfHeight">In HUD units.</param>
+        public void Arrow(Vector3 tip, Vector3 back, float halfHeight)
+        {
+            Vector3 way = tip - back, side = new Vector3(-way.y, way.x, 0f).normalized * (halfHeight * Unit);
+            drawing.Quad(tip, back + side, back, back - side);
+        }
+
         public void End(Color color)
         {
             part.enabled = !drawing.IsEmpty;

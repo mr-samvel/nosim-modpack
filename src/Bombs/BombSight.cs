@@ -27,12 +27,14 @@ namespace NOSim.Bombs
         private const float NearFactor = 2.5f, SmallestNear = 4f; // CORE-39: the area where groups divide, compared with the circle, and in degrees
         private const float LabelSpace = 2.5f;
         private const float ChoiceInterval = 0.2f;
-        private const string LinesName = "NOSim bomb sight", TextName = "NOSim bomb text";
+        private const float ChevronHalf = 0.9f, ChevronStep = 2.1f, ChevronStart = 3.6f;
+        private const string TargetLinesName = "NOSim bomb target", LinesName = "NOSim bomb sight", TextName = "NOSim bomb text";
 
         private readonly HashSet<Unit> outOfReach = new HashSet<Unit>();
         private readonly List<Unit> selectedNow = new List<Unit>();
 
-        private HudLines lines;
+        private HudLines lines, targetLines; // The target has a different color.
+        private readonly RangeScale scale = new RangeScale();
         private TextMeshPro cue, big, angle;
         private BombRules rules;
         private DropComputer computer;
@@ -60,6 +62,8 @@ namespace NOSim.Bombs
             big = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
             angle = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
             big.fontSize *= BigText;
+            if (!scale.Create(transform)) return false;
+            targetLines = HudLines.Create(TargetLinesName, transform);
             lines = HudLines.Create(LinesName, transform);
             return true;
         }
@@ -72,6 +76,8 @@ namespace NOSim.Bombs
             cue.enabled = big.enabled = angle.enabled = false;
             ShowParts(aircraft);
 
+            scale.Hide();
+            targetLines.Begin();
             lines.Begin();
             BombGuidance nuclear = BombGuidance.Nuclear;
             bool canSee = !aircraft.gearDeployed && PlaceMarker();
@@ -90,6 +96,8 @@ namespace NOSim.Bombs
             ColorTheme theme = ThemeManager.Active.ColorTheme;
             Color color = warning ? theme.Warning : theme.AllClear;
             lines.End(color);
+            targetLines.End(theme.HudUnitSelected);
+            scale.SetColor(color);
             cue.color = big.color = angle.color = color;
         }
 
@@ -152,24 +160,24 @@ namespace NOSim.Bombs
 
         private void DrawLevel()
         {
-            if (!computer.TryGetNext(out DropComputer.Aim aim)) return;
+            ref readonly DropComputer.Approach next = ref computer.Next;
+            if (!next.Valid) return;
+            DropComputer.Aim aim = next.Aim;
             foreach (DropComputer.Aim other in computer.Aims) if (!other.InReach && other.Unit != aim.Unit) outOfReach.Add(other.Unit);
-            bool low = warning = computer.TooLow;
             float time = computer.TimeToDrop(aim);
             LoftPlan.LoftState loft = computer.Loft.State;
+            bool pulls = loft != LoftPlan.LoftState.None && loft != LoftPlan.LoftState.Waits;
+            bool low = warning = computer.TooLow && (next.InWindow || loft == LoftPlan.LoftState.InGate);
+            DrawScale(BombCues.Drop, next.Distance);
 
             // The line is above the target when the path of the bomb goes over it. Wind and turns are included.
-            Vector3 goal = aim.Place.ToLocalPosition(), way = goal - aircraft.transform.position, path = computer.Path;
-            Vector3 flat = new Vector3(way.x, 0f, way.z);
-            float turn = Mathf.Atan2(aim.Side, Mathf.Max(flat.magnitude, 1f)) * Mathf.Rad2Deg;
-            float climb = Mathf.Asin(Mathf.Clamp(aircraft.rb.linearVelocity.normalized.y, -1f, 1f)) * Mathf.Rad2Deg;
-            Vector3 bearing = Quaternion.AngleAxis(Mathf.Clamp(turn, -ViewSide, ViewSide), Vector3.up) * path;
+            Vector3 goal = aim.Place.ToLocalPosition(), way = goal - aircraft.transform.position, bearing = BearingOf(next.Turn);
+            float climb = Climb;
             if (!lines.PlaceOfDirection(DirectionAt(bearing, climb), out Vector3 top)) return;
             top -= up * (MarkerSpace * Unit);
 
-            bool inView = loft == LoftPlan.LoftState.None && IsInView(way);
             Vector3 end;
-            if (inView)
+            if (!pulls && IsInView(way))
             {
                 lines.Place(goal, out Vector3 center);
                 float radius = CircleRadius(goal);
@@ -183,25 +191,67 @@ namespace NOSim.Bombs
                 end = top - up * (HangingLine * Unit);
                 bottom = end - up * (CueSpace * Unit);
             }
-            DrawThin(top, end, low);
-            if (!low && computer.HasSolution)
+            DrawThin(top, end, low || !next.OnCourse);
+            if (!next.OnCourse)
+            {
+                DrawSteer(next.Turn);
+                lastLoft = LoftPlan.LoftState.None;
+                return;
+            }
+            if (!low && (next.InWindow || loft == LoftPlan.LoftState.Pull || loft == LoftPlan.LoftState.InGate))
             {
                 float part = Mathf.Clamp01(time / Mathf.Max(BombsPlugin.FullTime.Value, 1f));
                 if (part > 0f) lines.Line(end, Vector3.Lerp(end, top, part), ThickLine);
             }
-            if (low)
-            {
-                ShowCue(BombCues.TooLow, bottom);
-                return;
-            }
-            if (loft == LoftPlan.LoftState.None || loft == LoftPlan.LoftState.InGate)
-            {
-                int left = computer.TargetsLeft;
-                string text = left > 1 ? $"{BombCues.Hold}  {left}" : $"{BombCues.Hold}  {Mathf.Max(0, Mathf.CeilToInt(time))}s";
-                ShowCue(HasNoLaser(aim.Unit) ? $"{text}\n{LaunchCue.NoLaser.Text}" : text, bottom);
-            }
-            if (loft != LoftPlan.LoftState.None) DrawLoft(loft, bearing, climb, time);
+            if (pulls) DrawLoft(loft, bearing, climb, time);
+            else if (low) ShowCue(BombCues.TooLow, bottom);
+            else if (loft == LoftPlan.LoftState.Waits) ShowCue(LoftWaitText, bottom);
+            else if (!next.InWindow) ShowCue(TooFarText(next), bottom);
+            else ShowCue(HoldText(time, aim.Unit), bottom);
+            if (loft == LoftPlan.LoftState.InGate) ShowCue(low ? BombCues.TooLow : HoldText(time, aim.Unit), bottom);
             lastLoft = loft;
+        }
+
+        // ---- Course, range and texts, for all bombs ----
+
+        /// <summary>The climb of the aircraft in degrees.</summary>
+        private float Climb => Mathf.Asin(Mathf.Clamp(aircraft.rb.linearVelocity.normalized.y, -1f, 1f)) * Mathf.Rad2Deg;
+
+        private Vector3 BearingOf(float turn) => Quaternion.AngleAxis(Mathf.Clamp(turn, -ViewSide, ViewSide), Vector3.up) * computer.Path;
+
+        /// <summary>BMB-40</summary>
+        private void DrawSteer(float turn)
+        {
+            Vector3 side = new Vector3(up.y, -up.x, 0f) * (Mathf.Sign(turn) * Unit);
+            for (int i = 0; i < Arrows; i++)
+            {
+                Vector3 tip = marker + side * (ChevronStart + i * ChevronStep), back = side * ChevronHalf, high = up * (ChevronHalf * Unit);
+                float width = Mathf.Lerp(0.2f, 0.45f, (float)i / (Arrows - 1));
+                lines.Line(tip - back + high, tip, width);
+                lines.Line(tip - back - high, tip, width);
+            }
+            ShowCue($"{BombCues.Steer}  {Mathf.Max(1f, Mathf.Abs(turn)):0}° {(turn < 0f ? BombCues.Left : BombCues.Right)}", marker - up * ((MarkerSpace + HangingLine + CueSpace) * Unit));
+        }
+
+        private void DrawScale(string name, float distance)
+        {
+            if (lines.PlaceOfDirection(aircraft.transform.forward, out Vector3 center))
+                scale.Draw(lines, targetLines, center, name, computer.Reach, computer.LoftReach, distance);
+        }
+
+        private string LoftWaitText => $"{BombCues.Loft}  {Mathf.CeilToInt(computer.Loft.Seconds)}s";
+
+        private string TooFarText(in DropComputer.Approach next)
+        {
+            string text = $"{UnitConverter.DistanceReading(Mathf.Max(next.Missing, 0f))} {BombCues.TooFar}";
+            return next.Distance < computer.LoftReach ? $"{text}\n{BombCues.OrLoft}" : text;
+        }
+
+        private string HoldText(float time, Unit target)
+        {
+            int left = computer.TargetsLeft;
+            string text = left > 1 ? $"{BombCues.Hold}  {left}" : $"{BombCues.Hold}  {Mathf.Max(0, Mathf.CeilToInt(time))}s";
+            return HasNoLaser(target) ? $"{text}\n{LaunchCue.NoLaser.Text}" : text;
         }
 
         /// <summary>No laser can be on the target at the impact, so the bomb falls without guidance.</summary>
@@ -258,7 +308,6 @@ namespace NOSim.Bombs
 
         private void DrawGlide()
         {
-            float maximum = computer.GlideDistance;
             int inReach = 0;
             foreach (DropComputer.Aim aim in computer.Aims)
             {
@@ -284,9 +333,33 @@ namespace NOSim.Bombs
                 }
                 inReach = reached ? 1 : 0;
             }
-            if (maximum <= 0f) return;
-            string state = inReach > 0 ? $"{BombCues.InRange}  {inReach}" : LaunchCue.OutOfRange.Text;
-            ShowCue($"{state}    {BombCues.Maximum} {UnitConverter.DistanceReading(maximum)}", marker - up * ((HangingLine + CueSpace) * Unit));
+            if (computer.Reach <= 0f) return;
+            Vector3 cuePlace = marker - up * ((HangingLine + CueSpace) * Unit);
+            ref readonly DropComputer.Approach next = ref computer.Next;
+            if (!next.Valid)
+            {
+                string state = inReach > 0 ? BombCues.InRange : LaunchCue.OutOfRange.Text;
+                if (computer.Aims.Count == 0) ShowCue($"{state}    {BombCues.Maximum} {UnitConverter.DistanceReading(computer.Reach)}", cuePlace);
+                return;
+            }
+            DrawScale(BombCues.Maximum, next.Distance);
+            LoftPlan.LoftState loft = computer.Loft.State;
+            if (inReach > 0) ShowCue($"{BombCues.InRange}  {inReach}", cuePlace);
+            else if (next.TooClose) ShowCue(LaunchCue.TooClose.Text, cuePlace);
+            else if (!next.OnCourse)
+            {
+                if (lines.PlaceOfDirection(DirectionAt(BearingOf(next.Turn), Climb), out Vector3 top)) DrawThin(top - up * (MarkerSpace * Unit), top - up * ((MarkerSpace + HangingLine) * Unit), true);
+                DrawSteer(next.Turn);
+            }
+            else if (loft == LoftPlan.LoftState.Waits) ShowCue(LoftWaitText, cuePlace);
+            else if (loft == LoftPlan.LoftState.None) ShowCue(TooFarText(next), cuePlace);
+            else
+            {
+                bottom = cuePlace;
+                DrawLoft(loft, BearingOf(next.Turn), Climb, 0f);
+                if (loft != LoftPlan.LoftState.Ready) ShowCue(TooFarText(next), cuePlace);
+            }
+            lastLoft = loft;
         }
 
         /// <summary>BMB-29</summary>

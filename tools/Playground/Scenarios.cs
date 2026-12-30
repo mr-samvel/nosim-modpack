@@ -285,7 +285,7 @@ namespace NOSim.Playground
                 {
                     "Dive at the group at the left. Put the circle on one truck and drop one bomb.",
                     "Select the row at the center (long press), fly level along it and hold the trigger.",
-                    "Fly low (300 m) at the armored vehicles at the right, 10 km away. Follow the loft cues.",
+                    "Fly low (300 m) at the armored vehicles at the right, 10 km away. Hold the trigger before HOLD appears, and follow the loft cues.",
                     "Fly very low. The sight shows TOO LOW, and the bomb does not explode."
                 },
                 Player = new Plane { Type = Planes.Brawler, Weapons = brawlerPab, Mixed = true, Distance = 11000f, Height = 1200f, Speed = 200f },
@@ -304,7 +304,7 @@ namespace NOSim.Playground
                 {
                     "Select some vehicles. A circle shows the ones in reach. Hold the trigger: one bomb goes to each.",
                     "Without a target, point the nose at the ground and drop.",
-                    "Climb, and look at MAX.",
+                    "Fly low and fast at a target that is too far. Hold the trigger and pull up: a loft reaches farther.",
                     "Attack the truck that moves. The bomb goes to its old position.",
                     "Use the GBM-500LR against the group of nine trucks."
                 },

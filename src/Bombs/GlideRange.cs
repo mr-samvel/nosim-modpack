@@ -4,7 +4,7 @@ using UnityEngine;
 namespace NOSim.Bombs
 {
     /// <summary>
-    /// How far a glide bomb flies if the aircraft drops it now (BMB-17).
+    /// How far a glide bomb flies if the aircraft drops it now (BMB-17), or after a pull-up (BMB-43).
     /// It uses the same rules as the flight of the bomb: level until the best glide angle, then this angle until the ground.
     /// </summary>
     internal sealed class GlideRange
@@ -26,7 +26,8 @@ namespace NOSim.Bombs
             Result = 0f;
         }
 
-        internal void Update(MissileFlight bomb, Aircraft aircraft, float targetAltitude)
+        /// <param name="afterPullUp">The aircraft pulls up first. The result includes the distance of the pull-up.</param>
+        internal void Update(MissileFlight bomb, Aircraft aircraft, float targetAltitude, bool afterPullUp = false)
         {
             if (!busy)
             {
@@ -37,6 +38,14 @@ namespace NOSim.Bombs
                 speed = Mathf.Max(velocity.magnitude, SlowestSpeed);
                 climb = Mathf.Asin(Mathf.Clamp(velocity.y / speed, -1f, 1f));
                 end = targetAltitude;
+                if (afterPullUp)
+                {
+                    PullUp pull = new PullUp(speed);
+                    distance = pull.Forward;
+                    height += pull.Up;
+                    speed = Mathf.Max(pull.Speed, SlowestSpeed);
+                    climb = pull.Angle;
+                }
                 busy = true;
             }
             for (int i = 0; i < StepsPerFrame; i++)
