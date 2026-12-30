@@ -52,6 +52,7 @@ We do not change:
 - **BMB-1:** Without a selected target, or in a dive, the HUD shows where the bomb lands (CCIP). The bomb drops when you press the trigger.
 - **BMB-2:** With a selected target, and level or in a climb, the HUD shows a line to the target (CCRP). You hold the trigger, and the computer drops the bomb at the correct moment. If you release the trigger, nothing drops.
 - **BMB-3:** The computer calculates the drop from the current speed and climb. Thus a drop in a climb (loft) goes farther.
+- **BMB-34:** When the target comes into loft range, the HUD tells the pilot to pull up, and to which angle. The pilot holds the trigger, and the bomb drops in the climb. The pilot can also ignore this and continue level.
 - **BMB-4:** For the drop, the datalink is sufficient. Line of sight and own sensors are not necessary.
 - **BMB-5:** The calculation includes terrain, wind and the drag of the bomb.
 - **BMB-6:** A bomb does not explode if it falls for less than its arming time. The HUD shows `TOO LOW` before the drop. The drop is still possible.
@@ -61,7 +62,7 @@ We do not change:
 - **BMB-7:** The bomb falls without guidance. Its fins turn the nose into the direction of flight.
 - **BMB-8:** A short time before the impact, the seeker starts. It looks for enemy ground units and ships in the *correction area* around the impact point.
 - **BMB-9:** The correction area is the area that the bomb can really reach with its fins in that time. It is small, and never larger than the limit in section 6. A faster fall gives a larger area.
-- **BMB-10:** The seeker takes a selected target in the area. If there is none, it takes the unit that is nearest to the impact point.
+- **BMB-10:** The seeker first looks for the units that were selected **at the moment of the drop**. If none of them is in the area, it takes the unit that is nearest to the impact point. A later change of the selection has no effect.
 - **BMB-11:** Each of your bombs takes a different unit. If there are more bombs than units, the bombs share them.
 - **BMB-12:** If the area is empty, the bomb continues to fall to the impact point.
 - **BMB-13:** With more than one selected target, the computer drops one bomb for each target along your path. If you hold the trigger after the last one, more bombs fall at the ripple interval.
@@ -83,15 +84,16 @@ We do not change:
 
 ### GPO-2P
 
+- **BMB-35:** The GPO-2P does the same job as the GPO-500, with two times the explosive, and a head that goes through concrete. The price is its mass, its cost and the small quantity that an aircraft can carry.
 - **BMB-23:** The bomb gets a stored position as in BMB-14, and guides itself there. It has no wings, so you must drop near the correct moment. It dives steeply at the end.
 - **BMB-24:** If a laser is on its target in the last seconds, it follows the laser. Without a laser, it continues to the stored position.
 - **BMB-25:** It goes into the target and explodes after a delay.
 
 ### Other bombs
 
-- **BMB-26:** The GBM-500LR glides to one stored position. It opens near this position. Each submunition looks for its own vehicle in the *search area*, and each takes a different one.
+- **BMB-26:** The GBM-500LR glides to one stored position. It opens at the original distance. Each submunition looks for its own vehicle in the *search area*, and each takes a different one.
 - **BMB-27:** The Demolition Bomb guides itself to one stored position. It has no seeker. It explodes above the ground.
-- **BMB-28:** The GPO-N has no guidance. It uses BMB-1 to BMB-6, one bomb for each drop, and a long hold time.
+- **BMB-28:** The GPO-N has no guidance. It uses BMB-1 to BMB-6, one bomb for each drop, and the hold time of section 6.
 - **BMB-29:** After the drop of a GPO-N, the HUD shows the time to the explosion and if you are far enough away.
 
 ### Damage
@@ -100,11 +102,21 @@ We do not change:
 
 ## 4. HUD
 
-| Mode | Symbols |
+The bomb sight is not the rocket sight. The F-16 and VTOL VR give ideas, but the parts agree with our other symbols: thin green lines, filled units, and a thick part that shows what is left.
+
+![Bomb sight, two options](images/bombs-1-sights.png)
+
+![The other cases](images/bombs-2-other.png)
+
+| Case | Symbols |
 |---|---|
-| CCIP | A fall line from the flight path marker to the impact point, with the circle of the bomb at its end |
-| CCRP | A vertical line through the target, a mark that moves down to the drop, and the same circle around the target |
-| Glide bomb | A scale with the shortest and the longest distance that the bomb can reach now |
+| Dive (CCIP) | A fall line from the flight path marker to the impact point, with a circle at its end |
+| Level (CCRP) | The same circle around the target, and the fall line above it. The line shows the time to the drop: a bar moves down (option A), or its thick part becomes shorter (option B). At 10 seconds or more, the time is full. |
+| Target out of view, also in a loft | The line hangs below the flight path marker and shows the time in the same way |
+| Loft | A bar at the climb angle, and an arrow |
+| Row of targets | The circle goes from target to target. A target that is too far to the side is dim. |
+| Glide bomb | A circle around each target that the bomb can reach, and the maximum range now |
+| GPO-N after the drop | The thick part is the distance that you still need |
 
 The circle always has the real size of the area on the ground. It changes with height, speed and distance:
 
@@ -113,16 +125,18 @@ The circle always has the real size of the area on the ground. It changes with h
 | PAB | Correction area (BMB-9) |
 | GBM-500LR | Search area |
 | Demolition Bomb, GPO-N | Area in which the explosion destroys trucks |
-| GPO-500, GPO-2P | No circle, only a small cross |
+| GPO-500, GPO-2P | No circle |
 
-Units in the circle have filled symbols, as in [CORE-39 and CORE-40](core.md#units-near-the-sight). For the PAB, only the unit that the next bomb will take has a filled symbol. Thus you see the result before the drop.
-
+For the PAB, only the unit that the next bomb will take has a filled symbol. Thus you see the result before the drop. The groups near the circle divide, as in [CORE-39](core.md#units-near-the-sight).
 | Text | Cause |
 |---|---|
 | `TOO LOW` | The bomb would not explode (BMB-6) |
 | `OUT OF RANGE` | A glide bomb cannot reach the position |
 | `NO LASER` | GPO-500: no laser can be on the target at the impact. It falls without guidance. |
-| `HOLD` | CCRP: the computer drops the bomb if you hold the trigger |
+| `HOLD` | CCRP: the computer drops the bomb if you hold the trigger. With the time to the drop, or the quantity of targets left. |
+| `LOFT` | The target is in loft range. With the time to the drop. |
+| `IN RANGE` | Glide bomb: the quantity of selected targets that it can reach |
+| `TOO CLOSE`, `SAFE` | GPO-N after the drop: your distance from the explosion, and the time to it |
 
 | Status word | Meaning |
 |---|---|
@@ -134,7 +148,8 @@ Units in the circle have filled symbols, as in [CORE-39 and CORE-40](core.md#uni
 
 ## 5. AI
 
-- **BMB-31:** An AI pilot uses the same rules. The original AI drops up to 2 seconds too early or too late, which is 400 m. It must thus drop at the correct moment.
+- **BMB-31:** An AI pilot uses the same rules, and it makes errors as a person does. Each attack gets a random error in the aim, and a pilot with less skill gets a larger one. Thus some bombs miss.
+- **BMB-36:** The original AI drops up to 2 seconds too early or too late, which is 400 m, because the bomb corrects it. The new error must be much smaller, but not zero.
 - **BMB-32:** An AI pilot drops the GPO-500 only if a laser can be on the target at the impact.
 - **BMB-33:** AI bombers drop a row of PABs on a group.
 
@@ -143,7 +158,7 @@ Units in the circle have filled symbols, as in [CORE-39 and CORE-40](core.md#uni
 | Value | PAB-125 | PAB-250 | PAB-80LR | PAB-250LR | Reason |
 |---|---|---|---|---|---|
 | Seeker time | 3 s | 3 s | 3 s | 3 s | Calculated: the fins can correct 50 to 60 m from 500 to 2000 m of height |
-| Limit of the correction area | 60 m | 60 m | 60 m | 60 m | It must feel like a dumb bomb |
+| Limit of the correction area | 40 m | 40 m | 40 m | 40 m | It must feel like a dumb bomb. The larger explosion helps with small errors. |
 | Ripple interval | 0.15 s | 0.15 s | 0.25 s | 0.3 s | Original values |
 | Longest range from 12 km of height | - | - | 110 km | 80 km | Published ranges of the real bombs |
 | Range from 2 km of height | - | - | 23 km | 16 km | Result of the line above |
@@ -151,10 +166,37 @@ Units in the circle have filled symbols, as in [CORE-39 and CORE-40](core.md#uni
 | Other values | Default | Reason |
 |---|---|---|
 | Laser time, GPO-500 | 10 s | Real bombs of this type fall short if the laser is on too early |
-| GBM-500LR: distance at which it opens | 0.6 km | It was 2.5 km. The bomb must come near the defenses. |
+| GBM-500LR: distance at which it opens | 2.5 km | Original value. See the test below. |
 | GBM-500LR: search area | 300 m | It was 400 m |
-| Hold time, GPO-N | 2 s | The drop is a deliberate action |
+| Hold time, GPO-N | 1 s | The drop is a deliberate action |
+| Aim error of an AI pilot with full skill | 25 m on average | Estimate. We compare it with the drops of the player. |
 | Arming time | 3 to 4 s, GPO-N 8 or 16 s | Original values |
+
+### GBM-500LR: opening distance
+
+Four bombs attack a defended tank in the original game. How frequently the tank is destroyed, 6 trials each:
+
+| Opens at | No defense | CRAM | gun | infrared SAM | radar SAM | long-range SAM | CRAM + radar SAM |
+|---|---|---|---|---|---|---|---|
+| 2.5 km | 100% | 100% | 100% | 100% | 83% | 83% | 67% |
+| 1.2 km | 83% | 17% | 83% | 100% | 17% | 0% | 0% |
+| 0.6 km | 100% | 0% | 100% | 100% | 0% | 0% | 0% |
+
+Thus the bomb must open early. A laser stops it in all cases. We measure it again when the glide is slower.
+
+### Explosion
+
+The *kill distance* is the distance at which the explosion alone destroys the unit. In the Rockets module we made it larger, but the bombs still have the original values. Thus the PAB-125 with 100 kg of yield is not better than the AGR-24 with 10 kg:
+
+| Kill distance | AGR-18 | AGR-24 | PAB-80LR | PAB-125 | PAB-250 | GPO-500 | GPO-2P |
+|---|---|---|---|---|---|---|---|
+| Trucks, now | 15 m | 21 m | 20 m | 22 m | 27 m | 34 m | 43 m |
+| Trucks, proposal | - | - | 28 m | 32 m | 42 m | 55 m | 60 m |
+| Armored vehicles, now | 8 m | 12 m | 17 m | 18 m | 23 m | 29 m | 36 m |
+| Tanks, now | 0 m | 0 m | 10 m | 11 m | 13 m | 17 m | 22 m |
+| Tanks, proposal | - | - | 3 m | 3 m | 6 m | 12 m | 15 m |
+
+The proposals are estimates from the quantity of explosive in the real weapons. Armored vehicles keep their values.
 
 ### Damage
 
@@ -172,14 +214,12 @@ Thus the game already protects the hardest structures from small bombs. But the 
 
 | Target | PAB-80LR, PAB-125 | PAB-250, PAB-250LR | GPO-500 | GPO-2P |
 |---|---|---|---|---|
-| Trucks, radars, light vehicles | Good, also near the target | Good, also near the target | Good, large area | Direct hit only |
-| Armored vehicles | Direct hit, or very near | Good | Good | Direct hit only |
-| Tanks | Direct hit only | Direct hit, or very near | Good | Direct hit only |
+| Trucks, radars, light vehicles | Good, also near the target | Good, also near the target | Good, large area | Good, but expensive |
+| Armored vehicles | Good | Good | Good | Good, but expensive |
+| Tanks | Direct hit only | Direct hit, or very near | Good | Good, but expensive |
 | Pillboxes, infantry bunkers | Weak: 3 to 4 bombs | Direct hit: 1 to 2 bombs | Good | Good |
 | Hangars, factories | Weak | 3 to 4 bombs | Good: 1 to 2 bombs | Good |
 | Aircraft shelters, munitions bunkers, underground hangars | No effect | No effect | Almost no effect | Good: 1 bomb |
-
-The kill distance of the PAB-125 against a tank is now 11 m. For "direct hit", it must be 3 m or less.
 
 ## 7. Technical approach
 
@@ -218,7 +258,15 @@ The kill distance of the PAB-125 against a tank is now 11 m. For "direct hit", i
 
 ## 9. Changes in other specs
 
-- **Core:** a symbol gets a small `L` at its left side while a teammate lases the unit, if the selected weapon can use this laser. Today the HUD does not show it. This also helps the AGM-48.
+- **Core, laser of a teammate:** the symbol of a unit gets a mark while a teammate lases it, if the selected weapon can use this laser. Today the HUD does not show it. This also helps the AGM-48. We select one of these marks:
+
+![Marks for the laser of a teammate](images/bombs-4-teammate-laser.png)
+
+- **Core, structures:** while the selected weapon can attack structures, enemy structures have symbols, and you can select them from the HUD. Hard structures have a different symbol. A structure that the weapon cannot destroy has a small marker. We select one of these options:
+
+![Symbols for structures](images/bombs-3-structures.png)
+
+- **Core, AI:** the aim error of BMB-31 applies to all unguided weapons, thus also to the rockets.
 - **Vision:** bombs with a stored position can use the datalink. The price is that the position does not change after the drop.
 - **Vision:** glide bombs do not keep their original range.
 
@@ -233,7 +281,8 @@ The kill distance of the PAB-125 against a tank is now 11 m. For "direct hit", i
 
 Open questions:
 
-1. Is the GPO-N unguided? Proposal: yes. The older B61 bombs fall without guidance and miss by 110 to 170 m, which is not important for this yield. The bomb of the game also has a parachute, as the older versions have.
-2. Is a correction of 60 m at most, in 3 seconds, small enough?
-3. Is the damage table correct?
-4. Is the `L` the correct mark for the laser of a teammate?
+1. Which bomb sight: A or B? Proposal: B. The size of the thick part is easy to see without looking at it directly.
+2. Which structure symbol: A, B or C? Proposal: A. It follows our rule that a box is a target that you see, and a round symbol is datalink only.
+3. Which mark for the laser of a teammate: A, B, C or D? Proposal: C.
+4. Are the new kill distances correct?
+5. Is the GPO-N unguided? Proposal: yes. The older B61 bombs fall without guidance and miss by 110 to 170 m, which is not important for this yield.
