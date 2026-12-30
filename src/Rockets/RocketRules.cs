@@ -107,11 +107,10 @@ namespace NOSim.Rockets
         /// <summary>RKT-9: turns the direction of one rocket by a random angle.</summary>
         internal Quaternion RandomError(Quaternion attitude)
         {
-            float deviation = spread.Value * MetersToRadians / SpreadInDeviations;
-            // The size and the direction of an error with a normal distribution
-            float size = deviation * Mathf.Sqrt(-2f * Mathf.Log(1f - Random.value * 0.9999f)) * Mathf.Rad2Deg;
-            float direction = Random.value * 2f * Mathf.PI;
-            return Quaternion.AngleAxis(size, attitude * new Vector3(Mathf.Cos(direction), Mathf.Sin(direction), 0f));
+            const float largest = 4.3f; // Deviations. The function of the game has no limit.
+            float deviation = spread.Value * MetersToRadians / SpreadInDeviations * Mathf.Rad2Deg;
+            Vector2 error = Vector2.ClampMagnitude(new Vector2(GaussianRandom.NormalRandom(1f), GaussianRandom.NormalRandom(1f)), largest);
+            return Quaternion.AngleAxis(error.magnitude * deviation, attitude * error);
         }
 
         /// <summary>For rockets, the result is only advice (RKT-3).</summary>

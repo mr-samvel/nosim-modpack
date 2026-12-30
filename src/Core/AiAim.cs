@@ -20,9 +20,9 @@ namespace NOSim.Core
         public static float RandomError(Aircraft aircraft, float averageError)
         {
             const float deviationOfAverage = 1.2533f; // Of a normal distribution
-            float typicalError = averageError * deviationOfAverage;
-            float size = Mathf.Sqrt(-2f * Mathf.Log(1f - Random.value * 0.999f));
-            return size * Mathf.Cos(Random.value * 2f * Mathf.PI) * typicalError / Mathf.Max(aircraft.skill, LeastSkill);
+            const float largest = 4f; // The function of the game has no limit.
+            float size = Mathf.Clamp(GaussianRandom.NormalRandom(deviationOfAverage), -largest, largest);
+            return size * averageError / Mathf.Max(aircraft.skill, LeastSkill);
         }
     }
 }
