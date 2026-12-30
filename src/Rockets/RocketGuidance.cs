@@ -13,7 +13,6 @@ namespace NOSim.Rockets
         private const float SettleTime = 0.5f; // After the launch, the rocket needs a moment to see the laser.
 
         // The original values of LaserSeeker
-        internal const float ClearOfAircraft = 20f; // Nearer rockets do not hit the launch aircraft.
         private const float LongestGravityTime = 2f, HalfGravity = 4.905f, LongestLead = 10f, SlowestSpeed = 10f;
 
         private static readonly Dictionary<LaserSeeker, RocketGuidance> all = new Dictionary<LaserSeeker, RocketGuidance>();
@@ -49,7 +48,7 @@ namespace NOSim.Rockets
             seeker = laserSeeker;
             missile = thisMissile;
             topSpeed = missile.GetWeaponInfo().GetMaxSpeed();
-            RocketBlast.Add(missile, rules);
+            Blast.Add(missile, rules);
             SetAttitude(rules);
 
             if (!rules.Guided)
@@ -84,7 +83,7 @@ namespace NOSim.Rockets
         private void OnDestroy()
         {
             if (!ReferenceEquals(seeker, null)) all.Remove(seeker);
-            if (!ReferenceEquals(missile, null)) RocketBlast.Remove(missile);
+            if (!ReferenceEquals(missile, null)) Blast.Remove(missile);
         }
 
         /// <summary>Replaces the guidance of the original game.</summary>
@@ -97,7 +96,7 @@ namespace NOSim.Rockets
             if (sawLaser && missile.timeSinceSpawn >= guidanceDelay(seeker)) FlyToPoint();
             else Fall();
 
-            if (!missile.IsTangible() && missile.owner != null && !FastMath.InRange(missile.GlobalPosition(), missile.owner.GlobalPosition(), ClearOfAircraft))
+            if (!missile.IsTangible() && missile.owner != null && !FastMath.InRange(missile.GlobalPosition(), missile.owner.GlobalPosition(), MissileFlight.ClearOfAircraft))
                 missile.SetTangible(true);
         }
 
@@ -141,7 +140,7 @@ namespace NOSim.Rockets
         /// <summary>RKT-8: the fins only turn the nose into the direction of flight.</summary>
         private void Fall()
         {
-            missile.transform.rotation = RocketFlight.TurnToPath(missile.transform.rotation, missile.rb.linearVelocity, Time.fixedDeltaTime);
+            missile.transform.rotation = MissileFlight.TurnToPath(missile.transform.rotation, missile.rb.linearVelocity, Time.fixedDeltaTime);
             missile.rb.rotation = missile.transform.rotation;
             missile.rb.angularVelocity = Vector3.zero;
             // The steering of the game then has nothing to correct.

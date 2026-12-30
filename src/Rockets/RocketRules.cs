@@ -21,7 +21,7 @@ namespace NOSim.Rockets
     }
 
     /// <summary>Trigger, launch text and values of one rocket type (RKT-1 to RKT-3).</summary>
-    public class RocketRules : WeaponRules
+    public class RocketRules : WeaponRules, IBlastRules
     {
         private const float MetersToRadians = 0.001f;     // The spread is in meters for each kilometer.
         private const float CircleInSpreads = 2f;         // 94% of the rockets land in two times the spread.
@@ -76,10 +76,29 @@ namespace NOSim.Rockets
         {
             if (motor != null)
             {
-                RocketFlight.ChangeRocket(info.weaponPrefab, burnTime.Value, push.Value, drag.Value, motor.SlowestSpeed);
+                MissileFlight.ChangeRocket(info.weaponPrefab, burnTime.Value, push.Value, drag.Value, motor.SlowestSpeed);
                 info.armorTierEffectiveness = motor.MaximumArmorTier;
             }
-            RocketFlight.Of(info); // The first use needs some milliseconds. They must not occur in an attack.
+            MissileFlight.Of(info); // The first use needs some milliseconds. They must not occur in an attack.
+        }
+
+        /// <summary>RKT-15</summary>
+        public float BlastFactor(BlastTarget target)
+        {
+            switch (target)
+            {
+                case BlastTarget.LittleArmor: return LittleArmorFactor.Value;
+                case BlastTarget.LightArmor: return LightArmorFactor.Value;
+                case BlastTarget.HeavyArmor: return HeavyArmorFactor.Value;
+                default: return 1f;
+            }
+        }
+
+        /// <summary>An unguided ripple can destroy the unit. The AGR-24 has a better way for armored vehicles: the laser.</summary>
+        internal bool IsAreaTarget(Unit unit)
+        {
+            BlastTarget? type = Blast.TypeOf(unit);
+            return type == BlastTarget.LittleArmor || (!Guided && (type == BlastTarget.LightArmor || type == BlastTarget.Fortification));
         }
 
         /// <summary>The circle of the impact sight, in radians from its center (RKT-12).</summary>

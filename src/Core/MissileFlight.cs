@@ -4,18 +4,18 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-namespace NOSim.Rockets
+namespace NOSim.Core
 {
     /// <summary>
-    /// The fall of an unguided rocket (RKT-8), and the calculation of the point where it lands (RKT-11).
+    /// The flight of an unguided rocket or bomb (RKT-8 and BMB-7), and the calculation of the point where it lands (RKT-11 and BMB-5).
     /// The calculation does the same steps as the flight of a missile in the game (Missile.FixedUpdate).
     /// The method for the terrain comes from the bomb sight of the game (PhysicalHUDBombingState).
     /// </summary>
-    public sealed class RocketFlight
+    public sealed class MissileFlight
     {
         private const float FinTime = 0.25f;        // In this time, the fins remove most of the angle between the nose and the direction of flight.
         private const float SlowestFinSpeed = 30f;  // Below this speed the fins have no effect.
-        private const float LongestTime = 40f;
+        public const float ClearOfAircraft = 20f; // Nearer weapons do not hit the launch aircraft. This is the original value of LaserSeeker.
         private const float TerrainInterval = 0.25f; // In this time, the path is almost a straight line.
         private const int MostObjectsInTheWay = 8;
         private const int AirInterval = 5; // Steps
@@ -29,7 +29,7 @@ namespace NOSim.Rockets
         private static readonly AccessTools.FieldRef<Missile, AnimationCurve> dragCurve = AccessTools.FieldRefAccess<Missile, AnimationCurve>(nameof(dragCurve));
         private static readonly AccessTools.FieldRef<LaserSeeker, float> selfDestructAtSpeed = AccessTools.FieldRefAccess<LaserSeeker, float>(nameof(selfDestructAtSpeed));
 
-        private static readonly Dictionary<WeaponInfo, RocketFlight> all = new Dictionary<WeaponInfo, RocketFlight>();
+        private static readonly Dictionary<WeaponInfo, MissileFlight> all = new Dictionary<WeaponInfo, MissileFlight>();
 
         private readonly struct Motor
         {
@@ -47,13 +47,13 @@ namespace NOSim.Rockets
         private readonly AnimationCurve lift, drag;
         private readonly float startMass, finArea, soundDrag, damping, slowest;
 
-        public static RocketFlight Of(WeaponInfo info)
+        public static MissileFlight Of(WeaponInfo info)
         {
-            if (!all.TryGetValue(info, out RocketFlight flight)) all[info] = flight = new RocketFlight(info.weaponPrefab);
+            if (!all.TryGetValue(info, out MissileFlight flight)) all[info] = flight = new MissileFlight(info.weaponPrefab);
             return flight;
         }
 
-        private RocketFlight(GameObject prefab)
+        private MissileFlight(GameObject prefab)
         {
             Missile missile = prefab.GetComponent<Missile>();
             UnitOf(missile); // The first search is slow.
@@ -64,7 +64,7 @@ namespace NOSim.Rockets
             finArea = missile.GetFinArea();
             soundDrag = supersonicDrag(missile);
             damping = prefab.GetComponent<Rigidbody>().linearDamping;
-            slowest = selfDestructAtSpeed(prefab.GetComponent<LaserSeeker>());
+            slowest = prefab.TryGetComponent(out LaserSeeker seeker) ? selfDestructAtSpeed(seeker) : 0f;
         }
 
         // The motor of a missile is a private type of the game. The compiler cannot examine these names.
@@ -77,7 +77,7 @@ namespace NOSim.Rockets
             .Select(motor => new Motor(motor.Field<float>(MotorThrust).Value, motor.Field<float>(MotorBurnTime).Value, motor.Field<float>(MotorFuel).Value)).ToArray();
 
         /// <summary>RKT-20: changes the data of all rockets of this type, before the first one launches.</summary>
-        internal static void ChangeRocket(GameObject prefab, float burnTime, float push, float drag, float slowestSpeed)
+        public static void ChangeRocket(GameObject prefab, float burnTime, float push, float drag, float slowestSpeed)
         {
             Missile missile = prefab.GetComponent<Missile>();
             // The motor burns in complete physics steps. Half a step less gives a clear number of steps.
@@ -94,8 +94,84 @@ namespace NOSim.Rockets
             selfDestructAtSpeed(prefab.GetComponent<LaserSeeker>()) = slowestSpeed;
         }
 
+        /// <summary>BMB-17: changes the drag that the wings have when the nose points into the direction of flight.</summary>
+        public static void ChangeDrag(GameObject prefab, float smallestDrag)
+        {
+            Missile missile = prefab.GetComponent<Missile>();
+            Keyframe[] keys = dragCurve(missile).keys;
+            keys[0].value = smallestDrag;
+            dragCurve(missile) = new AnimationCurve(keys);
+        }
+
+        // ---- Forces, for the guidance of a weapon and for the range of a glide bomb ----
+
+        public float Mass => startMass;
+
+        /// <summary>The lift and the drag in newtons, for an angle between the nose and the direction of flight in radians.</summary>
+        public void Forces(float angle, float speed, float altitude, out float liftForce, out float dragForce)
+        {
+            float pressure = GameAssets.i.airDensityAltitude.Evaluate(altitude / Units.MetersPerKilometer) * 0.5f * finArea * speed * speed;
+            liftForce = lift.Evaluate(angle) * pressure;
+            dragForce = drag.Evaluate(angle) * pressure * SoundFactor(speed, altitude);
+        }
+
+        private const float AngleStep = 0.01f, LargestAngle = 0.5f; // Radians
+        private float strongestAngle, bestGlideAngle;
+
+        /// <summary>The angle with the largest lift.</summary>
+        public float StrongestAngle
+        {
+            get
+            {
+                if (strongestAngle > 0f) return strongestAngle;
+                float largest = 0f;
+                for (float angle = AngleStep; angle <= LargestAngle; angle += AngleStep)
+                {
+                    float now = lift.Evaluate(angle);
+                    if (now <= largest) continue;
+                    largest = now;
+                    strongestAngle = angle;
+                }
+                return strongestAngle;
+            }
+        }
+
+        /// <summary>The angle with the most lift for its drag. With it, a weapon glides farthest.</summary>
+        public float BestGlideAngle
+        {
+            get
+            {
+                if (bestGlideAngle > 0f) return bestGlideAngle;
+                float best = 0f;
+                for (float angle = AngleStep; angle <= LargestAngle; angle += AngleStep / 4f)
+                {
+                    float now = lift.Evaluate(angle) / drag.Evaluate(angle);
+                    if (now <= best) continue;
+                    best = now;
+                    bestGlideAngle = angle;
+                }
+                return bestGlideAngle;
+            }
+        }
+
+        /// <summary>The smallest angle that gives this lift, or the strongest angle if that is not possible.</summary>
+        public float AngleFor(float liftForce, float speed, float altitude)
+        {
+            Forces(StrongestAngle, speed, altitude, out float most, out _);
+            if (liftForce >= most) return StrongestAngle;
+            float low = 0f, high = StrongestAngle;
+            for (int i = 0; i < 8; i++)
+            {
+                float middle = (low + high) / 2f;
+                Forces(middle, speed, altitude, out float now, out _);
+                if (now < liftForce) low = middle;
+                else high = middle;
+            }
+            return high;
+        }
+
         /// <summary>The fins turn the nose into the direction of flight, as on an arrow.</summary>
-        internal static Quaternion TurnToPath(Quaternion attitude, Vector3 velocity, float time)
+        public static Quaternion TurnToPath(Quaternion attitude, Vector3 velocity, float time)
         {
             if (velocity.sqrMagnitude < SlowestFinSpeed * SlowestFinSpeed) return attitude;
             Quaternion path = Quaternion.LookRotation(velocity, attitude * Vector3.up);
@@ -104,16 +180,26 @@ namespace NOSim.Rockets
 
         private static float PartOfTurn(float time) => 1f - Mathf.Exp(-time / FinTime);
 
+        /// <summary>When a calculation stops.</summary>
+        public struct Limits
+        {
+            public float Distance, Time;
+            /// <summary>The game steps that one step of the calculation replaces. A bomb falls smoothly, so it does not need all of them.</summary>
+            public int StepSize;
+            /// <summary>The altitude of the target. The calculation then ignores the terrain. Null: the calculation looks for terrain and objects.</summary>
+            public float? Altitude;
+        }
+
         /// <summary>
         /// One calculation. It continues over many frames, because all steps in one frame can cause a stutter.
         /// The positions are relative to the start, because the game can move the origin of the world between two frames.
         /// </summary>
         public sealed class Fall
         {
-            private readonly RocketFlight flight;
+            private readonly MissileFlight flight;
             private readonly Aircraft aircraft;
             private readonly GlobalPosition start;
-            private readonly float maximumDistance;
+            private readonly Limits limits;
 
             private Vector3 position, chunkStart, velocity, nose;
             private Vector3 wind;
@@ -126,15 +212,18 @@ namespace NOSim.Rockets
             /// <summary>False if the rocket does not hit something in the maximum distance.</summary>
             public bool Hits { get; private set; }
             public GlobalPosition Impact { get; private set; }
+            /// <summary>Until the impact, in seconds.</summary>
+            public float Duration => time;
+            public Vector3 EndVelocity => velocity;
 
-            internal Fall(RocketFlight flight, Aircraft aircraft, Vector3 start, Quaternion attitude, Vector3 velocity, float maximumDistance)
+            internal Fall(MissileFlight flight, Aircraft aircraft, Vector3 start, Quaternion attitude, Vector3 velocity, in Limits limits)
             {
                 this.flight = flight;
                 this.aircraft = aircraft;
                 this.start = start.ToGlobalPosition();
                 nose = attitude * Vector3.forward;
                 this.velocity = velocity;
-                this.maximumDistance = maximumDistance;
+                this.limits = limits;
                 weight = flight.startMass;
                 fuel = flight.motors.Length > 0 ? flight.motors[0].Fuel : 0f;
             }
@@ -142,21 +231,37 @@ namespace NOSim.Rockets
             /// <summary>Does some steps. Returns true when the calculation is complete.</summary>
             public bool Advance(int steps)
             {
-                float step = Time.fixedDeltaTime;
+                float step = Time.fixedDeltaTime * limits.StepSize;
                 LevelInfo level = NetworkSceneSingleton<LevelInfo>.i;
                 float turn = PartOfTurn(step);
                 Vector3 origin = start.ToLocalPosition();
                 for (int i = 0; i < steps; i++, time += step)
                 {
                     Steps++;
-                    if (time > LongestTime || !Move(level, step, turn)) return true;
+                    if (time > limits.Time || !Move(level, step, turn)) return true;
+                    if (limits.Altitude.HasValue)
+                    {
+                        if (!IsBelow(limits.Altitude.Value)) continue;
+                        return true;
+                    }
                     bool underSea = origin.y + position.y < Datum.LocalSeaY;
                     if (time < nextTerrain && !underSea) continue;
                     nextTerrain += TerrainInterval;
-                    if (HitsSomething(origin, underSea) || position.magnitude > maximumDistance) return true;
+                    if (HitsSomething(origin, underSea) || position.magnitude > limits.Distance) return true;
                     chunkStart = position;
                 }
                 return false;
+            }
+
+            private bool IsBelow(float altitude)
+            {
+                float height = start.y + position.y - altitude;
+                if (height > 0f || velocity.y >= 0f) return false;
+                float late = height / velocity.y; // The last step went below the altitude.
+                Impact = start + (position - velocity * late);
+                time -= late;
+                Hits = true;
+                return true;
             }
 
             /// <summary>Returns false if the rocket destroys itself.</summary>
@@ -188,20 +293,22 @@ namespace NOSim.Rockets
                 if (airSteps-- <= 0) ExamineAir(level, speed);
                 Vector3 air = velocity - wind;
                 force -= air * (air.magnitude * dragFactor) + Vector3.Cross(Vector3.Cross(nose, air), air).normalized * (air.sqrMagnitude * liftFactor);
+                Vector3 last = velocity;
                 velocity += (force / weight + Physics.gravity) * step;
                 velocity *= 1f - flight.damping * step;
-                position += velocity * step;
+                // The same place as after many small steps of the game
+                position += last * step + (velocity - last) * ((step + Time.fixedDeltaTime) / 2f);
                 return true;
             }
 
             /// <summary>The air changes slowly on the path of the rocket, so it is not necessary to do this in each step.</summary>
             private void ExamineAir(LevelInfo level, float speed)
             {
-                airSteps = AirInterval - 1;
+                airSteps = AirInterval / limits.StepSize - 1;
                 GlobalPosition place = start + position;
                 wind = level.GetWind(place);
                 float angle = Vector3.Angle(nose, velocity - wind) * Mathf.Deg2Rad;
-                float pressure = GameAssets.i.airDensityAltitude.Evaluate(place.y / Core.Units.MetersPerKilometer) * 0.5f * flight.finArea;
+                float pressure = GameAssets.i.airDensityAltitude.Evaluate(place.y / Units.MetersPerKilometer) * 0.5f * flight.finArea;
                 dragFactor = flight.drag.Evaluate(angle) * pressure * flight.SoundFactor(speed, place.y);
                 liftFactor = flight.lift.Evaluate(angle) * pressure;
             }
@@ -217,13 +324,13 @@ namespace NOSim.Rockets
                 }
                 if (!hit) return false;
                 Impact = impact.ToGlobalPosition();
-                Hits = FastMath.InRange(origin, impact, maximumDistance);
+                Hits = FastMath.InRange(origin, impact, limits.Distance);
                 return true;
             }
         }
 
-        public Fall Begin(Aircraft aircraft, Vector3 start, Quaternion attitude, Vector3 velocity, float maximumDistance) =>
-            new Fall(this, aircraft, start, attitude, velocity, maximumDistance);
+        public Fall Begin(Aircraft aircraft, in LaunchState launch, in Limits limits) =>
+            new Fall(this, aircraft, launch.Position, launch.Attitude, launch.Velocity, limits);
 
         private float SoundFactor(float speed, float altitude)
         {
@@ -244,7 +351,7 @@ namespace NOSim.Rockets
             if (from == start)
             {
                 // As in the game, only the terrain can stop a rocket that is near its launch aircraft.
-                from += direction * RocketGuidance.ClearOfAircraft;
+                from += direction * ClearOfAircraft;
                 if (Physics.Linecast(start, from, out RaycastHit terrain, PhysicsLayers.StaticsMask))
                 {
                     impact = terrain.point;

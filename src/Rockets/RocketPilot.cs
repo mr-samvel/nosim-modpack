@@ -137,13 +137,13 @@ namespace NOSim.Rockets
         {
             if (!aircraft.NetworkHQ.TryGetKnownPosition(target, out GlobalPosition start)) return 0;
             groupCenter = start;
-            if (!RocketBlast.IsAreaTarget(target, rules)) return 0;
+            if (!rules.IsAreaTarget(target)) return 0;
             int count = 0;
             Vector3 sum = Vector3.zero;
             BattlefieldGrid.GetUnitsInRangeNonAlloc(start, GroupRadius, nearby);
             foreach (Unit unit in nearby)
             {
-                if (unit == null || unit.disabled || unit.NetworkHQ != target.NetworkHQ || !RocketBlast.IsAreaTarget(unit, rules)) continue;
+                if (unit == null || unit.disabled || unit.NetworkHQ != target.NetworkHQ || !rules.IsAreaTarget(unit)) continue;
                 if (!aircraft.NetworkHQ.TryGetKnownPosition(unit, out GlobalPosition known) || !FastMath.InRange(known, start, GroupRadius)) continue;
                 count++;
                 sum += known - start;
