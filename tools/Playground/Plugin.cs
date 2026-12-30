@@ -37,7 +37,10 @@ namespace NOSim.Playground
         public static Aircraft PlayerAircraft { get; private set; }
         public static int Count => Scenario.All.Length;
 
-        private Scenario Current => Scenario.All[index];
+        /// <summary>A battle that is not in the list. The recorder of the clips uses it.</summary>
+        internal static Scenario Replacement { get; set; }
+
+        private Scenario Current => Replacement ?? Scenario.All[index];
 
         private void Awake()
         {
