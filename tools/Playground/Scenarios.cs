@@ -346,7 +346,7 @@ namespace NOSim.Playground
                 Steps = new[]
                 {
                     "Select a full group with a long press, fly level over it and hold the trigger.",
-                    "Continue to hold the trigger. After one second, more bombs fall.",
+                    "Without a selected target, dive and hold the trigger: a carpet of bombs falls.",
                     "Look at the frames per second.",
                     "The GPO-500 can use the laser of the teammate."
                 },

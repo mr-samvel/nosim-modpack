@@ -70,13 +70,13 @@ We do not change:
 - **BMB-10:** The seeker first looks for the units that were selected **at the moment of the drop**. If none of them is in the area, it takes the unit that is nearest to the impact point. A later change of the selection has no effect.
 - **BMB-11:** Each of your bombs takes a different unit. If there are more bombs than units, the bombs share them.
 - **BMB-12:** If the area is empty, the bomb continues to fall to the impact point.
-- **BMB-13:** With more than one selected target, the computer drops one bomb for each target along your path. If you hold the trigger after the last one, more bombs fall at the ripple interval.
+- **BMB-13:** While you hold the trigger, the computer drops one bomb for each selected target along your path. After the last one, no more bombs fall. For a carpet of bombs, do not select targets: then a held trigger drops bombs at the ripple interval.
 
 ### PAB with wings
 
 - **BMB-14:** At the drop, the bomb gets a stored position: the selected target, or the point at the center of the sight. It glides there. Then BMB-8 to BMB-12 apply.
 - **BMB-15:** The bomb does not get a new position in flight. A target that drives away escapes.
-- **BMB-16:** While you hold the trigger, one bomb goes to each selected target that the bombs can reach, in all directions.
+- **BMB-16:** While you hold the trigger, one bomb goes to each selected target that the bombs can reach, in all directions. For a second bomb on the same target, press the trigger again.
 - **BMB-17:** The range depends on height and speed, as for the real bomb.
 - **BMB-43:** If you press the trigger while the target is out of range, you also get a loft. The bomb leaves as soon as it can reach the target. The scale shows `LOFT` only if a loft gives 15% more range or more, thus at low height and high speed.
 
@@ -300,7 +300,7 @@ At 120 FPS, a frame has 8.3 ms. The bomb sight costs 0.02 ms for each frame, and
 | Dive at one truck and drop. Then drop so that the truck is just outside the circle. The bomb misses. | 1, 7 to 9, 12 |
 | Put two trucks in the circle and drop two bombs. Each bomb takes a different truck. | 11 |
 | Select the farther truck and drop one bomb. It takes the selected truck. | 10 |
-| Select five vehicles along your path and hold the trigger. One bomb falls for each. | 2, 13 |
+| Select five vehicles along your path and continue to hold the trigger. Five bombs fall, and no more. | 2, 13 |
 | Drop in level flight, then in a climb of 30°. The second bomb lands farther away. | 3 |
 | Fly beside a target. The HUD shows `STEER` until the course is correct. | 40 |
 | Press the trigger far from the target and follow the loft cues. Then do it again, but wait for `HOLD` and stay level. | 34, 42 |
@@ -341,6 +341,7 @@ At 120 FPS, a frame has 8.3 ms. The bomb sight costs 0.02 ms for each frame, and
 | The GPO-N has no guidance | The older B61 bombs also have none, and an error of 100 m is not important for this yield |
 | The bomb sight has a line that becomes shorter | It gives our HUD its own identity |
 | The pilot selects the loft with the moment of the press | Before, the computer started the loft cues, and the pilot confused them with a level drop |
+| A held trigger never drops more bombs than selected targets | Before, more bombs fell after the last target, and the pilot wasted them |
 | The datalink is sufficient for the drop | The computer and the stored position need only a position |
 
 There are no open questions.

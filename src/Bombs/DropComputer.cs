@@ -58,7 +58,6 @@ namespace NOSim.Bombs
         private const float OldResult = 1f;                      // Seconds
         private const float DiveStart = -10f, DiveEnd = -8f;     // Degrees of the path
         private const float FirstWait = 0.3f;     // A short press drops one bomb.
-        private const float AfterLastTarget = 1f; // BMB-13: the pilot has this time to release the trigger.
         private const float NewPass = 1500f;      // Meters. The target can get one more bomb in the next pass.
         private const int BomberLoad = 24; // Bombs
         private const float AiPatience = 3.5f;    // Seconds that an AI pilot waits for the correct moment. Then the pilot of the game turns away.
@@ -102,7 +101,6 @@ namespace NOSim.Bombs
         private float levelWindow; // Meters. Nearer than this, the player can drop without a loft.
 
         private int droppedInPress;
-        private bool lastHadTarget;
         private float lastDrop = -1000f;
         private float aiUntil = -1000f, aiError;
 
@@ -284,7 +282,7 @@ namespace NOSim.Bombs
                 aim.Side = Vector3.Dot(way, side);
                 aim.InReach = Mathf.Abs(aim.Side) <= rules.SideLimit;
                 aims[i] = aim;
-                if (aim.Along > NewPass) served.Remove(aim.Unit);
+                if (aim.Along > NewPass && !IsPressed) served.Remove(aim.Unit);
                 if (IsServed(aim) || IsTooLate(WayToDrop(aim))) continue;
                 if (aim.InReach && aim.Along < best)
                 {
@@ -394,7 +392,7 @@ namespace NOSim.Bombs
                 if (NosePlace.HasValue) altitude = NosePlace.Value.y;
             }
             glide.Update(rules.Flight, Aircraft, altitude);
-            bool oldAttack = Time.timeSinceLevelLoad - lastDrop > AiPatience;
+            bool oldAttack = Time.timeSinceLevelLoad - lastDrop > AiPatience && !IsPressed; // BMB-16: one bomb for each target in one press
             for (int i = 0; i < aims.Count; i++)
             {
                 Aim aim = aims[i];
@@ -453,8 +451,7 @@ namespace NOSim.Bombs
                     if (droppedInPress == 0 || ripple) DropInDive();
                     break;
                 case DropMode.Level:
-                    if (DropIfDue()) break;
-                    if (ripple && TargetsLeft == 0 && wait >= (lastHadTarget ? AfterLastTarget : rules.Interval)) Drop(null, null);
+                    DropIfDue(); // BMB-13: one bomb for each target
                     break;
                 case DropMode.Glide:
                     if (droppedInPress == 0 || ripple) DropGlide();
@@ -529,7 +526,6 @@ namespace NOSim.Bombs
         private void Drop(Unit target, GlobalPosition? place)
         {
             lastDrop = Time.timeSinceLevelLoad;
-            lastHadTarget = target != null;
             droppedInPress++;
             if (rules.IsStored) storedPlaces.Enqueue((place ?? Aircraft.GlobalPosition() + ReachNow, lastDrop));
             Sim.Launch(station, 1, target);
