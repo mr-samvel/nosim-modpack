@@ -51,6 +51,7 @@ We do not change:
 
 - **BMB-1:** Without a selected target, or in a dive, the HUD shows where the bomb lands (CCIP). The bomb drops when you press the trigger.
 - **BMB-2:** With a selected target, and level or in a climb, the HUD shows a line to the target (CCRP). You hold the trigger, and the computer drops the bomb at the correct moment. If you release the trigger, nothing drops.
+- **BMB-39:** While you hold the trigger, the way to drop does not change. If the nose goes down during CCRP, the computer still waits for the correct moment.
 - **BMB-3:** The computer calculates the drop from the current speed and climb. Thus a drop in a climb (loft) goes farther.
 - **BMB-34:** When the target comes into loft range, the HUD tells the pilot to pull up, and to which angle. The pilot holds the trigger, and the bomb drops in the climb. The pilot can also ignore this and continue level.
 - **BMB-4:** For the drop, the datalink is sufficient. Line of sight and own sensors are not necessary.
@@ -313,4 +314,27 @@ At 120 FPS, a frame has 8.3 ms. The bomb sight costs 0.02 ms for each frame, and
 | The bomb sight has a line that becomes shorter | It gives our HUD its own identity |
 | The datalink is sufficient for the drop | The computer and the stored position need only a position |
 
-There are no open questions.
+### Proposal after the first test flight
+
+The pilot flew scenarios 11 to 15. The weapons were good, but three things were not clear: when a loft starts, what to do with a glide bomb that is out of range, and `HOLD` on a course that does not go to the target.
+
+![Steering, range scale and loft](images/bombs-6-steering.png)
+
+- **BMB-40:** `HOLD` and the time show only if the bomb can reach the target from the current course. If not, the HUD shows `STEER`, the angle and the side. The line shows where to fly.
+- **BMB-41:** A range scale shows the target and the limits of the bomb before they are important: `LOFT` and `DROP`, or `MAX` for a glide bomb.
+- **BMB-42:** Only the pilot starts a loft, with a climb of more than 5°, between the marks `LOFT` and `DROP`. The large cues appear only then. This replaces BMB-34, where the computer started the cues.
+- **BMB-43:** A glide bomb also has a `LOFT` mark, but only if a loft gives 15% more range or more. While the pilot holds the trigger, the bomb leaves as soon as it can reach the target. If the target is too far, the text tells the missing distance.
+
+How much farther a glide bomb goes with a loft of 30°:
+
+| Height | 200 m/s | 270 m/s |
+|---|---|---|
+| 300 m | 8 to 16% | 27 to 35% |
+| 1000 m | 3 to 13% | 19 to 26% |
+| 2000 m | 1 to 6% | 14 to 20% |
+| 4000 m | -4 to 5% | 6 to 12% |
+
+| Open question | Proposal |
+|---|---|
+| Who starts the loft? | The pilot, as in BMB-42 |
+| Does the ring with `LOFT 2` stay? | No. It comes also if the pilot wants to fly level. The gate, the arrows and `PULL UP` stay. |
