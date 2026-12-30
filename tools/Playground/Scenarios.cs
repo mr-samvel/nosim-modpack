@@ -24,6 +24,7 @@ namespace NOSim.Playground
         internal Place Place = Place.Open;
         internal Knowledge Knowledge = Knowledge.Current;
         internal bool Moves;
+        internal bool InRow; // One behind the other, as the player sees them
         internal Side Owner = Side.Enemy;
     }
 
@@ -34,6 +35,7 @@ namespace NOSim.Playground
         internal string MainWeapon => Weapons[1];
         internal float Distance, Height, Speed, Side;
         internal bool Enemy;
+        internal bool Mixed; // Some of each weapon, and not as many as possible of the first one
     }
 
     internal sealed class Scenario
@@ -49,6 +51,11 @@ namespace NOSim.Playground
         private static readonly string[] chicane = { Arms.Cannon30, Arms.Atp1, Arms.Agm48 };
         private static readonly string[] compass18 = { Arms.Cannon25, Arms.Agr18, Arms.MmrS3 };
         private static readonly string[] brawler24 = { Arms.Cannon35, Arms.Agr24, Arms.IrmS2 };
+        private static readonly string[] brawlerPab = { Arms.Cannon35, Arms.Pab250, Arms.Pab125, Arms.IrmS2 };
+        private static readonly string[] ifritGlide = { Arms.Cannon35, Arms.Pab250Lr, Arms.Pab80Lr, Arms.Gbm500Lr };
+        private static readonly string[] brawlerGpo = { Arms.Cannon35, Arms.Gpo500, Arms.Gpo2P, Arms.IrmS2 };
+        private static readonly string[] bomber = { Arms.Pab250, Arms.Pab250, Arms.Gpo500, Arms.Gpo2P };
+        private static readonly string[] ifritNuclear = { Arms.Cannon35, Arms.GpoN, Arms.MmrS3 };
         private static readonly string[] chicane18 = { Arms.Cannon30, Arms.Agr18, Arms.IrmS1 };
 
         internal static readonly Scenario[] All =
@@ -270,6 +277,99 @@ namespace NOSim.Playground
                     new Group { Unit = Ground.Truck, Count = 9, Spacing = 35f, Right = -500f },
                     new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 100f, Right = 400f }
                 }
+            },
+            new Scenario
+            {
+                Title = "Bombs: PAB-250 and PAB-125",
+                Steps = new[]
+                {
+                    "Dive at the group at the left. Put the circle on one truck and drop one bomb.",
+                    "Select the row at the center (long press), fly level along it and hold the trigger.",
+                    "Fly low (300 m) at the armored vehicles at the right, 10 km away. Follow the loft cues.",
+                    "Fly very low. The sight shows TOO LOW, and the bomb does not explode."
+                },
+                Player = new Plane { Type = Planes.Brawler, Weapons = brawlerPab, Mixed = true, Distance = 11000f, Height = 1200f, Speed = 200f },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 6, Spacing = 130f, InRow = true },
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 40f, Right = -1000f },
+                    new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 60f, Right = 1000f },
+                    new Group { Unit = Ground.Tank, Count = 2, Spacing = 80f, Right = 500f, Forward = 900f }
+                }
+            },
+            new Scenario
+            {
+                Title = "Bombs: glide bombs",
+                Steps = new[]
+                {
+                    "Select some vehicles. A circle shows the ones in reach. Hold the trigger: one bomb goes to each.",
+                    "Without a target, point the nose at the ground and drop.",
+                    "Climb, and look at MAX.",
+                    "Attack the truck that moves. The bomb goes to its old position.",
+                    "Use the GBM-500LR against the group of nine trucks."
+                },
+                Player = new Plane { Type = Planes.Ifrit, Weapons = ifritGlide, Mixed = true, Distance = 24000f, Height = 4000f, Speed = 250f },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 60f },
+                    new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 300f, Right = 1500f },
+                    new Group { Unit = Ground.FastTruck, Right = -1500f, Moves = true },
+                    new Group { Unit = Ground.Radar, Right = -900f, Forward = 1500f }
+                }
+            },
+            new Scenario
+            {
+                Title = "Bombs: GPO-500 and GPO-2P",
+                Steps = new[]
+                {
+                    "Select the factory on the HUD. Hold the trigger, then turn away.",
+                    "Come back into line of sight for the last 10 seconds.",
+                    "The hard structures have a thick roof. The GPO-500 does almost nothing to them.",
+                    "Drop a GPO-2P on a shelter and on the bunker.",
+                    "A teammate also lases targets. They have a blue mark."
+                },
+                Player = new Plane { Type = Planes.Brawler, Weapons = brawlerGpo, Mixed = true, Distance = 14000f, Height = 2500f, Speed = 200f },
+                Others = new[] { new Plane { Type = Planes.Compass, Weapons = compass48, Distance = 15000f, Height = 2500f, Speed = 200f, Side = 1500f } },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Factory, Forward = 300f },
+                    new Group { Unit = Ground.Shelter, Count = 4, Spacing = 120f, Right = 900f },
+                    new Group { Unit = Ground.Bunker, Count = 2, Spacing = 150f, Right = -900f },
+                    new Group { Unit = Ground.Hangar, Right = 400f, Forward = 1200f },
+                    new Group { Unit = Ground.Pillbox, Count = 2, Spacing = 100f, Right = -400f, Forward = -500f },
+                    new Group { Unit = Ground.Tank, Count = 3, Spacing = 100f, Right = -1500f, Forward = 600f }
+                }
+            },
+            new Scenario
+            {
+                Title = "Bombs: bomber",
+                Steps = new[]
+                {
+                    "Select a full group with a long press, fly level over it and hold the trigger.",
+                    "Continue to hold the trigger. After one second, more bombs fall.",
+                    "Look at the frames per second.",
+                    "The GPO-500 can use the laser of the teammate."
+                },
+                Player = new Plane { Type = Planes.Darkreach, Weapons = bomber, Mixed = true, Distance = 16000f, Height = 3500f, Speed = 220f },
+                Others = new[] { new Plane { Type = Planes.Compass, Weapons = compass48, Distance = 14000f, Height = 2500f, Speed = 200f, Side = 1500f } },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 8, Spacing = 70f, InRow = true },
+                    new Group { Unit = Ground.FightingVehicle, Count = 8, Spacing = 70f, InRow = true, Forward = 700f },
+                    new Group { Unit = Ground.Factory, Right = 1200f, Forward = 500f }
+                }
+            },
+            new Scenario
+            {
+                Title = "Bombs: nuclear",
+                Steps = new[]
+                {
+                    "Select a tank, fly level and hold the trigger for more than one second.",
+                    "Turn away. The sight shows if you are far enough.",
+                    "Restart, and do the same with a loft from low altitude."
+                },
+                Player = new Plane { Type = Planes.Ifrit, Weapons = ifritNuclear, Distance = 16000f, Height = 3000f, Speed = 260f },
+                Groups = new[] { new Group { Unit = Ground.Tank, Count = 16, Spacing = 150f }, new Group { Unit = Ground.Truck, Count = 9, Spacing = 300f, Right = 1200f } }
             }
         };
     }

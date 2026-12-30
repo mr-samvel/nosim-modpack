@@ -34,6 +34,8 @@ namespace NOSim.Tools
         internal const string Pab250 = "PAB-250";
         internal const string Gpo500 = "GPO-500";
         internal const string Gpo2P = "GPO-2P Auger";
+        internal const string Demolition = "Demolition Bomb";
+        internal const string GpoN = "GPO-N (1.5kt)";
         internal const string IrmS1 = "IRM-S1";
         internal const string IrmS2 = "IRM-S2";
         internal const string MmrS3 = "MMR-S3";
@@ -62,6 +64,9 @@ namespace NOSim.Tools
         internal const string MissileEmplacement = "AT-145 Emplacement";
         internal const string Factory = "Large Factory";
         internal const string Bunker = "Munitions Bunker";
+        internal const string Shelter = "Hardened Aircraft Shelter";
+        internal const string Hangar = "Medium Aircraft Hangar";
+        internal const string Pillbox = "Pillbox";
     }
 
     internal static class Sea

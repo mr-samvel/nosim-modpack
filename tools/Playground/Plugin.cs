@@ -168,7 +168,7 @@ namespace NOSim.Playground
                 return;
             }
             UnitDefinition definition = Armory.FindSurfaceUnit(group.Unit);
-            int columns = Mathf.CeilToInt(Mathf.Sqrt(group.Count));
+            int columns = group.InRow ? 1 : Mathf.CeilToInt(Mathf.Sqrt(group.Count));
             for (int i = 0; i < group.Count; i++)
             {
                 Vector3 offset = right * ((i % columns - (columns - 1) / 2f) * group.Spacing) + forward * (i / columns * group.Spacing);
@@ -202,7 +202,7 @@ namespace NOSim.Playground
             Vector3 position = center - forward * plane.Distance + right * plane.Side;
             position.y = Mathf.Max(Land.GroundAt(position).y, center.y) + plane.Height;
             Vector3 heading = plane.Enemy ? -forward : forward;
-            Aircraft aircraft = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(player, definition.unitPrefab, Armory.Load(definition, plane.Weapons), 0.8f, default, position.ToGlobalPosition(),
+            Aircraft aircraft = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(player, definition.unitPrefab, plane.Mixed ? Armory.LoadMixed(definition, plane.Weapons) : Armory.Load(definition, plane.Weapons), 0.8f, default, position.ToGlobalPosition(),
                 Quaternion.LookRotation(heading), heading * plane.Speed, null, plane.Enemy ? enemies : friends, NewId(), 1f, 1f);
             if (player != null) PlayerAircraft = aircraft;
             if (plane.Enemy) tracked.Add(aircraft);

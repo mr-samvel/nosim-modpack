@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace NOSim.FiringRange
 {
-    /// <summary>The impact point of the Rockets module. This tool has no reference to the mod, because it also measures the original game.</summary>
+    /// <summary>The impact point of Core. This tool has no reference to the mod, because it also measures the original game.</summary>
     internal sealed class ImpactSight
     {
-        // Names in the Rockets module
-        private const string PointType = "NOSim.Rockets.ImpactPoint", UpdateMethod = "Update", ValidProperty = "Valid", DirectionMethod = "DirectionFrom";
+        // Names in Core
+        private const string PointType = "NOSim.Core.ImpactPoint", UpdateMethod = "Update", ValidProperty = "Valid", DirectionMethod = "DirectionFrom";
 
         private readonly Action<Aircraft, WeaponStation> update;
         private readonly Func<bool> valid;

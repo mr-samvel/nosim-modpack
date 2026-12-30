@@ -30,6 +30,26 @@ namespace NOSim.Tools
             return loadout;
         }
 
+        /// <summary>Each pylon gets the weapon of the list that fits and that the aircraft has the least of. Thus it carries all of them, if possible.</summary>
+        internal static Loadout LoadMixed(AircraftDefinition plane, params string[] weapons)
+        {
+            HardpointSet[] pylons = PylonsOf(plane);
+            WeaponMount[] mounts = new WeaponMount[pylons.Length];
+            Dictionary<string, int> used = weapons.Distinct().ToDictionary(weapon => weapon, weapon => 0);
+            for (int i = 0; i < pylons.Length; i++)
+            {
+                if (IsBlocked(pylons, mounts, i)) continue;
+                mounts[i] = ChooseMount(pylons[i], used.Keys.OrderBy(weapon => used[weapon]).ToArray());
+                if (mounts[i] != null) used[NameOf(mounts[i].info)] += pylons[i].hardpoints.Count;
+            }
+            Loadout loadout = new Loadout();
+            foreach (WeaponMount mount in mounts) loadout.mounts.Add(new Loadout.Mount(mount));
+            return loadout;
+        }
+
+        private static bool IsBlocked(HardpointSet[] pylons, WeaponMount[] mounts, int i) => Enumerable.Range(0, pylons.Length).Any(other => mounts[other] != null
+            && (pylons[i].precludingHardpointSets.Contains((byte)other) || pylons[other].precludingHardpointSets.Contains((byte)i)));
+
         /// <summary>How many weapons of one type the aircraft can carry.</summary>
         internal static int MostOf(AircraftDefinition plane, string weapon)
         {
@@ -42,11 +62,7 @@ namespace NOSim.Tools
         {
             WeaponMount[] mounts = new WeaponMount[pylons.Length];
             foreach (int i in sequence)
-            {
-                bool blocked = Enumerable.Range(0, pylons.Length).Any(other => mounts[other] != null
-                    && (pylons[i].precludingHardpointSets.Contains((byte)other) || pylons[other].precludingHardpointSets.Contains((byte)i)));
-                if (!blocked) mounts[i] = ChooseMount(pylons[i], weapons);
-            }
+                if (!IsBlocked(pylons, mounts, i)) mounts[i] = ChooseMount(pylons[i], weapons);
             return mounts;
         }
 
