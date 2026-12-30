@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\src\Directory.Build.props" />
+  <PropertyGroup>
+    <AssemblyName>NOSim.Clips</AssemblyName>
+    <RootNamespace>NOSim.Clips</RootNamespace>
+    <!-- Not in build\NOSim: this tool is not part of the mod, and it must also operate without the mod. -->
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\build\Clips\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Only the sight of the mod uses Core. In the base game, Core is not there. -->
+    <ProjectReference Include="..\..\src\Core\NOSim.Core.csproj" Private="false" />
+    <ProjectReference Include="..\Playground\NOSim.Playground.csproj" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(Managed)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime" HintPath="$(Managed)\Unity.RenderPipelines.Universal.Runtime.dll" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Core.Runtime" HintPath="$(Managed)\Unity.RenderPipelines.Core.Runtime.dll" Private="false" />
+  </ItemGroup>
+</Project>

@@ -4,4 +4,4 @@ bin/
 obj/
 
 # Recorded clips: they are too large for the repository
-clips/
+/clips/

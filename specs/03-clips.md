@@ -17,7 +17,7 @@ The battle, the aircraft and the start are the same. The pilot follows the sight
 | Lower view | A camera at the targets. A red mark is a target that is alive. A green circle is a weapon in flight. |
 | Bottom line | At the left: what the base game does. At the right: what the feature adds or changes. |
 
-- Length: 15 to 30 seconds. No sound.
+- Length: 15 to 35 seconds. No sound.
 - Format: animated WebP, 1286 x 668, 15 pictures for each second. A GIF is four times larger and has fewer colors.
 
 ## 3. Wording
@@ -29,13 +29,28 @@ The clips inform. They do not advertise.
 - Do not give instructions to the viewer.
 - If the result of the attack is the same in the two games, do not hide it.
 
-## 4. Clips
+## 4. Flight
+
+The clips must look like real attack runs, as a player flies them.
+
+- The aircraft uses the flight model of the game. The autopilot of the game moves the stick, so the turns, the g and the loss of speed are real.
+- The pilot rolls in, dives, pulls out and turns away. With two targets, the pilot attacks one after the other.
+- While a laser must stay on a target, the pilot flies around it.
+- The pilot looks at the target when it is in view, and looks forward again and again.
+- The screens in the cockpit operate, with the target camera.
+- The pilot does the same attack in the two games, unless a feature needs different work. Example: without a laser, the pilot can leave immediately.
+
+## 5. Clips
 
 | Clip | Base game | NOSim |
 |---|---|---|
 | `core-symbols` | One symbol shape for all enemy ground units. | The shape shows the type and the sensor. A number shows a group. Far units are small. |
-| `agm-68` | No lock. A held trigger launches more missiles. The datalink guides them to the target. | The seeker must lock the target first. One press launches one missile. No datalink guidance. |
-| `agm-48` | No lock. A held trigger launches more missiles. The datalink guides them to the target. | The laser of the aircraft guides the missile until HANDOFF. Then its seeker finds the target. |
+| `core-structures` | Structures have the same symbol as other units. | Structures have wide symbols. A thick roof shows a hard structure. |
+| `core-keys` | The pilot selects a target with the designator at the center of the view. | Four keys also select the next target: up, down, left or right. |
+| `agm-68` | No lock is necessary. The datalink guides the missile to the target. | The seeker must lock the target before the launch. The datalink does not guide the missile. |
+| `agm-48` | No lock is necessary. The datalink guides the missile to the target. | The laser of the aircraft guides the missile until HANDOFF. Then its seeker finds the target. |
+| `agm-hidden` | A launch at a hidden target is possible. The datalink position is sufficient. | A launch at a hidden target is not possible. The seeker must see the target. |
+| `agm-48-switch` | The missile keeps the target that was selected at the launch. | Before HANDOFF, the missile follows the laser to a new target. |
 | `rockets-agr18` | The rockets fly straight. The HUD does not show the impact point. | The rockets fall with a spread. The HUD shows the impact point and the spread. |
 | `rockets-agr24` | While the trigger is held, one rocket launches each 0.1 seconds. | While the trigger is held, one rocket launches each 0.7 seconds. |
 | `bombs-dive` | The bomb steers to the impact point of the sight during the full fall. | The bomb falls without guidance. In the last 3 seconds, a seeker corrects 40 m or less. |
@@ -43,8 +58,15 @@ The clips inform. They do not advertise.
 | `bombs-loft` | The HUD shows the time to the release. | The HUD shows the pull-up time and the climb angle for a loft. The release is automatic. |
 | `bombs-glide` | The datalink gives the target position to the bomb during the flight. | The HUD shows how many targets are in reach. Each bomb gets one position at the drop. |
 | `bombs-laser` | The GPO-500 steers to the selected target without a laser. | The GPO-500 falls without guidance. It follows a laser in the last 10 seconds. |
+| `bombs-steer` | The HUD shows a line to the target and the time to the release. | If the course is wrong, the HUD shows the angle and the side of the turn. |
+| `bombs-moving` | The bomb follows a target that moves. | The bomb glides to the position that the target had at the drop. |
+| `bombs-submunitions` | The GBM-500LR opens 2.5 km from the target. | The GBM-500LR opens 1 km from the target. The circle shows the search area. |
+| `bombs-nuclear` | The GPO-N steers to the target. | The GPO-N falls without guidance. The HUD shows if the aircraft is far enough away. |
+| `bombs-teammate` | The GPO-500 steers to the selected target without a laser. | The GPO-500 can follow the laser of a teammate. A blue mark shows this target. |
 
-## 5. How to record
+These features have no clip: the sounds (a clip has no sound), the weaker CRAM and the AI pilots (one clip cannot show an average), the GPO-2P and the helicopter weapons.
+
+## 6. How to record
 
 `record.ps1 -Clip bombs-level` starts the two hidden games and puts the pictures together. It needs Python with the package Pillow.
 Do not fly at the same time. A new clip is one entry in `tools\Clips\Clip.cs`.
