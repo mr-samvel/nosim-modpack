@@ -130,6 +130,7 @@ Gun and missile emplacements stay on the HUD, although the game includes them in
 ### Code rules
 
 - Before we write new code, we look for a method or an abstraction of the game that does the job. We use it if possible. Thus the mod changes less of the game, and costs less performance.
+- Before we write a behavior, we think about its structure: which design pattern fits, and which part is common. Common parts go into Core. [Architecture](architecture.md) gives the structure.
 - Do not use magic strings. A magic string often shows that an abstraction is missing. If an abstraction is not necessary, declare a constant.
 
 ## 9. Glossary
