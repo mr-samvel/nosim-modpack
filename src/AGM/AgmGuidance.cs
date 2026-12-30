@@ -6,15 +6,10 @@ using UnityEngine;
 namespace NOSim.AGM
 {
     /// <summary>Guidance of one missile that an aircraft launched (agm.md, AGM-7 to AGM-14).</summary>
-    public class AgmGuidance : MonoBehaviour, ILaserUser, IMissileStatus
+    public class AgmGuidance : WeaponGuidance
     {
-        private enum Phase { Laser, Search, Seeker }
-
-        private const float CheckInterval = 0.1f;
         private const float HandoffWordTime = 2f;
-        private const float SettleTime = 0.5f; // After the launch, the seeker needs a moment for its first examination.
 
-        private static readonly Dictionary<OpticalSeeker, AgmGuidance> all = new Dictionary<OpticalSeeker, AgmGuidance>();
         private static readonly List<Unit> nearby = new List<Unit>();
 
         // The state of the seeker of the game. Our code writes it only before the seeker has its target.
@@ -26,96 +21,110 @@ namespace NOSim.AGM
         private static readonly AccessTools.FieldRef<OpticalSeeker, GlobalPosition> knownPos = AccessTools.FieldRefAccess<OpticalSeeker, GlobalPosition>(nameof(knownPos));
         private static readonly AccessTools.FieldRef<OpticalSeeker, Vector3> knownVel = AccessTools.FieldRefAccess<OpticalSeeker, Vector3>(nameof(knownVel));
         private static readonly AccessTools.FieldRef<OpticalSeeker, Transform> targetTransform = AccessTools.FieldRefAccess<OpticalSeeker, Transform>(nameof(targetTransform));
-        private static readonly AccessTools.FieldRef<MissileSeeker, Unit> targetUnit = AccessTools.FieldRefAccess<MissileSeeker, Unit>(nameof(targetUnit));
 
-        private Missile missile;
         private OpticalSeeker seeker;
         private AgmRules rules;
-        private SimAircraft launcher;
-        private bool ofPlayer;
-
-        private Phase phase = Phase.Seeker;
-        private LaserReceiver receiver;
-        private Unit current;
-        private bool lased;
         private GlobalPosition lastPoint;
-        private float lastCheck = -1000f, handoffTime = -1000f;
+        private float handoffTime = -1000f;
 
-        internal static AgmGuidance Get(OpticalSeeker seeker) => all.TryGetValue(seeker, out AgmGuidance guidance) ? guidance : null;
-
-        internal static void Attach(OpticalSeeker seeker, Missile missile, Unit target)
+        protected override GuidancePhase Begin(WeaponRules weaponRules, MissileSeeker opticalSeeker)
         {
-            if (!(missile.owner is Aircraft aircraft) || !(Weapons.Get(missile.GetWeaponInfo()) is AgmRules rules)) return;
-            AgmGuidance guidance = missile.gameObject.AddComponent<AgmGuidance>();
-            guidance.Begin(seeker, missile, rules, aircraft, target);
-            all[seeker] = guidance;
-        }
-
-        private void Begin(OpticalSeeker opticalSeeker, Missile thisMissile, AgmRules weaponRules, Aircraft aircraft, Unit target)
-        {
-            seeker = opticalSeeker;
-            missile = thisMissile;
-            rules = weaponRules;
-            launcher = SimAircraft.Get(aircraft);
-            ofPlayer = launcher.IsLocal;
+            seeker = (OpticalSeeker)opticalSeeker;
+            rules = (AgmRules)weaponRules;
             useDatalink(seeker) = false; // AGM-7
-            if (target == null) return;
+            target = targetUnit(seeker);
+            if (target == null) return new SeekerPhase(this);
 
-            current = target;
-            receiver = new LaserReceiver(missile, launcher, target);
             lastPoint = target.GlobalPosition();
             knownPos(seeker) = lastPoint;
-            if (rules.UsesLaser && DistanceTo(lastPoint) > rules.SeekerRange(missile.GetWeaponInfo(), target))
+            ShowStatus();
+            if (!rules.UsesLaser || IsInSeekerRange) return new SeekerPhase(this);
+            ReceiveLaser(target);
+            launcher.AddLaserUser(this);
+            return new LaserPhase(this);
+        }
+
+        private float SeekerRange => rules.SeekerRange(missile.GetWeaponInfo(), target);
+
+        private bool IsInSeekerRange => DistanceTo(lastPoint) <= SeekerRange;
+
+        /// <summary>The seeker of the game always steers the missile. Before the handoff, we give it the position of the target.</summary>
+        protected override bool Guide()
+        {
+            base.Guide();
+            return true;
+        }
+
+        internal bool SeekerFindsTarget => GameSteers;
+
+        // ---- Phases ----
+
+        private sealed class LaserPhase : GuidancePhase<AgmGuidance>
+        {
+            internal LaserPhase(AgmGuidance weapon) : base(weapon) { }
+
+            public override bool NeedsLaser => true;
+            public override GuidanceCue Cue => weapon.LaserCue;
+            public override float Seconds => weapon.SecondsTo(weapon.lastPoint, weapon.SeekerRange);
+
+            public override GuidancePhase Update()
             {
-                phase = Phase.Laser;
-                launcher.AddLaserUser(this);
+                weapon.UpdateLaser(AgmPlugin.LaserViewAngle.Value);
+                if (weapon.IsCheck && weapon.IsInSeekerRange) return new SearchPhase(weapon);
+                if (weapon.lased) weapon.FollowLaser();
+                else weapon.FlyToLastPoint();
+                return this;
             }
-            if (ofPlayer) MissileStatusPanel.Add(this);
         }
 
-        private void OnDestroy()
+        private sealed class SearchPhase : GuidancePhase<AgmGuidance>
         {
-            if (!ReferenceEquals(seeker, null)) all.Remove(seeker);
-        }
+            internal SearchPhase(AgmGuidance weapon) : base(weapon) { }
 
-        /// <summary>Returns true if the seeker of the game controls the missile.</summary>
-        internal bool Guide()
-        {
-            if (phase == Phase.Seeker) return true;
-            bool check = Time.timeSinceLevelLoad - lastCheck > CheckInterval;
-            if (check) lastCheck = Time.timeSinceLevelLoad;
+            public override GuidanceCue Cue => weapon.AfterHandoff(AgmCues.Search);
+            public override float Seconds => weapon.SecondsTo(weapon.lastPoint);
 
-            if (phase == Phase.Laser)
+            public override void Start()
             {
-                if (check) SetLased(receiver.FindTarget(AgmPlugin.LaserViewAngle.Value));
-                else if (lased && (current == null || current.disabled)) lased = false;
-                if (check && DistanceTo(lastPoint) <= rules.SeekerRange(missile.GetWeaponInfo(), current)) StartSeekerPhase();
+                weapon.handoffTime = Time.timeSinceLevelLoad;
+                if (weapon.launcher.IsLocal) Sounds.Play(SoundCue.Handoff);
             }
-            else if (check) SelectTarget();
-            if (phase == Phase.Seeker) return true;
 
-            if (lased) FollowLaser();
-            else FlyToLastPoint(check);
-            return false;
+            public override GuidancePhase Update()
+            {
+                if (weapon.IsCheck && weapon.SelectTarget()) return new SeekerPhase(weapon);
+                weapon.FlyToLastPoint();
+                return this;
+            }
         }
 
-        // ---- Laser phase ----
-
-
-        private void SetLased(Unit target)
+        private sealed class SeekerPhase : GuidancePhase<AgmGuidance>
         {
-            lased = target != null;
-            if (!lased) return;
-            if (target != current || targetTransform(seeker) == null) PointSeekerAt(target);
-            current = target;
-            lastPoint = target.GlobalPosition();
+            internal SeekerPhase(AgmGuidance weapon) : base(weapon) { }
+
+            public override bool GameSteers => true;
+            public override GuidanceCue Cue =>
+                weapon.AfterHandoff(hasVisual(weapon.seeker) || weapon.missile.timeSinceSpawn < SettleTime ? GuidanceCue.Seeker : AgmCues.Search);
+            public override float Seconds => weapon.SecondsTo(knownPos(weapon.seeker));
+
+            public override GuidancePhase Update() => this;
+        }
+
+        private GuidanceCue AfterHandoff(GuidanceCue cue) => Time.timeSinceLevelLoad - handoffTime < HandoffWordTime ? AgmCues.Handoff : cue;
+
+        // ---- Before the handoff ----
+
+        protected override void OnLaser(Unit seen)
+        {
+            if (seen != target || targetTransform(seeker) == null) PointSeekerAt(seen);
+            lastPoint = seen.GlobalPosition();
         }
 
         private void FollowLaser()
         {
             Transform aim = targetTransform(seeker);
-            if (aim == null) aim = targetTransform(seeker) = current.transform;
-            TargetCalc.GetLeadFromMaxTargetSpeed(current, aim, seeker.transform, knownPos(seeker), maxTargetSpeed(seeker), out GlobalPosition position, out Vector3 velocity);
+            if (aim == null) aim = targetTransform(seeker) = target.transform;
+            TargetCalc.GetLeadFromMaxTargetSpeed(target, aim, seeker.transform, knownPos(seeker), maxTargetSpeed(seeker), out GlobalPosition position, out Vector3 velocity);
             knownPos(seeker) = position;
             knownVel(seeker) = velocity;
             lastPoint = position;
@@ -123,56 +132,46 @@ namespace NOSim.AGM
             targetObstructed(seeker) = false;
         }
 
-        private void FlyToLastPoint(bool check)
+        private void FlyToLastPoint()
         {
             knownPos(seeker) = lastPoint;
             knownVel(seeker) = Vector3.zero;
             hasVisual(seeker) = false;
-            if (!check) return;
+            if (!IsCheck) return;
             // The game then flies the missile above the terrain that is in the way.
             Vector3 point = lastPoint.ToLocalPosition();
             targetObstructed(seeker) = Physics.Linecast(missile.transform.position, point, out RaycastHit hit, PhysicsLayers.StaticsMask)
                 && !FastMath.InRange(hit.point, point, 30f);
         }
 
-        // ---- Seeker phase ----
+        // ---- Selection ----
 
-        private void StartSeekerPhase()
+        /// <summary>AGM-13: the lased target, then the previous one, then the nearest enemy. Returns false if there is none.</summary>
+        private bool SelectTarget()
         {
-            phase = Phase.Search;
-            handoffTime = Time.timeSinceLevelLoad;
-            if (ofPlayer) Sounds.Play(SoundCue.Handoff);
-            SelectTarget();
-        }
-
-        /// <summary>AGM-13: the lased target, then the previous one, then the nearest enemy.</summary>
-        private void SelectTarget()
-        {
-            Unit target = null;
-            if (current != null && !current.disabled && Sees(current)
-                && (lased || FastMath.InRange(current.GlobalPosition(), lastPoint, AgmPlugin.PreviousTargetDistance.Value + current.maxRadius))) target = current;
+            bool keeps = target != null && !target.disabled && Sees(target)
+                && (lased || FastMath.InRange(target.GlobalPosition(), lastPoint, AgmPlugin.PreviousTargetDistance.Value + target.maxRadius));
             lased = false;
-            if (target == null) target = NearestEnemy();
-            if (target == null) return;
+            Unit selected = keeps ? target : NearestEnemy();
+            if (selected == null) return false;
 
-            current = target;
-            phase = Phase.Seeker;
+            target = selected;
             PointSeekerAt(target);
             knownPos(seeker) = target.GlobalPosition();
-            knownVel(seeker) = target.rb != null ? target.rb.linearVelocity : Vector3.zero;
+            knownVel(seeker) = VelocityOf(target);
             hasVisual(seeker) = true;
             targetObstructed(seeker) = false;
             lastOpticalCheck(seeker) = Time.timeSinceLevelLoad;
+            return true;
         }
 
         private Unit NearestEnemy()
         {
             Unit nearest = null;
             float limit = AgmPlugin.SearchDistance.Value;
-            BattlefieldGrid.GetUnitsInRangeNonAlloc(lastPoint, limit, nearby);
+            TargetSearch.EnemiesOnGround(lastPoint, limit, missile.NetworkHQ, nearby);
             foreach (Unit unit in nearby)
             {
-                if (unit == null || unit.disabled || unit.NetworkHQ == null || unit.NetworkHQ == missile.NetworkHQ || !UnitTypes.IsGroundTarget(unit)) continue;
                 float distance = FastMath.Distance(unit.GlobalPosition(), lastPoint);
                 if (distance >= limit || !Sees(unit)) continue;
                 limit = distance;
@@ -182,63 +181,18 @@ namespace NOSim.AGM
             return nearest;
         }
 
-        private bool Sees(Unit target) =>
-            DistanceTo(target.GlobalPosition()) <= rules.SeekerRange(missile.GetWeaponInfo(), target)
-            && AngleTo(target) < 90f && target.LineOfSight(missile.transform.position, Sensors.AnyDistance);
+        private bool Sees(Unit unit) =>
+            DistanceTo(unit.GlobalPosition()) <= rules.SeekerRange(missile.GetWeaponInfo(), unit)
+            && Vector3.Angle(unit.transform.position - missile.transform.position, missile.transform.forward) < 90f
+            && unit.LineOfSight(missile.transform.position, Sensors.AnyDistance);
 
         /// <summary>Sets the target in the game data. Air defenses ignore a missile that has no target.</summary>
-        private void PointSeekerAt(Unit target)
+        private void PointSeekerAt(Unit unit)
         {
-            targetUnit(seeker) = target;
-            targetTransform(seeker) = target.maxRadius > 20f ? target.GetRandomPart() : target.transform;
-            missile.SetTarget(target);
+            targetUnit(seeker) = unit;
+            targetTransform(seeker) = unit.maxRadius > 20f ? unit.GetRandomPart() : unit.transform;
+            missile.SetTarget(unit);
         }
-
-        private float DistanceTo(GlobalPosition position) => FastMath.Distance(missile.GlobalPosition(), position);
-
-        private float AngleTo(Unit target) => Vector3.Angle(target.transform.position - missile.transform.position, missile.transform.forward);
-
-        // ---- Status for Core ----
-
-        public bool Alive => this != null && missile != null && !missile.disabled;
-
-        public Unit LaserTarget => Alive && phase == Phase.Laser ? current : null;
-
-        public string Weapon => missile.GetWeaponInfo().weaponName.Trim();
-
-        public Unit Target => current;
-
-        public GuidanceCue Guidance
-        {
-            get
-            {
-                if (phase == Phase.Laser) return lased || missile.timeSinceSpawn < SettleTime ? GuidanceCue.Laser : GuidanceCue.NoLaser;
-                if (Time.timeSinceLevelLoad - handoffTime < HandoffWordTime) return AgmCues.Handoff;
-                return phase == Phase.Seeker && (hasVisual(seeker) || missile.timeSinceSpawn < SettleTime) ? AgmCues.Seeker : AgmCues.Search;
-            }
-        }
-
-        public float Seconds
-        {
-            get
-            {
-                GlobalPosition goal = phase == Phase.Seeker ? knownPos(seeker) : lastPoint;
-                float distance = DistanceTo(goal);
-                Vector3 direction = (goal - missile.GlobalPosition()).normalized;
-                if (phase == Phase.Laser) distance -= rules.SeekerRange(missile.GetWeaponInfo(), current);
-                // Just after the launch the missile is slow, but it accelerates in a few seconds.
-                float speed = Vector3.Dot(missile.rb.linearVelocity, direction);
-                if (missile.EngineOn()) speed = Mathf.Max(speed, missile.GetWeaponInfo().GetMaxSpeed());
-                return distance / Mathf.Max(speed, 50f);
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(OpticalSeeker), nameof(OpticalSeeker.Initialize))]
-    internal static class AttachGuidance
-    {
-        private static void Postfix(OpticalSeeker __instance, Missile ___missile, Unit ___targetUnit) =>
-            AgmGuidance.Attach(__instance, ___missile, ___targetUnit);
     }
 
     [HarmonyPatch(typeof(OpticalSeeker), PrivateMethod)]
@@ -246,10 +200,6 @@ namespace NOSim.AGM
     {
         private const string PrivateMethod = "GetTargetParameters"; // The compiler cannot examine this name.
 
-        private static bool Prefix(OpticalSeeker __instance)
-        {
-            AgmGuidance guidance = AgmGuidance.Get(__instance);
-            return guidance == null || guidance.Guide();
-        }
+        private static bool Prefix(OpticalSeeker __instance) => !(WeaponGuidance.Get(__instance) is AgmGuidance guidance) || guidance.SeekerFindsTarget;
     }
 }

@@ -137,6 +137,9 @@ namespace NOSim.Core
         /// <summary>The longest distance for a lock on this target, in meters.</summary>
         public abstract float LockRange(SimAircraft sim, WeaponStation station, Unit target);
 
+        /// <summary>Adds our guidance to a launched weapon. Null: the game guides it.</summary>
+        public virtual WeaponGuidance AddGuidance(GameObject weapon) => null;
+
         /// <summary>Called one time for each weapon, before its first use. Use it to change weapon data.</summary>
         public virtual void Prepare(WeaponInfo info) { }
     }

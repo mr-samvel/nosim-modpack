@@ -6,11 +6,8 @@ using UnityEngine;
 namespace NOSim.Bombs
 {
     /// <summary>The flight of one bomb that an aircraft dropped (bombs.md, BMB-7 to BMB-29). It replaces the seekers of the game.</summary>
-    internal sealed class BombGuidance : MonoBehaviour, ILaserUser, IMissileStatus
+    internal sealed class BombGuidance : WeaponGuidance
     {
-        private enum Phase { Fall, Glide, Stored, Seeker, Laser }
-
-        private const float CheckInterval = 0.1f, AimDistance = 1000f;
         private const float LongestFall = 180f, LongestDistance = 100000f;
         private const int StepSize = 3, StepsAtOnce = 60;
         private const float TurnRate = 120f;        // Degrees for each second
@@ -25,108 +22,198 @@ namespace NOSim.Bombs
         private const float FullForce = 1000f; // m/s². More than the fins can give.
         private const float FuseTime = 1f;
 
-        private static readonly Dictionary<MissileSeeker, BombGuidance> all = new Dictionary<MissileSeeker, BombGuidance>();
         private static readonly Dictionary<Unit, BombGuidance> taken = new Dictionary<Unit, BombGuidance>(); // BMB-11
         private static readonly List<Unit> nearby = new List<Unit>();
 
-        private static readonly AccessTools.FieldRef<Missile, float> currentFinArea = AccessTools.FieldRefAccess<Missile, float>(nameof(currentFinArea));
         private static readonly AccessTools.FieldRef<Missile, float> impactFuseDelay = AccessTools.FieldRefAccess<Missile, float>(nameof(impactFuseDelay));
 
-        private Missile missile;
-        private MissileSeeker seeker;
         private BombRules rules;
-        private SimAircraft launcher;
-        private Phase phase;
         private readonly List<Unit> selected = new List<Unit>(); // At the moment of the drop (BMB-10)
-        private Unit target;
         private GlobalPosition place;
         private bool finsOpen, armed, isDud, isEmpty; // Empty: the seeker found nothing.
-        private float fuseDelay, lastCheck = -1000f;
+        private float fuseDelay;
 
         private MissileFlight.Fall prediction;
         private float predictionStart, nextPrediction, impactTime = float.MaxValue; // Seconds after the drop
         private GlobalPosition impact;
 
-        private LaserReceiver receiver;
-        private bool lased, sawLaser;
-        private float lastBang;
-        private Vector3 bang;
-
         /// <summary>The last nuclear bomb of the player that is still in the air, or null.</summary>
         internal static BombGuidance Nuclear { get; private set; }
 
-        internal static BombGuidance Get(MissileSeeker seeker) => all.TryGetValue(seeker, out BombGuidance guidance) ? guidance : null;
-
-        internal static void Attach(MissileSeeker seeker, Missile missile)
+        protected override GuidancePhase Begin(WeaponRules weaponRules, MissileSeeker seeker)
         {
-            if (!(missile.owner is Aircraft aircraft) || !(Weapons.Get(missile.GetWeaponInfo()) is BombRules rules)) return;
-            BombGuidance guidance = missile.gameObject.AddComponent<BombGuidance>();
-            all[seeker] = guidance;
-            guidance.Begin(seeker, missile, rules, aircraft);
-        }
-
-        private void Begin(MissileSeeker bombSeeker, Missile thisMissile, BombRules bombRules, Aircraft aircraft)
-        {
-            seeker = bombSeeker;
-            missile = thisMissile;
-            rules = bombRules;
-            launcher = SimAircraft.Get(aircraft);
+            rules = (BombRules)weaponRules;
             if (rules.ChangesBlast) Blast.Add(missile, rules);
             if (!UnitRegistry.TryGetUnit(missile.targetID, out target)) target = null;
-            foreach (Unit unit in aircraft.weaponManager.GetTargetList())
-                if (unit != null && !unit.disabled && unit.NetworkHQ != aircraft.NetworkHQ) selected.Add(unit);
-
-            phase = Phase.Fall;
-            if (rules.IsStored)
-            {
-                phase = rules.Glides ? Phase.Glide : Phase.Stored;
-                if (!DropComputer.Get(aircraft).TakeStoredPlace(out place) && (target == null || !missile.NetworkHQ.TryGetKnownPosition(target, out place)))
-                    place = missile.GlobalPosition() + missile.rb.linearVelocity * AimDistance;
-                place += Vector3.up * rules.Airburst;
-            }
-            // In the game, the fins open faster with more frames per second. The impact point must not depend on that.
-            if (!rules.Glides) currentFinArea(missile) = missile.GetFinArea();
+            TargetSearch.Selected(launcher.Aircraft, selected);
             fuseDelay = impactFuseDelay(missile);
+            if (rules.IsStored) FindStoredPlace();
+            if (!rules.Glides) OpenFinsNow();
             if (rules.FollowsLaser)
             {
-                receiver = new LaserReceiver(missile, launcher, target);
+                ReceiveLaser(target);
                 if (target != null) launcher.AddLaserUser(this);
             }
             Take(target);
-            if (!launcher.IsLocal) return;
-            MissileStatusPanel.Add(this);
-            if (rules.Type == BombType.Unguided) Nuclear = this;
+            ShowStatus();
+            if (launcher.IsLocal && rules.Type == BombType.Unguided) Nuclear = this;
+
+            if (rules.Glides) return new GlidePhase(this);
+            return rules.IsStored ? new StoredPhase(this) : (GuidancePhase)new BallisticPhase(this);
         }
 
-        private void OnDestroy()
+        private void FindStoredPlace()
         {
-            if (!ReferenceEquals(seeker, null)) all.Remove(seeker);
-            if (!ReferenceEquals(missile, null)) Blast.Remove(missile);
+            if (!DropComputer.Get(launcher.Aircraft).TakeStoredPlace(out place) && (target == null || !missile.NetworkHQ.TryGetKnownPosition(target, out place)))
+                place = missile.GlobalPosition() + missile.rb.linearVelocity * AimDistance;
+            place += Vector3.up * rules.Airburst;
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
             Take(null);
             if (Nuclear == this) Nuclear = null;
         }
 
-        /// <summary>The seeker of the game calls it in each physics step.</summary>
-        internal void Guide()
+        protected override bool Guide()
         {
             OpenAndArm();
-            if (missile.disabled) return;
+            if (missile.disabled) return false;
             if (!rules.Glides) Predict();
-            bool check = Time.timeSinceLevelLoad - lastCheck > CheckInterval;
-            if (check) lastCheck = Time.timeSinceLevelLoad;
-            switch (phase)
+            base.Guide();
+            if (fuseDelay > 0f && IsCheck && Left < FuseTime) SetFuse();
+            return false;
+        }
+
+        // ---- Phases ----
+
+        private sealed class BallisticPhase : FallPhase<BombGuidance>
+        {
+            internal BallisticPhase(BombGuidance weapon) : base(weapon) { }
+
+            private BombType Type => weapon.rules.Type;
+
+            public override GuidanceCue Cue => Type == BombType.Unguided ? BombCues.Burst : Type == BombType.Laser ? BombCues.LaserIn : BombCues.Fall;
+
+            public override float Seconds
             {
-                case Phase.Fall:
-                    Fall();
-                    if (rules.Type == BombType.Seeker && !isEmpty && Left <= BombsPlugin.SeekerTime.Value) StartSeeker(impact);
-                    else if (rules.Type == BombType.Laser && Left <= BombsPlugin.LaserTime.Value) phase = Phase.Laser;
-                    break;
-                case Phase.Glide: Glide(check); break;
-                case Phase.Stored: FlyToStoredPlace(check); break;
-                case Phase.Seeker: FollowTarget(); break;
-                case Phase.Laser: FollowLaser(check); break;
+                get
+                {
+                    if (Type == BombType.Unguided) return Mathf.Max(weapon.Left, weapon.rules.ArmDelay - weapon.missile.timeSinceSpawn);
+                    return Type == BombType.Laser ? weapon.Left - BombsPlugin.LaserTime.Value : weapon.Left;
+                }
             }
-            if (fuseDelay > 0f && check && Left < FuseTime) SetFuse();
+
+            protected override GuidancePhase FindNext()
+            {
+                if (Type == BombType.Laser && weapon.Left <= BombsPlugin.LaserTime.Value) return new LaserPhase(weapon);
+                bool looks = Type == BombType.Seeker && !weapon.isEmpty && weapon.Left <= BombsPlugin.SeekerTime.Value;
+                return looks && weapon.FindSeekerTarget(weapon.impact) ? new SeekerPhase(weapon) : null;
+            }
+        }
+
+        /// <summary>The bomb glides to its stored position.</summary>
+        private sealed class GlidePhase : GuidancePhase<BombGuidance>
+        {
+            internal GlidePhase(BombGuidance weapon) : base(weapon) { }
+
+            public override GuidanceCue Cue => BombCues.Glide;
+            public override float Seconds => weapon.Left;
+
+            public override GuidancePhase Update()
+            {
+                Vector3 way = weapon.place - weapon.missile.GlobalPosition();
+                float time = way.magnitude / Mathf.Max(weapon.missile.speed, 1f);
+                weapon.impactTime = weapon.missile.timeSinceSpawn + time;
+                if (weapon.rules.Type == BombType.Submunitions && weapon.IsCheck) weapon.SelectForSubmunitions(way.magnitude);
+                if (weapon.missile.timeSinceSpawn < weapon.rules.FinDelay)
+                {
+                    weapon.Fall();
+                    return this;
+                }
+                bool looks = weapon.rules.Type == BombType.Seeker && !weapon.isEmpty && time <= BombsPlugin.SeekerTime.Value;
+                if (looks && weapon.FindSeekerTarget(weapon.place)) return new SeekerPhase(weapon);
+                weapon.Glide(way, time);
+                return this;
+            }
+        }
+
+        /// <summary>The bomb falls and corrects its path to its stored position. It can also follow a laser (BMB-24).</summary>
+        private sealed class StoredPhase : GuidancePhase<BombGuidance>
+        {
+            internal StoredPhase(BombGuidance weapon) : base(weapon) { }
+
+            public override GuidanceCue Cue => weapon.lased ? GuidanceCue.Laser : BombCues.Guided;
+            public override float Seconds => weapon.Left;
+
+            public override GuidancePhase Update()
+            {
+                if (weapon.missile.timeSinceSpawn < FreeAfterDrop) weapon.Fall();
+                else weapon.FlyToStoredPlace();
+                return this;
+            }
+        }
+
+        /// <summary>The seeker of the bomb sees its target.</summary>
+        private sealed class SeekerPhase : GuidancePhase<BombGuidance>
+        {
+            internal SeekerPhase(BombGuidance weapon) : base(weapon) { }
+
+            public override GuidanceCue Cue => GuidanceCue.Seeker;
+            public override float Seconds => weapon.Left;
+
+            public override GuidancePhase Update()
+            {
+                bool alive = weapon.target != null && !weapon.target.disabled;
+                if (alive) weapon.place = weapon.target.GlobalPosition();
+                weapon.Hit(weapon.place, alive ? VelocityOf(weapon.target) : Vector3.zero);
+                return this;
+            }
+        }
+
+        private sealed class LaserPhase : GuidancePhase<BombGuidance>
+        {
+            private float lastBang;
+            private Vector3 bang;
+
+            internal LaserPhase(BombGuidance weapon) : base(weapon) { }
+
+            public override GuidanceCue Cue => weapon.LaserCue;
+            public override float Seconds => weapon.Left;
+
+            public override GuidancePhase Update()
+            {
+                weapon.UpdateLaser(LaserViewAngle);
+                if (weapon.sawLaser) Follow();
+                else weapon.Fall(); // BMB-22
+                return this;
+            }
+
+            private void Follow()
+            {
+                if (weapon.lased) weapon.place = weapon.target.GlobalPosition();
+                Vector3 goalVelocity = weapon.lased ? VelocityOf(weapon.target) : Vector3.zero;
+                Vector3 miss = weapon.MissOf(weapon.place, goalVelocity, out float time);
+                if (time < BangEnd)
+                {
+                    weapon.Hit(weapon.place, goalVelocity);
+                    return;
+                }
+                // BMB-21: the fins move fully or not at all.
+                if (Time.timeSinceLevelLoad - lastBang > BangTime)
+                {
+                    lastBang = Time.timeSinceLevelLoad;
+                    bang = Vector3.ProjectOnPlane(miss, weapon.missile.rb.linearVelocity.normalized);
+                    if (bang.magnitude < BangTolerance) bang = Vector3.zero;
+                }
+                weapon.Steer(bang.normalized * FullForce, bang == Vector3.zero ? 0f : weapon.rules.Flight.StrongestAngle * BangPart);
+            }
+        }
+
+        protected override void OnLaser(Unit seen)
+        {
+            if (seen != target) Take(seen); // CORE-12
         }
 
         // ---- Parts of the bomb ----
@@ -206,20 +293,13 @@ namespace NOSim.Bombs
 
         // ---- Seeker ----
 
-        private void StartSeeker(GlobalPosition center)
+        /// <summary>The seeker looks one time. Returns false if it finds nothing.</summary>
+        private bool FindSeekerTarget(GlobalPosition center)
         {
-            Unit found = Choose(center, AreaRadius, selected, this, true);
-            if (found == null)
-            {
-                isEmpty = true; // BMB-12: the bomb continues as before.
-                target = null;
-                Take(null);
-                return;
-            }
-            target = found;
+            target = Choose(center, AreaRadius, selected, this, true);
             Take(target);
-            place = target.GlobalPosition();
-            phase = Phase.Seeker;
+            isEmpty = target == null; // BMB-12: the bomb continues as before.
+            return !isEmpty;
         }
 
         /// <summary>BMB-8, BMB-10 and BMB-11. The HUD uses the same function, with the positions that the player knows.</summary>
@@ -231,7 +311,7 @@ namespace NOSim.Bombs
             FactionHQ own = bomb != null ? bomb.missile.NetworkHQ : side;
             void Examine(Unit unit)
             {
-                if (unit == null || unit.disabled || unit.NetworkHQ == null || unit.NetworkHQ == own) return;
+                if (!TargetSearch.IsEnemy(unit, own)) return;
                 GlobalPosition place = default;
                 if (bomb == null && !own.TryGetKnownPosition(unit, out place)) return;
                 if (bomb != null) place = unit.GlobalPosition();
@@ -253,8 +333,8 @@ namespace NOSim.Bombs
             }
             foreach (Unit unit in selected) Examine(unit);
             if (free != null) return free;
-            BattlefieldGrid.GetUnitsInRangeNonAlloc(center, radius * 2f, nearby);
-            foreach (Unit unit in nearby) if (UnitTypes.IsGroundTarget(unit)) Examine(unit);
+            TargetSearch.EnemiesOnGround(center, radius * 2f, own, nearby);
+            foreach (Unit unit in nearby) Examine(unit);
             nearby.Clear();
             return free != null ? free : other;
         }
@@ -269,29 +349,7 @@ namespace NOSim.Bombs
             if (missile != null && !missile.disabled) missile.SetTarget(unit);
         }
 
-        private void FollowTarget()
-        {
-            if (target == null || target.disabled) Hit(place, Vector3.zero);
-            else
-            {
-                place = target.GlobalPosition();
-                Hit(place, target.rb != null ? target.rb.linearVelocity : Vector3.zero);
-            }
-        }
-
         // ---- Steering ----
-
-        /// <summary>BMB-7: the fins only turn the nose into the direction of flight.</summary>
-        private void Fall() => SetNose(MissileFlight.TurnToPath(missile.transform.rotation, missile.rb.linearVelocity, Time.fixedDeltaTime));
-
-        private void SetNose(Quaternion attitude)
-        {
-            missile.transform.rotation = attitude;
-            missile.rb.rotation = attitude;
-            missile.rb.angularVelocity = Vector3.zero;
-            // The steering of the game then has nothing to correct.
-            missile.SetAimpoint(missile.GlobalPosition() + missile.transform.forward * AimDistance, Vector3.zero);
-        }
 
         /// <summary>How far the bomb misses the goal if it does not steer, and the time until then.</summary>
         private Vector3 MissOf(GlobalPosition goal, Vector3 goalVelocity, out float time)
@@ -320,22 +378,10 @@ namespace NOSim.Bombs
 
         // ---- Glide ----
 
-        private void Glide(bool check)
+        private void Glide(Vector3 way, float time)
         {
-            Vector3 way = place - missile.GlobalPosition(), velocity = missile.rb.linearVelocity;
-            float speed = Mathf.Max(missile.speed, 1f), time = way.magnitude / speed;
-            impactTime = missile.timeSinceSpawn + time;
-            if (rules.Type == BombType.Submunitions && check) SelectForSubmunitions(way.magnitude);
-            if (missile.timeSinceSpawn < rules.FinDelay)
-            {
-                Fall();
-                return;
-            }
-            if (rules.Type == BombType.Seeker && !isEmpty && time <= BombsPlugin.SeekerTime.Value)
-            {
-                StartSeeker(place);
-                if (phase == Phase.Seeker) return;
-            }
+            Vector3 velocity = missile.rb.linearVelocity;
+            float speed = Mathf.Max(missile.speed, 1f);
             float slope = -Mathf.Asin(Mathf.Clamp(way.y / Mathf.Max(way.magnitude, 1f), -1f, 1f)) * Mathf.Rad2Deg;
             if (slope > DiveSlope || time < DiveTime)
             {
@@ -368,102 +414,23 @@ namespace NOSim.Bombs
 
         // ---- Stored position ----
 
-        private void FlyToStoredPlace(bool check)
+        private void FlyToStoredPlace()
         {
-            if (missile.timeSinceSpawn < FreeAfterDrop)
-            {
-                Fall();
-                return;
-            }
             Vector3 way = place - missile.GlobalPosition();
             float time = way.magnitude / Mathf.Max(missile.speed, 1f);
-            if (receiver != null && time <= BombsPlugin.LaserTime.Value && check) LookForLaser(); // BMB-24
-            Vector3 goalVelocity = lased && target != null && target.rb != null ? target.rb.linearVelocity : Vector3.zero;
+            if (IsCheck && time <= BombsPlugin.LaserTime.Value) LookForLaser(LaserViewAngle);
+            Vector3 goalVelocity = lased ? VelocityOf(target) : Vector3.zero;
             if (lased && target != null) place = target.GlobalPosition();
             way.y = 0f;
             bool dives = rules.Type == BombType.Stored && time > SteepUntil;
             Hit(dives ? place + Vector3.up * Mathf.Min(way.magnitude * SteepPart, SteepLimit) : place, goalVelocity);
         }
 
-        // ---- Laser ----
-
-        private void LookForLaser()
-        {
-            Unit seen = receiver.FindTarget(LaserViewAngle);
-            lased = seen != null;
-            if (!lased) return;
-            sawLaser = true;
-            if (seen == target) return;
-            target = seen; // CORE-12
-            Take(target);
-        }
-
-        private void FollowLaser(bool check)
-        {
-            if (check) LookForLaser();
-            else if (lased && (target == null || target.disabled)) lased = false;
-            if (!sawLaser)
-            {
-                Fall(); // BMB-22
-                return;
-            }
-            Vector3 goalVelocity = Vector3.zero;
-            if (lased)
-            {
-                place = target.GlobalPosition();
-                goalVelocity = target.rb != null ? target.rb.linearVelocity : Vector3.zero;
-            }
-            Vector3 miss = MissOf(place, goalVelocity, out float time);
-            if (time < BangEnd)
-            {
-                Hit(place, goalVelocity);
-                return;
-            }
-            // BMB-21: the fins move fully or not at all.
-            if (Time.timeSinceLevelLoad - lastBang > BangTime)
-            {
-                lastBang = Time.timeSinceLevelLoad;
-                bang = Vector3.ProjectOnPlane(miss, missile.rb.linearVelocity.normalized);
-                if (bang.magnitude < BangTolerance) bang = Vector3.zero;
-            }
-            Steer(bang.normalized * FullForce, bang == Vector3.zero ? 0f : rules.Flight.StrongestAngle * BangPart);
-        }
-
         // ---- Status for Core and for the sight ----
 
-        public bool Alive => this != null && missile != null && !missile.disabled;
+        public override Unit LaserTarget => Alive && !(sawLaser && !lased && rules.Type != BombType.Laser) ? target : null;
 
-        public Unit LaserTarget => Alive && !(sawLaser && !lased && rules.Type != BombType.Laser) ? target : null;
-
-        public string Weapon => missile.GetWeaponInfo().weaponName.Trim();
-
-        public Unit Target => target;
-
-        public GuidanceCue Guidance
-        {
-            get
-            {
-                if (rules.Type == BombType.Unguided) return BombCues.Burst;
-                switch (phase)
-                {
-                    case Phase.Glide: return BombCues.Glide;
-                    case Phase.Seeker: return BombCues.Seeker;
-                    case Phase.Stored: return lased ? GuidanceCue.Laser : rules.IsStored ? BombCues.Guided : BombCues.Fall;
-                    case Phase.Laser: return lased ? GuidanceCue.Laser : GuidanceCue.NoLaser;
-                    default: return rules.Type == BombType.Laser ? BombCues.LaserIn : BombCues.Fall;
-                }
-            }
-        }
-
-        public float Seconds
-        {
-            get
-            {
-                if (impactTime == float.MaxValue) return 0f;
-                if (rules.Type == BombType.Unguided) return Mathf.Max(Left, rules.ArmDelay - missile.timeSinceSpawn);
-                return phase == Phase.Fall && rules.Type == BombType.Laser ? Left - BombsPlugin.LaserTime.Value : Left;
-            }
-        }
+        public override float Seconds => impactTime == float.MaxValue ? 0f : base.Seconds;
 
         /// <summary>For the escape from a nuclear bomb (BMB-29).</summary>
         internal float DistanceTo(Aircraft aircraft)
@@ -473,36 +440,6 @@ namespace NOSim.Bombs
         }
 
         internal float SafeDistance => rules.SafeDistance;
-    }
-
-    [HarmonyPatch(typeof(OpticalSeekerBomb), nameof(OpticalSeekerBomb.Initialize))]
-    internal static class AttachToFreeFallBomb
-    {
-        private static void Postfix(OpticalSeekerBomb __instance, Missile ___missile) => BombGuidance.Attach(__instance, ___missile);
-    }
-
-    [HarmonyPatch(typeof(OpticalSeeker), nameof(OpticalSeeker.Initialize))]
-    internal static class AttachToGlideBomb
-    {
-        private static void Postfix(OpticalSeeker __instance, Missile ___missile) => BombGuidance.Attach(__instance, ___missile);
-    }
-
-    [HarmonyPatch(typeof(OpticalSeekerBomb), nameof(OpticalSeekerBomb.Seek))]
-    internal static class GuideFreeFallBomb
-    {
-        internal static bool Prefix(MissileSeeker __instance)
-        {
-            BombGuidance guidance = BombGuidance.Get(__instance);
-            if (guidance == null) return true;
-            guidance.Guide();
-            return false;
-        }
-    }
-
-    [HarmonyPatch(typeof(OpticalSeeker), nameof(OpticalSeeker.Seek))]
-    internal static class GuideGlideBomb
-    {
-        private static bool Prefix(MissileSeeker __instance) => GuideFreeFallBomb.Prefix(__instance);
     }
 
     /// <summary>BMB-38: the game keeps the body of a destroyed bomb for 2 seconds. The other bombs of the row must not hit it.</summary>

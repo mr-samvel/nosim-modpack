@@ -72,6 +72,8 @@ namespace NOSim.Rockets
 
         public override float LockRange(SimAircraft sim, WeaponStation station, Unit target) => station.WeaponInfo.targetRequirements.maxRange;
 
+        public override WeaponGuidance AddGuidance(GameObject weapon) => weapon.AddComponent<RocketGuidance>();
+
         public override void Prepare(WeaponInfo info)
         {
             if (motor != null)

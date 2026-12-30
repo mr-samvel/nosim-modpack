@@ -148,6 +148,8 @@ namespace NOSim.Bombs
         // Private fields of the two seekers of the game. The compiler cannot examine these names.
         private const string ArmDelayField = "armDelay", FinDelayField = "finDelay", TangibleDelayField = "tangibleDelay", AltitudeFuseField = "altitudeFuseHeight";
 
+        public override WeaponGuidance AddGuidance(GameObject weapon) => weapon.AddComponent<BombGuidance>();
+
         public override void Prepare(WeaponInfo info)
         {
             GameObject prefab = info.weaponPrefab;

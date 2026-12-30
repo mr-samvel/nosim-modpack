@@ -21,7 +21,6 @@ namespace NOSim.AGM
         // Guidance words
 
         internal static readonly GuidanceCue Handoff = new GuidanceCue("HANDOFF");
-        internal static readonly GuidanceCue Seeker = new GuidanceCue("SEEKER");
         internal static readonly GuidanceCue Search = new GuidanceCue("SEARCH", isWarning: true);
     }
 }

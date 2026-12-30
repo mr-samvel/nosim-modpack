@@ -197,7 +197,7 @@ namespace NOSim.Bombs
             aims.Clear();
             foreach (Unit unit in aircraft.weaponManager.GetTargetList())
             {
-                if (unit == null || unit.disabled || unit.NetworkHQ == aircraft.NetworkHQ || !aircraft.NetworkHQ.TryGetKnownPosition(unit, out GlobalPosition place)) continue;
+                if (!TargetSearch.IsPossible(unit, aircraft.NetworkHQ) || !aircraft.NetworkHQ.TryGetKnownPosition(unit, out GlobalPosition place)) continue;
                 aims.Add(new Aim { Unit = unit, Place = place, Distance = FastMath.Distance(place, aircraft.GlobalPosition()) });
             }
         }

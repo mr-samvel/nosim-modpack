@@ -223,7 +223,7 @@ namespace NOSim.Bombs
             {
                 int left = computer.TargetsLeft;
                 string text = left > 1 ? $"{BombCues.Hold}  {left}" : $"{BombCues.Hold}  {Mathf.Max(0, Mathf.CeilToInt(time))}s";
-                ShowCue(HasNoLaser(aim.Unit) ? $"{text}\n{BombCues.NoLaser}" : text, bottom);
+                ShowCue(HasNoLaser(aim.Unit) ? $"{text}\n{LaunchCue.NoLaser.Text}" : text, bottom);
             }
             if (loft != LoftPlan.LoftState.None) DrawLoft(loft, bearing, climb, time);
             lastLoft = loft;
@@ -310,7 +310,7 @@ namespace NOSim.Bombs
                 inReach = reached ? 1 : 0;
             }
             if (maximum <= 0f) return;
-            string state = inReach > 0 ? $"{BombCues.InRange}  {inReach}" : BombCues.OutOfRange;
+            string state = inReach > 0 ? $"{BombCues.InRange}  {inReach}" : LaunchCue.OutOfRange.Text;
             ShowCue($"{state}    {BombCues.Maximum} {UnitConverter.DistanceReading(maximum)}", marker - up * ((HangingLine + CueSpace) * Unit));
         }
 
@@ -323,7 +323,7 @@ namespace NOSim.Bombs
             DrawThin(top, end, false);
             if (warning) lines.Line(end, Vector3.Lerp(end, top, (safe - distance) / safe), ThickLine);
             Vector3 place = end - up * (CueSpace * Unit);
-            string word = warning ? BombCues.TooClose : BombCues.Safe;
+            string word = warning ? LaunchCue.TooClose.Text : BombCues.Safe;
             ShowCue($"{UnitConverter.DistanceReading(distance)}\n{word}  {Mathf.Max(0, Mathf.CeilToInt(bomb.Seconds))}s", place);
         }
 
@@ -380,8 +380,7 @@ namespace NOSim.Bombs
             if (choosesUnit && rules.Type == BombType.Seeker && Time.timeSinceLevelLoad >= nextChoice)
             {
                 nextChoice = Time.timeSinceLevelLoad + ChoiceInterval;
-                selectedNow.Clear();
-                foreach (Unit unit in aircraft.weaponManager.GetTargetList()) if (unit != null) selectedNow.Add(unit);
+                TargetSearch.Selected(aircraft, selectedNow);
                 nextUnit = BombGuidance.Choose(place.ToGlobalPosition(), radius, selectedNow, null, false, aircraft.NetworkHQ);
             }
             bool showsUnit = choosesUnit && rules.Type == BombType.Seeker;

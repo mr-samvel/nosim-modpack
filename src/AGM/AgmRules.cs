@@ -24,6 +24,8 @@ namespace NOSim.AGM
             if (usesLaser) laserLock = config.Bind(weapon, "Lock time with a laser", 0f, "Seconds for a laser lock.");
         }
 
+        public override WeaponGuidance AddGuidance(GameObject weapon) => weapon.AddComponent<AgmGuidance>();
+
         public override void Prepare(WeaponInfo info) => info.targetRequirements.minRange = minRange.Value * Units.MetersPerKilometer;
 
         /// <summary>AGM-2: the seeker range for one target, in meters.</summary>

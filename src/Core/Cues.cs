@@ -28,6 +28,7 @@ namespace NOSim.Core
     {
         public static readonly GuidanceCue Laser = new GuidanceCue("LASER");
         public static readonly GuidanceCue NoLaser = new GuidanceCue("NO LASER", isWarning: true);
+        public static readonly GuidanceCue Seeker = new GuidanceCue("SEEKER");
 
         public string Text { get; }
 

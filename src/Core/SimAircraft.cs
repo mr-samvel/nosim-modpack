@@ -66,8 +66,7 @@ namespace NOSim.Core
             if (!IsLocal) return;
 
             if (triggerHeld && (GameManager.playerInput == null || !GameManager.playerInput.GetButton(InputActions.Fire))) triggerHeld = false;
-            List<Unit> targets = Aircraft.weaponManager.GetTargetList();
-            UpdateLock(targets.Count > 0 ? targets[0] : null);
+            UpdateLock(TargetSearch.Newest(Aircraft));
             if (Time.timeSinceLevelLoad - lastLaserNote > LaserInterval)
             {
                 lastLaserNote = Time.timeSinceLevelLoad;
@@ -122,7 +121,7 @@ namespace NOSim.Core
             {
                 foreach (Unit unit in Aircraft.weaponManager.GetTargetList())
                 {
-                    if (unit == null || unit.disabled || unit.NetworkHQ == Aircraft.NetworkHQ) continue; // A neutral unit has no HQ.
+                    if (!TargetSearch.IsPossible(unit, Aircraft.NetworkHQ)) continue;
                     target = unit;
                     break;
                 }
@@ -226,8 +225,7 @@ namespace NOSim.Core
             if (rules == null || station.SafetyIsOn(Aircraft)) return false;
             if (Aircraft.remoteSim) return true;
 
-            List<Unit> targets = manager.GetTargetList();
-            UpdateLock(targets.Count > 0 ? targets[0] : null);
+            UpdateLock(TargetSearch.Newest(Aircraft));
             if (rules.HasOwnTrigger)
             {
                 bool starts = !IsLocal || !triggerHeld;
@@ -309,9 +307,8 @@ namespace NOSim.Core
         /// <summary>AI pilots can ask for the same target in each frame. Send it to the game only if it changed.</summary>
         internal bool TargetChanged()
         {
-            List<Unit> targets = Aircraft.weaponManager.GetTargetList();
             WeaponStation station = Aircraft.weaponManager.currentWeaponStation;
-            Unit target = targets.Count > 0 ? targets[0] : null;
+            Unit target = TargetSearch.Newest(Aircraft);
             if (sentAny && target == lastSentTarget && station == lastSentStation) return false;
             sentAny = true;
             lastSentTarget = target;

@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** Draft, 2026-12-30
+**Status:** Agreed, 2026-12-30
 
 ## 1. Purpose
 
@@ -83,9 +83,9 @@ Each phase gives its own word, its own time and the next phase. Thus it is not n
 
 After each step, the same tests as before must give the same results: hits, kill distances, landing points of the rockets, and time for each frame.
 
-## 7. Decisions and questions
+## 7. Decisions
 
-| Question | Proposal |
+| Question | Decision |
 |---|---|
 | Do we change all three modules now, or only the new ones? | All three now. If not, we keep two structures. |
 | Do we wait for your test flight of the bombs? | No. The behavior does not change, and your changes are then easier to make. |
