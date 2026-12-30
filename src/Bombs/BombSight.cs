@@ -28,13 +28,13 @@ namespace NOSim.Bombs
         private const float LabelSpace = 2.5f;
         private const float ChoiceInterval = 0.2f;
         private const float ChevronHalf = 0.9f, ChevronStep = 2.1f, ChevronStart = 3.6f;
-        private const string TargetLinesName = "NOSim bomb target", LinesName = "NOSim bomb sight", TextName = "NOSim bomb text";
+        private const string LinesName = "NOSim bomb sight", TextName = "NOSim bomb text";
 
         private readonly HashSet<Unit> outOfReach = new HashSet<Unit>();
         private readonly List<Unit> selectedNow = new List<Unit>();
 
-        private HudLines lines, targetLines; // The target has a different color.
-        private readonly RangeScale scale = new RangeScale();
+        private HudLines lines;
+        private RangeLadder ladder;
         private TextMeshPro cue, big, angle;
         private BombRules rules;
         private DropComputer computer;
@@ -62,8 +62,7 @@ namespace NOSim.Bombs
             big = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
             angle = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
             big.fontSize *= BigText;
-            if (!scale.Create(transform)) return false;
-            targetLines = HudLines.Create(TargetLinesName, transform);
+            ladder = RangeLadder.Create(transform);
             lines = HudLines.Create(LinesName, transform);
             return true;
         }
@@ -76,8 +75,6 @@ namespace NOSim.Bombs
             cue.enabled = big.enabled = angle.enabled = false;
             ShowParts(aircraft);
 
-            scale.Hide();
-            targetLines.Begin();
             lines.Begin();
             BombGuidance nuclear = BombGuidance.Nuclear;
             bool canSee = !aircraft.gearDeployed && PlaceMarker();
@@ -96,8 +93,7 @@ namespace NOSim.Bombs
             ColorTheme theme = ThemeManager.Active.ColorTheme;
             Color color = warning ? theme.Warning : theme.AllClear;
             lines.End(color);
-            targetLines.End(theme.HudUnitSelected);
-            scale.SetColor(color);
+            ladder.End();
             cue.color = big.color = angle.color = color;
         }
 
@@ -168,7 +164,7 @@ namespace NOSim.Bombs
             LoftPlan.LoftState loft = computer.Loft.State;
             bool pulls = loft != LoftPlan.LoftState.None && loft != LoftPlan.LoftState.Waits;
             bool low = warning = computer.TooLow && (next.InWindow || loft == LoftPlan.LoftState.InGate);
-            DrawScale(BombCues.Drop, next.Distance);
+            DrawScale(BombCues.Drop, 0f);
 
             // The line is above the target when the path of the bomb goes over it. Wind and turns are included.
             Vector3 goal = aim.Place.ToLocalPosition(), way = goal - aircraft.transform.position, bearing = BearingOf(next.Turn);
@@ -233,11 +229,18 @@ namespace NOSim.Bombs
             ShowCue($"{BombCues.Steer}  {Mathf.Max(1f, Mathf.Abs(turn)):0}° {(turn < 0f ? BombCues.Left : BombCues.Right)}", marker - up * ((MarkerSpace + HangingLine + CueSpace) * Unit));
         }
 
-        private void DrawScale(string name, float distance)
+        /// <summary>BMB-41</summary>
+        /// <param name="name">The name of the limit without a loft.</param>
+        private void DrawScale(string name, float minimum)
         {
-            if (lines.PlaceOfDirection(aircraft.transform.forward, out Vector3 center))
-                scale.Draw(lines, targetLines, center, name, computer.Reach, computer.LoftReach, distance);
+            ref readonly DropComputer.Approach next = ref computer.Next;
+            RangeLadder.Limit reach = new RangeLadder.Limit(name, computer.Reach), loft = new RangeLadder.Limit(BombCues.Loft, computer.LoftReach);
+            // In a climb, the normal limit can become larger than the loft.
+            if (loft.Distance > reach.Distance) ladder.Draw(loft, reach, minimum, next.Nearest, next.Farthest);
+            else ladder.Draw(reach, default, minimum, next.Nearest, next.Farthest);
         }
+
+        private void OnDestroy() => ladder?.Remove();
 
         private string LoftWaitText => $"{BombCues.Loft}  {Mathf.CeilToInt(computer.Loft.Seconds)}s";
 
@@ -342,7 +345,7 @@ namespace NOSim.Bombs
                 if (computer.Aims.Count == 0) ShowCue($"{state}    {BombCues.Maximum} {UnitConverter.DistanceReading(computer.Reach)}", cuePlace);
                 return;
             }
-            DrawScale(BombCues.Maximum, next.Distance);
+            DrawScale(BombCues.Maximum, DropComputer.ShortestGlide);
             LoftPlan.LoftState loft = computer.Loft.State;
             if (inReach > 0) ShowCue($"{BombCues.InRange}  {inReach}", cuePlace);
             else if (next.TooClose) ShowCue(LaunchCue.TooClose.Text, cuePlace);

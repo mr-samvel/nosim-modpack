@@ -45,6 +45,8 @@ namespace NOSim.Bombs
             internal float Turn;
             /// <summary>Meters to the target, and meters until the drop is possible.</summary>
             internal float Distance, Missing;
+            /// <summary>Meters to the nearest and to the farthest target that did not get a bomb.</summary>
+            internal float Nearest, Farthest;
         }
 
         private const float CourseTolerance = 5f, GlideTolerance = 15f; // Degrees
@@ -62,7 +64,8 @@ namespace NOSim.Bombs
         private const float AiPatience = 3.5f;    // Seconds that an AI pilot waits for the correct moment. Then the pilot of the game turns away.
         private const float SteadyTurn = 0.2f;    // Radians for each second. An AI pilot does not drop bombs in a fast turn or roll.
         private const float TurnLoad = 1.5f;      // For the distance that a glide bomb loses in a turn, in g
-        private const float ShortestGlide = 800f, LongestView = 30000f, SlowestClosing = 20f;
+        internal const float ShortestGlide = 800f;
+        private const float LongestView = 30000f, SlowestClosing = 20f;
 
         private readonly LaunchRail rail = new LaunchRail();
         private readonly ImpactPoint impact = new ImpactPoint
@@ -309,6 +312,7 @@ namespace NOSim.Bombs
             Vector3 way = aim.Place - Aircraft.GlobalPosition();
             way.y = 0f;
             approach.Distance = way.magnitude;
+            FindTargetSpan();
             approach.Turn = Vector3.SignedAngle(Path, way, Vector3.up);
             if (Mode == DropMode.Glide)
             {
@@ -323,6 +327,19 @@ namespace NOSim.Bombs
             approach.OnCourse = Mathf.Abs(aim.Side) <= rules.SideLimit + Mathf.Max(aim.Along, 0f) * Mathf.Tan(CourseTolerance * Mathf.Deg2Rad);
             approach.InWindow = approach.OnCourse && TimeToDrop(aim) <= BombsPlugin.FullTime.Value;
             approach.Missing = aim.Along;
+        }
+
+        private void FindTargetSpan()
+        {
+            approach.Nearest = approach.Farthest = approach.Distance;
+            foreach (Aim aim in aims)
+            {
+                if (IsServed(aim)) continue;
+                Vector3 way = aim.Place - Aircraft.GlobalPosition();
+                way.y = 0f;
+                approach.Nearest = Mathf.Min(approach.Nearest, way.magnitude);
+                approach.Farthest = Mathf.Max(approach.Farthest, way.magnitude);
+            }
         }
 
         private int NearestAim()

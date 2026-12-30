@@ -54,7 +54,7 @@ We do not change:
 - **BMB-39:** While you hold the trigger, the way to drop does not change. If the nose goes down during CCRP, the computer still waits for the correct moment.
 - **BMB-3:** The computer calculates the drop from the current speed and climb. Thus a drop in a climb (loft) goes farther.
 - **BMB-40:** If the bomb cannot reach the target from the current course, the HUD shows `STEER`, the angle and the side. There is no `HOLD` and no time. Far from the target, 5° of error are permitted. Near the drop, the course must be accurate.
-- **BMB-41:** A range scale shows the target and the limits of the bomb early: `DROP` for a level drop, `MAX` for a glide bomb, and `LOFT`.
+- **BMB-41:** A range scale shows the targets and the limits of the bomb early: `DROP` for a level drop, `MAX` for a glide bomb, and `LOFT`. It is the same scale as for missiles, at the same place.
 - **BMB-34:** `HOLD` and the thick line appear 10 seconds before the drop. Until then, the HUD shows how far the target is out of range.
 - **BMB-42:** The moment when you press the trigger selects the way to drop. If you press it before `HOLD`, you get a loft: the HUD tells you when to pull up, and to which angle, and the bomb drops in the climb. If you press it at `HOLD` or later, you get a level drop. If you release the trigger, the loft stops.
 - **BMB-44:** If you asked for a loft but stay level, the computer drops the bomb as in a level drop.
@@ -130,7 +130,7 @@ We selected option B: the thick part of the line becomes shorter.
 | Dive (CCIP) | A fall line from the flight path marker to the impact point, with a circle at its end. The circle is also visible on the instrument panel, because the impact point is frequently 13 to 15 degrees below the path. Farther down, the line is dashed and has no circle. |
 | Level (CCRP) | The same circle around the target, and the fall line above it. The thick part of the line shows the time to the drop. It appears at 10 seconds. |
 | Wrong course | The line is dashed and shows where to fly. Three arrows show the side. |
-| Range scale | At the right side. The arrow is the target. The aircraft is at the lower end. |
+| Range scale | The scale of the game for missiles. Its upper end is the farthest limit: `LOFT`, or `DROP` or `MAX` if a loft does not help. If there is a loft, the nearer limit is a mark on the scale. `TGT` shows the nearest and the farthest selected target. A target above the upper end is out of range. |
 | Target out of view, also in a loft | The line hangs below the flight path marker and shows the time in the same way |
 | Loft, 2 seconds before the pull-up | A thick ring flashes around the flight path marker, with a count and a tone |
 | Loft, pull up | Three wide arrows that move, the text `PULL UP`, and a gate at the climb angle |
