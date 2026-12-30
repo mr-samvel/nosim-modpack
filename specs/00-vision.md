@@ -105,7 +105,7 @@ Gun and missile emplacements stay on the HUD, although the game includes them in
 3. We write the code from the agreed spec.
 4. We do the flight checks in the game.
 5. If a rule must change, we change the spec first. Then we change the code.
-6. When a module is complete, we record a short video or GIF for each of its features. Each one shows the original game and the mod in the same situation.
+6. When a module is complete, we record a short video or GIF for each of its features. Each one shows the original game and the mod in the same situation. We do not record each iteration, because that costs too much.
 
 ### Contents of a module spec
 
