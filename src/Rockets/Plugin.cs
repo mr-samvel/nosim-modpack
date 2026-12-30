@@ -22,7 +22,7 @@ namespace NOSim.Rockets
         private void Awake()
         {
             SavedSettings saved = SavedSettings.Read(Config);
-            GuidedInterval = Config.Bind(AllSection, "Guided interval", 1f, "Seconds between two guided rockets while you hold the trigger.");
+            GuidedInterval = Config.Bind(AllSection, "Guided interval", 0.7f, "Seconds between two guided rockets while you hold the trigger.");
             LaserViewAngle = Config.Bind(AllSection, "Laser view angle", 10f, "Degrees from the nose of the rocket.");
             AngleForKilometer = Config.Bind(AllSection, "Launch angle at short range", 2f, "Degrees for each kilometer to the target. The text SHOOT uses it.");
             AiGroup = Config.Bind(AiSection, "Smallest group for an unguided ripple", 3, "Vehicles with little armor.");

@@ -74,9 +74,12 @@ namespace NOSim.Rockets
 
         public override void Prepare(WeaponInfo info)
         {
-            if (motor == null) return;
-            RocketFlight.ChangeRocket(info.weaponPrefab, burnTime.Value, push.Value, drag.Value, motor.SlowestSpeed);
-            info.armorTierEffectiveness = motor.MaximumArmorTier;
+            if (motor != null)
+            {
+                RocketFlight.ChangeRocket(info.weaponPrefab, burnTime.Value, push.Value, drag.Value, motor.SlowestSpeed);
+                info.armorTierEffectiveness = motor.MaximumArmorTier;
+            }
+            RocketFlight.Of(info); // The first use needs some milliseconds. They must not occur in an attack.
         }
 
         /// <summary>The circle of the impact sight, in radians from its center (RKT-12).</summary>

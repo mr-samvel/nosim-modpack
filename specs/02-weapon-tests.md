@@ -181,7 +181,7 @@ Each percentage comes from 12 trials, so a difference of less than 30 points can
 |---|---|---|---|
 | AT-145 | 8% / 8% | 26% / 22% | 28% / 29% |
 | ATP-1 | 3% / 3% | 31% / 33% | 24% / 23% |
-| AGR-24, guided | 13% / 10% | 42% / 31% | 30% / 30% |
+| AGR-24, guided | 13% / 14% | 42% / 33% | 30% / 30% |
 | AGM-48 | 6% / 1% | 58% / 56% | 36% / 34% |
 | AGM-68 | 2% / 3% | 39% / 35% | 23% / 22% |
 
@@ -232,7 +232,7 @@ What the results show:
 - **The AGR-18 is weak against armor**, as we planned. The gun and the radar SAM usually stay alive.
 - **The AGR-24 is a weapon for single targets.** An unguided ripple at one point destroys fewer armored vehicles than guided rockets do.
 - **The defenses do not stop unguided rockets.** With the mod, they shot down 1% or less. The CRAM is still dangerous for the aircraft: it destroys up to half of them at this distance.
-- **A slower guided AGR-24 is easier to stop.** With the mod, the interval is one second. Four of them destroy the tank less frequently, most of all behind a CRAM with an infrared SAM.
+- **The interval of the guided AGR-24 has almost no effect on the defenses.** With 240 trials for each value, four rockets destroy the tank in 38% of the attacks in the original game. With the mod it is 34% with an interval of 0.7 seconds, and 33% with 0.5 seconds. The difference can be chance.
 
 Limits of this test: the pilot keeps the sight on one point and does not move it along the group. The vehicles do not move.
 

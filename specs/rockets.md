@@ -36,7 +36,7 @@ We do not change:
 
 1. You select the AGR-24 and an armored vehicle. Your laser starts to lase it, and the impact sight goes away.
 2. You point the nose at it. The HUD shows `SHOOT`.
-3. You press the trigger. One rocket launches, and the status shows `LASER 8s`. If you hold the trigger, one more rocket launches each second.
+3. You press the trigger. One rocket launches, and the status shows `LASER 8s`. If you hold the trigger, one more rocket launches each 0.7 seconds.
 4. You keep line of sight to the target until the impact. Then you select the next target.
 
 ## 3. Rules
@@ -128,7 +128,7 @@ These rules are for airplanes. In the original game, AI helicopters never launch
 | Maximum launch range | 6 km | 8 km | Original value |
 | Minimum launch range, guided | - | 0.5 km | Original value, for the launch text |
 | Unguided interval | 0.2 s for each pair | 0.3 s | AGR-18: the same quantity in each second as in the original game |
-| Guided interval | - | 1 s | The pilot can see the result and stop. It also prevents that a rocket hits the wreck of the previous one. |
+| Guided interval | - | 0.7 s | One second was too slow in the flight checks. The pilot can still see the result and stop. |
 | Launch angle for `SHOOT` | - | 8Â°, at short range 2Â° for each km | Original value |
 | Laser view angle | - | 10Â° | Original value |
 | Burn time of the motor | 0.15 s | 1.5 s, original | An almost immediate push |
@@ -210,6 +210,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 |---|---|
 | The calculated flight is not the same as the real flight | We launch rockets without spread and compare the impact with the sight |
 | The sight is some tenths of a second late. The rockets then land beyond it, most of all in a shallow dive. | The sight continues its last movement. We compare it with the real impacts in dives of 4, 8 and 15 degrees, also while the nose moves. |
+| The game moves its origin each kilometer. The first search for an obstacle after that needs 0.2 ms. | We do nothing. It is the same in the original game, and the sight only pays it first. |
 | The sight costs frames or causes a stutter | The calculation occurs only when the sight shows. We spread its steps over many frames, and we measure the average cost and the largest one. |
 | A ripple with larger explosions costs frames | We compared 28 AGR-18 with the original game. The slowest frames are the same. Each explosion costs 0.04 ms more. |
 | The game ignores a missile that has no target | A rocket that followed a laser keeps its target in the game data. Thus the defenses continue to shoot at it. |
@@ -230,7 +231,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Put the sight of the AGR-18 on a tank. Its symbol is not filled. With the AGR-24, it is filled. | 23 |
 | Dive at a group. The arc becomes shorter and goes past the two lines. | 22 |
 | Compare the flight of the two rockets. The AGR-18 falls more. | 20 |
-| With the AGR-24, select a target at 5 km and hold the trigger. The sight goes away, and one rocket launches each second. | 1, 2, 13 |
+| With the AGR-24, select a target at 5 km and hold the trigger. The sight goes away, and one rocket launches each 0.7 seconds. | 1, 2, 13 |
 | Launch at a selected target behind a hill. The rocket launches and hits the hill. | 3, 10 |
 | Launch before the laser is on the target. The rocket falls, then it follows the laser. | 5, 8 |
 | Launch a guided rocket, then hide behind a hill. The status shows `NO LASER`. | 6 |

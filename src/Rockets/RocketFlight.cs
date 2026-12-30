@@ -56,6 +56,7 @@ namespace NOSim.Rockets
         private RocketFlight(GameObject prefab)
         {
             Missile missile = prefab.GetComponent<Missile>();
+            UnitOf(missile); // The first search is slow.
             motors = ReadMotors(missile);
             lift = liftCurve(missile);
             drag = dragCurve(missile);
@@ -234,6 +235,8 @@ namespace NOSim.Rockets
             return 1f + near * near * near * (soundDrag + SoundPeak);
         }
 
+        private static Unit UnitOf(Component part) => part.GetComponentInParent<Unit>();
+
         /// <summary>The launch aircraft and other missiles are not obstacles.</summary>
         private static bool HitsObject(Aircraft aircraft, Vector3 start, Vector3 from, Vector3 to, out Vector3 impact)
         {
@@ -250,7 +253,7 @@ namespace NOSim.Rockets
             }
             for (int i = 0; i < MostObjectsInTheWay && Physics.Linecast(from, to, out RaycastHit hit, PhysicsLayers.OnlySolid); i++)
             {
-                Unit unit = hit.collider.GetComponentInParent<Unit>();
+                Unit unit = UnitOf(hit.collider);
                 if (unit == null || (unit != aircraft && !(unit is Missile)))
                 {
                     impact = hit.point;

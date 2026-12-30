@@ -240,7 +240,7 @@ namespace NOSim.Playground
                 {
                     "Without a target, one press launches one rocket. The circle is smaller than the one of the AGR-18.",
                     "Compare the area of effect: trucks at the left, armored vehicles at the center, tanks at the right.",
-                    "Select a tank. The sight goes away. One press launches one rocket, and a held trigger launches one each second.",
+                    "Select a tank. The sight goes away. One press launches one rocket, and a held trigger launches one each 0.7 seconds.",
                     "Launch, then select a different tank. The rocket must go to it.",
                     "Launch before the laser is on the target, or at a target behind the hill.",
                     "A teammate also attacks with rockets. Watch how it attacks the trucks."

@@ -148,6 +148,7 @@ namespace NOSim.Rockets
             ring = CreatePart(RingName, line, out ringMesh);
             sight = CreatePart(ObjectName, line, out sightMesh);
             Draw(ShapeOf(rules, root));
+            ShowArc(0f); // The first change is slow.
             text.text = UnitConverter.DistanceReading(0f);
             text.ForceMeshUpdate();
             return true;
