@@ -276,7 +276,7 @@ Thus the game already protects the hardest structures from small bombs. But the 
 | CRAM | One weapon shot down | Four weapons shot down | Tank destroyed by four GBM-500LR |
 |---|---|---|---|
 | Original | 100% | 86% | 8% |
-| Shorter range (2.5 km) | 100% | 83% | 8% |
+| Shorter range (2.5 km) | 100% | 82% | 8% |
 | Shells explode only on a hit | 90% | 71% | 0% |
 | The same, with 5 times the spread and 2 km | 93% | 54% | 42% |
 
