@@ -87,7 +87,7 @@ We do not change:
 - **BMB-35:** The GPO-2P does the same job as the GPO-500, with two times the explosive, and a head that goes through concrete. The price is its mass, its cost and the small quantity that an aircraft can carry.
 - **BMB-23:** The bomb gets a stored position as in BMB-14, and guides itself there. It has no wings, so you must drop near the correct moment. It dives steeply at the end.
 - **BMB-24:** If a laser is on its target in the last seconds, it follows the laser. Without a laser, it continues to the stored position.
-- **BMB-25:** It goes into the target and explodes after a delay.
+- **BMB-25:** In a structure, it goes in and explodes after a delay. On all other targets and on the ground, it explodes at the impact. Thus it is better than the GPO-500 against each target.
 
 ### Other bombs
 
@@ -104,16 +104,21 @@ We do not change:
 
 The bomb sight is not the rocket sight. The F-16 and VTOL VR give ideas, but the parts agree with our other symbols: thin green lines, filled units, and a thick part that shows what is left.
 
+We selected option B: the thick part of the line becomes shorter.
+
 ![Bomb sight, two options](images/bombs-1-sights.png)
+
+![Loft](images/bombs-5-loft.png)
 
 ![The other cases](images/bombs-2-other.png)
 
 | Case | Symbols |
 |---|---|
 | Dive (CCIP) | A fall line from the flight path marker to the impact point, with a circle at its end |
-| Level (CCRP) | The same circle around the target, and the fall line above it. The line shows the time to the drop: a bar moves down (option A), or its thick part becomes shorter (option B). At 10 seconds or more, the time is full. |
+| Level (CCRP) | The same circle around the target, and the fall line above it. The thick part of the line shows the time to the drop. At 10 seconds or more, the full line is thick. |
 | Target out of view, also in a loft | The line hangs below the flight path marker and shows the time in the same way |
-| Loft | A bar at the climb angle, and an arrow |
+| Loft, 2 seconds before | A thick ring flashes around the flight path marker, with a count and a tone |
+| Loft, pull up | Three wide arrows that move, the text `PULL UP`, and a gate at the climb angle |
 | Row of targets | The circle goes from target to target. A target that is too far to the side is dim. |
 | Glide bomb | A circle around each target that the bomb can reach, and the maximum range now |
 | GPO-N after the drop | The thick part is the distance that you still need |
@@ -166,7 +171,7 @@ For the PAB, only the unit that the next bomb will take has a filled symbol. Thu
 | Other values | Default | Reason |
 |---|---|---|
 | Laser time, GPO-500 | 10 s | Real bombs of this type fall short if the laser is on too early |
-| GBM-500LR: distance at which it opens | 2.5 km | Original value. See the test below. |
+| GBM-500LR: distance at which it opens | 2.5 km | Original value. It becomes 1 km when the defenses are weaker. See the test below. |
 | GBM-500LR: search area | 300 m | It was 400 m |
 | Hold time, GPO-N | 1 s | The drop is a deliberate action |
 | Aim error of an AI pilot with full skill | 25 m on average | Estimate. We compare it with the drops of the player. |
@@ -182,7 +187,7 @@ Four bombs attack a defended tank in the original game. How frequently the tank 
 | 1.2 km | 83% | 17% | 83% | 100% | 17% | 0% | 0% |
 | 0.6 km | 100% | 0% | 100% | 100% | 0% | 0% | 0% |
 
-Thus the bomb must open early. A laser stops it in all cases. We measure it again when the glide is slower.
+Thus the bomb must open early while the defenses have their original strength. We want 1 km, but only together with weaker defenses. See section 9.
 
 ### Explosion
 
@@ -191,12 +196,13 @@ The *kill distance* is the distance at which the explosion alone destroys the un
 | Kill distance | AGR-18 | AGR-24 | PAB-80LR | PAB-125 | PAB-250 | GPO-500 | GPO-2P |
 |---|---|---|---|---|---|---|---|
 | Trucks, now | 15 m | 21 m | 20 m | 22 m | 27 m | 34 m | 43 m |
-| Trucks, proposal | - | - | 28 m | 32 m | 42 m | 55 m | 60 m |
+| Trucks, proposal | - | - | 28 m | 33 m | 42 m | 55 m | 69 m |
 | Armored vehicles, now | 8 m | 12 m | 17 m | 18 m | 23 m | 29 m | 36 m |
 | Tanks, now | 0 m | 0 m | 10 m | 11 m | 13 m | 17 m | 22 m |
 | Tanks, proposal | - | - | 3 m | 3 m | 6 m | 12 m | 15 m |
 
-The proposals are estimates from the quantity of explosive in the real weapons. Armored vehicles keep their values.
+The relation between the bombs is real: the distance increases with the cube root of the explosive. The real bombs have 44 kg (Mk 81), 87 kg (Mk 82) and 202 kg (GBU-16). For the GPO-2P we use the data of the game, which gives it two times the explosive of the GPO-500. The real penetrator has only 240 kg.
+The start value of 42 m for the PAB-250 is our estimate. Armored vehicles keep their values.
 
 ### Damage
 
@@ -258,14 +264,23 @@ Thus the game already protects the hardest structures from small bombs. But the 
 
 ## 9. Changes in other specs
 
-- **Core, laser of a teammate:** the symbol of a unit gets a mark while a teammate lases it, if the selected weapon can use this laser. Today the HUD does not show it. This also helps the AGM-48. We select one of these marks:
+- **Core, laser mark:** a lased unit gets a mark. It is blue for the laser of a teammate and green for your own laser. The mark of a teammate shows only if the selected weapon can use this laser. A lased unit is never in a group (CORE-25). This also helps the AGM-48.
 
-![Marks for the laser of a teammate](images/bombs-4-teammate-laser.png)
-
-- **Core, structures:** while the selected weapon can attack structures, enemy structures have symbols, and you can select them from the HUD. Hard structures have a different symbol. A structure that the weapon cannot destroy has a small marker. We select one of these options:
+![Laser marks](images/bombs-4-laser-mark.png)
+- **Core, structures:** while the selected weapon can attack structures, enemy structures have symbols, and you can select them from the HUD. Hard structures have a different symbol. A structure that the weapon cannot destroy has a small marker. We selected option A.
 
 ![Symbols for structures](images/bombs-3-structures.png)
 
+- **New module, Defenses:** the CRAM stops all weapons that come alone, and most salvos. The real Centurion C-RAM has the same gun, but it reaches 2 km and stops 60 to 70%. We tested one weapon and four weapons, with the GBM-500LR at 1 km:
+
+| CRAM | One weapon shot down | Four weapons shot down | Tank destroyed by four GBM-500LR |
+|---|---|---|---|
+| Original | 100% | 86% | 8% |
+| Shorter range (2.5 km) | 100% | 83% | 8% |
+| Shells explode only on a hit | 90% | 71% | 0% |
+| The same, with 5 times the spread and 2 km | 93% | 54% | 42% |
+
+The causes: each shell explodes at the nearest point to the weapon, one hit destroys each bomb, and glide bombs fly slowly and straight. Radar SAMs and lasers also stop most GBM-500LR that open late. Thus a change of the CRAM alone is not sufficient. The bombs also need to withstand more hits.
 - **Core, AI:** the aim error of BMB-31 applies to all unguided weapons, thus also to the rockets.
 - **Vision:** bombs with a stored position can use the datalink. The price is that the position does not change after the drop.
 - **Vision:** glide bombs do not keep their original range.
@@ -277,12 +292,12 @@ Thus the game already protects the hardest structures from small bombs. But the 
 | The PABs have no laser guidance | All PABs have the same optical seeker |
 | The PABs prefer selected targets | In a carpet, all bombs could go to the same unit |
 | The correction is small, and the HUD shows it | The PABs must feel like dumb bombs |
+| The GPO-N has no guidance | The older B61 bombs also have none, and an error of 100 m is not important for this yield |
+| The bomb sight has a line that becomes shorter | It gives our HUD its own identity |
 | The datalink is sufficient for the drop | The computer and the stored position need only a position |
 
 Open questions:
 
-1. Which bomb sight: A or B? Proposal: B. The size of the thick part is easy to see without looking at it directly.
-2. Which structure symbol: A, B or C? Proposal: A. It follows our rule that a box is a target that you see, and a round symbol is datalink only.
-3. Which mark for the laser of a teammate: A, B, C or D? Proposal: C.
-4. Are the new kill distances correct?
-5. Is the GPO-N unguided? Proposal: yes. The older B61 bombs fall without guidance and miss by 110 to 170 m, which is not important for this yield.
+1. Which laser mark: E, F, G or C? Proposal: E.
+2. Do we make the defenses weaker in their own module, directly after this one? Until then, the GBM-500LR opens at 2.5 km.
+3. Are the loft cues strong enough?
