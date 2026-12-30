@@ -21,20 +21,24 @@ namespace NOSim.Rockets
     }
 
     /// <summary>Trigger, launch text and values of one rocket type (RKT-1 to RKT-3).</summary>
-    public class RocketRules : WeaponRules, IBlastRules
+    public class RocketRules : WeaponRules
     {
         private const float MetersToRadians = 0.001f;     // The spread is in meters for each kilometer.
         private const float CircleInSpreads = 2f;         // 94% of the rockets land in two times the spread.
         private const float SpreadInDeviations = 1.1774f; // Half of a normal distribution in two dimensions
 
-        private const string MultipleOfOriginal = "Multiple of the original value.", NeedsRestart = " A change needs a restart of the game.";
+        private const string NeedsRestart = " A change needs a restart of the game.";
 
-        private readonly ConfigEntry<int> quantity;
-        private readonly ConfigEntry<float> interval, spread;
+        private static readonly LaunchCondition[] laserConditions =
+        {
+            LaunchConditions.KnownPosition, LaunchConditions.View, LaunchConditions.OwnLaser, // RKT-4
+            LaunchConditions.Range, LaunchConditions.NotTooClose, LaunchConditions.Angle(LargestAngle)
+        };
 
-        internal ConfigEntry<float> LittleArmorFactor { get; }
-        internal ConfigEntry<float> LightArmorFactor { get; }
-        internal ConfigEntry<float> HeavyArmorFactor { get; }
+        private readonly ConfigEntry<float> spread;
+        private readonly WeaponTrigger guidedTrigger, unguidedTrigger;
+
+        internal KillDistances KillDistances { get; }
         internal ConfigEntry<int> AiSalvo { get; }
 
         private readonly RocketMotor motor;
@@ -46,18 +50,21 @@ namespace NOSim.Rockets
         internal RocketRules(ConfigFile config, string weapon, RocketValues values)
         {
             Guided = values.Guided;
-            quantity = config.Bind(weapon, "Unguided: rockets for each launch", values.Quantity);
-            interval = config.Bind(weapon, "Unguided interval", values.Interval, "Seconds between two launches while you hold the trigger.");
+            ConfigEntry<int> quantity = config.Bind(weapon, "Unguided: rockets for each launch", values.Quantity);
+            ConfigEntry<float> interval = config.Bind(weapon, "Unguided interval", values.Interval, "Seconds between two launches while you hold the trigger.");
             spread = config.Bind(weapon, "Spread", values.Spread, "Half of the rockets land in this radius. Meters for each kilometer.");
-            LittleArmorFactor = config.Bind(weapon, "Kill distance: little armor", values.LittleArmorFactor, "Trucks and emplacements. Multiple of the original distance.");
-            LightArmorFactor = config.Bind(weapon, "Kill distance: light armored vehicles", values.LightArmorFactor, MultipleOfOriginal);
-            HeavyArmorFactor = config.Bind(weapon, "Kill distance: heavy IFVs and anti-aircraft gun vehicles", values.HeavyArmorFactor, MultipleOfOriginal);
+            unguidedTrigger = LaunchTrigger.Ripple(interval, quantity);
+            guidedTrigger = Guided ? LaunchTrigger.Ripple(RocketsPlugin.GuidedInterval) : unguidedTrigger;
+            KillDistances = new KillDistances(config, weapon)
+                .Add(BlastTarget.LittleArmor, "little armor", values.LittleArmorFactor, "Trucks and emplacements. ")
+                .Add(BlastTarget.LightArmor, "light armored vehicles", values.LightArmorFactor)
+                .Add(BlastTarget.HeavyArmor, "heavy IFVs and anti-aircraft gun vehicles", values.HeavyArmorFactor);
             AiSalvo = config.Bind(weapon, "Unguided ripple of AI pilots", values.AiSalvo, "Quantity of rockets.");
             motor = values.Motor;
             if (motor == null) return;
             burnTime = config.Bind(weapon, "Motor: burn time", motor.BurnTime, "Seconds." + NeedsRestart);
             push = config.Bind(weapon, "Motor: total push", motor.Push, "Part of the original value." + NeedsRestart);
-            drag = config.Bind(weapon, "Air drag", motor.Drag, MultipleOfOriginal + NeedsRestart);
+            drag = config.Bind(weapon, "Air drag", motor.Drag, KillDistances.MultipleOfOriginal + NeedsRestart);
         }
 
         public override bool HasLock => false;
@@ -67,10 +74,7 @@ namespace NOSim.Rockets
         public override SightArea? Sight => ImpactSight.Area; // RKT-23
         public override bool CanShowLabel(Vector3 position) => Guided || !ImpactSight.IsUnderLabel(position);
 
-        public override TriggerValues Trigger(bool targetSelected) =>
-            targetSelected && Guided ? TriggerValues.Ripple(RocketsPlugin.GuidedInterval.Value, 1) : TriggerValues.Ripple(interval.Value, quantity.Value);
-
-        public override float LockRange(SimAircraft sim, WeaponStation station, Unit target) => station.WeaponInfo.targetRequirements.maxRange;
+        public override WeaponTrigger Trigger(bool targetSelected) => targetSelected ? guidedTrigger : unguidedTrigger;
 
         public override WeaponGuidance AddGuidance(GameObject weapon) => weapon.AddComponent<RocketGuidance>();
 
@@ -82,18 +86,6 @@ namespace NOSim.Rockets
                 info.armorTierEffectiveness = motor.MaximumArmorTier;
             }
             MissileFlight.Of(info); // The first use needs some milliseconds. They must not occur in an attack.
-        }
-
-        /// <summary>RKT-15</summary>
-        public float BlastFactor(BlastTarget target)
-        {
-            switch (target)
-            {
-                case BlastTarget.LittleArmor: return LittleArmorFactor.Value;
-                case BlastTarget.LightArmor: return LightArmorFactor.Value;
-                case BlastTarget.HeavyArmor: return HeavyArmorFactor.Value;
-                default: return 1f;
-            }
         }
 
         /// <summary>An unguided ripple can destroy the unit. The AGR-24 has a better way for armored vehicles: the laser.</summary>
@@ -116,23 +108,9 @@ namespace NOSim.Rockets
         }
 
         /// <summary>For rockets, the result is only advice (RKT-3).</summary>
-        public override LockCheck Check(SimAircraft sim, WeaponStation station, Unit target)
-        {
-            if (!Guided) return LockCheck.Yes(0f, 0f);
-            Aircraft aircraft = sim.Aircraft;
-            TargetRequirements limits = station.WeaponInfo.targetRequirements;
-            if (!aircraft.NetworkHQ.TryGetKnownPosition(target, out GlobalPosition known)) return LockCheck.No(LaunchCue.OldPosition);
-            LaunchCue hidden = TargetView.Examine(aircraft, target, known);
-            if (hidden != null) return LockCheck.No(hidden);
-            if (sim.LasedTarget != target) return LockCheck.No(LaunchCue.NoLaser); // RKT-4
+        protected override LaunchCondition[] Conditions => Guided ? laserConditions : LaunchConditions.None;
 
-            float distance = FastMath.Distance(known, aircraft.GlobalPosition());
-            float maximum = sim.IsLocal ? Mathf.Min(limits.maxRange, sim.KinematicRange(station, target, known)) : limits.maxRange;
-            if (distance > maximum) return LockCheck.No(LaunchCue.OutOfRange);
-            if (distance < limits.minRange) return LockCheck.No(LaunchCue.TooClose);
-            float angle = Vector3.Angle(known.ToLocalPosition() - aircraft.transform.position, aircraft.transform.forward);
-            float widest = Mathf.Min(limits.minAlignment, distance / Units.MetersPerKilometer * RocketsPlugin.AngleForKilometer.Value);
-            return angle > widest ? LockCheck.No(LaunchCue.OutOfArc) : LockCheck.Yes(0f, 0f);
-        }
+        private static float LargestAngle(in LaunchSituation situation) =>
+            Mathf.Min(situation.Weapon.targetRequirements.minAlignment, situation.Distance / Units.MetersPerKilometer * RocketsPlugin.AngleForKilometer.Value);
     }
 }

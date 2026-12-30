@@ -21,12 +21,6 @@ namespace NOSim.Core
         HardStructure
     }
 
-    public interface IBlastRules
-    {
-        /// <summary>Multiple of the original kill distance.</summary>
-        float BlastFactor(BlastTarget target);
-    }
-
     /// <summary>
     /// RKT-15 and BMB-30: a different kill distance for each type of target.
     /// In the game, the damage of an explosion decreases with: distance / blast power. We change the blast power only for this unit and this weapon.
@@ -37,14 +31,14 @@ namespace NOSim.Core
         // Limits of the blast armor in the game data: trucks and emplacements have 100 or less, light APCs and IFVs 120 to 200, heavy ones 300 to 400, tanks 450 or more.
         private const float LittleArmor = 100f, LightArmor = 200f, HeavyArmor = 400f, HardArmor = 1000f;
 
-        private static readonly Dictionary<PersistentID, IBlastRules> weapons = new Dictionary<PersistentID, IBlastRules>();
-        private static IBlastRules exploding;
+        private static readonly Dictionary<PersistentID, KillDistances> weapons = new Dictionary<PersistentID, KillDistances>();
+        private static KillDistances exploding;
 
-        public static void Add(Missile missile, IBlastRules rules) => weapons[missile.persistentID] = rules;
+        public static void Add(Missile missile, KillDistances distances) => weapons[missile.persistentID] = distances;
 
         public static void Remove(Missile missile) => weapons.Remove(missile.persistentID);
 
-        internal static void Begin(PersistentID missile) => exploding = weapons.TryGetValue(missile, out IBlastRules rules) ? rules : null;
+        internal static void Begin(PersistentID missile) => exploding = weapons.TryGetValue(missile, out KillDistances distances) ? distances : null;
 
         internal static void End() => exploding = null;
 
@@ -53,7 +47,7 @@ namespace NOSim.Core
         private const float LargestPressure = 25000f; // The game calculates: this value / (distance / blast power)³
         private const float PartOfSize = 0.333f;
 
-        private static readonly Dictionary<Shockwave, IBlastRules> waves = new Dictionary<Shockwave, IBlastRules>();
+        private static readonly Dictionary<Shockwave, KillDistances> waves = new Dictionary<Shockwave, KillDistances>();
 
         /// <summary>The game makes the shock wave while the weapon explodes.</summary>
         internal static void Note(Shockwave wave)
@@ -61,7 +55,7 @@ namespace NOSim.Core
             if (exploding != null) waves[wave] = exploding;
         }
 
-        internal static void Begin(Shockwave wave) => exploding = waves.Count > 0 && waves.TryGetValue(wave, out IBlastRules rules) ? rules : null;
+        internal static void Begin(Shockwave wave) => exploding = waves.Count > 0 && waves.TryGetValue(wave, out KillDistances distances) ? distances : null;
 
         internal static void Remove(Shockwave wave) => waves.Remove(wave);
 
@@ -118,7 +112,7 @@ namespace NOSim.Core
         {
             if (exploding == null || !part.TryGetComponent(out IDamageable damageable)) return 1f;
             BlastTarget? type = TypeOf(damageable.GetUnit(), damageable.GetArmorProperties());
-            return type.HasValue ? exploding.BlastFactor(type.Value) : 1f;
+            return type.HasValue ? exploding.Of(type.Value) : 1f;
         }
 
         /// <summary>Null for all other units. They keep the damage of the original game.</summary>

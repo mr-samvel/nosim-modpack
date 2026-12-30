@@ -99,7 +99,7 @@ namespace NOSim.Core
             if (rules == null || !GameManager.IsLocalAircraft(aircraft)) return range;
             List<Unit> targets = aircraft.weaponManager.GetTargetList();
             if (targets.Count == 0 || targets[0] == null) return range;
-            return Mathf.Min(range, rules.LockRange(SimAircraft.Get(aircraft), station, targets[0]));
+            return Mathf.Min(range, rules.LockRange(station, targets[0]));
         }
     }
 

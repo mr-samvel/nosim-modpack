@@ -25,7 +25,7 @@ namespace NOSim.Rockets
         {
             seeker = (LaserSeeker)laserSeeker;
             RocketRules rules = (RocketRules)weaponRules;
-            Blast.Add(missile, rules);
+            Blast.Add(missile, rules.KillDistances);
             SetAttitude(rules);
             if (rules.Guided)
             {

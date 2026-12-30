@@ -8,11 +8,14 @@ namespace NOSim.AGM
     public class AgmRules : WeaponRules
     {
 
-        private readonly ConfigEntry<float> minRange, shortestLock, longestLock, laserLock, holdTime;
+        private readonly ConfigEntry<float> minRange, shortestLock, longestLock, laserLock;
+        private readonly WeaponTrigger trigger;
+        private readonly LaunchCondition[] conditions;
 
         public bool UsesLaser { get; }
         public override bool UsesTeammateLaser => UsesLaser;
-        public override TriggerValues Trigger(bool targetSelected) => TriggerValues.Single(holdTime.Value);
+        public override WeaponTrigger Trigger(bool targetSelected) => trigger;
+        protected override LaunchCondition[] Conditions => conditions;
 
         public AgmRules(ConfigFile config, string weapon, bool usesLaser)
         {
@@ -20,8 +23,13 @@ namespace NOSim.AGM
             minRange = config.Bind(weapon, "Minimum launch range", 0.5f, "Kilometers. A change needs a restart of the game.");
             shortestLock = config.Bind(weapon, "Lock time: shortest", 0.4f, "Seconds for a seeker lock. Each lock takes a random time between the shortest and the longest.");
             longestLock = config.Bind(weapon, "Lock time: longest", 1f, "Seconds for a seeker lock.");
-            holdTime = config.Bind(weapon, "Hold time", 0.3f, "Seconds that you hold the trigger before the launch.");
+            trigger = LaunchTrigger.Single(config.Bind(weapon, "Hold time", 0.3f, "Seconds that you hold the trigger before the launch."));
             if (usesLaser) laserLock = config.Bind(weapon, "Lock time with a laser", 0f, "Seconds for a laser lock.");
+            conditions = new LaunchCondition[]
+            {
+                LaunchConditions.KnownPosition, ViewOrLaser, LaunchConditions.Range, SeekerOrLaserRange, LaunchConditions.NotTooClose,
+                LaunchConditions.Angle((in LaunchSituation situation) => AgmPlugin.LockAngle.Value), NotTooFast, SeekerOrLaser
+            };
         }
 
         public override WeaponGuidance AddGuidance(GameObject weapon) => weapon.AddComponent<AgmGuidance>();
@@ -36,34 +44,30 @@ namespace NOSim.AGM
             return Mathf.Min(maximum, Mathf.Max(target.GetVisibility() * AgmPlugin.SeekerFactor.Value, AgmPlugin.SeekerMinimum.Value * Units.MetersPerKilometer));
         }
 
-        public override float LockRange(SimAircraft sim, WeaponStation station, Unit target) =>
-            UsesLaser ? station.WeaponInfo.targetRequirements.maxRange : SeekerRange(station.WeaponInfo, target);
+        public override float LockRange(WeaponStation station, Unit target) =>
+            UsesLaser ? base.LockRange(station, target) : SeekerRange(station.WeaponInfo, target);
 
-        public override LockCheck Check(SimAircraft sim, WeaponStation station, Unit target)
+        // ---- Conditions ----
+
+        private bool HasLaser(in LaunchSituation situation) => UsesLaser && situation.IsLased;
+
+        private bool IsInSeekerRange(in LaunchSituation situation) => situation.Distance <= SeekerRange(situation.Weapon, situation.Target);
+
+        /// <summary>The datalink can point the seeker, but the seeker must see the target (AGM-3).</summary>
+        private LaunchCue ViewOrLaser(in LaunchSituation situation) => HasLaser(situation) ? null : LaunchConditions.View(situation);
+
+        private LaunchCue SeekerOrLaserRange(in LaunchSituation situation) => UsesLaser || IsInSeekerRange(situation) ? null : LaunchCue.OutOfRange;
+
+        private static LaunchCue NotTooFast(in LaunchSituation situation) =>
+            situation.Target.speed * Units.KmhPerMeterPerSecond > AgmPlugin.MaxTargetSpeed.Value ? AgmCues.TooFast : null;
+
+        /// <summary>Outside the range of the seeker, the missile needs a laser.</summary>
+        private LaunchCue SeekerOrLaser(in LaunchSituation situation) => HasLaser(situation) || IsInSeekerRange(situation) ? null : LaunchCue.NoLaser;
+
+        protected override LockCheck Accept(in LaunchSituation situation)
         {
-            Aircraft aircraft = sim.Aircraft;
-            FactionHQ hq = aircraft.NetworkHQ;
-            WeaponInfo info = station.WeaponInfo;
-            Vector3 eye = aircraft.transform.position;
-
-            if (!hq.TryGetKnownPosition(target, out GlobalPosition known)) return LockCheck.No(LaunchCue.OldPosition);
-            bool lased = UsesLaser && hq.IsTargetLased(target);
-            // The datalink can point the seeker, but the seeker must see the target (AGM-3).
-            LaunchCue hidden = lased ? null : TargetView.Examine(aircraft, target, known);
-            if (hidden != null) return LockCheck.No(hidden);
-
-            float distance = FastMath.Distance(known, aircraft.GlobalPosition());
-            float maximum = info.targetRequirements.maxRange;
-            if (sim.IsLocal) maximum = Mathf.Min(maximum, sim.KinematicRange(station, target, known));
-            float seekerRange = SeekerRange(info, target);
-            if (distance > maximum || (!UsesLaser && distance > seekerRange)) return LockCheck.No(LaunchCue.OutOfRange);
-            if (distance < info.targetRequirements.minRange) return LockCheck.No(LaunchCue.TooClose);
-            if (Vector3.Angle(known.ToLocalPosition() - eye, aircraft.transform.forward) > AgmPlugin.LockAngle.Value) return LockCheck.No(LaunchCue.OutOfArc);
-            if (target.speed * Units.KmhPerMeterPerSecond > AgmPlugin.MaxTargetSpeed.Value) return LockCheck.No(AgmCues.TooFast);
-
-            if (lased) return LockCheck.Yes(laserLock.Value, laserLock.Value);
-            if (distance > seekerRange) return LockCheck.No(LaunchCue.NoLaser);
-            Sensors.NoteOwn(aircraft, target);
+            if (HasLaser(situation)) return LockCheck.Yes(laserLock.Value, laserLock.Value);
+            Sensors.NoteOwn(situation.Aircraft, situation.Target);
             return LockCheck.Yes(shortestLock.Value, longestLock.Value);
         }
     }

@@ -3,46 +3,6 @@ using UnityEngine;
 
 namespace NOSim.Core
 {
-    public enum TriggerMode { Single, Ripple }
-
-    /// <summary>What the trigger does (CORE-3).</summary>
-    public readonly struct TriggerValues
-    {
-        public readonly TriggerMode Mode;
-        public readonly float HoldTime;
-        /// <summary>Time between two launches in ripple mode.</summary>
-        public readonly float Interval;
-        /// <summary>Number of weapons for each launch.</summary>
-        public readonly int Quantity;
-
-        private TriggerValues(TriggerMode mode, float holdTime, float interval, int quantity)
-        {
-            Mode = mode;
-            HoldTime = holdTime;
-            Interval = interval;
-            Quantity = quantity;
-        }
-
-        public static TriggerValues Single(float holdTime) => new TriggerValues(TriggerMode.Single, holdTime, 0f, 1);
-
-        public static TriggerValues Ripple(float interval, int quantity) => new TriggerValues(TriggerMode.Ripple, 0f, interval, quantity);
-    }
-
-    /// <summary>The player holds the trigger, or an AI pilot wants to launch.</summary>
-    public readonly struct TriggerPull
-    {
-        /// <summary>The first moment of a press. It is always true for an AI pilot.</summary>
-        public readonly bool Starts;
-        /// <summary>Seconds since the press started.</summary>
-        public readonly float Held;
-
-        public TriggerPull(bool starts, float held)
-        {
-            Starts = starts;
-            Held = held;
-        }
-    }
-
     /// <summary>Result of one examination of the lock conditions.</summary>
     public struct LockCheck
     {
@@ -121,21 +81,31 @@ namespace NOSim.Core
         public virtual bool UsesTeammateLaser => false;
         /// <summary>The symbol of a selected target that the weapon cannot reach now is dim.</summary>
         public virtual bool IsOutOfReach(Unit target) => false;
-        /// <summary>True if the module decides when the weapon launches while the pilot holds the trigger.</summary>
-        public virtual bool HasOwnTrigger => false;
-        /// <summary>For a weapon with its own trigger. Core calls it in each frame while the pilot holds the trigger.</summary>
-        public virtual void Pull(SimAircraft sim, WeaponStation station, in TriggerPull pull) { }
-        public abstract TriggerValues Trigger(bool targetSelected);
+        public abstract WeaponTrigger Trigger(bool targetSelected);
         /// <summary>The launch text without a selected target.</summary>
         public virtual LaunchCue NoTargetCue => LaunchCue.NoTarget;
         /// <summary>The launch text of a weapon without a lock when all conditions are satisfied.</summary>
         public virtual LaunchCue ReadyCue => LaunchCue.Lock;
 
-        /// <summary>Examines the conditions for a lock. Core already examined "no target" and "friendly".</summary>
-        public abstract LockCheck Check(SimAircraft sim, WeaponStation station, Unit target);
+        /// <summary>The conditions for a launch, in the sequence of their importance. Core already examined "no target" and "friendly".</summary>
+        protected virtual LaunchCondition[] Conditions => LaunchConditions.None;
+
+        /// <summary>All conditions are satisfied.</summary>
+        protected virtual LockCheck Accept(in LaunchSituation situation) => LockCheck.Yes(0f, 0f);
+
+        internal LockCheck Check(SimAircraft sim, WeaponStation station, Unit target)
+        {
+            LaunchSituation situation = new LaunchSituation(sim, station, target);
+            foreach (LaunchCondition condition in Conditions)
+            {
+                LaunchCue problem = condition(situation);
+                if (problem != null) return LockCheck.No(problem);
+            }
+            return Accept(situation);
+        }
 
         /// <summary>The longest distance for a lock on this target, in meters.</summary>
-        public abstract float LockRange(SimAircraft sim, WeaponStation station, Unit target);
+        public virtual float LockRange(WeaponStation station, Unit target) => station.WeaponInfo.targetRequirements.maxRange;
 
         /// <summary>Adds our guidance to a launched weapon. Null: the game guides it.</summary>
         public virtual WeaponGuidance AddGuidance(GameObject weapon) => null;

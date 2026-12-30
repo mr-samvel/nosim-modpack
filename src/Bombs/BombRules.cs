@@ -36,9 +36,8 @@ namespace NOSim.Bombs
     }
 
     /// <summary>Trigger, sight and values of one bomb.</summary>
-    internal sealed class BombRules : WeaponRules, IBlastRules
+    internal sealed class BombRules : WeaponRules
     {
-        private const string Multiple = "Multiple of the original kill distance.";
         private const float BlastPowerExponent = 1f / 3f; // The game uses the cube root of the yield.
 
         private static readonly AccessTools.FieldRef<Missile, float> blastYield = AccessTools.FieldRefAccess<Missile, float>(nameof(blastYield));
@@ -47,13 +46,15 @@ namespace NOSim.Bombs
         private static readonly AccessTools.FieldRef<SubmunitionDispenser, float> dispenseDistance = AccessTools.FieldRefAccess<SubmunitionDispenser, float>(nameof(dispenseDistance));
 
         private readonly BombValues values;
-        private readonly ConfigEntry<float> interval, littleArmor, tank, fortification, hardStructure;
+        private readonly ConfigEntry<float> interval;
+        private readonly WeaponTrigger trigger;
 
         internal BombType Type => values.Type;
         internal bool Glides => values.GlideDrag > 0f;
         internal bool Ripples => values.Ripples;
         internal bool FollowsLaser => values.FollowsLaser || Type == BombType.Laser;
         internal bool IsStored => Glides || Type == BombType.Stored;
+        internal KillDistances KillDistances { get; }
         internal float Interval => interval.Value;
         internal float HoldTime => values.HoldTime;
         internal float SearchArea => values.SearchArea;
@@ -73,16 +74,17 @@ namespace NOSim.Bombs
         {
             values = bombValues;
             interval = config.Bind(weapon, "Ripple interval", values.Interval, "Seconds between two bombs while you hold the trigger.");
-            littleArmor = config.Bind(weapon, "Kill distance: little armor", Factor(values.LittleArmor), "Trucks and emplacements. " + Multiple);
-            tank = config.Bind(weapon, "Kill distance: tanks", Factor(values.Tank), Multiple);
-            fortification = config.Bind(weapon, "Kill distance: pillboxes and infantry bunkers", Factor(values.Fortification), Multiple);
-            hardStructure = config.Bind(weapon, "Kill distance: hard structures", Factor(values.HardStructure), Multiple);
+            trigger = new DropTrigger(this);
+            KillDistances = new KillDistances(config, weapon)
+                .Add(BlastTarget.LittleArmor, "little armor", Factor(values.LittleArmor), "Trucks and emplacements. ")
+                .Add(BlastTarget.Tank, "tanks", Factor(values.Tank))
+                .Add(BlastTarget.Fortification, "pillboxes and infantry bunkers", Factor(values.Fortification))
+                .Add(BlastTarget.HardStructure, "hard structures", Factor(values.HardStructure));
         }
 
         private static float Factor(float value) => value > 0f ? value : 1f;
 
         public override bool HasLock => false;
-        public override bool HasOwnTrigger => true;
         public override bool HasOwnHud => true;
         public override bool UsesTeammateLaser => FollowsLaser;
         /// <summary>BMB-13, BMB-16 and BMB-18</summary>
@@ -92,26 +94,7 @@ namespace NOSim.Bombs
         public override bool CanShowLabel(Vector3 position) => !BombSight.IsUnderLabel(position);
         public override bool IsOutOfReach(Unit target) => BombSight.IsOutOfReach(target);
 
-        public override TriggerValues Trigger(bool targetSelected) => TriggerValues.Ripple(interval.Value, 1);
-        public override LockCheck Check(SimAircraft sim, WeaponStation station, Unit target) => LockCheck.Yes(0f, 0f);
-        public override float LockRange(SimAircraft sim, WeaponStation station, Unit target) => station.WeaponInfo.targetRequirements.maxRange;
-
-        public override void Pull(SimAircraft sim, WeaponStation station, in TriggerPull pull) => DropComputer.Get(sim.Aircraft).Pull(station, this, pull);
-
-        internal bool ChangesBlast => littleArmor.Value != 1f || tank.Value != 1f || fortification.Value != 1f || hardStructure.Value != 1f;
-
-        /// <summary>BMB-30</summary>
-        public float BlastFactor(BlastTarget target)
-        {
-            switch (target)
-            {
-                case BlastTarget.LittleArmor: return littleArmor.Value;
-                case BlastTarget.Tank: return tank.Value;
-                case BlastTarget.Fortification: return fortification.Value;
-                case BlastTarget.HardStructure: return hardStructure.Value;
-                default: return 1f;
-            }
-        }
+        public override WeaponTrigger Trigger(bool targetSelected) => trigger;
 
         /// <summary>A target farther to the side of the path gets no bomb.</summary>
         internal float SideLimit => values.SideLimit > 0f ? values.SideLimit : BombsPlugin.CorrectionLimit.Value;
@@ -131,7 +114,7 @@ namespace NOSim.Bombs
             get
             {
                 const float distanceInPowers = 4.7f; // For all yields of the game
-                return Mathf.Pow(Yield, BlastPowerExponent) * distanceInPowers * littleArmor.Value;
+                return Mathf.Pow(Yield, BlastPowerExponent) * distanceInPowers * KillDistances.Of(BlastTarget.LittleArmor);
             }
         }
 
@@ -172,5 +155,15 @@ namespace NOSim.Bombs
             }
             Flight = MissileFlight.Of(info);
         }
+    }
+
+    /// <summary>The drop computer decides when a bomb leaves.</summary>
+    internal sealed class DropTrigger : WeaponTrigger
+    {
+        private readonly BombRules rules;
+
+        internal DropTrigger(BombRules rules) => this.rules = rules;
+
+        public override void Pull(SimAircraft sim, WeaponStation station, in TriggerPull pull) => DropComputer.Get(sim.Aircraft).Pull(station, rules, pull);
     }
 }

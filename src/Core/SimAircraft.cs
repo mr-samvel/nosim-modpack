@@ -30,7 +30,7 @@ namespace NOSim.Core
         private float lastCheck = -1000f, conditionsSince = -1f, lastGood = -1000f;
         private float lockChance; // 0 gives the shortest lock time, and 1 gives the longest one.
 
-        private bool triggerHeld, launchedThisPress;
+        private bool triggerHeld;
         private float holdStart, lastLaunch = -1000f, lastRefused = -1000f, lastLaserNote = -1000f;
 
         private Missile rangeMissile;
@@ -226,45 +226,27 @@ namespace NOSim.Core
             if (Aircraft.remoteSim) return true;
 
             UpdateLock(TargetSearch.Newest(Aircraft));
-            if (rules.HasOwnTrigger)
+            IsLaunchPermitted = Locked || !rules.HasLock;
+            bool starts = !IsLocal || !triggerHeld;
+            if (starts)
             {
-                bool starts = !IsLocal || !triggerHeld;
-                if (starts) holdStart = Time.timeSinceLevelLoad;
-                triggerHeld = IsLocal;
-                rules.Pull(this, station, new TriggerPull(starts, Time.timeSinceLevelLoad - holdStart));
-                return true;
+                holdStart = Time.timeSinceLevelLoad;
+                LaunchedThisPress = false;
             }
-            bool permitted = Locked || !rules.HasLock;
-            TriggerValues trigger = rules.Trigger(lockTarget != null);
-            float now = Time.timeSinceLevelLoad;
-            if (!IsLocal)
-            {
-                if (permitted && station.Ready() && now - lastLaunch >= trigger.Interval) Launch(station, trigger.Quantity); // CORE-16: no hold time
-                return true;
-            }
-
-            if (!triggerHeld)
-            {
-                triggerHeld = true;
-                launchedThisPress = false;
-                holdStart = now;
-            }
-            if (launchedThisPress && trigger.Mode == TriggerMode.Single) return true; // CORE-6
-            if (!permitted)
-            {
-                holdStart = now; // CORE-5
-                Refuse(now);
-                return true;
-            }
-            if (now - holdStart < trigger.HoldTime) return true;
-            if (launchedThisPress && now - lastLaunch < trigger.Interval) return true; // CORE-7
-            if (station.Ready()) Launch(station, trigger.Quantity);
+            triggerHeld = IsLocal;
+            rules.Trigger(lockTarget != null).Pull(this, station, new TriggerPull(starts, Time.timeSinceLevelLoad - holdStart));
             return true;
         }
 
-        private void Launch(WeaponStation station, int quantity)
+        // For the triggers
+
+        internal bool LaunchedThisPress { get; private set; }
+        internal bool IsLaunchPermitted { get; private set; }
+        internal float TimeSinceLaunch => Time.timeSinceLevelLoad - lastLaunch;
+
+        internal void LaunchAtLock(WeaponStation station, int quantity)
         {
-            launchedThisPress = true;
+            LaunchedThisPress = true;
             Launch(station, quantity, lockTarget);
         }
 
@@ -293,8 +275,10 @@ namespace NOSim.Core
 
         private bool IsRight(Weapon weapon) => Aircraft.transform.InverseTransformPoint(weapon.transform.position).x > 0f;
 
-        private void Refuse(float now)
+        /// <summary>The launch is not possible now. The hold time starts again (CORE-5).</summary>
+        internal void Refuse()
         {
+            float now = holdStart = Time.timeSinceLevelLoad;
             bool first = now - lastRefused > RefusedTime;
             lastRefused = now;
             if (first) Sounds.Play(SoundCue.LaunchRefused);

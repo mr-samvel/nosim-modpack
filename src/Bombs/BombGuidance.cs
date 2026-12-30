@@ -43,7 +43,7 @@ namespace NOSim.Bombs
         protected override GuidancePhase Begin(WeaponRules weaponRules, MissileSeeker seeker)
         {
             rules = (BombRules)weaponRules;
-            if (rules.ChangesBlast) Blast.Add(missile, rules);
+            if (rules.KillDistances.ChangeSomething) Blast.Add(missile, rules.KillDistances);
             if (!UnitRegistry.TryGetUnit(missile.targetID, out target)) target = null;
             TargetSearch.Selected(launcher.Aircraft, selected);
             fuseDelay = impactFuseDelay(missile);
