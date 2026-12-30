@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using HarmonyLib;
 using NOSim.Core;
 using NuclearOption.PhysicalHUD;
 using NuclearOption.UIStyleSystem;
@@ -9,7 +8,7 @@ using UnityEngine;
 namespace NOSim.Bombs
 {
     /// <summary>The bomb sight on the 3D HUD (bombs.md, section 4).</summary>
-    internal sealed class BombSight : MonoBehaviour
+    internal sealed class BombSight : WeaponSight
     {
         // HUD units. One unit is approximately 12 pixels on a 1080p screen.
         private const float ThinLine = 0.13f, ThickLine = 0.5f, CircleLine = 0.16f, DotSize = 0.14f;
@@ -30,15 +29,11 @@ namespace NOSim.Bombs
         private const float ChoiceInterval = 0.2f;
         private const string LinesName = "NOSim bomb sight", TextName = "NOSim bomb text";
 
-        // The sight that the player sees now
-        private static int lastFrame = -1000;
-        private static SightArea? lastArea, lastLabelArea;
-        private static readonly HashSet<Unit> outOfReach = new HashSet<Unit>();
-        private static readonly List<Unit> selectedNow = new List<Unit>();
+        private readonly HashSet<Unit> outOfReach = new HashSet<Unit>();
+        private readonly List<Unit> selectedNow = new List<Unit>();
 
         private HudLines lines;
         private TextMeshPro cue, big, angle;
-        private Aircraft aircraft;
         private BombRules rules;
         private DropComputer computer;
         private Vector3 marker; // The flight path marker on the HUD
@@ -49,49 +44,29 @@ namespace NOSim.Bombs
         private Unit nextUnit;
         private float nextChoice;
 
-        private static bool IsCurrent => Time.frameCount - lastFrame <= 1;
-
-        internal static SightArea? Area => IsCurrent ? lastArea : null;
-
-        internal static bool IsUnderLabel(Vector3 position) => IsCurrent && lastLabelArea.HasValue && lastLabelArea.Value.IsNear(position, 1f);
-
-        internal static bool IsOutOfReach(Unit unit) => IsCurrent && outOfReach.Contains(unit);
+        public override bool IsOutOfReach(Unit target) => outOfReach.Contains(target);
 
         private static float Unit => HudLines.Unit;
 
         // ---- Preparation ----
 
-        internal static void Show(MonoBehaviour hudPart, Aircraft aircraft, WeaponStation station, BombRules rules)
+        protected override bool Create(WeaponRules weaponRules)
         {
-            if (!hudPart.TryGetComponent(out BombSight sight))
-            {
-                sight = hudPart.gameObject.AddComponent<BombSight>();
-                // Our sight replaces all parts of the game here.
-                foreach (Renderer part in hudPart.GetComponentsInChildren<Renderer>(true)) part.enabled = false;
-            }
-            sight.ShowNow(aircraft, station, rules);
-        }
-
-        private bool Create()
-        {
-            if (lines != null) return true;
-            lines = HudLines.Create(LinesName, transform);
-            if (lines == null || ThemeManager.Active == null) return false;
+            if (ThemeManager.Active == null || SceneSingleton<PhysicalHUDRoot>.i == null) return false;
+            // Our sight replaces all parts of the game here.
+            foreach (Renderer part in GetComponentsInChildren<Renderer>(true)) part.enabled = false;
             cue = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
+            if (cue == null) return false;
             big = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
             angle = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
-            if (cue == null) return false;
             big.fontSize *= BigText;
+            lines = HudLines.Create(LinesName, transform);
             return true;
         }
 
-        private void ShowNow(Aircraft player, WeaponStation station, BombRules bombRules)
+        protected override void DrawSight(WeaponRules weaponRules)
         {
-            if (!Create()) return;
-            aircraft = player;
-            rules = bombRules;
-            lastFrame = Time.frameCount;
-            lastArea = lastLabelArea = null;
+            rules = (BombRules)weaponRules;
             outOfReach.Clear();
             warning = false;
             cue.enabled = big.enabled = angle.enabled = false;
@@ -172,7 +147,7 @@ namespace NOSim.Bombs
             if (length > MarkerSpace * Unit + edge) DrawThin(marker + way / length * (MarkerSpace * Unit), center - way / length * edge, low);
             if (low) ShowCue(BombCues.TooLow, bottom);
             else if (PhysicalHUDRoot.CanUpdateText || !cue.enabled) ShowCue(UnitConverter.DistanceReading(impact.Distance), bottom);
-            SetArea(place, radius, !low);
+            ShowArea(place, radius, !low);
         }
 
         private void DrawLevel()
@@ -201,7 +176,7 @@ namespace NOSim.Bombs
                 float edge = rules.Type == BombType.Laser || rules.Type == BombType.Stored && rules.AltitudeFuse <= 0f ? DrawTarget(center) : DrawCircle(goal, radius, low);
                 end = center + (top - center).normalized * edge;
                 if (Vector3.Dot(end - top, up) > 0f) end = top;
-                HideLabels(goal, radius);
+                HideLabelsAt(goal, radius);
             }
             else
             {
@@ -305,7 +280,7 @@ namespace NOSim.Bombs
                 if (IsInView(place - aircraft.transform.position))
                 {
                     DrawCircle(place, radius, !reached);
-                    if (reached) SetArea(place, radius, rules.Type == BombType.Seeker);
+                    if (reached) ShowArea(place, radius, rules.Type == BombType.Seeker);
                 }
                 inReach = reached ? 1 : 0;
             }
@@ -373,10 +348,10 @@ namespace NOSim.Bombs
         }
 
         /// <summary>For the symbols of the units: the groups divide near the circle, and the units that the bomb hits are filled.</summary>
-        private void SetArea(Vector3 place, float radius, bool choosesUnit)
+        private void ShowArea(Vector3 place, float radius, bool choosesUnit)
         {
             Vector3 eye = aircraft.transform.position;
-            float size = HideLabels(place, radius);
+            float size = HideLabelsAt(place, radius);
             if (choosesUnit && rules.Type == BombType.Seeker && Time.timeSinceLevelLoad >= nextChoice)
             {
                 nextChoice = Time.timeSinceLevelLoad + ChoiceInterval;
@@ -385,16 +360,15 @@ namespace NOSim.Bombs
             }
             bool showsUnit = choosesUnit && rules.Type == BombType.Seeker;
             bool showsArea = rules.Type == BombType.Unguided || rules.Type == BombType.Submunitions || (rules.Type == BombType.Stored && rules.AltitudeFuse > 0f);
-            lastArea = new SightArea(eye, place, Mathf.Max(size * NearFactor, SmallestNear), radius, !showsArea, showsUnit ? nextUnit : null);
+            SetArea(new SightArea(eye, place, Mathf.Max(size * NearFactor, SmallestNear), radius, !showsArea, showsUnit ? nextUnit : null));
         }
 
         /// <summary>The name of a unit must not cover the sight. Returns the size of the circle in degrees.</summary>
-        private float HideLabels(Vector3 place, float radius)
+        private float HideLabelsAt(Vector3 place, float radius)
         {
-            Vector3 eye = aircraft.transform.position;
-            float size = Mathf.Atan(radius / Mathf.Max(Vector3.Distance(eye, place), 1f)) * Mathf.Rad2Deg;
-            float space = Mathf.Atan(LabelSpace / SceneSingleton<PhysicalHUDRoot>.i.BaseCollimationDistance) * Mathf.Rad2Deg;
-            lastLabelArea = new SightArea(eye, place, size + space, 0f, true, null);
+            Vector3 way = place - aircraft.transform.position;
+            float size = Mathf.Atan(radius / Mathf.Max(way.magnitude, 1f)) * Mathf.Rad2Deg;
+            HideLabels(way, size + AngleOf(LabelSpace));
             return size;
         }
 
@@ -411,26 +385,5 @@ namespace NOSim.Bombs
             if (big.text != text) big.text = text;
             big.transform.localPosition = place;
         }
-    }
-
-    [HarmonyPatch(typeof(PhysicalHUDBombingState), nameof(PhysicalHUDBombingState.UpdateWeaponDisplay))]
-    internal static class ReplaceBombSight
-    {
-        private static bool Prefix(PhysicalHUDBombingState __instance, Aircraft aircraft, WeaponStation ___weaponStation) => Try(__instance, aircraft, ___weaponStation);
-
-        /// <summary>Returns true if the HUD of the game must stay.</summary>
-        internal static bool Try(MonoBehaviour hudPart, Aircraft aircraft, WeaponStation station)
-        {
-            if (!(Weapons.Get(station) is BombRules rules) || !GameManager.IsLocalAircraft(aircraft)) return true;
-            BombSight.Show(hudPart, aircraft, station, rules);
-            return false;
-        }
-    }
-
-    /// <summary>The game shows glide bombs as missiles.</summary>
-    [HarmonyPatch(typeof(PhysicalHUDMissileState), nameof(PhysicalHUDMissileState.UpdateWeaponDisplay))]
-    internal static class ReplaceGlideSight
-    {
-        private static bool Prefix(PhysicalHUDMissileState __instance, Aircraft aircraft, WeaponStation ___weaponStation) => ReplaceBombSight.Try(__instance, aircraft, ___weaponStation);
     }
 }

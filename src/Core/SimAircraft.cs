@@ -7,7 +7,7 @@ using UnityEngine;
 namespace NOSim.Core
 {
     /// <summary>Lock, trigger and laser of one aircraft. The player and the AI use the same code.</summary>
-    public class SimAircraft : MonoBehaviour
+    public class SimAircraft : AircraftPart
     {
         private const float CheckInterval = 0.1f;
         private const float LockGrace = 0.4f; // CORE-4
@@ -17,8 +17,6 @@ namespace NOSim.Core
 
         private static readonly AccessTools.FieldRef<WeaponStation, int> weaponIndex = AccessTools.FieldRefAccess<WeaponStation, int>(nameof(weaponIndex));
         private static readonly FieldInfo onStationFiring = AccessTools.Field(typeof(WeaponManager), nameof(WeaponManager.OnStationFiring));
-
-        public Aircraft Aircraft { get; private set; }
 
         /// <summary>The list that the laser designator of the game reads. It has one target at most (CORE-11).</summary>
         internal readonly List<Unit> LaserList = new List<Unit>(1);
@@ -50,13 +48,7 @@ namespace NOSim.Core
         public bool RecentlyRefused => Time.timeSinceLevelLoad - lastRefused < RefusedTime;
         public bool IsLocal => GameManager.IsLocalAircraft(Aircraft);
 
-        public static SimAircraft Get(Aircraft aircraft)
-        {
-            if (aircraft.TryGetComponent(out SimAircraft sim)) return sim;
-            sim = aircraft.gameObject.AddComponent<SimAircraft>();
-            sim.Aircraft = aircraft;
-            return sim;
-        }
+        public static SimAircraft Get(Aircraft aircraft) => Of<SimAircraft>(aircraft);
 
         private void Update()
         {

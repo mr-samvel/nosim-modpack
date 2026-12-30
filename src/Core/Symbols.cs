@@ -111,7 +111,7 @@ namespace NOSim.Core
                 SymbolGroups.Invalidate();
             }
             rules = Weapons.Get(station);
-            sight = rules?.Sight;
+            sight = rules?.VisibleSight?.Area;
             SymbolGroups.StartFrame(now, sight);
             playerPosition = player.GlobalPosition();
             attacksStructures = AttacksStructures(station);
@@ -154,7 +154,7 @@ namespace NOSim.Core
             // The game makes a marker dim 4 seconds after the last detection. We make it dim only for an old position.
             if (symbol.KeepBright) marker.color.w = Mathf.Min(marker.color.w * 2f, 1f);
             marker.iconIndex = symbol.FilledSlice != 0 && sight.HasValue && sight.Value.IsInImpactArea(unit, knownPos.ToLocalPosition()) ? symbol.FilledSlice : symbol.Slice;
-            if (selected && rules != null && rules.IsOutOfReach(unit)) marker.color.w *= OutOfReachAlpha;
+            if (selected && rules != null && rules.VisibleSight?.IsOutOfReach(unit) == true) marker.color.w *= OutOfReachAlpha;
             marker.isMinimized = 1; // The game then uses the size in pixels, with no change for distance.
             marker.baseIconSize = symbol.Size;
 

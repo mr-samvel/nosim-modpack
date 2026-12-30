@@ -12,7 +12,7 @@ namespace NOSim.Core
     /// </summary>
     internal static class Balance
     {
-        private const string Section = "Balance", NeedsRestart = " A change needs a restart of the game.";
+        private const string Section = "Balance", NeedsRestart = ModulePlugin.NeedsRestart;
         private const string Cram = "HLT-CRAM"; // The name in the game data
         private const float ShellPierce = 150f; // Damage of one 20 mm shell at a usual distance, after the armor of a bomb
         private const float Hitpoints = 100f;   // Of all missiles and bombs

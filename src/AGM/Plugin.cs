@@ -1,13 +1,12 @@
 using BepInEx;
 using BepInEx.Configuration;
-using HarmonyLib;
 using NOSim.Core;
 
 namespace NOSim.AGM
 {
     [BepInPlugin(Guid, Name, CorePlugin.Version)]
     [BepInDependency(CorePlugin.Guid)]
-    public class AgmPlugin : BaseUnityPlugin
+    public class AgmPlugin : ModulePlugin
     {
         public const string Guid = "nosim.agm";
         private const string Name = "NOSim AGM";
@@ -18,11 +17,10 @@ namespace NOSim.AGM
         internal static ConfigEntry<float> SeekerFactor, SeekerMinimum, LockAngle, MaxTargetSpeed;
         internal static ConfigEntry<float> LaserViewAngle, PreviousTargetDistance, SearchDistance, HandoffPart;
 
-        private void Awake()
+        protected override void Prepare()
         {
-            SavedSettings saved = SavedSettings.Read(Config);
             SeekerFactor = Config.Bind(AllSection, "Seeker factor", 3f, "Seeker range = visibility of the target x this factor.");
-            SeekerMinimum = Config.Bind(AllSection, "Minimum seeker range", 3f, "Kilometers.");
+            SeekerMinimum = Config.Bind(AllSection, "Minimum seeker range", 3f, Kilometers);
             LockAngle = Config.Bind(AllSection, "Lock angle", 30f, "Degrees from the nose of the aircraft.");
             MaxTargetSpeed = Config.Bind(AllSection, "Maximum target speed", 180f, "Kilometers per hour.");
             HandoffPart = Config.Bind(WeaponNames.Agm48, "Seeker range", 0.667f, "Part of the maximum launch range.");
@@ -34,9 +32,6 @@ namespace NOSim.AGM
             Register(WeaponNames.Agm48, true);
             Register(WeaponNames.Atp1, false);
             Register(WeaponNames.At145, false);
-
-            saved.UseNewDefaults(Config);
-            CorePlugin.PatchAll(new Harmony(Guid), typeof(AgmPlugin), Logger);
         }
 
         private void Register(string weapon, bool usesLaser) => Weapons.Register(weapon, new AgmRules(Config, weapon, usesLaser));

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using HarmonyLib;
 using NOSim.Core;
 using NuclearOption.PhysicalHUD;
@@ -10,7 +9,7 @@ using UnityEngine.Rendering;
 namespace NOSim.Rockets
 {
     /// <summary>The impact sight on the 3D HUD (rockets.md, RKT-11 to RKT-14, RKT-22 and section 4).</summary>
-    internal sealed class ImpactSight : MonoBehaviour
+    internal sealed class ImpactSight : WeaponSight
     {
         // HUD units at the base distance of the HUD. One unit is approximately 12 pixels on a 1080p screen.
         private const float SmallestRing = 1.75f, RingSpace = 0.7f, ThinLine = 0.09f, Line = 0.13f, ArcLine = 0.28f;
@@ -22,14 +21,18 @@ namespace NOSim.Rockets
         private const float LabelSpace = 2.6f; // The label of a target is above and below it. Thus it can cover the sight from outside the ring.
         private const float RingAlpha = 0.45f;
         private const float LargestAngle = 20f; // Degrees from the nose. Farther away, the sight is not on the HUD.
-        private const int Corners = 64, ArcParts = 128, IndicesOfQuad = 12;
+        private const int Corners = 64, ArcParts = 128;
         private const string ObjectName = "NOSim impact sight", RingName = "NOSim impact sight ring", TextName = "NOSim impact distance";
 
-        // The sight that the player sees now
-        private static int lastFrame = -1000;
-        private static bool lastVisible, lastNear;
-        private static LaunchCue lastReason = LaunchCue.None; // Why there is no sight
-        private static SightArea lastArea, lastLabelArea;
+        private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, TextMeshPro> hint = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, TextMeshPro>(nameof(hint));
+        private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, TextMeshPro> maxRangeText = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, TextMeshPro>(nameof(maxRangeText));
+        private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, MeshRenderer> outerCircle = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, MeshRenderer>(nameof(outerCircle));
+        private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, MeshRenderer> innerCircle = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, MeshRenderer>(nameof(innerCircle));
+
+        private readonly LineMesh drawing = new LineMesh();
+        private PhysicalHUDLaserGuidedState hudPart;
+        private bool isNear;
+        private LaunchCue reason = LaunchCue.None; // Why there is no sight
 
         private readonly ImpactPoint impact = new ImpactPoint();
         private MeshRenderer sight, ring;
@@ -37,7 +40,6 @@ namespace NOSim.Rockets
         private Mesh sightMesh, ringMesh;
         private Shape shape; // The last drawing
         private int fixedIndices, arcParts; // The arc is the last part of the mesh. We show only the first parts of it.
-        private TextMeshPro launchText;
         private Vector3 launchTextPlace;
 
         /// <summary>The sizes that the drawing depends on.</summary>
@@ -48,57 +50,44 @@ namespace NOSim.Rockets
             internal bool IsSame(in Shape other) => Circle == other.Circle && Ring == other.Ring && Far == other.Far && Near == other.Near;
         }
 
-        private static bool IsCurrent => Time.frameCount - lastFrame <= 1;
-
         /// <summary>The sight replaces the launch text. Without a sight, the text gives the reason (RKT-14).</summary>
-        internal static LaunchCue Cue => IsCurrent ? lastReason : LaunchCue.None;
+        public override LaunchCue Cue => reason;
 
-        /// <summary>RKT-23: the units near the sight have separate symbols only while the arc is not full.</summary>
-        internal static SightArea? Area => IsCurrent && lastVisible && lastNear ? lastArea : (SightArea?)null;
-
-        /// <summary>The label of a target at this position covers the sight.</summary>
-        internal static bool IsUnderLabel(Vector3 position) => IsCurrent && lastVisible && lastLabelArea.IsInImpactArea(position);
-
-        internal void Show(Aircraft aircraft, WeaponStation station, RocketRules rules, TextMeshPro hint, bool visible)
+        protected override void DrawSight(WeaponRules weaponRules)
         {
-            // We make the sight when the pilot selects the weapon, not in the dive.
-            if (sight == null && !CreateSight(rules)) return;
-            lastReason = LaunchCue.None;
+            RocketRules rules = (RocketRules)weaponRules;
+            bool unguided = !rules.Guided || TargetSearch.Newest(aircraft) == null;
+            bool visible = unguided && station.Ammo > 0 && !aircraft.gearDeployed; // RKT-13
+            reason = LaunchCue.None;
             if (visible)
             {
                 impact.Update(aircraft, station);
-                if (impact.TooFar) lastReason = LaunchCue.OutOfRange;
-                else if (impact.Valid && Vector3.Angle(impact.DirectionFrom(aircraft), aircraft.transform.forward) > LargestAngle) lastReason = LaunchCue.OutOfArc;
-                visible = impact.Valid && lastReason == LaunchCue.None && Place(aircraft, rules);
+                if (impact.TooFar) reason = LaunchCue.OutOfRange;
+                else if (impact.Valid && Vector3.Angle(impact.DirectionFrom(aircraft), aircraft.transform.forward) > LargestAngle) reason = LaunchCue.OutOfArc;
+                visible = impact.Valid && reason == LaunchCue.None && Place(rules);
             }
             sight.enabled = ring.enabled = text.enabled = visible;
-            PlaceLaunchText(hint, visible);
-
-            lastFrame = Time.frameCount;
-            lastVisible = visible;
+            PlaceLaunchText(visible);
+            // The circle and the range of the game are for a guided launch.
+            if (!rules.Guided) outerCircle(hudPart).enabled = innerCircle(hudPart).enabled = maxRangeText(hudPart).enabled = false;
             if (!visible) return;
-            lastNear = impact.Distance < RocketsPlugin.SightFull.Value * Units.MetersPerKilometer * (lastNear ? NearHysteresis : 1f);
-            Vector3 eye = aircraft.transform.position, direction = impact.DirectionFrom(aircraft);
-            lastArea = new SightArea(eye, direction, AngleOf(shape.Ring * NearSize), rules.CircleAngle * Mathf.Rad2Deg);
-            lastLabelArea = new SightArea(eye, direction, 0f, AngleOf(shape.Ring + LabelSpace));
-        }
 
-        /// <summary>The angle of a distance on the HUD, in degrees.</summary>
-        private static float AngleOf(float hudUnits) => Mathf.Atan(hudUnits / SceneSingleton<PhysicalHUDRoot>.i.BaseCollimationDistance) * Mathf.Rad2Deg;
+            Vector3 direction = impact.DirectionFrom(aircraft);
+            HideLabels(direction, AngleOf(shape.Ring + LabelSpace));
+            isNear = impact.Distance < RocketsPlugin.SightFull.Value * Units.MetersPerKilometer * (isNear ? NearHysteresis : 1f);
+            // RKT-23: the units near the sight have separate symbols only while the arc is not full.
+            if (isNear) SetArea(new SightArea(aircraft.transform.position, direction, AngleOf(shape.Ring * NearSize), rules.CircleAngle * Mathf.Rad2Deg));
+        }
 
         /// <summary>The launch text is below the sight, where the pilot looks. Without a sight, it is at the place of the original game.</summary>
-        private void PlaceLaunchText(TextMeshPro hint, bool belowSight)
+        private void PlaceLaunchText(bool belowSight)
         {
-            if (launchText != hint)
-            {
-                launchText = hint;
-                launchTextPlace = hint.transform.localPosition;
-            }
-            if (belowSight) hint.transform.position = text.transform.position - text.transform.up * (LineSpace * SceneSingleton<PhysicalHUDRoot>.i.CzmRatio);
-            else hint.transform.localPosition = launchTextPlace;
+            TextMeshPro cue = hint(hudPart);
+            if (belowSight) cue.transform.position = text.transform.position - text.transform.up * (LineSpace * SceneSingleton<PhysicalHUDRoot>.i.CzmRatio);
+            else cue.transform.localPosition = launchTextPlace;
         }
 
-        private bool Place(Aircraft aircraft, RocketRules rules)
+        private bool Place(RocketRules rules)
         {
             PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
             Camera camera = SceneSingleton<CameraStateManager>.i.mainCamera;
@@ -133,7 +122,7 @@ namespace NOSim.Rockets
 
         private static float PartOfArc(float kilometers) => Mathf.Clamp01(kilometers / Mathf.Max(RocketsPlugin.SightFull.Value, 0.1f));
 
-        private bool CreateSight(RocketRules rules)
+        protected override bool Create(WeaponRules weaponRules)
         {
             PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
             if (root == null || ThemeManager.Active == null) return false;
@@ -142,7 +131,9 @@ namespace NOSim.Rockets
 
             ring = HudLines.CreatePart(RingName, transform, out ringMesh);
             sight = HudLines.CreatePart(ObjectName, transform, out sightMesh);
-            Draw(ShapeOf(rules, root));
+            hudPart = GetComponent<PhysicalHUDLaserGuidedState>();
+            launchTextPlace = hint(hudPart).transform.localPosition;
+            Draw(ShapeOf((RocketRules)weaponRules, root));
             ShowArc(0f); // The first change is slow.
             text.text = UnitConverter.DistanceReading(0f);
             text.ForceMeshUpdate();
@@ -160,34 +151,20 @@ namespace NOSim.Rockets
         private void Draw(in Shape now)
         {
             shape = now;
-            List<Vector3> points = new List<Vector3>();
-            List<int> triangles = new List<int>();
-            for (int i = 0; i < Corners; i++) AddArcPart(points, triangles, i, Corners, shape.Ring, ThinLine);
-            Fill(ringMesh, points, triangles);
+            drawing.Clear();
+            for (int i = 0; i < Corners; i++) AddArcPart(i, Corners, shape.Ring, ThinLine);
+            drawing.Fill(ringMesh);
 
-            points.Clear();
-            triangles.Clear();
-            for (int i = 0; i < Corners; i++)
-            {
-                AddArcPart(points, triangles, i, Corners, shape.Circle, Line); // RKT-12
-            }
+            drawing.Clear();
+            for (int i = 0; i < Corners; i++) AddArcPart(i, Corners, shape.Circle, Line); // RKT-12
             float crossStart = Mathf.Max(shape.Circle, SmallestCrossStart);
-            for (int i = 0; i < CrossLines; i++) AddLine(points, triangles, (float)i / CrossLines, crossStart, shape.Ring);
-            AddLine(points, triangles, shape.Far, shape.Ring, shape.Ring + MarkLength);
-            AddLine(points, triangles, shape.Near, shape.Ring, shape.Ring + MarkLength);
-            fixedIndices = triangles.Count;
-            for (int i = 0; i < ArcParts; i++) AddArcPart(points, triangles, i, ArcParts, shape.Ring, ArcLine);
-            Fill(sightMesh, points, triangles);
+            for (int i = 0; i < CrossLines; i++) AddLine((float)i / CrossLines, crossStart, shape.Ring);
+            AddLine(shape.Far, shape.Ring, shape.Ring + MarkLength);
+            AddLine(shape.Near, shape.Ring, shape.Ring + MarkLength);
+            fixedIndices = drawing.IndexCount;
+            for (int i = 0; i < ArcParts; i++) AddArcPart(i, ArcParts, shape.Ring, ArcLine);
+            drawing.Fill(sightMesh);
             arcParts = ArcParts;
-        }
-
-        private static void Fill(Mesh mesh, List<Vector3> points, List<int> triangles)
-        {
-            mesh.Clear();
-            mesh.SetVertices(points);
-            mesh.SetUVs(0, points.ConvertAll(point => new Vector2(0.5f, 0.5f)));
-            mesh.SetTriangles(triangles, 0);
-            mesh.RecalculateBounds();
         }
 
         /// <summary>RKT-22. It only changes the number of parts that the HUD shows, so it is not necessary to draw again.</summary>
@@ -196,7 +173,7 @@ namespace NOSim.Rockets
             int parts = Mathf.RoundToInt(PartOfArc(distance / Units.MetersPerKilometer) * ArcParts);
             if (parts == arcParts) return;
             arcParts = parts;
-            SubMeshDescriptor part = new SubMeshDescriptor(0, fixedIndices + parts * IndicesOfQuad) { bounds = sightMesh.bounds, vertexCount = sightMesh.vertexCount };
+            SubMeshDescriptor part = new SubMeshDescriptor(0, fixedIndices + parts * LineMesh.IndicesOfQuad) { bounds = sightMesh.bounds, vertexCount = sightMesh.vertexCount };
             sightMesh.SetSubMesh(0, part, MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices);
         }
 
@@ -207,43 +184,18 @@ namespace NOSim.Rockets
             return new Vector3(Mathf.Sin(angle), Mathf.Cos(angle), 0f);
         }
 
-        private static void AddArcPart(List<Vector3> points, List<int> triangles, int corner, int corners, float radius, float line)
+        private void AddArcPart(int corner, int corners, float radius, float line)
         {
             Vector3 a = OnCircle(corner, corners), b = OnCircle(corner + 1, corners);
             float inside = radius - line / 2f, outside = radius + line / 2f;
-            AddQuad(points, triangles, a * inside, a * outside, b * outside, b * inside);
+            drawing.Quad(a * inside, a * outside, b * outside, b * inside);
         }
 
         /// <summary>A line from the center to the outside, between two distances from the center.</summary>
-        private static void AddLine(List<Vector3> points, List<int> triangles, float partOfArc, float from, float to)
+        private void AddLine(float partOfArc, float from, float to)
         {
             Vector3 direction = OnCircle(partOfArc, 1);
-            Vector3 side = new Vector3(direction.y, -direction.x, 0f) * (Line / 2f);
-            Vector3 start = direction * from, end = direction * to;
-            AddQuad(points, triangles, start - side, start + side, end + side, end - side);
-        }
-
-        /// <summary>Adds the two sides, because the material can show only one of them.</summary>
-        private static void AddQuad(List<Vector3> points, List<int> triangles, Vector3 a, Vector3 b, Vector3 c, Vector3 d)
-        {
-            int first = points.Count;
-            points.AddRange(new[] { a, b, c, d });
-            foreach (int corner in new[] { 0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0 }) triangles.Add(first + corner);
-        }
-    }
-    [HarmonyPatch(typeof(PhysicalHUDLaserGuidedState), nameof(PhysicalHUDLaserGuidedState.UpdateWeaponDisplay))]
-    [HarmonyPriority(Priority.Low)] // Core shows its text first, and we copy the style of that text.
-    internal static class ShowImpactSight
-    {
-        private static void Postfix(PhysicalHUDLaserGuidedState __instance, Aircraft aircraft, List<Unit> targetList, WeaponStation ___weaponStation, TextMeshPro ___hint,
-            MeshRenderer ___outerCircle, MeshRenderer ___innerCircle, TextMeshPro ___maxRangeText)
-        {
-            if (!(Weapons.Get(___weaponStation) is RocketRules rules) || !GameManager.IsLocalAircraft(aircraft)) return;
-            if (!__instance.TryGetComponent(out ImpactSight sight)) sight = __instance.gameObject.AddComponent<ImpactSight>();
-            bool unguided = !rules.Guided || targetList.Count == 0;
-            sight.Show(aircraft, ___weaponStation, rules, ___hint, unguided && ___weaponStation.Ammo > 0 && !aircraft.gearDeployed); // RKT-13
-            // The circle and the range of the game are for a guided launch.
-            if (!rules.Guided) ___outerCircle.enabled = ___innerCircle.enabled = ___maxRangeText.enabled = false;
+            drawing.Line(direction * from, direction * to, Line);
         }
     }
 }

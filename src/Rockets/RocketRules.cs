@@ -27,8 +27,6 @@ namespace NOSim.Rockets
         private const float CircleInSpreads = 2f;         // 94% of the rockets land in two times the spread.
         private const float SpreadInDeviations = 1.1774f; // Half of a normal distribution in two dimensions
 
-        private const string NeedsRestart = " A change needs a restart of the game.";
-
         private static readonly LaunchCondition[] laserConditions =
         {
             LaunchConditions.KnownPosition, LaunchConditions.View, LaunchConditions.OwnLaser, // RKT-4
@@ -62,17 +60,17 @@ namespace NOSim.Rockets
             AiSalvo = config.Bind(weapon, "Unguided ripple of AI pilots", values.AiSalvo, "Quantity of rockets.");
             motor = values.Motor;
             if (motor == null) return;
-            burnTime = config.Bind(weapon, "Motor: burn time", motor.BurnTime, "Seconds." + NeedsRestart);
-            push = config.Bind(weapon, "Motor: total push", motor.Push, "Part of the original value." + NeedsRestart);
-            drag = config.Bind(weapon, "Air drag", motor.Drag, KillDistances.MultipleOfOriginal + NeedsRestart);
+            burnTime = config.Bind(weapon, "Motor: burn time", motor.BurnTime, "Seconds." + ModulePlugin.NeedsRestart);
+            push = config.Bind(weapon, "Motor: total push", motor.Push, "Part of the original value." + ModulePlugin.NeedsRestart);
+            drag = config.Bind(weapon, "Air drag", motor.Drag, KillDistances.MultipleOfOriginal + ModulePlugin.NeedsRestart);
         }
 
         public override bool HasLock => false;
-        public override LaunchCue NoTargetCue => ImpactSight.Cue;
-        public override LaunchCue ReadyCue => Guided ? RocketCues.Shoot : ImpactSight.Cue;
+        public override LaunchCue NoTargetCue => SightCue;
+        public override LaunchCue ReadyCue => Guided ? RocketCues.Shoot : SightCue;
 
-        public override SightArea? Sight => ImpactSight.Area; // RKT-23
-        public override bool CanShowLabel(Vector3 position) => Guided || !ImpactSight.IsUnderLabel(position);
+        public override WeaponSight AddSight(GameObject hudPart) => WeaponSight.On<ImpactSight>(hudPart);
+        public override bool CanShowLabel(Vector3 position) => Guided || base.CanShowLabel(position);
 
         public override WeaponTrigger Trigger(bool targetSelected) => targetSelected ? guidedTrigger : unguidedTrigger;
 

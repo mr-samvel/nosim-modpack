@@ -90,9 +90,7 @@ namespace NOSim.Bombs
         /// <summary>BMB-13, BMB-16 and BMB-18</summary>
         public override int MaxTargets => values.Ripples ? int.MaxValue : 1;
         public override LaunchCue NoTargetCue => LaunchCue.None;
-        public override SightArea? Sight => BombSight.Area;
-        public override bool CanShowLabel(Vector3 position) => !BombSight.IsUnderLabel(position);
-        public override bool IsOutOfReach(Unit target) => BombSight.IsOutOfReach(target);
+        public override WeaponSight AddSight(GameObject hudPart) => WeaponSight.On<BombSight>(hudPart);
 
         public override WeaponTrigger Trigger(bool targetSelected) => trigger;
 

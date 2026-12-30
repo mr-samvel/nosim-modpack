@@ -13,7 +13,7 @@ using UnityEngine;
 namespace NOSim.Core
 {
     [BepInPlugin(Guid, Name, Version)]
-    public class CorePlugin : BaseUnityPlugin
+    public class CorePlugin : ModulePlugin
     {
         public const string Guid = "nosim.core";
         public const string Version = "0.1.0"; // All modules have the same version.
@@ -21,7 +21,7 @@ namespace NOSim.Core
 
         // Sections and units of the settings
         private const string SensorsSection = "Sensors", SymbolsSection = "Symbols", StatusSection = "Missile status", KeysSection = "Target keys", SoundsSection = "Sounds";
-        private const string Kilometers = "Kilometers.", Pixels = "Pixels on a 1080p screen.", HudUnits = "HUD units from the center.";
+        private const string Pixels = "Pixels on a 1080p screen.", HudUnits = "HUD units from the center.";
 
         // Spec: core.md, section 6.
         internal static ConfigEntry<float> OwnSensorTime, ViewDistance, AttackFactor, AttackMin, AttackMax, ThreatFactor, FriendlyAircraft, StructureYield, BlastPush;
@@ -31,9 +31,8 @@ namespace NOSim.Core
 
         private static readonly List<(Assembly, ManualLogSource)> modules = new List<(Assembly, ManualLogSource)>();
 
-        private void Awake()
+        protected override void Prepare()
         {
-            SavedSettings saved = SavedSettings.Read(Config);
             OwnSensorTime = Config.Bind(SensorsSection, "Own sensor time", 6f, "Seconds that a target keeps the state 'own sensor' after a detection.");
             ViewDistance = Config.Bind(SensorsSection, "View distance", 15f, "Kilometers. A target in line of sight and in this distance has the state 'own sensor'.");
             AttackFactor = Config.Bind(SymbolsSection, "Attack distance factor", 1.5f, "Full symbols appear inside: range of the selected weapon x this factor.");
@@ -66,8 +65,6 @@ namespace NOSim.Core
 
             Balance.Bind(Config);
             Balance.BindPush(Config);
-            saved.UseNewDefaults(Config);
-            PatchAll(new Harmony(Guid), typeof(CorePlugin), Logger);
         }
 
         private void AddVolume(SoundCue cue, string name) =>

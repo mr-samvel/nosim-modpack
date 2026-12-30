@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using HarmonyLib;
 using NuclearOption.PhysicalHUD;
 using UnityEngine;
@@ -18,9 +17,7 @@ namespace NOSim.Core
         private static readonly AccessTools.FieldRef<PhysicalHUDRoot, GameObject> physicalBombingPrefab = AccessTools.FieldRefAccess<PhysicalHUDRoot, GameObject>(nameof(physicalBombingPrefab));
         private static readonly AccessTools.FieldRef<PhysicalHUDBombingState, MeshRenderer> ccipFallLine = AccessTools.FieldRefAccess<PhysicalHUDBombingState, MeshRenderer>(nameof(ccipFallLine));
 
-        private readonly List<Vector3> points = new List<Vector3>(512);
-        private readonly List<Vector2> middle = new List<Vector2>(512); // The material has a simple line in the middle of its image.
-        private readonly List<int> triangles = new List<int>(2048);
+        private readonly LineMesh drawing = new LineMesh();
         private MeshRenderer part;
         private Mesh mesh;
         private Transform frame;
@@ -75,20 +72,9 @@ namespace NOSim.Core
         public bool PlaceOfDirection(Vector3 direction, out Vector3 place) =>
             Place(SceneSingleton<CameraStateManager>.i.mainCamera.transform.position + direction.normalized * ViewDistance, out place);
 
-        public void Begin()
-        {
-            points.Clear();
-            middle.Clear();
-            triangles.Clear();
-        }
+        public void Begin() => drawing.Clear();
 
-        public void Line(Vector3 from, Vector3 to, float width)
-        {
-            Vector3 way = to - from;
-            if (way.sqrMagnitude < 1e-6f) return;
-            Vector3 side = new Vector3(-way.y, way.x, 0f).normalized * (width * Unit / 2f);
-            Quad(from - side, from + side, to + side, to - side);
-        }
+        public void Line(Vector3 from, Vector3 to, float width) => drawing.Line(from, to, width * Unit);
 
         public void DashedLine(Vector3 from, Vector3 to, float width, float dash, float gap)
         {
@@ -115,39 +101,14 @@ namespace NOSim.Core
         public void Diamond(Vector3 center, float radius)
         {
             float size = radius * Unit;
-            Quad(center + Vector3.up * size, center + Vector3.right * size, center + Vector3.down * size, center + Vector3.left * size);
-        }
-
-        /// <summary>Adds the two sides, because the material can show only one of them.</summary>
-        private void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
-        {
-            int first = points.Count;
-            points.Add(a);
-            points.Add(b);
-            points.Add(c);
-            points.Add(d);
-            for (int i = 0; i < 4; i++) middle.Add(new Vector2(0.5f, 0.5f));
-            Triangle(first, 0, 1, 2);
-            Triangle(first, 0, 2, 3);
-            Triangle(first, 2, 1, 0);
-            Triangle(first, 3, 2, 0);
-        }
-
-        private void Triangle(int first, int a, int b, int c)
-        {
-            triangles.Add(first + a);
-            triangles.Add(first + b);
-            triangles.Add(first + c);
+            drawing.Quad(center + Vector3.up * size, center + Vector3.right * size, center + Vector3.down * size, center + Vector3.left * size);
         }
 
         public void End(Color color)
         {
-            part.enabled = points.Count > 0;
-            if (points.Count == 0) return;
-            mesh.Clear();
-            mesh.SetVertices(points);
-            mesh.SetUVs(0, middle);
-            mesh.SetTriangles(triangles, 0);
+            part.enabled = !drawing.IsEmpty;
+            if (drawing.IsEmpty) return;
+            drawing.Fill(mesh);
             part.SetColor(color);
         }
 

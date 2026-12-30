@@ -20,7 +20,7 @@ namespace NOSim.AGM
         public AgmRules(ConfigFile config, string weapon, bool usesLaser)
         {
             UsesLaser = usesLaser;
-            minRange = config.Bind(weapon, "Minimum launch range", 0.5f, "Kilometers. A change needs a restart of the game.");
+            minRange = config.Bind(weapon, "Minimum launch range", 0.5f, ModulePlugin.Kilometers + ModulePlugin.NeedsRestart);
             shortestLock = config.Bind(weapon, "Lock time: shortest", 0.4f, "Seconds for a seeker lock. Each lock takes a random time between the shortest and the longest.");
             longestLock = config.Bind(weapon, "Lock time: longest", 1f, "Seconds for a seeker lock.");
             trigger = LaunchTrigger.Single(config.Bind(weapon, "Hold time", 0.3f, "Seconds that you hold the trigger before the launch."));

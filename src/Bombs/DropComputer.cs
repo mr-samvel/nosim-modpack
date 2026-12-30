@@ -8,7 +8,7 @@ namespace NOSim.Bombs
     /// The computer of one aircraft that decides when a bomb must drop (BMB-1 to BMB-6, BMB-13, BMB-16 and BMB-34).
     /// The player and the AI use the same computer.
     /// </summary>
-    internal sealed class DropComputer : MonoBehaviour
+    internal sealed class DropComputer : AircraftPart
     {
         internal enum DropMode
         {
@@ -45,8 +45,6 @@ namespace NOSim.Bombs
         private const float TurnLoad = 1.5f;      // For the distance that a glide bomb loses in a turn, in g
         private const float ShortestGlide = 800f, LongestView = 30000f, SlowestClosing = 20f;
 
-        private static readonly Dictionary<Aircraft, DropComputer> all = new Dictionary<Aircraft, DropComputer>();
-
         private readonly LaunchRail rail = new LaunchRail();
         private readonly ImpactPoint impact = new ImpactPoint
         {
@@ -58,8 +56,6 @@ namespace NOSim.Bombs
         private readonly Dictionary<Unit, int> served = new Dictionary<Unit, int>();
         private readonly Queue<(GlobalPosition Place, float Time)> storedPlaces = new Queue<(GlobalPosition, float)>();
 
-        private Aircraft aircraft;
-        private SimAircraft sim;
         private WeaponStation station;
         private BombRules rules;
         private int frame = -1;
@@ -88,20 +84,7 @@ namespace NOSim.Bombs
         /// <summary>The place where the nose points, for a glide bomb without a target.</summary>
         internal GlobalPosition? NosePlace { get; private set; }
 
-        internal static DropComputer Get(Aircraft aircraft)
-        {
-            if (all.TryGetValue(aircraft, out DropComputer computer) && computer != null) return computer;
-            computer = aircraft.gameObject.AddComponent<DropComputer>();
-            computer.aircraft = aircraft;
-            computer.sim = SimAircraft.Get(aircraft);
-            all[aircraft] = computer;
-            return computer;
-        }
-
-        private void OnDestroy()
-        {
-            if (!ReferenceEquals(aircraft, null)) all.Remove(aircraft);
-        }
+        internal static DropComputer Get(Aircraft aircraft) => Of<DropComputer>(aircraft);
 
         // ---- Results ----
 
@@ -118,18 +101,18 @@ namespace NOSim.Bombs
         internal float TimeToDrop(in Aim aim) => WayToDrop(aim) / ClosingSpeed;
 
         /// <summary>Meters until the drop.</summary>
-        private float WayToDrop(in Aim aim) => sim.IsLocal ? aim.Along : aim.Along + aiError + DelayInRow(aim) * ClosingSpeed;
+        private float WayToDrop(in Aim aim) => Sim.IsLocal ? aim.Along : aim.Along + aiError + DelayInRow(aim) * ClosingSpeed;
 
-        private float ClosingSpeed => Mathf.Max(Vector3.Dot(aircraft.rb.linearVelocity + reachRate, Path), SlowestClosing);
+        private float ClosingSpeed => Mathf.Max(Vector3.Dot(Aircraft.rb.linearVelocity + reachRate, Path), SlowestClosing);
 
         /// <summary>The direction of flight on the ground.</summary>
         internal Vector3 Path
         {
             get
             {
-                Vector3 velocity = aircraft.rb.linearVelocity;
+                Vector3 velocity = Aircraft.rb.linearVelocity;
                 velocity.y = 0f;
-                return velocity.sqrMagnitude > 1f ? velocity.normalized : Vector3.ProjectOnPlane(aircraft.transform.forward, Vector3.up).normalized;
+                return velocity.sqrMagnitude > 1f ? velocity.normalized : Vector3.ProjectOnPlane(Aircraft.transform.forward, Vector3.up).normalized;
             }
         }
 
@@ -169,13 +152,13 @@ namespace NOSim.Bombs
             switch (Mode)
             {
                 case DropMode.Dive:
-                    impact.Update(aircraft, station);
+                    impact.Update(Aircraft, station);
                     FallTime = impact.Valid ? impact.Duration : 0f;
                     break;
                 case DropMode.Level:
                     Calculate();
                     if (HasSolution) CompareTargets();
-                    if (sim.IsLocal) loft.Update(aircraft, rail, station, rules, this);
+                    if (Sim.IsLocal) loft.Update(Aircraft, rail, station, rules, this);
                     break;
                 case DropMode.Glide:
                     FindGlideTargets();
@@ -195,10 +178,10 @@ namespace NOSim.Bombs
         private void ReadTargets()
         {
             aims.Clear();
-            foreach (Unit unit in aircraft.weaponManager.GetTargetList())
+            foreach (Unit unit in Aircraft.weaponManager.GetTargetList())
             {
-                if (!TargetSearch.IsPossible(unit, aircraft.NetworkHQ) || !aircraft.NetworkHQ.TryGetKnownPosition(unit, out GlobalPosition place)) continue;
-                aims.Add(new Aim { Unit = unit, Place = place, Distance = FastMath.Distance(place, aircraft.GlobalPosition()) });
+                if (!TargetSearch.IsPossible(unit, Aircraft.NetworkHQ) || !Aircraft.NetworkHQ.TryGetKnownPosition(unit, out GlobalPosition place)) continue;
+                aims.Add(new Aim { Unit = unit, Place = place, Distance = FastMath.Distance(place, Aircraft.GlobalPosition()) });
             }
         }
 
@@ -207,9 +190,9 @@ namespace NOSim.Bombs
             DropMode now = DropMode.Glide;
             if (!rules.Glides)
             {
-                Vector3 velocity = aircraft.rb.linearVelocity;
+                Vector3 velocity = Aircraft.rb.linearVelocity;
                 float path = Mathf.Asin(Mathf.Clamp(velocity.y / Mathf.Max(velocity.magnitude, 1f), -1f, 1f)) * Mathf.Rad2Deg;
-                bool dives = path < (Mode == DropMode.Dive ? DiveEnd : DiveStart) && sim.IsLocal; // An AI pilot always uses the computer.
+                bool dives = path < (Mode == DropMode.Dive ? DiveEnd : DiveStart) && Sim.IsLocal; // An AI pilot always uses the computer.
                 now = aims.Count == 0 || dives ? DropMode.Dive : DropMode.Level;
             }
             if (now == Mode) return;
@@ -224,8 +207,8 @@ namespace NOSim.Bombs
             {
                 if (!HasSolution) nextAltitude = aims[0].Place.y + rules.Airburst;
                 startTime = now;
-                startPlace = aircraft.GlobalPosition();
-                fall = rules.Flight.Begin(aircraft, rail.Next(aircraft, station), new MissileFlight.Limits { Distance = LongestDistance, Time = LongestFall, StepSize = StepSize, Altitude = nextAltitude });
+                startPlace = Aircraft.GlobalPosition();
+                fall = rules.Flight.Begin(Aircraft, rail.Next(Aircraft, station), new MissileFlight.Limits { Distance = LongestDistance, Time = LongestFall, StepSize = StepSize, Altitude = nextAltitude });
             }
             if (fall == null || !fall.Advance(StepsPerFrame)) return;
             if (fall.Hits)
@@ -251,7 +234,7 @@ namespace NOSim.Bombs
             fallOfEnd.y = 0f;
             float best = float.MaxValue, bestSide = float.MaxValue;
             int nearestSide = -1;
-            GlobalPosition own = aircraft.GlobalPosition();
+            GlobalPosition own = Aircraft.GlobalPosition();
             for (int i = 0; i < aims.Count; i++)
             {
                 Aim aim = aims[i];
@@ -286,7 +269,7 @@ namespace NOSim.Bombs
                 FindNosePlace();
                 if (NosePlace.HasValue) altitude = NosePlace.Value.y;
             }
-            glide.Update(rules.Flight, aircraft, altitude);
+            glide.Update(rules.Flight, Aircraft, altitude);
             bool oldAttack = Time.timeSinceLevelLoad - lastDrop > AiPatience;
             for (int i = 0; i < aims.Count; i++)
             {
@@ -300,16 +283,16 @@ namespace NOSim.Bombs
 
         internal bool CanGlideTo(GlobalPosition place)
         {
-            Vector3 way = place - aircraft.GlobalPosition();
+            Vector3 way = place - Aircraft.GlobalPosition();
             way.y = 0f;
-            float distance = way.magnitude, speed = aircraft.speed;
+            float distance = way.magnitude, speed = Aircraft.speed;
             float turn = Vector3.Angle(way, Path) * Mathf.Deg2Rad * speed * speed / (TurnLoad * -Physics.gravity.y);
             return distance > ShortestGlide && distance + turn < glide.Result;
         }
 
         private void FindNosePlace()
         {
-            Vector3 nose = aircraft.transform.forward, start = aircraft.transform.position + nose * MissileFlight.ClearOfAircraft;
+            Vector3 nose = Aircraft.transform.forward, start = Aircraft.transform.position + nose * MissileFlight.ClearOfAircraft;
             NosePlace = Physics.Raycast(start, nose, out RaycastHit hit, LongestView, PhysicsLayers.StaticsMask) ? hit.point.ToGlobalPosition() : (GlobalPosition?)null;
         }
 
@@ -317,7 +300,7 @@ namespace NOSim.Bombs
 
         internal void Pull(WeaponStation newStation, BombRules newRules, in TriggerPull pull)
         {
-            if (!sim.IsLocal)
+            if (!Sim.IsLocal)
             {
                 StartAiAttack(newStation, newRules);
                 return;
@@ -344,7 +327,7 @@ namespace NOSim.Bombs
 
         private void DropInDive()
         {
-            GlobalPosition? place = impact.Valid ? impact.PositionFrom(aircraft).ToGlobalPosition() : (GlobalPosition?)null;
+            GlobalPosition? place = impact.Valid ? impact.PositionFrom(Aircraft).ToGlobalPosition() : (GlobalPosition?)null;
             Unit target = null;
             // The seeker of a PAB looks at the selection itself. The other bombs need their target now.
             bool needsTarget = rules.Type == BombType.Laser || rules.Type == BombType.Stored;
@@ -396,8 +379,8 @@ namespace NOSim.Bombs
         private bool IsServed(in Aim aim)
         {
             // An AI pilot of the game selects a full group, also with a bomb for one target.
-            if (!sim.IsLocal && !rules.Ripples && served.Count > 0) return true;
-            return served.TryGetValue(aim.Unit, out int count) && (sim.IsLocal || count >= AiBombsFor(aim.Unit));
+            if (!Sim.IsLocal && !rules.Ripples && served.Count > 0) return true;
+            return served.TryGetValue(aim.Unit, out int count) && (Sim.IsLocal || count >= AiBombsFor(aim.Unit));
         }
 
         private void DropGlide()
@@ -411,8 +394,8 @@ namespace NOSim.Bombs
             lastDrop = Time.timeSinceLevelLoad;
             lastHadTarget = target != null;
             droppedInPress++;
-            if (rules.IsStored) storedPlaces.Enqueue((place ?? aircraft.GlobalPosition() + ReachNow, lastDrop));
-            sim.Launch(station, 1, target);
+            if (rules.IsStored) storedPlaces.Enqueue((place ?? Aircraft.GlobalPosition() + ReachNow, lastDrop));
+            Sim.Launch(station, 1, target);
         }
 
         /// <summary>BMB-14: the position that the computer gave to the next bomb. The bombs leave the aircraft in the sequence of the drops.</summary>
@@ -439,13 +422,13 @@ namespace NOSim.Bombs
             if (Time.timeSinceLevelLoad < aiUntil) return;
             served.Clear(); // A new attack
             aiUntil = Time.timeSinceLevelLoad + AiPatience;
-            aiError = AiAim.RandomError(aircraft, BombsPlugin.AiError.Value);
+            aiError = AiAim.RandomError(Aircraft, BombsPlugin.AiError.Value);
         }
 
         private void Update()
         {
-            if (sim == null || sim.IsLocal || Time.timeSinceLevelLoad > aiUntil || aircraft.disabled) return;
-            if (aircraft.weaponManager.currentWeaponStation != station || station.Ammo <= 0)
+            if (Sim == null || Sim.IsLocal || Time.timeSinceLevelLoad > aiUntil || Aircraft.disabled) return;
+            if (Aircraft.weaponManager.currentWeaponStation != station || station.Ammo <= 0)
             {
                 aiUntil = -1000f;
                 return;
@@ -453,10 +436,10 @@ namespace NOSim.Bombs
             Refresh(station, rules);
             if (!station.Ready() || Time.timeSinceLevelLoad - lastDrop < rules.Interval || !AiCanGuide()) return;
             if (Mode == DropMode.Glide) DropGlide();
-            else if (aircraft.rb.angularVelocity.magnitude < SteadyTurn) DropIfDue();
+            else if (Aircraft.rb.angularVelocity.magnitude < SteadyTurn) DropIfDue();
         }
 
         /// <summary>BMB-32</summary>
-        private bool AiCanGuide() => rules.Type != BombType.Laser || aircraft.GetLaserDesignator() != null || (aims.Count > 0 && aircraft.NetworkHQ.IsTargetLased(aims[0].Unit));
+        private bool AiCanGuide() => rules.Type != BombType.Laser || Aircraft.GetLaserDesignator() != null || (aims.Count > 0 && Aircraft.NetworkHQ.IsTargetLased(aims[0].Unit));
     }
 }

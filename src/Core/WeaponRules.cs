@@ -71,16 +71,17 @@ namespace NOSim.Core
         public virtual bool HasLock => true;
         /// <summary>The target limit is this value, but not more than the quantity that the aircraft has left.</summary>
         public virtual int MaxTargets => 1;
-        /// <summary>CORE-39: the sight of the player, or null if there is none or if the units near it must stay in groups.</summary>
-        public virtual SightArea? Sight => null;
+        /// <summary>The sight of this weapon on this part of the HUD. Null: the weapon has no sight of our own.</summary>
+        public virtual WeaponSight AddSight(GameObject hudPart) => null;
         /// <summary>CORE-41: false if the label of the newest target, at this position, covers the sight of the weapon.</summary>
-        public virtual bool CanShowLabel(Vector3 position) => true;
-        /// <summary>True if the module draws the full HUD part of this weapon itself.</summary>
+        public virtual bool CanShowLabel(Vector3 position) => VisibleSight == null || !VisibleSight.IsUnderLabel(position);
+        /// <summary>The sight that the player sees now, or null.</summary>
+        internal WeaponSight VisibleSight => WeaponSight.Of(this);
+        protected LaunchCue SightCue => VisibleSight != null ? VisibleSight.Cue : LaunchCue.None;
+        /// <summary>True if our sight replaces the full HUD part of the game for this weapon.</summary>
         public virtual bool HasOwnHud => false;
         /// <summary>The weapon can follow the laser of a teammate (CORE-13). The HUD then shows it (CORE-49).</summary>
         public virtual bool UsesTeammateLaser => false;
-        /// <summary>The symbol of a selected target that the weapon cannot reach now is dim.</summary>
-        public virtual bool IsOutOfReach(Unit target) => false;
         public abstract WeaponTrigger Trigger(bool targetSelected);
         /// <summary>The launch text without a selected target.</summary>
         public virtual LaunchCue NoTargetCue => LaunchCue.NoTarget;

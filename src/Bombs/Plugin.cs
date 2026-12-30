@@ -1,34 +1,32 @@
 using BepInEx;
 using BepInEx.Configuration;
-using HarmonyLib;
 using NOSim.Core;
 
 namespace NOSim.Bombs
 {
     [BepInPlugin(Guid, Name, CorePlugin.Version)]
     [BepInDependency(CorePlugin.Guid)]
-    public class BombsPlugin : BaseUnityPlugin
+    public class BombsPlugin : ModulePlugin
     {
         public const string Guid = "nosim.bombs";
         private const string Name = "NOSim Bombs";
         private const float NoHardStructures = 7f, AllArmor = 10f; // The game uses 8 for shelters and bunkers.
-        private const string AllSection = "All bombs", AiSection = "AI pilots";
+        private const string AllSection = "All bombs";
 
         // Spec: bombs.md, section 6.
         internal static ConfigEntry<float> SeekerTime, CorrectionLimit, LaserTime, OpenDistance, LoftAngle, FullTime, AiError;
 
         internal static ConfigEntry<int> AiRow, AiLongRow;
 
-        private void Awake()
+        protected override void Prepare()
         {
-            SavedSettings saved = SavedSettings.Read(Config);
             SeekerTime = Config.Bind(AllSection, "PAB: seeker time", 3f, "Seconds before the impact.");
             CorrectionLimit = Config.Bind(AllSection, "PAB: limit of the correction area", 40f, "Meters. The radius of the circle on the HUD is never larger.");
             LaserTime = Config.Bind(AllSection, "GPO: laser time", 10f, "Seconds before the impact.");
-            OpenDistance = Config.Bind(AllSection, "GBM: opening distance", 1f, "Kilometers. A change needs a restart of the game.");
+            OpenDistance = Config.Bind(AllSection, "GBM: opening distance", 1f, Kilometers + NeedsRestart);
             LoftAngle = Config.Bind(AllSection, "Loft: climb angle", 30f, "Degrees.");
             FullTime = Config.Bind(AllSection, "Sight: full line", 10f, "Seconds until the drop.");
-            AiError = Config.Bind(AiSection, "Aim error", 25f, "Average in meters, for an AI pilot with full skill. The error is larger with less skill.");
+            AiError = BindAiError(25f);
 
             AiRow = Config.Bind(AiSection, "Row of PABs", 3, "Bombs for each target.");
             AiLongRow = Config.Bind(AiSection, "Row of PABs, large load", 6, "Bombs for each target, for an aircraft with 24 bombs or more.");
@@ -45,9 +43,6 @@ namespace NOSim.Bombs
             Add(WeaponNames.Demolition, new BombValues { Type = BombType.Stored, Interval = 1f, SideLimit = 300f, ArmorTier = AllArmor });
             Add(WeaponNames.GpoN, new BombValues { Type = BombType.Unguided, Interval = 1f, HoldTime = 1f, SideLimit = 200f, ArmorTier = AllArmor });
             Add(WeaponNames.GpoNStrategic, new BombValues { Type = BombType.Unguided, Interval = 1f, HoldTime = 1f, SideLimit = 400f, ArmorTier = AllArmor });
-
-            saved.UseNewDefaults(Config);
-            CorePlugin.PatchAll(new Harmony(Guid), typeof(BombsPlugin), Logger);
         }
 
         private void Add(string weapon, BombValues values) => Weapons.Register(weapon, new BombRules(Config, weapon, values));

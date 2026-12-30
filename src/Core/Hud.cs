@@ -39,10 +39,38 @@ namespace NOSim.Core
         }
     }
 
+    /// <summary>The sights of the modules, on the three parts of the HUD that can show them.</summary>
+    internal static class Sights
+    {
+        internal static void Show(MonoBehaviour hudPart, Aircraft aircraft, WeaponStation station, WeaponRules rules)
+        {
+            WeaponSight sight = rules.AddSight(hudPart.gameObject);
+            if (sight != null) sight.Show(aircraft, station, rules);
+        }
+
+        /// <summary>Returns true if the HUD part of the game must stay.</summary>
+        internal static bool TryReplace(MonoBehaviour hudPart, Aircraft aircraft, WeaponStation station)
+        {
+            WeaponRules rules = Weapons.Get(station);
+            if (rules == null || !rules.HasOwnHud || !GameManager.IsLocalAircraft(aircraft)) return true;
+            Show(hudPart, aircraft, station, rules);
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(PhysicalHUDBombingState), nameof(PhysicalHUDBombingState.UpdateWeaponDisplay))]
+    internal static class SightOfBombs
+    {
+        private static bool Prefix(PhysicalHUDBombingState __instance, Aircraft aircraft, WeaponStation ___weaponStation) => Sights.TryReplace(__instance, aircraft, ___weaponStation);
+    }
+
     /// <summary>Launch text for module weapons. Other weapons keep the text of the game.</summary>
     [HarmonyPatch(typeof(PhysicalHUDMissileState), nameof(PhysicalHUDMissileState.UpdateWeaponDisplay))]
     internal static class LaunchText
     {
+        /// <summary>The game shows glide bombs as missiles.</summary>
+        private static bool Prefix(PhysicalHUDMissileState __instance, Aircraft aircraft, WeaponStation ___weaponStation) => Sights.TryReplace(__instance, aircraft, ___weaponStation);
+
         private static void Postfix(Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden)
         {
             if (Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).Ready;
@@ -75,11 +103,13 @@ namespace NOSim.Core
     [HarmonyPatch(typeof(PhysicalHUDLaserGuidedState), nameof(PhysicalHUDLaserGuidedState.UpdateWeaponDisplay))]
     internal static class LaunchTextOfLaserWeapons
     {
-        private static void Postfix(Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden)
+        private static void Postfix(PhysicalHUDLaserGuidedState __instance, Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden)
         {
-            if (!LaunchText.Show(aircraft, ___weaponStation, ___hint) || ___hidden) return;
+            WeaponRules rules = Weapons.Get(___weaponStation);
+            if (rules == null || !GameManager.IsLocalAircraft(aircraft)) return;
             // The large cross tells that a launch is not possible. A weapon without a lock always launches.
-            ___noShoot.enabled = Weapons.Get(___weaponStation).HasLock && !SimAircraft.Get(aircraft).Ready;
+            if (LaunchText.Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = rules.HasLock && !SimAircraft.Get(aircraft).Ready;
+            Sights.Show(__instance, aircraft, ___weaponStation, rules); // After the launch text, because the sight can move it
         }
     }
 
