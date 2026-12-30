@@ -25,9 +25,6 @@ namespace NOSim.Rockets
         private const int Corners = 64, ArcParts = 128, IndicesOfQuad = 12;
         private const string ObjectName = "NOSim impact sight", RingName = "NOSim impact sight ring", TextName = "NOSim impact distance";
 
-        private static readonly AccessTools.FieldRef<PhysicalHUDRoot, GameObject> physicalBombingPrefab = AccessTools.FieldRefAccess<PhysicalHUDRoot, GameObject>(nameof(physicalBombingPrefab));
-        private static readonly AccessTools.FieldRef<PhysicalHUDBombingState, MeshRenderer> ccipFallLine = AccessTools.FieldRefAccess<PhysicalHUDBombingState, MeshRenderer>(nameof(ccipFallLine));
-
         // The sight that the player sees now
         private static int lastFrame = -1000;
         private static bool lastVisible, lastNear;
@@ -143,28 +140,13 @@ namespace NOSim.Rockets
             text = Hud.CreateText(TextName, transform, TextAlignmentOptions.Center);
             if (text == null) return false;
 
-            // The bomb sight of the game has a simple material for lines.
-            MeshRenderer line = ccipFallLine(physicalBombingPrefab(root).GetComponent<PhysicalHUDBombingState>());
-            ring = CreatePart(RingName, line, out ringMesh);
-            sight = CreatePart(ObjectName, line, out sightMesh);
+            ring = HudLines.CreatePart(RingName, transform, out ringMesh);
+            sight = HudLines.CreatePart(ObjectName, transform, out sightMesh);
             Draw(ShapeOf(rules, root));
             ShowArc(0f); // The first change is slow.
             text.text = UnitConverter.DistanceReading(0f);
             text.ForceMeshUpdate();
             return true;
-        }
-
-        private MeshRenderer CreatePart(string partName, MeshRenderer style, out Mesh mesh)
-        {
-            GameObject holder = new GameObject(partName) { layer = style.gameObject.layer };
-            holder.transform.SetParent(transform, false);
-            mesh = new Mesh { name = partName };
-            holder.AddComponent<MeshFilter>().sharedMesh = mesh;
-            MeshRenderer part = holder.AddComponent<MeshRenderer>();
-            part.sharedMaterials = style.sharedMaterials;
-            part.shadowCastingMode = ShadowCastingMode.Off;
-            part.receiveShadows = false;
-            return part;
         }
 
         private void OnDestroy()

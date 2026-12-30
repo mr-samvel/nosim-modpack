@@ -30,21 +30,30 @@ namespace NOSim.Core
         {
             PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
             if (root == null) return null;
-            // The bomb sight of the game has a simple material for lines.
-            MeshRenderer style = ccipFallLine(physicalBombingPrefab(root).GetComponent<PhysicalHUDBombingState>());
-            GameObject holder = new GameObject(name) { layer = style.gameObject.layer };
-            holder.transform.SetParent(parent, false);
-            HudLines lines = holder.AddComponent<HudLines>();
+            MeshRenderer part = CreatePart(name, parent, out Mesh mesh);
+            HudLines lines = part.gameObject.AddComponent<HudLines>();
             lines.frame = parent;
-            lines.mesh = new Mesh { name = name };
+            lines.mesh = mesh;
             lines.mesh.MarkDynamic();
-            holder.AddComponent<MeshFilter>().sharedMesh = lines.mesh;
-            lines.part = holder.AddComponent<MeshRenderer>();
-            lines.part.sharedMaterials = style.sharedMaterials;
-            lines.part.shadowCastingMode = ShadowCastingMode.Off;
-            lines.part.receiveShadows = false;
+            lines.part = part;
             lines.part.enabled = false;
             return lines;
+        }
+
+        /// <summary>An empty part of the HUD with the material for lines. The HUD must be ready.</summary>
+        public static MeshRenderer CreatePart(string name, Transform parent, out Mesh mesh)
+        {
+            // The bomb sight of the game has a simple material for lines.
+            MeshRenderer style = ccipFallLine(physicalBombingPrefab(SceneSingleton<PhysicalHUDRoot>.i).GetComponent<PhysicalHUDBombingState>());
+            GameObject holder = new GameObject(name) { layer = style.gameObject.layer };
+            holder.transform.SetParent(parent, false);
+            mesh = new Mesh { name = name };
+            holder.AddComponent<MeshFilter>().sharedMesh = mesh;
+            MeshRenderer part = holder.AddComponent<MeshRenderer>();
+            part.sharedMaterials = style.sharedMaterials;
+            part.shadowCastingMode = ShadowCastingMode.Off;
+            part.receiveShadows = false;
+            return part;
         }
 
         private void OnDestroy()

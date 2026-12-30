@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using NOSim.Core;
@@ -12,13 +13,17 @@ namespace NOSim.Rockets
         private const float AimDistance = 1000f;
         private const float SettleTime = 0.5f; // After the launch, the rocket needs a moment to see the laser.
 
-        // The original values of LaserSeeker
-        private const float LongestGravityTime = 2f, HalfGravity = 4.905f, LongestLead = 10f, SlowestSpeed = 10f;
-
         private static readonly Dictionary<LaserSeeker, RocketGuidance> all = new Dictionary<LaserSeeker, RocketGuidance>();
 
         private static readonly AccessTools.FieldRef<LaserSeeker, float> maxTargetSpeed = AccessTools.FieldRefAccess<LaserSeeker, float>(nameof(maxTargetSpeed));
         private static readonly AccessTools.FieldRef<LaserSeeker, float> guidanceDelay = AccessTools.FieldRefAccess<LaserSeeker, float>(nameof(guidanceDelay));
+        private static readonly AccessTools.FieldRef<LaserSeeker, GlobalPosition> knownPos = AccessTools.FieldRefAccess<LaserSeeker, GlobalPosition>(nameof(knownPos));
+        private static readonly AccessTools.FieldRef<LaserSeeker, Vector3> knownVel = AccessTools.FieldRefAccess<LaserSeeker, Vector3>(nameof(knownVel));
+        private static readonly AccessTools.FieldRef<LaserSeeker, bool> hasLock = AccessTools.FieldRefAccess<LaserSeeker, bool>(nameof(hasLock));
+        private static readonly AccessTools.FieldRef<MissileSeeker, Unit> targetUnit = AccessTools.FieldRefAccess<MissileSeeker, Unit>(nameof(targetUnit));
+
+        private const string SendTargetInfo = "SendTargetInfo"; // The compiler cannot examine this name.
+        private static readonly Action<LaserSeeker> steer = AccessTools.MethodDelegate<Action<LaserSeeker>>(AccessTools.Method(typeof(LaserSeeker), SendTargetInfo));
 
         private static readonly AccessTools.FieldRef<Missile, float> currentFinArea = AccessTools.FieldRefAccess<Missile, float>(nameof(currentFinArea));
 
@@ -126,17 +131,15 @@ namespace NOSim.Rockets
             pointVelocity = Vector3.zero;
         }
 
+        /// <summary>The seeker of the game steers to the point: lead, gravity and target data.</summary>
         private void FlyToPoint()
         {
-            GlobalPosition own = missile.GlobalPosition();
-            bool burning = missile.EngineOn();
-            Vector3 velocity = burning ? missile.transform.forward * topSpeed : missile.rb.linearVelocity;
-            Vector3 lead = TargetCalc.GetLeadVector(point, own, pointVelocity, velocity, LongestLead);
-            float time = FastMath.Distance(point, own) / Mathf.Max(burning ? topSpeed : missile.speed, SlowestSpeed);
-            time = Mathf.Min(time, LongestGravityTime);
-            missile.SetAimpoint(point + lead + HalfGravity * time * time * Vector3.up, pointVelocity);
+            hasLock(seeker) = true; // Also without the laser (CORE-14)
+            targetUnit(seeker) = target;
+            knownPos(seeker) = point;
+            knownVel(seeker) = pointVelocity;
+            steer(seeker);
         }
-
         /// <summary>RKT-8: the fins only turn the nose into the direction of flight.</summary>
         private void Fall()
         {

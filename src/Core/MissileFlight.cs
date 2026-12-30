@@ -23,9 +23,7 @@ namespace NOSim.Core
         // The original values of Missile.ApplyAero
         private const float SoundWidth = 0.1f, SoundPeak = 0.15f;
 
-        private static readonly AccessTools.FieldRef<Missile, float> mass = AccessTools.FieldRefAccess<Missile, float>(nameof(mass));
         private static readonly AccessTools.FieldRef<Missile, float> supersonicDrag = AccessTools.FieldRefAccess<Missile, float>(nameof(supersonicDrag));
-        private static readonly AccessTools.FieldRef<Missile, AnimationCurve> liftCurve = AccessTools.FieldRefAccess<Missile, AnimationCurve>(nameof(liftCurve));
         private static readonly AccessTools.FieldRef<Missile, AnimationCurve> dragCurve = AccessTools.FieldRefAccess<Missile, AnimationCurve>(nameof(dragCurve));
         private static readonly AccessTools.FieldRef<LaserSeeker, float> selfDestructAtSpeed = AccessTools.FieldRefAccess<LaserSeeker, float>(nameof(selfDestructAtSpeed));
 
@@ -44,7 +42,7 @@ namespace NOSim.Core
         }
 
         private readonly Motor[] motors;
-        private readonly AnimationCurve lift, drag;
+        private readonly Missile prefabMissile;
         private readonly float startMass, finArea, soundDrag, damping, slowest;
 
         public static MissileFlight Of(WeaponInfo info)
@@ -58,9 +56,8 @@ namespace NOSim.Core
             Missile missile = prefab.GetComponent<Missile>();
             UnitOf(missile); // The first search is slow.
             motors = ReadMotors(missile);
-            lift = liftCurve(missile);
-            drag = dragCurve(missile);
-            startMass = mass(missile);
+            prefabMissile = missile;
+            startMass = missile.GetPrefabMass();
             finArea = missile.GetFinArea();
             soundDrag = supersonicDrag(missile);
             damping = prefab.GetComponent<Rigidbody>().linearDamping;
@@ -143,8 +140,8 @@ namespace NOSim.Core
             float best = 0f;
             for (int i = 0; i <= TableSize; i++)
             {
-                liftTable[i] = lift.Evaluate(AngleOf(i));
-                dragTable[i] = drag.Evaluate(AngleOf(i));
+                liftTable[i] = prefabMissile.GetLiftCoeff(AngleOf(i));
+                dragTable[i] = prefabMissile.GetDragCoef(AngleOf(i));
                 if (liftTable[i] > liftTable[strongest]) strongest = i;
                 if (liftTable[i] <= best * dragTable[i]) continue;
                 best = liftTable[i] / dragTable[i];
@@ -320,8 +317,8 @@ namespace NOSim.Core
                 wind = level.GetWind(place);
                 float angle = Vector3.Angle(nose, velocity - wind) * Mathf.Deg2Rad;
                 float pressure = GameAssets.i.airDensityAltitude.Evaluate(place.y / Units.MetersPerKilometer) * 0.5f * flight.finArea;
-                dragFactor = flight.drag.Evaluate(angle) * pressure * flight.SoundFactor(speed, place.y);
-                liftFactor = flight.lift.Evaluate(angle) * pressure;
+                dragFactor = flight.prefabMissile.GetDragCoef(angle) * pressure * flight.SoundFactor(speed, place.y);
+                liftFactor = flight.prefabMissile.GetLiftCoeff(angle) * pressure;
             }
 
             private bool HitsSomething(Vector3 origin, bool underSea)

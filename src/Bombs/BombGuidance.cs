@@ -254,7 +254,7 @@ namespace NOSim.Bombs
             foreach (Unit unit in selected) Examine(unit);
             if (free != null) return free;
             BattlefieldGrid.GetUnitsInRangeNonAlloc(center, radius * 2f, nearby);
-            foreach (Unit unit in nearby) if (unit is GroundVehicle || unit is Ship || UnitTypes.IsEmplacementOrRadar(unit)) Examine(unit);
+            foreach (Unit unit in nearby) if (UnitTypes.IsGroundTarget(unit)) Examine(unit);
             nearby.Clear();
             return free != null ? free : other;
         }

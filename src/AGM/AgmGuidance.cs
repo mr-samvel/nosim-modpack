@@ -172,7 +172,7 @@ namespace NOSim.AGM
             BattlefieldGrid.GetUnitsInRangeNonAlloc(lastPoint, limit, nearby);
             foreach (Unit unit in nearby)
             {
-                if (unit == null || unit.disabled || unit.NetworkHQ == null || unit.NetworkHQ == missile.NetworkHQ || !IsGroundTarget(unit)) continue;
+                if (unit == null || unit.disabled || unit.NetworkHQ == null || unit.NetworkHQ == missile.NetworkHQ || !UnitTypes.IsGroundTarget(unit)) continue;
                 float distance = FastMath.Distance(unit.GlobalPosition(), lastPoint);
                 if (distance >= limit || !Sees(unit)) continue;
                 limit = distance;
@@ -181,8 +181,6 @@ namespace NOSim.AGM
             nearby.Clear();
             return nearest;
         }
-
-        private static bool IsGroundTarget(Unit unit) => unit is GroundVehicle || unit is Ship || UnitTypes.IsEmplacementOrRadar(unit);
 
         private bool Sees(Unit target) =>
             DistanceTo(target.GlobalPosition()) <= rules.SeekerRange(missile.GetWeaponInfo(), target)
