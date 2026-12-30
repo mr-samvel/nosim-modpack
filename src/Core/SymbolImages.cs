@@ -8,7 +8,7 @@ namespace NOSim.Core
 {
     internal enum Body { Datalink, DatalinkOld, Own, OwnOld, SelectedDatalink, SelectedDatalinkOld, SelectedOwn, SelectedOwnOld, FilledDatalink, FilledOwn, Lock, FriendlyAircraft, Small, Friend, Missile }
 
-    internal enum TypeMark { None, Aircraft, AirDefense, Radar, Ship }
+    internal enum TypeMark { None, Aircraft, AirDefense, Radar, Ship, Structure, HardStructure }
 
     /// <summary>Draws the symbols of core.md (images/core-symbols.svg) and adds them to the images of the 3D HUD.</summary>
     internal static class SymbolImages
@@ -45,6 +45,16 @@ namespace NOSim.Core
             if (slice != 0) slices[key] = slice;
             return slice;
         }
+
+        // CORE-47: a structure is wider than a vehicle.
+        private const float StructureWidth = 1.45f, StructureHeight = 0.9f, RoofHeight = 0.4f;
+
+        internal static bool IsStructure(TypeMark mark) => mark == TypeMark.Structure || mark == TypeMark.HardStructure;
+
+        /// <summary>Compared with the symbol of a vehicle.</summary>
+        internal static float WidthOf(TypeMark mark) => IsStructure(mark) ? StructureWidth : 1f;
+
+        internal static float HeightOf(TypeMark mark) => IsStructure(mark) ? StructureHeight : 1f;
 
         internal static bool IsSmall(Body body) => body == Body.Small || body == Body.Friend || body == Body.Missile;
 
@@ -109,6 +119,11 @@ namespace NOSim.Core
                 case Body.FriendlyAircraft: line = 7f; break;
                 default: line = 5.5f; break;
             }
+            if (IsStructure(mark) && body != Body.FriendlyAircraft)
+            {
+                DrawStructure(c, body, mark == TypeMark.HardStructure, line);
+                return;
+            }
             switch (body)
             {
                 case Body.Datalink: c.Circle(0, 0, Half, line); break;
@@ -133,8 +148,27 @@ namespace NOSim.Core
             }
         }
 
+        /// <summary>A wide box. Its ends are round if only the datalink knows it. A hard structure has a thick roof.</summary>
+        private static void DrawStructure(Canvas c, Body body, bool hard, float line)
+        {
+            const float width = Half * StructureWidth, height = Half * StructureHeight;
+            bool round = body == Body.Datalink || body == Body.DatalinkOld || body == Body.SelectedDatalink || body == Body.SelectedDatalinkOld || body == Body.FilledDatalink;
+            bool old = body == Body.DatalinkOld || body == Body.OwnOld || body == Body.SelectedDatalinkOld || body == Body.SelectedOwnOld;
+            bool filled = body == Body.FilledDatalink || body == Body.FilledOwn;
+            float corner = round ? height : 0f, roof = hard ? height * (1f - 2f * RoofHeight) : height;
+            c.WideBox(width, height, corner, line, old, filled ? -height - line : roof);
+            if (body == Body.Lock) c.Circle(0, hard ? -height * 0.4f : 0f, 11f, line);
+            else if (body == Body.SelectedDatalink || body == Body.SelectedDatalinkOld || body == Body.SelectedOwn || body == Body.SelectedOwnOld)
+                c.Dot(0, hard ? -height * 0.4f : 0f, 5.5f);
+        }
+
         private static void DrawSmall(Canvas c, Body body, TypeMark mark)
         {
+            if (IsStructure(mark) && body == Body.Small)
+            {
+                c.Box(0, 0, 24, 14);
+                return;
+            }
             switch (body)
             {
                 case Body.Missile: c.Dot(16); return;
@@ -223,7 +257,20 @@ namespace NOSim.Core
                     return along > half * 0.28f && along < half * 0.6f ? 9f : Mathf.Abs(Mathf.Max(Mathf.Abs(x), Mathf.Abs(y)) - half) - line / 2;
                 });
 
-            public void Dot(float radius) => Paint((x, y) => Length(x, y) - radius);
+            /// <param name="filledAbove">The box is filled above this height.</param>
+            public void WideBox(float width, float height, float corner, float line, bool dashed, float filledAbove) =>
+                Paint((x, y) =>
+                {
+                    float dx = Mathf.Abs(x) - width + corner, dy = Mathf.Abs(y) - height + corner;
+                    float edge = Length(Mathf.Max(dx, 0f), Mathf.Max(dy, 0f)) + Mathf.Min(Mathf.Max(dx, dy), 0f) - corner;
+                    float roof = Mathf.Max(edge - line / 2, filledAbove - y);
+                    bool open = dashed && (Mathf.Abs(y) > height * 0.7f ? Mathf.Abs(x) > width * 0.2f && Mathf.Abs(x) < width * 0.55f : Mathf.Abs(y) < height * 0.3f);
+                    return Mathf.Min(roof, open ? 9f : Mathf.Abs(edge) - line / 2);
+                });
+
+            public void Dot(float radius) => Dot(0, 0, radius);
+
+            public void Dot(float cx, float cy, float radius) => Paint((x, y) => Length(x - cx, y - cy) - radius);
 
             public void Line(float x1, float y1, float x2, float y2, float line) =>
                 Paint((x, y) =>

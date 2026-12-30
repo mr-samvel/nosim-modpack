@@ -125,6 +125,7 @@ namespace NOSim.Rockets
             if (!rules.Guided || group >= RocketsPlugin.AiGroup.Value || (group > 0 && aircraft.GetLaserDesignator() == null))
             {
                 attack = Attack.Area;
+                groupCenter += AiAim.RandomOffset(aircraft, RocketsPlugin.AiError.Value); // CORE-46
                 rocketsLeft = rules.AiSalvo.Value;
                 return;
             }

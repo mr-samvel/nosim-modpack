@@ -12,8 +12,10 @@ namespace NOSim.Core
         private const float MadeForAir = 0.5f;
         private const float DecisionInterval = 0.2f;
         private const uint Moments = 64;
+        private const float OutOfReachAlpha = 0.4f;
 
         private static readonly Dictionary<UnitDefinition, TypeMark> marks = new Dictionary<UnitDefinition, TypeMark>();
+        private static readonly Dictionary<WeaponInfo, bool> structureWeapons = new Dictionary<WeaponInfo, bool>();
         private static readonly Dictionary<uint, Symbol> symbols = new Dictionary<uint, Symbol>();
 
         private static int frame = -1;
@@ -24,9 +26,11 @@ namespace NOSim.Core
         private static Aircraft player;
         private static SimAircraft sim;
         private static WeaponStation station;
+        private static WeaponRules rules;
         private static SightArea? sight;
         private static GlobalPosition playerPosition;
         private static float attackDistance;
+        private static bool attacksStructures;
 
         /// <summary>True if our symbols replace the icons of the game in this frame.</summary>
         internal static bool Active
@@ -41,6 +45,10 @@ namespace NOSim.Core
         /// <summary>CORE-10 and CORE-26: the units that the pilot can select from the HUD.</summary>
         internal static bool CanSelect(Unit unit, bool allOfGroup) =>
             unit != null && symbols.TryGetValue(unit.persistentID.Id, out Symbol symbol) && symbol.Full && (allOfGroup || symbol.IsNextToSelect);
+
+        internal static Aircraft Player => player;
+
+        internal static bool TryGet(Unit unit, out Symbol symbol) => symbols.TryGetValue(unit.persistentID.Id, out symbol);
 
         private static TypeMark MarkOf(Unit unit)
         {
@@ -64,7 +72,8 @@ namespace NOSim.Core
             else if (definition is BuildingDefinition building)
             {
                 if (building.buildingType == BuildingType.RDR) mark = TypeMark.Radar;
-                else if (building.buildingType == BuildingType.DEF && madeForAir) mark = TypeMark.AirDefense;
+                else if (building.buildingType == BuildingType.DEF) mark = madeForAir ? TypeMark.AirDefense : TypeMark.None;
+                else mark = Blast.TypeOf(unit) == BlastTarget.HardStructure ? TypeMark.HardStructure : TypeMark.Structure;
             }
             marks[definition] = mark;
             return mark;
@@ -101,9 +110,11 @@ namespace NOSim.Core
                 version++;
                 SymbolGroups.Invalidate();
             }
-            sight = Weapons.Get(station)?.Sight;
+            rules = Weapons.Get(station);
+            sight = rules?.Sight;
             SymbolGroups.StartFrame(now, sight);
             playerPosition = player.GlobalPosition();
+            attacksStructures = AttacksStructures(station);
             float range = station != null && station.WeaponInfo != null ? station.WeaponInfo.targetRequirements.maxRange : 0f;
             attackDistance = Mathf.Clamp(range * CorePlugin.AttackFactor.Value, CorePlugin.AttackMin.Value * Units.MetersPerKilometer, CorePlugin.AttackMax.Value * Units.MetersPerKilometer);
         }
@@ -142,7 +153,8 @@ namespace NOSim.Core
 
             // The game makes a marker dim 4 seconds after the last detection. We make it dim only for an old position.
             if (symbol.KeepBright) marker.color.w = Mathf.Min(marker.color.w * 2f, 1f);
-            marker.iconIndex = symbol.FilledSlice != 0 && sight.HasValue && sight.Value.IsInImpactArea(knownPos.ToLocalPosition()) ? symbol.FilledSlice : symbol.Slice;
+            marker.iconIndex = symbol.FilledSlice != 0 && sight.HasValue && sight.Value.IsInImpactArea(unit, knownPos.ToLocalPosition()) ? symbol.FilledSlice : symbol.Slice;
+            if (selected && rules != null && rules.IsOutOfReach(unit)) marker.color.w *= OutOfReachAlpha;
             marker.isMinimized = 1; // The game then uses the size in pixels, with no change for distance.
             marker.baseIconSize = symbol.Size;
 
@@ -160,6 +172,16 @@ namespace NOSim.Core
             marker.worldPos = SymbolLayout.NumberPositionOf(leader);
             marker.iconIndex = leader.NumberSlice;
             marker.baseIconSize = SymbolImages.NumberImage;
+        }
+
+        /// <summary>Only weapons with much explosive are for structures. With the others, the symbols are only clutter.</summary>
+        private static bool AttacksStructures(WeaponStation weapon)
+        {
+            WeaponInfo info = weapon?.WeaponInfo;
+            if (info == null || info.effectiveness.antiSurface <= 0f) return false;
+            if (structureWeapons.TryGetValue(info, out bool result)) return result;
+            result = info.weaponPrefab != null && info.weaponPrefab.TryGetComponent(out Missile missile) && missile.GetYield() >= CorePlugin.StructureYield.Value;
+            return structureWeapons[info] = result;
         }
 
         /// <summary>Each unit has its own moment in the interval. Thus the decisions do not all occur in the same frame, also after a new version.</summary>
@@ -186,10 +208,16 @@ namespace NOSim.Core
                 else Set(symbol, Body.Small, MarkOf(unit), CorePlugin.WidthSmall.Value);
                 return;
             }
-            if (!selected && IsPlainBuilding(unit))
+            bool structure = IsPlainBuilding(unit), attackable = false;
+            if (structure && !selected)
             {
-                Hide(symbol);
-                return;
+                // CORE-47 and CORE-48
+                if (!attacksStructures || unit is Scenery || distance >= attackDistance * (symbol.Hidden ? 1f : Hysteresis))
+                {
+                    Hide(symbol);
+                    return;
+                }
+                attackable = station.WeaponInfo.armorTierEffectiveness >= unit.definition.armorTier;
             }
 
             SensorState state = Sensors.GetState(player, unit, symbol.Observed);
@@ -198,7 +226,7 @@ namespace NOSim.Core
             bool old = state == SensorState.OwnOld || state == SensorState.DatalinkOld;
             symbol.KeepBright = !selected && !symbol.Observed && !old;
 
-            bool full = selected || IsFull(unit, distance, state, symbol.Full);
+            bool full = selected || (structure ? attackable : IsFull(unit, distance, state, symbol.Full));
             if (full && symbol.NearSight)
             {
                 Set(symbol, own ? (old ? Body.OwnOld : Body.Own) : (old ? Body.DatalinkOld : Body.Datalink), mark, CorePlugin.WidthNearSight.Value);

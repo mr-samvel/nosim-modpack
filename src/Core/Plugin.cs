@@ -24,7 +24,7 @@ namespace NOSim.Core
         private const string Kilometers = "Kilometers.", Pixels = "Pixels on a 1080p screen.", HudUnits = "HUD units from the center.";
 
         // Spec: core.md, section 6.
-        internal static ConfigEntry<float> OwnSensorTime, ViewDistance, AttackFactor, AttackMin, AttackMax, ThreatFactor, FriendlyAircraft;
+        internal static ConfigEntry<float> OwnSensorTime, ViewDistance, AttackFactor, AttackMin, AttackMax, ThreatFactor, FriendlyAircraft, StructureYield;
         internal static ConfigEntry<float> WidthSmall, WidthFriend, WidthMissile, WidthDatalink, WidthOwn, WidthSelected, WidthNearSight;
         internal static ConfigEntry<float> StatusX, StatusY;
         internal static ConfigEntry<bool> MergeSymbols;
@@ -41,6 +41,7 @@ namespace NOSim.Core
             AttackMax = Config.Bind(SymbolsSection, "Attack distance maximum", 60f, Kilometers);
             ThreatFactor = Config.Bind(SymbolsSection, "Threat distance factor", 1.5f, "Full symbols appear inside: range of the anti-aircraft weapon of the unit x this factor.");
             FriendlyAircraft = Config.Bind(SymbolsSection, "Friendly aircraft distance", 30f, Kilometers);
+            StructureYield = Config.Bind(SymbolsSection, "Structures: smallest explosive", 200f, "Kilograms. Enemy structures have symbols while you select a weapon with this quantity or more.");
             WidthSmall = Config.Bind(SymbolsSection, "Width: small marker", 6f, Pixels);
             WidthFriend = Config.Bind(SymbolsSection, "Width: friendly marker", 8f, Pixels);
             WidthMissile = Config.Bind(SymbolsSection, "Width: missile", 4f, Pixels);
@@ -56,12 +57,14 @@ namespace NOSim.Core
             AddVolume(SoundCue.LockLost, "Volume: lock lost");
             AddVolume(SoundCue.LaunchRefused, "Volume: launch refused");
             AddVolume(SoundCue.Handoff, "Volume: handoff");
+            AddVolume(SoundCue.Loft, "Volume: loft");
             TargetKeys.Set(
                 (new ControlBinding(Config, KeysSection, "Up"), Vector2.up),
                 (new ControlBinding(Config, KeysSection, "Down"), Vector2.down),
                 (new ControlBinding(Config, KeysSection, "Left"), Vector2.left),
                 (new ControlBinding(Config, KeysSection, "Right"), Vector2.right));
 
+            Balance.Bind(Config);
             saved.UseNewDefaults(Config);
             PatchAll(new Harmony(Guid), typeof(CorePlugin), Logger);
         }

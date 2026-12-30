@@ -228,6 +228,14 @@ namespace NOSim.Core
 
             List<Unit> targets = manager.GetTargetList();
             UpdateLock(targets.Count > 0 ? targets[0] : null);
+            if (rules.HasOwnTrigger)
+            {
+                bool starts = !IsLocal || !triggerHeld;
+                if (starts) holdStart = Time.timeSinceLevelLoad;
+                triggerHeld = IsLocal;
+                rules.Pull(this, station, new TriggerPull(starts, Time.timeSinceLevelLoad - holdStart));
+                return true;
+            }
             bool permitted = Locked || !rules.HasLock;
             TriggerValues trigger = rules.Trigger(lockTarget != null);
             float now = Time.timeSinceLevelLoad;
@@ -259,9 +267,15 @@ namespace NOSim.Core
         private void Launch(WeaponStation station, int quantity)
         {
             launchedThisPress = true;
+            Launch(station, quantity, lockTarget);
+        }
+
+        /// <summary>Launches at this target, or without a target. A friend is never a target.</summary>
+        public void Launch(WeaponStation station, int quantity, Unit target)
+        {
             lastLaunch = Time.timeSinceLevelLoad;
             (onStationFiring?.GetValue(Aircraft.weaponManager) as Action)?.Invoke();
-            Unit target = lockTarget != null && lockTarget.NetworkHQ != Aircraft.NetworkHQ ? lockTarget : null;
+            if (target != null && target.NetworkHQ == Aircraft.NetworkHQ) target = null;
             for (int i = 0; i < quantity && station.Ammo > 0; i++)
             {
                 if (i > 0) TakeOtherSide(station);

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace NOSim.Core
 {
-    public enum SoundCue { Lock, LockLost, LaunchRefused, Handoff }
+    public enum SoundCue { Lock, LockLost, LaunchRefused, Handoff, Loft }
 
     /// <summary>The sounds of core.md, "Sounds". We calculate them, so the mod has no sound files.</summary>
     public static class Sounds
@@ -25,7 +25,8 @@ namespace NOSim.Core
             [SoundCue.Lock] = new[] { new Note { Start = 430f, End = 430f, Seconds = 0.22f, Level = 0.32f, Growl = true } },
             [SoundCue.LockLost] = new[] { new Note { Start = 270f, End = 180f, Seconds = 0.26f, Level = 0.32f, Growl = true } },
             [SoundCue.LaunchRefused] = new[] { Tone(330f, 0.07f, 0.3f), Silence(0.05f), Tone(330f, 0.07f, 0.3f) },
-            [SoundCue.Handoff] = new[] { Tone(990f, 0.09f, 0.25f), Silence(0.035f), Tone(1320f, 0.09f, 0.25f) }
+            [SoundCue.Handoff] = new[] { Tone(990f, 0.09f, 0.25f), Silence(0.035f), Tone(1320f, 0.09f, 0.25f) },
+            [SoundCue.Loft] = new[] { new Note { Start = 620f, End = 1100f, Seconds = 0.16f, Level = 0.3f }, Silence(0.05f), new Note { Start = 620f, End = 1100f, Seconds = 0.16f, Level = 0.3f } }
         };
 
         private static readonly Dictionary<SoundCue, AudioClip> clips = new Dictionary<SoundCue, AudioClip>();

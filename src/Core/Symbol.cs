@@ -17,6 +17,7 @@ namespace NOSim.Core
         internal TypeMark Mark;
         internal int Slice;
         internal bool NearSight;  // CORE-39
+        internal bool Lased;      // CORE-25
         internal int FilledSlice; // CORE-40: the image in the impact area, or 0
         internal float Width, Size;
 

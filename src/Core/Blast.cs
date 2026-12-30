@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
@@ -29,6 +30,7 @@ namespace NOSim.Core
     /// <summary>
     /// RKT-15 and BMB-30: a different kill distance for each type of target.
     /// In the game, the damage of an explosion decreases with: distance / blast power. We change the blast power only for this unit and this weapon.
+    /// Up to 200 kg, the game makes the damage immediately (DamageEffects). With more explosive, a shock wave travels to the units (Shockwave).
     /// </summary>
     public static class Blast
     {
@@ -45,6 +47,36 @@ namespace NOSim.Core
         internal static void Begin(PersistentID missile) => exploding = weapons.TryGetValue(missile, out IBlastRules rules) ? rules : null;
 
         internal static void End() => exploding = null;
+
+        // ---- Shock waves ----
+
+        private const float LargestPressure = 25000f; // The game calculates: this value / (distance / blast power)³
+        private const float PartOfSize = 0.333f;
+
+        private static readonly Dictionary<Shockwave, IBlastRules> waves = new Dictionary<Shockwave, IBlastRules>();
+
+        /// <summary>The game makes the shock wave while the weapon explodes.</summary>
+        internal static void Note(Shockwave wave)
+        {
+            if (exploding != null) waves[wave] = exploding;
+        }
+
+        internal static void Begin(Shockwave wave) => exploding = waves.Count > 0 && waves.TryGetValue(wave, out IBlastRules rules) ? rules : null;
+
+        internal static void Remove(Shockwave wave) => waves.Remove(wave);
+
+        internal static void ChangePressure(Collider part, Vector3 origin, float traveled, ref float pressure, ref float blastPower)
+        {
+            if (exploding == null || part == null) return;
+            Bounds bounds = part.bounds;
+            float reach = traveled + (bounds.extents.x + bounds.extents.y + bounds.extents.z) * PartOfSize;
+            if ((bounds.center - origin).sqrMagnitude > reach * reach) return; // The wave did not reach it.
+            float factor = FactorFor(part);
+            if (factor == 1f) return;
+            blastPower *= factor;
+            float distance = Mathf.Max(traveled / blastPower, 1f);
+            pressure = LargestPressure / (distance * distance * distance);
+        }
 
         internal static float FactorFor(Collider part)
         {
@@ -81,5 +113,42 @@ namespace NOSim.Core
     internal static class ChangeKillDistance
     {
         private static void Prefix(ref float blastPower, Collider fragTarget) => blastPower *= Blast.FactorFor(fragTarget);
+    }
+
+    [HarmonyPatch(typeof(Missile), nameof(Missile.Detonate))]
+    internal static class NoteDetonation
+    {
+        private static void Prefix(Missile __instance) => Blast.Begin(__instance.persistentID);
+
+        private static void Finalizer() => Blast.End();
+    }
+
+    [HarmonyPatch(typeof(Shockwave), nameof(Shockwave.SetOwner))]
+    internal static class NoteShockwave
+    {
+        private static void Postfix(Shockwave __instance) => Blast.Note(__instance);
+    }
+
+    [HarmonyPatch(typeof(Shockwave), GameMembers.Update)]
+    internal static class MoveShockwave
+    {
+        private static void Prefix(Shockwave __instance) => Blast.Begin(__instance);
+
+        private static void Finalizer() => Blast.End();
+    }
+
+    [HarmonyPatch(typeof(Shockwave), GameMembers.OnDestroy)]
+    internal static class ForgetShockwave
+    {
+        private static void Postfix(Shockwave __instance) => Blast.Remove(__instance);
+    }
+
+    [HarmonyPatch]
+    internal static class ChangeShockwave
+    {
+        private static MethodBase TargetMethod() => AccessTools.Method(AccessTools.Inner(typeof(Shockwave), GameMembers.InfluencedObject), GameMembers.HasShockwaveReached);
+
+        private static void Prefix(Collider ___collider, Vector3 blastOrigin, float blastPropagation, ref float overpressure, ref float blastPower) =>
+            Blast.ChangePressure(___collider, blastOrigin, blastPropagation, ref overpressure, ref blastPower);
     }
 }

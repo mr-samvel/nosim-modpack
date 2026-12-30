@@ -95,7 +95,8 @@ namespace NOSim.Core
     {
         private static bool Prefix(Aircraft aircraft, Unit currentTarget, WeaponStation weaponStation, List<Unit> outTargets, ref int __result)
         {
-            if (Weapons.Get(weaponStation) == null) return true;
+            WeaponRules rules = Weapons.Get(weaponStation);
+            if (rules == null || rules.MaxTargets > 1) return true;
             __result = 0;
             if (currentTarget == null) return false;
 

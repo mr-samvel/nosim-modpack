@@ -11,6 +11,7 @@ namespace NOSim.AGM
         private readonly ConfigEntry<float> minRange, shortestLock, longestLock, laserLock, holdTime;
 
         public bool UsesLaser { get; }
+        public override bool UsesTeammateLaser => UsesLaser;
         public override TriggerValues Trigger(bool targetSelected) => TriggerValues.Single(holdTime.Value);
 
         public AgmRules(ConfigFile config, string weapon, bool usesLaser)

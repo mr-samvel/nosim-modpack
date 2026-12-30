@@ -16,13 +16,26 @@ namespace NOSim.Core
         /// <summary>Makes a text in the style of the launch text. Returns null if the HUD is not ready.</summary>
         public static TextMeshPro CreateText(string name, Transform parent, TextAlignmentOptions alignment)
         {
+            if (TextTemplate == null) TextTemplate = FindTemplate();
             if (TextTemplate == null) return null;
             TextMeshPro text = Object.Instantiate(TextTemplate.gameObject, parent, false).GetComponent<TextMeshPro>();
             text.name = name;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Overflow;
             text.alignment = alignment;
+            text.enabled = true;
             return text;
+        }
+
+        private static readonly AccessTools.FieldRef<PhysicalHUDRoot, GameObject> physicalMissilePrefab = AccessTools.FieldRefAccess<PhysicalHUDRoot, GameObject>(nameof(physicalMissilePrefab));
+        private static readonly AccessTools.FieldRef<PhysicalHUDMissileState, TextMeshPro> hint = AccessTools.FieldRefAccess<PhysicalHUDMissileState, TextMeshPro>(nameof(hint));
+
+        /// <summary>The launch text of the missile HUD, also if the pilot did not select a missile before.</summary>
+        private static TextMeshPro FindTemplate()
+        {
+            PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
+            GameObject prefab = root != null ? physicalMissilePrefab(root) : null;
+            return prefab != null && prefab.TryGetComponent(out PhysicalHUDMissileState state) ? hint(state) : null;
         }
     }
 
@@ -40,7 +53,13 @@ namespace NOSim.Core
         {
             if (hint == null) return false;
             Hud.TextTemplate = hint;
-            if (Weapons.Get(station) == null || !GameManager.IsLocalAircraft(aircraft) || ThemeManager.Active == null) return false;
+            WeaponRules rules = Weapons.Get(station);
+            if (rules != null && rules.HasOwnHud)
+            {
+                hint.enabled = false;
+                return false;
+            }
+            if (rules == null || !GameManager.IsLocalAircraft(aircraft) || ThemeManager.Active == null) return false;
 
             SimAircraft sim = SimAircraft.Get(aircraft);
             hint.enabled = station.Ammo > 0 && !station.SafetyIsOn(aircraft) && !aircraft.gearDeployed;

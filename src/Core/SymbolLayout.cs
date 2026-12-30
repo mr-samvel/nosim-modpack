@@ -66,9 +66,9 @@ namespace NOSim.Core
 
         /// <summary>The number is at the right side of the symbol of the group.</summary>
         internal static Vector3 NumberPositionOf(Symbol leader) =>
-            Shift(leader.Position, leader.Move + new Vector2(leader.Width / 2f + NumberSpace + SymbolImages.NumberWidth(leader.Count) / 2f, 0f));
+            Shift(leader.Position, leader.Move + new Vector2(leader.Width / 2f * SymbolImages.WidthOf(leader.Mark) + NumberSpace + SymbolImages.NumberWidth(leader.Count) / 2f, 0f));
 
-        private static Vector3 Shift(Vector3 position, Vector2 move) =>
+        internal static Vector3 Shift(Vector3 position, Vector2 move) =>
             position + (sideStep * move.x + upStep * move.y) * Vector3.Dot(position - eye, ahead);
 
         // ---- Layout ----
@@ -113,17 +113,17 @@ namespace NOSim.Core
 
         private static Cell CellOf(Symbol symbol)
         {
-            float half = symbol.Width / 2f, side = half, right = half, top = half, bottom = half;
+            float half = symbol.Width / 2f, side = half * SymbolImages.WidthOf(symbol.Mark), right = side, top = half, bottom = half;
             if (symbol.Selected)
             {
-                side = right = Mathf.Max(half, TextWidth / 2f);
+                side = right = Mathf.Max(side, TextWidth / 2f);
                 top = bottom = half + TextHeight;
             }
             else
             {
                 if (symbol.Count > 1) right += NumberSpace + SymbolImages.NumberWidth(symbol.Count) + AfterNumber;
                 if (symbol.Mark == TypeMark.Ship) bottom *= MarkBelow;
-                else if (symbol.Mark != TypeMark.None) top *= MarkOnTop;
+                else if (symbol.Mark != TypeMark.None && !SymbolImages.IsStructure(symbol.Mark)) top *= MarkOnTop;
             }
             return new Cell { X = symbol.X, Y = symbol.Y, Left = symbol.X - side, Right = symbol.X + right, Bottom = symbol.Y - bottom, Top = symbol.Y + top };
         }

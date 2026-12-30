@@ -107,32 +107,19 @@ namespace NOSim.Core
 
         public float Mass => startMass;
 
-        /// <summary>The lift and the drag in newtons, for an angle between the nose and the direction of flight in radians.</summary>
-        public void Forces(float angle, float speed, float altitude, out float liftForce, out float dragForce)
-        {
-            float pressure = GameAssets.i.airDensityAltitude.Evaluate(altitude / Units.MetersPerKilometer) * 0.5f * finArea * speed * speed;
-            liftForce = lift.Evaluate(angle) * pressure;
-            dragForce = drag.Evaluate(angle) * pressure * SoundFactor(speed, altitude);
-        }
-
-        private const float AngleStep = 0.01f, LargestAngle = 0.5f; // Radians
-        private float strongestAngle, bestGlideAngle;
+        private const float LargestAngle = 0.5f; // Radians
+        private const int TableSize = 100;
+        private float[] liftTable, dragTable; // The curves of the game need more time.
+        private int strongest;
+        private float bestGlideAngle;
 
         /// <summary>The angle with the largest lift.</summary>
         public float StrongestAngle
         {
             get
             {
-                if (strongestAngle > 0f) return strongestAngle;
-                float largest = 0f;
-                for (float angle = AngleStep; angle <= LargestAngle; angle += AngleStep)
-                {
-                    float now = lift.Evaluate(angle);
-                    if (now <= largest) continue;
-                    largest = now;
-                    strongestAngle = angle;
-                }
-                return strongestAngle;
+                FillTables();
+                return AngleOf(strongest);
             }
         }
 
@@ -141,33 +128,57 @@ namespace NOSim.Core
         {
             get
             {
-                if (bestGlideAngle > 0f) return bestGlideAngle;
-                float best = 0f;
-                for (float angle = AngleStep; angle <= LargestAngle; angle += AngleStep / 4f)
-                {
-                    float now = lift.Evaluate(angle) / drag.Evaluate(angle);
-                    if (now <= best) continue;
-                    best = now;
-                    bestGlideAngle = angle;
-                }
+                FillTables();
                 return bestGlideAngle;
             }
+        }
+
+        private static float AngleOf(float index) => index * LargestAngle / TableSize;
+
+        private void FillTables()
+        {
+            if (liftTable != null) return;
+            liftTable = new float[TableSize + 1];
+            dragTable = new float[TableSize + 1];
+            float best = 0f;
+            for (int i = 0; i <= TableSize; i++)
+            {
+                liftTable[i] = lift.Evaluate(AngleOf(i));
+                dragTable[i] = drag.Evaluate(AngleOf(i));
+                if (liftTable[i] > liftTable[strongest]) strongest = i;
+                if (liftTable[i] <= best * dragTable[i]) continue;
+                best = liftTable[i] / dragTable[i];
+                bestGlideAngle = AngleOf(i);
+            }
+        }
+
+        private float Pressure(float speed, float altitude) =>
+            GameAssets.i.airDensityAltitude.Evaluate(altitude / Units.MetersPerKilometer) * 0.5f * finArea * speed * speed;
+
+        /// <summary>The lift and the drag in newtons, for an angle between the nose and the direction of flight in radians.</summary>
+        public void Forces(float angle, float speed, float altitude, out float liftForce, out float dragForce)
+        {
+            FillTables();
+            float pressure = Pressure(speed, altitude), index = Mathf.Clamp(angle / LargestAngle * TableSize, 0f, TableSize - 0.001f);
+            int low = (int)index;
+            liftForce = Mathf.Lerp(liftTable[low], liftTable[low + 1], index - low) * pressure;
+            dragForce = Mathf.Lerp(dragTable[low], dragTable[low + 1], index - low) * pressure * SoundFactor(speed, altitude);
         }
 
         /// <summary>The smallest angle that gives this lift, or the strongest angle if that is not possible.</summary>
         public float AngleFor(float liftForce, float speed, float altitude)
         {
-            Forces(StrongestAngle, speed, altitude, out float most, out _);
-            if (liftForce >= most) return StrongestAngle;
-            float low = 0f, high = StrongestAngle;
-            for (int i = 0; i < 8; i++)
+            FillTables();
+            float wanted = liftForce / Mathf.Max(Pressure(speed, altitude), 0.001f);
+            if (wanted >= liftTable[strongest]) return AngleOf(strongest);
+            int low = 0, high = strongest;
+            while (high - low > 1)
             {
-                float middle = (low + high) / 2f;
-                Forces(middle, speed, altitude, out float now, out _);
-                if (now < liftForce) low = middle;
+                int middle = (low + high) / 2;
+                if (liftTable[middle] < wanted) low = middle;
                 else high = middle;
             }
-            return high;
+            return AngleOf(low + Mathf.InverseLerp(liftTable[low], liftTable[high], wanted));
         }
 
         /// <summary>The fins turn the nose into the direction of flight, as on an arrow.</summary>

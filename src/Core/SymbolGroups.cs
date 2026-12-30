@@ -97,7 +97,7 @@ namespace NOSim.Core
             bool merge = CorePlugin.MergeSymbols.Value;
             foreach (Symbol symbol in examined)
             {
-                if (symbol.Selected || symbol.Hidden || symbol.NearSight || !merge) symbol.LeaveGroup();
+                if (symbol.Selected || symbol.Hidden || symbol.NearSight || symbol.Lased || !merge) symbol.LeaveGroup();
                 else Same(sameSymbols, symbol.Key).Add(symbol);
                 Vector3 p = symbol.Position;
                 float depth = view.m30 * p.x + view.m31 * p.y + view.m32 * p.z + view.m33;

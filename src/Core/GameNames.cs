@@ -9,6 +9,10 @@ namespace NOSim.Core
         internal const string TargetSelect = "TargetSelect";                // CombatHUD
         internal const string UpdateTargetInfo = "UpdateTargetInfo"; // PhysicalHMDCenter
         internal const string Awake = "Awake";                              // LaserDesignator
+        internal const string Update = "Update", OnDestroy = "OnDestroy";   // Shockwave
+        internal const string InfluencedObject = "InfluencedObject", HasShockwaveReached = "HasShockwaveReached"; // Shockwave
+        internal const string AfterLoad = "AfterLoad";                      // Encyclopedia
+        internal const string LateUpdate = "LateUpdate";                    // PhysicalHUDMarkerManager
         internal const string GetAllSprites = "GetAllSprites";              // PhysicalHUDMarkerAtlas
         internal const string SetupMarkerForUnit = "SetupMarkerForUnit";    // PhysicalHUDMarkerManager
         internal const string EvaluateMinimized = "EvaluateMinimized";      // PhysicalHUDMarkerManager

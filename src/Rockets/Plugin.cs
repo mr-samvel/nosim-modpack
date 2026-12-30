@@ -16,7 +16,7 @@ namespace NOSim.Rockets
         // Spec: rockets.md, section 6.
         internal static ConfigEntry<float> GuidedInterval, LaserViewAngle, AngleForKilometer;
         internal static ConfigEntry<int> AiGroup;
-        internal static ConfigEntry<float> AiAreaFar, AiAreaNear;
+        internal static ConfigEntry<float> AiAreaFar, AiAreaNear, AiError;
         internal static ConfigEntry<float> SightFull, SightFar, SightNear;
 
         private void Awake()
@@ -27,6 +27,7 @@ namespace NOSim.Rockets
             AngleForKilometer = Config.Bind(AllSection, "Launch angle at short range", 2f, "Degrees for each kilometer to the target. The text SHOOT uses it.");
             AiGroup = Config.Bind(AiSection, "Smallest group for an unguided ripple", 3, "Vehicles with little armor.");
             AiAreaFar = Config.Bind(AiSection, "Unguided ripple: start", 2.5f, Kilometers);
+            AiError = Config.Bind(AiSection, "Aim error", 12f, "Average in meters, for an AI pilot with full skill. The error is larger with less skill.");
             AiAreaNear = Config.Bind(AiSection, "Unguided ripple: end", 0.8f, Kilometers);
             SightFull = Config.Bind(SightSection, "Arc: full circle", 4f, Kilometers);
             SightFar = Config.Bind(SightSection, "Arc: line at the start of an attack", 2.5f, Kilometers);
