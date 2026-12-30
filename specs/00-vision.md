@@ -105,6 +105,7 @@ Gun and missile emplacements stay on the HUD, although the game includes them in
 3. We write the code from the agreed spec.
 4. We do the flight checks in the game.
 5. If a rule must change, we change the spec first. Then we change the code.
+6. When a module is complete, we record a short video or GIF for each of its features. Each one shows the original game and the mod in the same situation.
 
 ### Contents of a module spec
 
@@ -128,6 +129,7 @@ Gun and missile emplacements stay on the HUD, although the game includes them in
 
 ### Code rules
 
+- Before we write new code, we look for a method or an abstraction of the game that does the job. We use it if possible. Thus the mod changes less of the game, and costs less performance.
 - Do not use magic strings. A magic string often shows that an abstraction is missing. If an abstraction is not necessary, declare a constant.
 
 ## 9. Glossary
