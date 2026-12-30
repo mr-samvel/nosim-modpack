@@ -69,6 +69,10 @@ namespace NOSim.Bombs
         private float reachAltitude, nextAltitude;
         private int nextAim = -1;
 
+        private const float PressEnds = 0.1f; // Seconds without a call from the trigger
+        private float lastPull = -1000f;
+        private DropMode pressMode; // BMB-39
+
         private int droppedInPress;
         private bool lastHadTarget;
         private float lastDrop = -1000f;
@@ -195,7 +199,7 @@ namespace NOSim.Bombs
                 bool dives = path < (Mode == DropMode.Dive ? DiveEnd : DiveStart) && Sim.IsLocal; // An AI pilot always uses the computer.
                 now = aims.Count == 0 || dives ? DropMode.Dive : DropMode.Level;
             }
-            if (now == Mode) return;
+            if (now == Mode || (IsPressed && !rules.Glides && (Mode == DropMode.Dive || aims.Count > 0))) return;
             Mode = now;
             ForgetResults();
         }
@@ -298,6 +302,8 @@ namespace NOSim.Bombs
 
         // ---- Trigger ----
 
+        private bool IsPressed => Sim.IsLocal && Time.timeSinceLevelLoad - lastPull < PressEnds;
+
         internal void Pull(WeaponStation newStation, BombRules newRules, in TriggerPull pull)
         {
             if (!Sim.IsLocal)
@@ -306,7 +312,13 @@ namespace NOSim.Bombs
                 return;
             }
             Refresh(newStation, newRules);
-            if (pull.Starts) droppedInPress = 0;
+            lastPull = Time.timeSinceLevelLoad;
+            if (pull.Starts)
+            {
+                droppedInPress = 0;
+                pressMode = Mode;
+            }
+            if (Mode != pressMode) return;
             if (pull.Held < rules.HoldTime || (droppedInPress > 0 && !rules.Ripples) || !station.Ready()) return;
             float wait = Time.timeSinceLevelLoad - lastDrop;
             bool ripple = droppedInPress > 0 && pull.Held > FirstWait && wait >= rules.Interval;
@@ -336,7 +348,7 @@ namespace NOSim.Bombs
                 target = aims[0].Unit;
                 place = aims[0].Place;
             }
-            Drop(target, place);
+            if (place.HasValue || !rules.IsStored) Drop(target, place); // A bomb with a stored position cannot leave without one.
         }
 
         private bool DropIfDue()
