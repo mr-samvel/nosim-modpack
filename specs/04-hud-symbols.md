@@ -88,7 +88,7 @@ We do not use these:
 |---|---|
 | A bar in the reticle shows the range | The sight of the rockets has it. For bombs, the range scale and the circle show enough. |
 | Lines are dashed if the impact point is outside of the HUD | We already have it |
-| Without a selected target, the pilot can mark a point on the ground, pull up, and the computer drops on that point | This is a new way to drop, not only a symbol. It is an idea for the Bombs module. |
+| Without a selected target, the pilot can mark a point on the ground, pull up, and the computer drops on that point | In the game, only targets are marked points, and the level drop (CCRP) already operates with them |
 
 ## 8. Flight checks
 

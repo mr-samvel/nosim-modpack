@@ -225,14 +225,14 @@ The AI pilots of this test aim without an error, because the test measures the w
 
 ### Ripples of rockets, 2026-12-29
 
-These are 672 trials. The first number is the original game, the second one is the mod.
+These are 672 trials. The first number is the original game, the second one is the mod. We measured the AGR-18 with the mod again on 2026-12-31. The differences from the first test are small and can be chance.
 
 **Vehicles destroyed**, of nine, without a defense:
 
 | Attack | Trucks | Armored vehicles |
 |---|---|---|
-| 14 AGR-18 | 1.1 → 4.4 | 1.1 → 2.3 |
-| 28 AGR-18 | 1.0 → 5.2 | 1.1 → 3.5 |
+| 14 AGR-18 | 1.1 → 4.3 | 1.1 → 2.9 |
+| 28 AGR-18 | 1.0 → 5.3 | 1.1 → 3.7 |
 | 4 AGR-24 | 3.3 → 3.5 | 3.6 → 1.7 |
 | 8 AGR-24 | 4.3 → 5.0 | 4.3 → 1.3 |
 
@@ -240,11 +240,11 @@ These are 672 trials. The first number is the original game, the second one is t
 
 | Value | Munition | CRAM | laser | gun | infrared SAM | radar SAM |
 |---|---|---|---|---|---|---|
-| Trucks destroyed, of nine | AGR-18 | 2.6 → 4.3 | 1.2 → 4.5 | 1.8 → 3.9 | 1.3 → 4.3 | 1.0 → 3.8 |
+| Trucks destroyed, of nine | AGR-18 | 2.6 → 4.1 | 1.2 → 4.6 | 1.8 → 4.3 | 1.3 → 3.9 | 1.0 → 4.5 |
 | Trucks destroyed, of nine | AGR-24 | 3.8 → 3.6 | 3.4 → 3.5 | 3.3 → 3.3 | 3.6 → 3.3 | 3.3 → 3.5 |
-| Defense destroyed | AGR-18 | 83% → 92% | 100% → 100% | 83% → 33% | 100% → 92% | 100% → 42% |
+| Defense destroyed | AGR-18 | 83% → 92% | 100% → 92% | 83% → 25% | 100% → 75% | 100% → 17% |
 | Defense destroyed | AGR-24 | 67% → 92% | 100% → 92% | 100% → 83% | 100% → 100% | 100% → 100% |
-| Aircraft lost | AGR-18 | 50% → 50% | 0% → 0% | 33% → 4% | 8% → 0% | 4% → 0% |
+| Aircraft lost | AGR-18 | 50% → 33% | 0% → 0% | 33% → 0% | 8% → 0% | 4% → 13% |
 | Aircraft lost | AGR-24 | 50% → 29% | 0% → 0% | 46% → 17% | 4% → 0% | 0% → 0% |
 
 What the results show:

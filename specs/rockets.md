@@ -121,7 +121,14 @@ The missile status shows only guided launches. The time is always the time to im
 - **RKT-21:** It does not attack a target that has too much armor for the AGR-18.
 - **RKT-19:** If the target is too near for an attack, the pilot flies away first. It does not circle above the target.
 
-These rules are for airplanes. In the original game, AI helicopters never launch rockets. We do not change this in the first version.
+These rules are for airplanes. An AI helicopter uses the missile attack of the original game:
+
+- With the AGR-24, this operates. It launches one guided rocket at a time.
+- With the AGR-18, it is an open problem. The helicopter launches single rockets, but the AGR-18 has no guidance and needs a ripple. In a test of two minutes, two helicopters launched 2 rockets. In the original game, they launched 85.
+
+**Proposed, not agreed:**
+
+- **RKT-26:** An AI helicopter launches the AGR-18 in a ripple. It flies at the target, puts the impact point on it, launches, and turns away.
 
 ## 6. Numbers
 

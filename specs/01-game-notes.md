@@ -83,7 +83,7 @@ More facts:
 | Emplacements | 5 m | 8 m |
 
 - An explosion pushes the missiles and rockets that fly near it. The push changes their speed by up to 30 m/s. In a ripple, a few rockets thus land far from the others.
-- AI helicopters never launch rockets. Their combat code has no part for laser-guided weapons.
+- AI helicopters launch rockets with their missile attack. In a test of two minutes, two SAH-46 launched 47 AGR-24, and two others launched 85 AGR-18. An earlier version of this page said that they never launch rockets. That was an error: in our test, the landing gear was down, and the weapons were thus safe.
 
 ## 5. Lasers
 
