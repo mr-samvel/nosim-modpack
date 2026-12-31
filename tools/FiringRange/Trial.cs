@@ -40,7 +40,7 @@ namespace NOSim.FiringRange
         private GlobalPosition targetPosition;
         private float nextPress, nextDatalink, lastEvent;
         private bool turnedAway;
-        private int ammoAtStart;
+        private int ammoAtStart = -1;
         private int pressed; // Weapons that the aircraft released. A weapon in a bay appears later.
 
         internal bool Finished { get; private set; }
@@ -219,7 +219,7 @@ namespace NOSim.FiringRange
             {
                 Armory.SelectWeapon(aircraft, Case.Munition.Weapon);
                 foreach (Unit unit in TargetsToSelect.ToList()) aircraft.weaponManager.AddTargetList(unit);
-                ammoAtStart = aircraft.weaponManager.currentWeaponStation.Ammo;
+                if (ammoAtStart < 0) ammoAtStart = aircraft.weaponManager.currentWeaponStation.Ammo; // A ripple has no selected target, and comes here in each step.
                 // The AI pilots of the game also put a target into the list one time for each bomb.
                 if (HasDropComputer) aircraft.weaponManager.GetTargetList().AddRange(Enumerable.Repeat(Target, Case.Weapons - 1));
             }
