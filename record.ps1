@@ -9,12 +9,13 @@ param(
 
 $gameFolder = 'J:\Steam\steamapps\common\Nuclear Option'
 $versions = 'base', 'mod'
+$aiPrefix = 'ai-' # These clips show two AI pilots with the mod, and not the base game.
 
 if (-not (Get-Process steam -ErrorAction SilentlyContinue)) { Write-Host 'Steam is not running. Start it first.'; exit 1 }
 
 $env:NOSIM_SCENARIO = '1' # The clip replaces the battle.
 $runs = foreach ($name in $Clip) {
-    foreach ($version in $versions) {
+    foreach ($version in $(if ($name.StartsWith($aiPrefix)) { 'mod' } else { $versions })) {
         $run = "$PSScriptRoot\build\record\$name\$version-$PID"
         $bepInEx = "$run\BepInEx"
         New-Item -ItemType Directory -Force "$bepInEx\core", "$bepInEx\plugins\NOSim", "$run\pictures" | Out-Null
@@ -45,6 +46,7 @@ foreach ($run in $runs) {
 New-Item -ItemType Directory -Force $Output | Out-Null
 $joins = foreach ($name in $Clip) {
     $folders = $runs | Where-Object Clip -eq $name | ForEach-Object { "`"$($_.Folder)\pictures`"" }
+    if ($name.StartsWith($aiPrefix)) { $folders = 1, 2 | ForEach-Object { $folders.Trim('"') } | ForEach-Object -Begin { $i = 0 } -Process { $i++; "`"$_\$i`"" } }
     Start-Process $Python -ArgumentList (@('-I', "`"$PSScriptRoot\tools\Clips\join.py`"", $name) + $folders + "`"$Output`"") -NoNewWindow -PassThru
 }
 $joins | Wait-Process

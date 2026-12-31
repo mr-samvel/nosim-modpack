@@ -31,6 +31,7 @@ namespace NOSim.Clips
         private const float LogDelay = 2.5f;               // BepInEx saves its log each two seconds.
 
         private Clip clip;
+        private AiClip aiClip;
         private bool started;
 
         private void Awake()
@@ -41,8 +42,9 @@ namespace NOSim.Clips
                 enabled = false; // Somebody installed this file in the usual game. It must do nothing there.
                 return;
             }
-            clip = Clip.Find(name);
-            PlaygroundPlugin.Replacement = clip.Scenario;
+            if (name.StartsWith(AiClip.Prefix)) aiClip = AiClip.Find(name);
+            else clip = Clip.Find(name);
+            PlaygroundPlugin.Replacement = aiClip?.Scenario ?? clip.Scenario;
             new Harmony(Guid).PatchAll(typeof(ClipsPlugin).Assembly);
         }
 
@@ -52,7 +54,7 @@ namespace NOSim.Clips
             if (started || PlaygroundPlugin.PlayerAircraft == null) return;
             started = true;
             Time.captureFramerate = GameRate; // The time of the game does not depend on the computer.
-            StartCoroutine(Run());
+            StartCoroutine(aiClip != null ? RunAi() : Run());
         }
 
         /// <summary>The hidden game makes no sound and ignores the controls of the user.</summary>
@@ -63,6 +65,21 @@ namespace NOSim.Clips
             ReInput.controllers.Keyboard.enabled = false;
             ReInput.controllers.Mouse.enabled = false;
             foreach (Joystick joystick in ReInput.controllers.Joysticks) joystick.enabled = false;
+        }
+
+        /// <summary>Each of the two pilots gets its own film.</summary>
+        private IEnumerator RunAi()
+        {
+            Pilot.Take(PlaygroundPlugin.PlayerAircraft, true).HoldCourse();
+            yield return new WaitForSeconds(Preparation / 2f);
+            string folder = Environment.GetEnvironmentVariable(FolderVariable);
+            Aircraft[] pilots = UnitRegistry.allAircraft.Where(a => a != null && a.Player == null && !a.disabled && a.NetworkHQ == PlaygroundPlugin.PlayerAircraft.NetworkHQ).ToArray();
+            SceneSingleton<CameraStateManager>.i.SetFollowingUnit(pilots[0]); // The game draws the area near its camera.
+            AiFilm[] films = pilots.Select((p, i) => AiFilm.Begin(Path.Combine(folder, (i + 1).ToString()), p, GameRate / PictureRate)).ToArray();
+            while (films.Any(f => !f.Done)) yield return null;
+            Logger.LogInfo($"Clip {aiClip.Name}: {films.Length} pilots, {Time.realtimeSinceStartup:0} s");
+            yield return new WaitForSecondsRealtime(LogDelay);
+            Application.Quit();
         }
 
         private IEnumerator Run()
