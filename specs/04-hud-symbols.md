@@ -1,6 +1,6 @@
 # HUD: short texts
 
-**Status:** Draft 4, 2026-12-31. Only the ideas in section 7 are open.
+**Status:** Agreed, 2026-12-31. Only the place of the countdown can still change (section 8).
 **Read first:** [Core](core.md#4-hud) and [Bombs](bombs.md#4-hud) for the HUD of today. After an agreement, we move these rules into those specs.
 
 ## 1. Purpose
@@ -79,17 +79,38 @@ The source is the [manual of the DCS A-10C II simulator](https://www.digitalcomb
 
 ![Ideas from the A-10](images/hud-4-a10.png)
 
-We propose these:
+We use these:
 
-1. **Staple for the minimum height.** In a dive, a staple comes down the fall line. It appears 5 seconds before the bomb becomes too low, and it is at the circle when the bomb is too low. Then the circle gets an X, and `TOO LOW` appears. The drop is still possible, but the bomb does not explode.
-2. **Distance on the range scale.** The number beside the arrow is the distance to the nearest target, in place of `TGT`. This applies to all weapons with the scale.
-3. **Flash at the impact.** At zero, the line of the munition flashes for 2 seconds. If a defense destroys the munition, the line goes away without a flash. Thus the pilot knows the difference.
+- **HUD-9: Staple for the minimum height.** In a dive, a staple comes down the fall line. It appears 5 seconds before the bomb becomes too low, and it is at the circle when the bomb is too low. Then the circle gets an X, and `TOO LOW` appears. The drop is still possible, but the bomb does not explode.
+- **HUD-10: Distance on the range scale.** The number beside the arrow is the distance to the nearest target, in place of `TGT`. This applies to all weapons with the scale.
+- **HUD-11: Flash at the impact.** At zero, the line of the munition flashes for 2 seconds. If a defense destroys the munition, the line goes away without a flash. Thus the pilot knows the difference.
 
-We do not propose these:
+We do not use these:
 
 | A-10 | Reason |
 |---|---|
-| The time to the release is beside the solution cue, and it moves | We selected one fixed place |
 | A bar in the reticle shows the range | The sight of the rockets has it. For bombs, the range scale and the circle show enough. |
 | Lines are dashed if the impact point is outside of the HUD | We already have it |
 | Without a selected target, the pilot can mark a point on the ground, pull up, and the computer drops on that point | This is a new way to drop, not only a symbol. It is an idea for the Bombs module. |
+
+## 8. Question
+
+On the A-10, the time to the release is beside the solution cue, and it moves down with it. Do we want this in place of HUD-8? The [animation](images/hud-5-countdown.webp) shows the two.
+
+![Fixed and moving countdown](images/hud-5-countdown.png)
+
+- **Fixed:** the number never covers a symbol. The pilot must look to the side.
+- **Moving:** the pilot sees the number while they look at the line. It can cover the symbols of other targets near the line.
+
+## 9. Flight checks
+
+| Check | Rules |
+|---|---|
+| Fly beside a target with a bomb. The arrows and the cross show, without a text. On the correct course, they go away. | 2, 3 |
+| Fly to a far target. There is no text until `HOLD`. Press the trigger early: `LOFT` and the gate appear, and the ring closes onto the marker. | 1, 2, 7 |
+| Look at the text with a missile, a rocket and a bomb. It is always at the same place. | 6 |
+| Select a target behind you. A line points to it with the angle. Turn to it, and the line goes away. | 4 |
+| Select a friend. Its symbol has a cross. | 5 |
+| Dive until the staple is at the circle. The circle gets an X, and `TOO LOW` appears. | 9 |
+| Select a target with a missile and with a bomb. The scale shows the distance beside the arrow. | 10 |
+| Let a missile hit, and let a defense shoot one down. Only the first line flashes. | 11 |
