@@ -86,7 +86,7 @@ namespace NOSim.Core
         /// <summary>The launch text without a selected target.</summary>
         public virtual LaunchCue NoTargetCue => LaunchCue.NoTarget;
         /// <summary>The launch text of a weapon without a lock when all conditions are satisfied.</summary>
-        public virtual LaunchCue ReadyCue => LaunchCue.Lock;
+        public virtual LaunchCue ReadyCue => LaunchCue.Shoot;
 
         /// <summary>The conditions for a launch, in the sequence of their importance. Core already examined "no target" and "friendly".</summary>
         protected virtual LaunchCondition[] Conditions => LaunchConditions.None;
@@ -146,6 +146,8 @@ namespace NOSim.Core
     public interface IMissileStatus
     {
         bool Alive { get; }
+        /// <summary>A defense destroyed the weapon before its impact.</summary>
+        bool IsShotDown { get; }
         string Weapon { get; }
         Unit Target { get; }
         GuidanceCue Guidance { get; }

@@ -199,7 +199,7 @@ namespace NOSim.Core
             // The pilot can attack a neutral unit. If it is selected, it has the same symbols as an enemy unit.
             if (friend || (symbol.Mode != FactionMode.Enemy && !selected))
             {
-                if (selected) Set(symbol, Body.SelectedDatalink, TypeMark.None, CorePlugin.WidthSelected.Value);
+                if (selected) Set(symbol, Body.SelectedFriend, TypeMark.None, CorePlugin.WidthSelected.Value);
                 else if (friend && unit is Aircraft && distance < CorePlugin.FriendlyAircraft.Value * Units.MetersPerKilometer)
                     Set(symbol, Body.FriendlyAircraft, TypeMark.None, CorePlugin.WidthOwn.Value);
                 else if (!friend && IsStructure(unit)) Hide(symbol);

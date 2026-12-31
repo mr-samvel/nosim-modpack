@@ -459,7 +459,7 @@ namespace NOSim.Clips
         /// <summary>Two tanks, one after the other. Then the pilot leaves.</summary>
         private static IEnumerator SeekerMissiles(Pilot pilot)
         {
-            const string locked = "LOCK";
+            const string locked = "SHOOT";
             const float longestWait = 8f;
             List<Unit> tanks = pilot.Enemies(Ground.Tank);
             for (int i = 0; i < 2; i++)
@@ -536,7 +536,7 @@ namespace NOSim.Clips
 
         private static IEnumerator SwitchTarget(Pilot pilot)
         {
-            const string locked = "LOCK", handoff = "HANDOFF";
+            const string locked = "SHOOT", handoff = "HANDOFF";
             const float longestWait = 12f;
             List<Unit> vehicles = pilot.Enemies(Ground.FightingVehicle);
             pilot.Select(vehicles[0]);
@@ -707,7 +707,7 @@ namespace NOSim.Clips
 
         private static IEnumerator LaserMissiles(Pilot pilot, int count)
         {
-            const string locked = "LOCK", handoff = "HANDOFF";
+            const string locked = "SHOOT", handoff = "HANDOFF";
             const float longestWait = 14f, press = 0.4f;
             List<Unit> vehicles = pilot.Enemies(Ground.FightingVehicle);
             yield return new WaitForSeconds(0.5f);
@@ -750,7 +750,6 @@ namespace NOSim.Clips
 
         private static IEnumerator Loft(Pilot pilot)
         {
-            const string pullUp = "PULL UP";
             const float angle = 30f, longest = 30f, basePullUp = 5600f; // The base game has no cue. The pilot pulls up at this distance.
             Unit target = pilot.Enemies(Ground.FightingVehicle)[0];
             pilot.Select(target);
@@ -758,7 +757,7 @@ namespace NOSim.Clips
             yield return new WaitForSeconds(1f);
             pilot.Trigger = pilot.HasMod;
             float end = Time.time + longest;
-            yield return new WaitUntil(() => (pilot.HasMod ? pilot.HudShows(pullUp) : pilot.DistanceTo(target) < basePullUp) || Time.time > end);
+            yield return new WaitUntil(() => (pilot.HasMod ? pilot.LoftStarts : pilot.DistanceTo(target) < basePullUp) || Time.time > end);
             pilot.Climb(target, angle);
             if (!pilot.HasMod)
             {

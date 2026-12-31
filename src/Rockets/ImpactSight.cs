@@ -17,14 +17,13 @@ namespace NOSim.Rockets
         private const float SmallestCrossStart = 0.97f; // The lines of the cross are between the two circles, but not longer than for the AGR-18.
         private const int CrossLines = 4;
         private const float NearSize = 2.5f, NearHysteresis = 1.05f; // RKT-23. The size is in radii of the ring.
-        private const float TextSpace = 1.5f, LineSpace = 2f;
+        private const float TextSpace = 1.5f;
         private const float LabelSpace = 2.6f; // The label of a target is above and below it. Thus it can cover the sight from outside the ring.
         private const float RingAlpha = 0.45f;
         private const float LargestAngle = 20f; // Degrees from the nose. Farther away, the sight is not on the HUD.
         private const int Corners = 64, ArcParts = 128;
         private const string ObjectName = "NOSim impact sight", RingName = "NOSim impact sight ring", TextName = "NOSim impact distance";
 
-        private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, TextMeshPro> hint = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, TextMeshPro>(nameof(hint));
         private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, TextMeshPro> maxRangeText = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, TextMeshPro>(nameof(maxRangeText));
         private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, MeshRenderer> outerCircle = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, MeshRenderer>(nameof(outerCircle));
         private static readonly AccessTools.FieldRef<PhysicalHUDLaserGuidedState, MeshRenderer> innerCircle = AccessTools.FieldRefAccess<PhysicalHUDLaserGuidedState, MeshRenderer>(nameof(innerCircle));
@@ -35,12 +34,12 @@ namespace NOSim.Rockets
         private LaunchCue reason = LaunchCue.None; // Why there is no sight
 
         private readonly ImpactPoint impact = new ImpactPoint();
+        private LaunchPanel panel;
         private MeshRenderer sight, ring;
         private TextMeshPro text;
         private Mesh sightMesh, ringMesh;
         private Shape shape; // The last drawing
         private int fixedIndices, arcParts; // The arc is the last part of the mesh. We show only the first parts of it.
-        private Vector3 launchTextPlace;
 
         /// <summary>The sizes that the drawing depends on.</summary>
         private struct Shape
@@ -62,14 +61,14 @@ namespace NOSim.Rockets
             if (visible)
             {
                 impact.Update(aircraft, station);
-                if (impact.TooFar) reason = LaunchCue.OutOfRange;
+                if (impact.TooFar) reason = LaunchCue.NoRange;
                 else if (impact.Valid && Vector3.Angle(impact.DirectionFrom(aircraft), aircraft.transform.forward) > LargestAngle) reason = LaunchCue.OutOfArc;
                 visible = impact.Valid && reason == LaunchCue.None && Place(rules);
             }
             sight.enabled = ring.enabled = text.enabled = visible;
-            PlaceLaunchText(visible);
-            // The circle and the range of the game are for a guided launch.
-            if (!rules.Guided) outerCircle(hudPart).enabled = innerCircle(hudPart).enabled = maxRangeText(hudPart).enabled = false;
+            DrawScale(rules);
+            // The circle of the game is for a guided launch.
+            if (!rules.Guided) outerCircle(hudPart).enabled = innerCircle(hudPart).enabled = false;
             if (!visible) return;
 
             Vector3 direction = impact.DirectionFrom(aircraft);
@@ -79,12 +78,13 @@ namespace NOSim.Rockets
             if (isNear) SetArea(new SightArea(aircraft.transform.position, direction, AngleOf(shape.Ring * NearSize), rules.CircleAngle * Mathf.Rad2Deg));
         }
 
-        /// <summary>The launch text is below the sight, where the pilot looks. Without a sight, it is at the place of the original game.</summary>
-        private void PlaceLaunchText(bool belowSight)
+        /// <summary>A guided launch has the same range scale as a missile. The text of the game with the maximum range is then not necessary.</summary>
+        private void DrawScale(RocketRules rules)
         {
-            TextMeshPro cue = hint(hudPart);
-            if (belowSight) cue.transform.position = text.transform.position - text.transform.up * (LineSpace * SceneSingleton<PhysicalHUDRoot>.i.CzmRatio);
-            else cue.transform.localPosition = launchTextPlace;
+            Unit target = TargetSearch.Newest(aircraft);
+            if (rules.Guided && target != null && station.Ammo > 0 && !aircraft.gearDeployed) panel.Draw(LaunchPanel.MaximumName, SimAircraft.Get(aircraft), station, target);
+            panel.End();
+            maxRangeText(hudPart).enabled = false;
         }
 
         private bool Place(RocketRules rules)
@@ -132,7 +132,7 @@ namespace NOSim.Rockets
             ring = HudLines.CreatePart(RingName, transform, out ringMesh);
             sight = HudLines.CreatePart(ObjectName, transform, out sightMesh);
             hudPart = GetComponent<PhysicalHUDLaserGuidedState>();
-            launchTextPlace = hint(hudPart).transform.localPosition;
+            panel = LaunchPanel.Create(transform);
             Draw(ShapeOf((RocketRules)weaponRules, root));
             ShowArc(0f); // The first change is slow.
             text.text = UnitConverter.DistanceReading(0f);
@@ -142,6 +142,7 @@ namespace NOSim.Rockets
 
         private void OnDestroy()
         {
+            panel?.Remove();
             if (sightMesh != null) Destroy(sightMesh);
             if (ringMesh != null) Destroy(ringMesh);
         }

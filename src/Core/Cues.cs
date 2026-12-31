@@ -9,11 +9,12 @@ namespace NOSim.Core
         public static readonly LaunchCue NoLineOfSight = new LaunchCue("NO LOS");
         public static readonly LaunchCue OldPosition = new LaunchCue("OLD POSITION");
         public static readonly LaunchCue DatalinkOnly = new LaunchCue("DATALINK ONLY");
-        public static readonly LaunchCue OutOfRange = new LaunchCue("OUT OF RANGE");
-        public static readonly LaunchCue TooClose = new LaunchCue("TOO CLOSE");
+        /// <summary>Too far or too near. The range scale shows which one.</summary>
+        public static readonly LaunchCue NoRange = new LaunchCue("NO RANGE");
         public static readonly LaunchCue OutOfArc = new LaunchCue("OUT OF ARC");
         public static readonly LaunchCue Locking = new LaunchCue("LOCKING");
-        public static readonly LaunchCue Lock = new LaunchCue("LOCK");
+        /// <summary>The lock is complete, or the weapon can guide itself to the target.</summary>
+        public static readonly LaunchCue Shoot = new LaunchCue("SHOOT");
         public static readonly LaunchCue NoLaser = new LaunchCue("NO LASER");
 
         public string Text { get; }

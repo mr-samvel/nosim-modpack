@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
 using System.Text;
 using HarmonyLib;
 using NuclearOption.PhysicalHUD;
@@ -10,15 +13,15 @@ namespace NOSim.Core
 {
     public static class Hud
     {
-        internal static TextMeshPro TextTemplate;
         public static bool IsPhysical => SceneSingleton<HUDModeManager>.i != null && SceneSingleton<HUDModeManager>.i.IsPhysical3D;
 
         /// <summary>Makes a text in the style of the launch text. Returns null if the HUD is not ready.</summary>
         public static TextMeshPro CreateText(string name, Transform parent, TextAlignmentOptions alignment)
         {
-            if (TextTemplate == null) TextTemplate = FindTemplate();
-            if (TextTemplate == null) return null;
-            TextMeshPro text = Object.Instantiate(TextTemplate.gameObject, parent, false).GetComponent<TextMeshPro>();
+            TextMeshPro template = FindTemplate();
+            if (template == null) return null;
+            TextMeshPro text = Object.Instantiate(template.gameObject, parent, false).GetComponent<TextMeshPro>();
+            text.fontSize *= PhysicalHUDScaling.TextFactor; // The size that the player set in the options
             text.name = name;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Overflow;
@@ -31,11 +34,23 @@ namespace NOSim.Core
         private static readonly AccessTools.FieldRef<PhysicalHUDMissileState, TextMeshPro> hint = AccessTools.FieldRefAccess<PhysicalHUDMissileState, TextMeshPro>(nameof(hint));
 
         /// <summary>The launch text of the missile HUD, also if the pilot did not select a missile before.</summary>
-        private static TextMeshPro FindTemplate()
+        private static TextMeshPro FindTemplate() => MissileHud != null ? hint(MissileHud) : null;
+
+        private static PhysicalHUDMissileState MissileHud
         {
-            PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
-            GameObject prefab = root != null ? physicalMissilePrefab(root) : null;
-            return prefab != null && prefab.TryGetComponent(out PhysicalHUDMissileState state) ? hint(state) : null;
+            get
+            {
+                PhysicalHUDRoot root = SceneSingleton<PhysicalHUDRoot>.i;
+                GameObject prefab = root != null ? physicalMissilePrefab(root) : null;
+                return prefab != null && prefab.TryGetComponent(out PhysicalHUDMissileState state) ? state : null;
+            }
+        }
+
+        /// <summary>HUD-6: the launch text of each weapon has the place that it has for missiles.</summary>
+        internal static void PlaceLaunchText(Transform hudPart, TextMeshPro text)
+        {
+            PhysicalHUDMissileState missile = MissileHud;
+            if (missile != null) text.transform.position = hudPart.TransformPoint(missile.transform.InverseTransformPoint(hint(missile).transform.position));
         }
     }
 
@@ -71,23 +86,23 @@ namespace NOSim.Core
         /// <summary>The game shows glide bombs as missiles.</summary>
         private static bool Prefix(PhysicalHUDMissileState __instance, Aircraft aircraft, WeaponStation ___weaponStation) => Sights.TryReplace(__instance, aircraft, ___weaponStation);
 
-        private static void Postfix(Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden)
+        private static void Postfix(PhysicalHUDMissileState __instance, Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden,
+            TextMeshPro ___targetText, float ___minTargetDist, float ___maxTargetDist)
         {
+            if (Weapons.Get(___weaponStation)?.HasOwnHud == true) return; // Its sight uses these parts.
             if (Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).Ready;
+            if (!___hidden && PhysicalHUDRoot.CanUpdateText) distance.Write(___targetText, ___minTargetDist, ___maxTargetDist);
+            LocatorLine.Draw(__instance, aircraft, ___hint);
         }
+
+        private static readonly TargetDistance distance = new TargetDistance();
 
         /// <summary>Returns false if the HUD of the game must not change.</summary>
         internal static bool Show(Aircraft aircraft, WeaponStation station, TextMeshPro hint)
         {
             if (hint == null) return false;
-            Hud.TextTemplate = hint;
             WeaponRules rules = Weapons.Get(station);
-            if (rules != null && rules.HasOwnHud)
-            {
-                hint.enabled = false;
-                return false;
-            }
-            if (rules == null || !GameManager.IsLocalAircraft(aircraft) || ThemeManager.Active == null) return false;
+            if (rules == null || rules.HasOwnHud || !GameManager.IsLocalAircraft(aircraft) || ThemeManager.Active == null) return false;
 
             SimAircraft sim = SimAircraft.Get(aircraft);
             hint.enabled = station.Ammo > 0 && !station.SafetyIsOn(aircraft) && !aircraft.gearDeployed;
@@ -99,6 +114,25 @@ namespace NOSim.Core
         }
     }
 
+    /// <summary>The missiles without a module have the same words for the range as the other weapons.</summary>
+    [HarmonyPatch]
+    internal static class RangeWords
+    {
+        private const string TooFar = "OUT OF RANGE", TooClose = "TOO CLOSE"; // The words of the game
+
+        private static IEnumerable<MethodBase> TargetMethods() =>
+            new[] { typeof(PhysicalHUDMissileState), typeof(PhysicalHUDLaserGuidedState) }.Select(type => AccessTools.Method(type, GameMembers.DisplayText));
+
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code)
+        {
+            foreach (CodeInstruction step in code)
+            {
+                if (step.opcode == OpCodes.Ldstr && (step.operand is TooFar || step.operand is TooClose)) step.operand = LaunchCue.NoRange.Text;
+                yield return step;
+            }
+        }
+    }
+
     /// <summary>The game has a different HUD part for laser-guided weapons, such as rockets.</summary>
     [HarmonyPatch(typeof(PhysicalHUDLaserGuidedState), nameof(PhysicalHUDLaserGuidedState.UpdateWeaponDisplay))]
     internal static class LaunchTextOfLaserWeapons
@@ -106,10 +140,16 @@ namespace NOSim.Core
         private static void Postfix(PhysicalHUDLaserGuidedState __instance, Aircraft aircraft, WeaponStation ___weaponStation, TextMeshPro ___hint, MeshRenderer ___noShoot, bool ___hidden)
         {
             WeaponRules rules = Weapons.Get(___weaponStation);
-            if (rules == null || !GameManager.IsLocalAircraft(aircraft)) return;
-            // The large cross tells that a launch is not possible. A weapon without a lock always launches.
-            if (LaunchText.Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = rules.HasLock && !SimAircraft.Get(aircraft).Ready;
-            Sights.Show(__instance, aircraft, ___weaponStation, rules); // After the launch text, because the sight can move it
+            Hud.PlaceLaunchText(__instance.transform, ___hint);
+            if (rules == null || !GameManager.IsLocalAircraft(aircraft))
+            {
+                LocatorLine.Draw(__instance, aircraft, ___hint);
+                return;
+            }
+            // HUD-3: the cross is the same for all weapons with a selected target.
+            if (LaunchText.Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).Ready;
+            Sights.Show(__instance, aircraft, ___weaponStation, rules);
+            LocatorLine.Draw(__instance, aircraft, ___hint);
         }
     }
 
@@ -162,21 +202,34 @@ namespace NOSim.Core
         private const string ObjectName = "NOSim missile status";
         private const string NoTargetCode = "---";
 
-        private static readonly List<IMissileStatus> missiles = new List<IMissileStatus>();
+        private const float RefreshInterval = 0.2f, FlashTime = 2f; // HUD-11
+        private const string Invisible = "<alpha=#00>";
+
+        private sealed class Line
+        {
+            internal IMissileStatus Missile;
+            internal string Start; // The weapon, the target and the guidance
+            internal bool IsWarning;
+            internal float EndTime = -1f; // The impact
+
+            internal bool Ended => EndTime >= 0f;
+        }
+
+        private static readonly List<Line> lines = new List<Line>();
         private static readonly StringBuilder builder = new StringBuilder();
         private static TextMeshPro text;
         private static float lastUpdate;
 
-        public static void Add(IMissileStatus missile) => missiles.Add(missile);
+        public static void Add(IMissileStatus missile) => lines.Add(new Line { Missile = missile });
 
         internal static void Refresh()
         {
-            if (Time.unscaledTime - lastUpdate < 0.2f) return;
+            if (Time.unscaledTime - lastUpdate < RefreshInterval) return;
             lastUpdate = Time.unscaledTime;
-            for (int i = missiles.Count - 1; i >= 0; i--)
-                if (!missiles[i].Alive) missiles.RemoveAt(i);
+            for (int i = lines.Count - 1; i >= 0; i--)
+                if (IsOld(lines[i])) lines.RemoveAt(i);
 
-            bool show = missiles.Count > 0 && Hud.IsPhysical && ThemeManager.Active != null && GameManager.GetLocalAircraft(out _);
+            bool show = lines.Count > 0 && Hud.IsPhysical && ThemeManager.Active != null && GameManager.GetLocalAircraft(out _);
             if (!show)
             {
                 if (text != null) text.enabled = false;
@@ -185,19 +238,39 @@ namespace NOSim.Core
             if (text == null && !CreateText()) return;
 
             ColorTheme theme = ThemeManager.Active.ColorTheme;
-            string warning = ColorUtility.ToHtmlStringRGB(theme.Warning);
+            string warning = ColorUtility.ToHtmlStringRGB(theme.Warning), clear = ColorUtility.ToHtmlStringRGB(theme.AllClear);
             builder.Clear();
-            for (int i = 0; i < missiles.Count && i < MaxLines; i++)
+            for (int i = 0; i < lines.Count && i < MaxLines; i++)
             {
-                IMissileStatus m = missiles[i];
-                string target = m.Target != null && m.Target.definition != null ? m.Target.definition.code : NoTargetCode;
-                string line = $"{m.Weapon} {target} {m.Guidance} {Mathf.Max(0, Mathf.CeilToInt(m.Seconds))}s";
-                builder.Append(m.Guidance.IsWarning ? $"<color=#{warning}>{line}</color>\n" : line + "\n");
+                Line line = lines[i];
+                if (!line.Ended) Read(line);
+                int seconds = line.Ended ? 0 : Mathf.Max(0, Mathf.CeilToInt(line.Missile.Seconds));
+                if (line.Ended && Mathf.Repeat(Time.unscaledTime - line.EndTime, 2f * RefreshInterval) >= RefreshInterval) builder.Append(Invisible);
+                else builder.Append(line.IsWarning ? $"<color=#{warning}>" : $"<color=#{clear}>");
+                builder.Append(line.Start).Append(' ').Append(seconds).Append("s</color><alpha=#FF>\n");
             }
             text.color = theme.AllClear;
             text.text = builder.ToString();
             text.transform.localPosition = new Vector3(CorePlugin.StatusX.Value, CorePlugin.StatusY.Value, text.transform.localPosition.z);
             text.enabled = true;
+        }
+
+        private static void Read(Line line)
+        {
+            IMissileStatus missile = line.Missile;
+            string target = missile.Target != null && missile.Target.definition != null ? missile.Target.definition.code : NoTargetCode;
+            line.Start = $"{missile.Weapon} {target} {missile.Guidance}";
+            line.IsWarning = missile.Guidance.IsWarning;
+        }
+
+        /// <summary>HUD-11: the line of a weapon flashes after the impact. If a defense destroyed the weapon, its line goes away immediately.</summary>
+        private static bool IsOld(Line line)
+        {
+            if (line.Ended) return Time.unscaledTime - line.EndTime > FlashTime || lines.Count > MaxLines;
+            if (line.Missile.Alive) return false;
+            if (line.Start == null || line.Missile.IsShotDown) return true;
+            line.EndTime = Time.unscaledTime;
+            return false;
         }
 
         private static bool CreateText()

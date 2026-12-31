@@ -47,6 +47,19 @@ namespace NOSim.Clips
         internal static void Select(Vector2 direction) => select(direction);
     }
 
+    internal static class ModLoft
+    {
+        private const string ComputerName = "NOSim.Bombs.DropComputer", LoftName = "Loft", IsPullingName = "IsPulling"; // They are not public.
+        private static readonly System.Type computer = AccessTools.TypeByName(ComputerName);
+
+        internal static bool IsPulling(Aircraft aircraft)
+        {
+            if (!aircraft.TryGetComponent(computer, out Component found)) return false;
+            object loft = AccessTools.Property(computer, LoftName).GetValue(found);
+            return (bool)AccessTools.Property(loft.GetType(), IsPullingName).GetValue(loft);
+        }
+    }
+
     /// <summary>The same calculation as in the sights of the modules.</summary>
     internal sealed class ModSight : Sight
     {

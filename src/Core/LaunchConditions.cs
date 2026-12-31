@@ -57,11 +57,11 @@ namespace NOSim.Core
         {
             float maximum = situation.Weapon.targetRequirements.maxRange;
             if (situation.Sim.IsLocal) maximum = Mathf.Min(maximum, situation.Sim.KinematicRange(situation.Station, situation.Target, situation.Known));
-            return situation.Distance > maximum ? LaunchCue.OutOfRange : null;
+            return situation.Distance > maximum ? LaunchCue.NoRange : null;
         }
 
         public static LaunchCue NotTooClose(in LaunchSituation situation) =>
-            situation.Distance < situation.Weapon.targetRequirements.minRange ? LaunchCue.TooClose : null;
+            situation.Distance < situation.Weapon.targetRequirements.minRange ? LaunchCue.NoRange : null;
 
         /// <param name="largest">Degrees from the nose of the aircraft.</param>
         public static LaunchCondition Angle(LaunchLimit largest) => (in LaunchSituation situation) => situation.Angle > largest(situation) ? LaunchCue.OutOfArc : null;

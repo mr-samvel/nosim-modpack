@@ -21,7 +21,7 @@ Core does not change how sensors detect targets. It only shows the source and th
 2. You fly nearer. Some markers become circles, because your weapon can almost reach these targets.
 3. You select one circle. The camera turns to it, but a hill is in the way. The HUD shows `NO LOS`.
 4. You fly around the hill. The circle becomes a square, because your sensors now see the target.
-5. The weapon gets a lock. A circle comes into the square, and the HUD shows `LOCK`.
+5. The weapon gets a lock. A circle comes into the square, and the HUD shows `SHOOT`.
 6. You hold the trigger, and the missile launches. The missile status shows what guides it.
 7. You support the missile until the handoff. Then you select the next target.
 
@@ -183,6 +183,21 @@ Some weapons have a sight that shows an impact area. Near this sight, the pilot 
 - **CORE-39:** Enemy and neutral units near the sight are not in groups. Their full symbols are smaller, and they stay at their accurate places. When the sight moves away, the groups come back. The module gives the size of this area.
 - **CORE-40:** A symbol near the sight is filled while the unit is in the impact area, if the weapon can damage the unit.
 
+### Common base
+
+All weapons use the same symbols for the same situation. Each weapon can add its own symbols. [HUD texts](04-hud-symbols.md) gives the reasons.
+
+![One base for all weapons](images/hud-7-base.png)
+
+| Part | Rule |
+|---|---|
+| Launch text | One short text at the top, always at the same place |
+| Large cross | A target is selected, but the weapon cannot attack it now. A missile or a bomb does not leave. A rocket leaves, but without guidance. |
+| Range scale | The limits of the weapon, and an arrow with the distance to the target. With more than one target, the arrow becomes longer, and there are two distances. |
+| Target line | With `OUT OF ARC`, a line from the nose points to the target |
+| Countdown | At the right, below the range scale |
+| Selected friend | A cross on its symbol |
+
 ### Launch text
 
 The HUD shows the first line that applies.
@@ -194,15 +209,14 @@ The HUD shows the first line that applies.
 | `NO LOS` | There is no line of sight to the target |
 | `OLD POSITION` | No unit detects the target now |
 | `DATALINK ONLY` | Your sensors do not see the target |
-| `OUT OF RANGE` | The target is too far for a lock or for the missile |
-| `TOO CLOSE` | The target is nearer than the minimum range |
+| `NO RANGE` | The target is too far for a lock or for the weapon, or nearer than the minimum range. The arrow of the range scale shows which one. |
 | `OUT OF ARC` | The target is too far from the nose of the aircraft |
 | Text from the module | A condition of the weapon, such as `NO LASER` |
 | `LOCKING` | The lock time is not complete |
-| `LOCK` | You can launch |
+| `SHOOT` | You can launch |
 
 - The HUD shows only causes that are lock conditions of the selected weapon.
-- For a weapon without a lock, the text is only advice. The module gives the texts that replace `NO TARGET` and `LOCK`.
+- For a weapon without a lock, the text is only advice. The module gives the texts that replace `NO TARGET` and `SHOOT`.
 - If you press the trigger and the launch is not permitted, the text changes to the warning color for a short time.
 - The range scale shows the shorter of two distances: the range of the missile and the range of the lock.
 
@@ -218,6 +232,7 @@ AGM-48 AFV  SEEKER  12s
 ```
 
 The modules give the guidance words. You hear a tone at each handoff. A lost missile has the warning color.
+At the impact, the line flashes for 2 seconds. If a defense destroys the weapon, its line goes away without a flash.
 
 ### Sounds
 

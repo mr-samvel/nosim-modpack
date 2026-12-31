@@ -115,6 +115,9 @@ namespace NOSim.Clips
             yield return new WaitForSeconds(release);
         }
 
+        /// <summary>The HUD of the mod tells the pilot to pull up.</summary>
+        internal bool LoftStarts => ModLoft.IsPulling(aircraft);
+
         /// <summary>True if the HUD shows this text. Only full words count: LOCK is not LOCKING.</summary>
         internal bool HudShows(string text) => FindObjectsByType<TextMeshPro>(FindObjectsSortMode.None).Any(t => t.enabled && Regex.IsMatch(t.text, $@"\b{text}\b"));
 

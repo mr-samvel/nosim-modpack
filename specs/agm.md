@@ -21,15 +21,15 @@ We do not change:
 
 ### AGM-68: launch and leave
 
-1. You select a tank 18 km away. The HUD shows `OUT OF RANGE`.
-2. At 15 km the seeker sees the tank. The HUD shows `LOCKING`, then `LOCK`.
+1. You select a tank 18 km away. The HUD shows `NO RANGE`.
+2. At 15 km the seeker sees the tank. The HUD shows `LOCKING`, then `SHOOT`.
 3. You hold the trigger for a moment. The missile launches, and the status shows `SEEKER`.
 4. You turn away, or you select the next target.
 
 ### AGM-48: lase, then leave
 
 1. You select an armored vehicle. At 15 km your laser starts to lase it.
-2. At 10 km the HUD shows `LOCK`. You launch, and the status shows `LASER 7s`.
+2. At 10 km the HUD shows `SHOOT`. You launch, and the status shows `LASER 7s`.
 3. For 7 seconds, you keep line of sight to the target.
 4. You hear a tone, and the status shows `HANDOFF`. The missile does not need you.
 5. You select the next target. The laser moves to it, and the first missile continues alone.

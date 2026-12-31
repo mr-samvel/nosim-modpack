@@ -53,9 +53,9 @@ We do not change:
 - **BMB-2:** With a selected target, and level or in a climb, the HUD shows a line to the target (CCRP). You hold the trigger, and the computer drops the bomb at the correct moment. If you release the trigger, nothing drops.
 - **BMB-39:** While you hold the trigger, the way to drop does not change. If the nose goes down during CCRP, the computer still waits for the correct moment.
 - **BMB-3:** The computer calculates the drop from the current speed and climb. Thus a drop in a climb (loft) goes farther.
-- **BMB-40:** If the bomb cannot reach the target from the current course, the HUD shows `STEER`, the angle and the side. There is no `HOLD` and no time. Far from the target, 5° of error are permitted. Near the drop, the course must be accurate.
+- **BMB-40:** If the bomb cannot reach the target from the current course, the HUD shows `STEER`, three arrows and the cross. There is no `HOLD` and no time. Far from the target, 5° of error are permitted. Near the drop, the course must be accurate.
 - **BMB-41:** A range scale shows the targets and the limits of the bomb early: `DROP` for a level drop, `MAX` for a glide bomb, and `LOFT`. It is the same scale as for missiles, at the same place.
-- **BMB-34:** `HOLD` and the thick line appear 10 seconds before the drop. Until then, the HUD shows how far the target is out of range.
+- **BMB-34:** `HOLD` and the thick line appear 10 seconds before the drop. Until then, the range scale shows the distance. If a loft is also not possible in the next 10 seconds, the HUD shows `NO RANGE` and the cross.
 - **BMB-42:** The moment when you press the trigger selects the way to drop. If you press it before `HOLD`, you get a loft: the HUD tells you when to pull up, and to which angle, and the bomb drops in the climb. If you press it at `HOLD` or later, you get a level drop. If you release the trigger, the loft stops.
 - **BMB-44:** If you asked for a loft but stay level, the computer drops the bomb as in a level drop.
 - **BMB-4:** For the drop, the datalink is sufficient. Line of sight and own sensors are not necessary.
@@ -125,6 +125,8 @@ We selected option B: the thick part of the line becomes shorter.
 
 ![Steering, range scale and loft](images/bombs-6-steering.png)
 
+These pictures are from before the [HUD texts](04-hud-symbols.md) became shorter. The table and that spec are correct.
+
 | Case | Symbols |
 |---|---|
 | Dive (CCIP) | A fall line from the flight path marker to the impact point, with a circle at its end. The circle is also visible on the instrument panel, because the impact point is frequently 13 to 15 degrees below the path. Farther down, the line is dashed and has no circle. |
@@ -132,8 +134,10 @@ We selected option B: the thick part of the line becomes shorter.
 | Wrong course | The line is dashed and shows where to fly. Three arrows show the side. |
 | Range scale | The scale of the game for missiles. Its upper end is the farthest limit: `LOFT`, or `DROP` or `MAX` if a loft does not help. If there is a loft, the nearer limit is a mark on the scale. `TGT` shows the nearest and the farthest selected target. A target above the upper end is out of range. |
 | Target out of view, also in a loft | The line hangs below the flight path marker and shows the time in the same way |
-| Loft, 2 seconds before the pull-up | A thick ring flashes around the flight path marker, with a count and a tone |
-| Loft, pull up | Three wide arrows that move, the text `PULL UP`, and a gate at the climb angle |
+| Loft, you hold the trigger | A gate at the climb angle |
+| Loft, 2 seconds before the pull-up | A thick ring flashes around the flight path marker and closes fully onto it, with a tone |
+| Loft, pull up | Three wide arrows that move to the gate |
+| Dive, near the lowest height | A staple comes down the fall line. At the circle, the bomb is too low, and the circle gets an X. |
 | Row of targets | The circle goes from target to target. A target that is too far to the side is dim. |
 | Glide bomb | A circle around each target that the bomb can reach, and the maximum range now |
 | GPO-N after the drop | The thick part is the distance that you still need |
@@ -150,15 +154,14 @@ The circle always has the real size of the area on the ground. It changes with h
 For the PAB, only the unit that the next bomb will take has a filled symbol. Thus you see the result before the drop. The groups near the circle divide, as in [CORE-39](core.md#units-near-the-sight).
 | Text | Cause |
 |---|---|
-| `TOO LOW` | The bomb would not explode (BMB-6) |
-| `OUT OF RANGE` | A glide bomb without a selected target cannot reach the position |
-| `STEER` | The course does not go to the target. With the angle and the side. |
-| `TOO FAR` | The distance until the drop is possible. With `OR LOFT` if a loft reaches the target now. |
-| `NO LASER` | GPO-500: no laser can be on the target at the impact. It falls without guidance. |
-| `HOLD` | CCRP: the computer drops the bomb if you hold the trigger. With the time to the drop, or the quantity of targets left. |
-| `LOFT` | You hold the trigger for a loft. With the time until the pull-up. |
-| `IN RANGE` | Glide bomb: the quantity of selected targets that it can reach |
-| `TOO CLOSE`, `SAFE` | GPO-N after the drop: your distance from the explosion, and the time to it |
+| `NO RANGE` | The target is too far, also for a loft. A glide bomb: also too near. |
+| `STEER` | The course does not go to the target |
+| `HOLD` | CCRP: the computer drops the bomb if you hold the trigger. With the countdown at the right. |
+| `LOFT` | You hold the trigger for a loft |
+| `NO LASER` | GPO-500: no laser can be on the target at the impact. It falls without guidance. It replaces `HOLD`. |
+| `TOO LOW` | The bomb would not explode (BMB-6). No cross, because the drop is possible. |
+| `IN RANGE` | Glide bomb: a press drops the bombs |
+| `TOO CLOSE`, `SAFE` | GPO-N after the drop: your distance from the explosion. With the time to it at the right. |
 
 | Status word | Meaning |
 |---|---|
@@ -302,7 +305,7 @@ At 120 FPS, a frame has 8.3 ms. The bomb sight costs 0.02 ms for each frame, and
 | Select the farther truck and drop one bomb. It takes the selected truck. | 10 |
 | Select five vehicles along your path and continue to hold the trigger. Five bombs fall, and no more. | 2, 13 |
 | Drop in level flight, then in a climb of 30°. The second bomb lands farther away. | 3 |
-| Fly beside a target. The HUD shows `STEER` until the course is correct. | 40 |
+| Fly beside a target. The HUD shows `STEER` and the cross until the course is correct. | 40 |
 | Press the trigger far from the target and follow the loft cues. Then do it again, but wait for `HOLD` and stay level. | 34, 42 |
 | Hold the trigger at `HOLD` and push the nose down. The bomb does not leave early. | 39 |
 | Fly low and fast at a target that a PAB-250LR cannot reach. Hold the trigger and pull up. | 43 |

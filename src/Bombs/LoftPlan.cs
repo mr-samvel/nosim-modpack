@@ -15,7 +15,7 @@ namespace NOSim.Bombs
             InGate
         }
 
-        private const float Warning = 2f; // Seconds before the pull-up
+        internal const float Warning = 2f; // Seconds before the pull-up
         private const float ClimbStarted = 5f, GateSize = 4f; // Degrees
 
         internal LoftState State { get; private set; }

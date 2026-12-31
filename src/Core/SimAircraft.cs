@@ -170,7 +170,7 @@ namespace NOSim.Core
                     Locked = true;
                     if (IsLocal) Sounds.Play(SoundCue.Lock);
                 }
-                Cue = Locked ? LaunchCue.Lock : LaunchCue.Locking;
+                Cue = Locked ? LaunchCue.Shoot : LaunchCue.Locking;
             }
             else if (now - lastGood > LockGrace)
             {

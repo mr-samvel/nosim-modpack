@@ -21,6 +21,7 @@ namespace NOSim.Core
         private static readonly Dictionary<MissileSeeker, WeaponGuidance> all = new Dictionary<MissileSeeker, WeaponGuidance>();
 
         protected static readonly AccessTools.FieldRef<MissileSeeker, Unit> targetUnit = AccessTools.FieldRefAccess<MissileSeeker, Unit>(nameof(targetUnit));
+        private static readonly AccessTools.FieldRef<Missile, float> hitpoints = AccessTools.FieldRefAccess<Missile, float>(nameof(hitpoints));
         private static readonly AccessTools.FieldRef<Missile, float> currentFinArea = AccessTools.FieldRefAccess<Missile, float>(nameof(currentFinArea));
 
         protected Missile missile;
@@ -154,6 +155,9 @@ namespace NOSim.Core
         }
 
         public bool Alive => this != null && missile != null && !missile.disabled;
+
+        /// <summary>The game keeps the weapon for 2 seconds after its end.</summary>
+        public bool IsShotDown => this == null || missile == null || hitpoints(missile) <= 0f;
 
         public virtual string Weapon => missile.GetWeaponInfo().weaponName.Trim();
 

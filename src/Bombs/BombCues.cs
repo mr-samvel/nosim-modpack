@@ -21,9 +21,9 @@ namespace NOSim.Bombs
     /// <summary>The texts that this module shows on the HUD (bombs.md, section 4).</summary>
     internal static class BombCues
     {
-        internal const string Steer = "STEER", Left = "LEFT", Right = "RIGHT", TooFar = "TOO FAR", OrLoft = "OR LOFT", Drop = "DROP";
-        internal const string Hold = "HOLD", Loft = "LOFT", PullUp = "PULL UP", TooLow = "TOO LOW", InRange = "IN RANGE";
-        internal const string Safe = "SAFE", Maximum = "MAX";
+        internal const string Drop = "DROP";
+        internal const string Hold = "HOLD", Loft = "LOFT", TooLow = "TOO LOW", InRange = "IN RANGE";
+        internal const string Safe = "SAFE", TooClose = "TOO CLOSE", Steer = "STEER";
 
         internal static readonly GuidanceCue Fall = new GuidanceCue("FALL");
         internal static readonly GuidanceCue Glide = new GuidanceCue("GLIDE");

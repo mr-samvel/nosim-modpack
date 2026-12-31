@@ -67,7 +67,7 @@ namespace NOSim.Rockets
 
         public override bool HasLock => false;
         public override LaunchCue NoTargetCue => SightCue;
-        public override LaunchCue ReadyCue => Guided ? RocketCues.Shoot : SightCue;
+        public override LaunchCue ReadyCue => Guided ? base.ReadyCue : SightCue;
 
         public override WeaponSight AddSight(GameObject hudPart) => WeaponSight.On<ImpactSight>(hudPart);
         public override bool CanShowLabel(Vector3 position) => Guided || base.CanShowLabel(position);

@@ -164,7 +164,13 @@ namespace NOSim.Bombs
         }
 
         /// <summary>BMB-6</summary>
-        internal bool TooLow => rules != null && rules.HasImpactFuse && !rules.Glides && FallTime > 0f && FallTime < rules.ArmDelay;
+        internal bool TooLow => FuseMargin < 0f;
+
+        /// <summary>HUD-9: how much longer than its arming time the bomb falls, in seconds. In a dive, this is also approximately the time until the bomb is too low.</summary>
+        internal float FuseMargin => rules != null && rules.HasImpactFuse && !rules.Glides && FallTime > 0f ? FallTime - rules.ArmDelay : float.MaxValue;
+
+        /// <summary>HUD-3: a loft is possible now, or in the same time in which the HUD shows a level drop.</summary>
+        internal bool CanLoft => approach.OnCourse && LoftReach > 0f && loft.Seconds <= BombsPlugin.FullTime.Value;
 
         // ---- Calculation ----
 

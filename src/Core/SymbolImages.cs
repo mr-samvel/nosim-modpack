@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace NOSim.Core
 {
-    internal enum Body { Datalink, DatalinkOld, Own, OwnOld, SelectedDatalink, SelectedDatalinkOld, SelectedOwn, SelectedOwnOld, FilledDatalink, FilledOwn, Lock, FriendlyAircraft, Small, Friend, Missile }
+    internal enum Body { Datalink, DatalinkOld, Own, OwnOld, SelectedDatalink, SelectedDatalinkOld, SelectedOwn, SelectedOwnOld, FilledDatalink, FilledOwn, Lock, FriendlyAircraft, Small, Friend, Missile, SelectedFriend }
 
     internal enum TypeMark { None, Aircraft, AirDefense, Radar, Ship, Structure, HardStructure }
 
@@ -15,6 +15,8 @@ namespace NOSim.Core
     {
         private const int Size = 128;
         private const float Half = 32f; // Half width of a full symbol, in image pixels.
+
+        private const float FriendCross = 48f;
 
         /// <summary>Image width / symbol width. The space around the symbol is for the type marks.</summary>
         internal const float FullScale = 2f, SmallScale = 4f;
@@ -69,7 +71,7 @@ namespace NOSim.Core
             foreach (Body body in Enum.GetValues(typeof(Body)))
                 foreach (TypeMark mark in Enum.GetValues(typeof(TypeMark)))
                 {
-                    if ((body == Body.FriendlyAircraft || body == Body.Missile) && mark != TypeMark.None) continue;
+                    if ((body == Body.FriendlyAircraft || body == Body.Missile || body == Body.SelectedFriend) && mark != TypeMark.None) continue;
                     all.Add(GetOrCreate(Key(body, mark), $"{body} {mark}", canvas =>
                     {
                         if (IsSmall(body)) DrawSmall(canvas, body, mark);
@@ -137,6 +139,11 @@ namespace NOSim.Core
                 case Body.FilledDatalink: c.Dot(Half + line / 2f); break;
                 case Body.FilledOwn: c.Box(0, 0, Half + line / 2f, Half + line / 2f); break;
                 case Body.Lock: c.Square(Half, line); c.Circle(0, 0, 19f, line); break;
+                case Body.SelectedFriend: // HUD-5
+                    c.Square(Half, line);
+                    c.Line(-FriendCross, -FriendCross, FriendCross, FriendCross, line);
+                    c.Line(-FriendCross, FriendCross, FriendCross, -FriendCross, line);
+                    break;
                 case Body.FriendlyAircraft: c.HalfCircle(0, -Half / 2, Half, line, true); break;
             }
             switch (mark)

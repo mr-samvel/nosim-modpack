@@ -56,7 +56,7 @@ namespace NOSim.AGM
         /// <summary>The datalink can point the seeker, but the seeker must see the target (AGM-3).</summary>
         private LaunchCue ViewOrLaser(in LaunchSituation situation) => HasLaser(situation) ? null : LaunchConditions.View(situation);
 
-        private LaunchCue SeekerOrLaserRange(in LaunchSituation situation) => UsesLaser || IsInSeekerRange(situation) ? null : LaunchCue.OutOfRange;
+        private LaunchCue SeekerOrLaserRange(in LaunchSituation situation) => UsesLaser || IsInSeekerRange(situation) ? null : LaunchCue.NoRange;
 
         private static LaunchCue NotTooFast(in LaunchSituation situation) =>
             situation.Target.speed * Units.KmhPerMeterPerSecond > AgmPlugin.MaxTargetSpeed.Value ? AgmCues.TooFast : null;

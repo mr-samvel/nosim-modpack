@@ -16,6 +16,7 @@ namespace NOSim.Core
         internal const string GetAllSprites = "GetAllSprites";              // PhysicalHUDMarkerAtlas
         internal const string SetupMarkerForUnit = "SetupMarkerForUnit";    // PhysicalHUDMarkerManager
         internal const string EvaluateMinimized = "EvaluateMinimized";      // PhysicalHUDMarkerManager
+        internal const string DisplayText = "DisplayText";                  // PhysicalHUDMissileState, PhysicalHUDLaserGuidedState
         internal const string CalcWeaponRange = "CalcWeaponRange";          // PhysicalHUDMissileState, PhysicalHUDLaserGuidedState
     }
 

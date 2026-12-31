@@ -77,7 +77,7 @@ These rules are for the AGR-24 only.
 - **RKT-12:** The inner circle of the sight has the size of the spread. Almost all rockets of a salvo land in it. The circle of the AGR-24 is much smaller.
 - **RKT-22:** The arc around the sight shows the distance to the impact point. It becomes shorter when you fly nearer. Each quarter is 1 km. Two lines outside the arc show the start and the end of a good attack.
 - **RKT-13:** The HUD shows the sight only when the next launch is unguided and the landing gear is up. For the AGR-18, a selected target does not change the sight.
-- **RKT-14:** If the impact point is farther than the maximum launch range, there is no sight, and the HUD shows `OUT OF RANGE`. If the impact point is more than 20° from the nose, it is not on the HUD, and the text is `OUT OF ARC`. The launch is still possible.
+- **RKT-14:** If the impact point is farther than the maximum launch range, there is no sight, and the HUD shows `NO RANGE`. If the impact point is more than 20° from the nose, it is not on the HUD, and the text is `OUT OF ARC`. The launch is still possible.
 
 ### Units near the sight
 
@@ -94,15 +94,15 @@ These rules are for the AGR-24 only.
 The number below the sight is also the distance to the impact point.
 
 For an unguided launch, the sight replaces the launch text. Only these texts can appear: the two texts of RKT-14, and `FRIENDLY` if you selected a friend with the AGR-18.
-For the AGR-24 with a selected target, the text is the first cause of the [Core list](core.md#launch-text) that applies. For rockets it is only advice: the launch is always possible.
+For the AGR-24 with a selected target, the text is the first cause of the [Core list](core.md#launch-text) that applies. The range scale and the large cross are the same as for missiles. The launch is always possible, also with the cross.
 This module adds two texts:
 
 | Text | Cause |
 |---|---|
 | `NO LASER` | Your laser is not on the target. It comes after `OLD POSITION` in the list. |
-| `SHOOT` | Your laser is on the target, and the rocket can follow it. It replaces `LOCK`. |
+| `SHOOT` | Your laser is on the target, and the rocket can follow it |
 
-There is no lock symbol, no lock sound, and no large cross as in the original game, because the launch is always possible.
+There is no lock symbol and no lock sound.
 
 The missile status shows only guided launches. The time is always the time to impact.
 
@@ -224,7 +224,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10�
 | Hold the trigger without a target. The rockets launch until you release it, and they land in the circle. The circle of the AGR-24 is smaller. | 2, 8, 9, 12 |
 | Do the same in a turn, in wind, at a hill and at a building. The sight stays correct. | 11 |
 | Do the same in a shallow dive. The rockets land before and behind the target in equal quantities. | 11, 12 |
-| Lift the nose until the impact point is too far. The sight goes away, and the HUD shows `OUT OF RANGE`. | 14 |
+| Lift the nose until the impact point is too far. The sight goes away, and the HUD shows `NO RANGE`. | 14 |
 | Select a target with the AGR-18. The sight stays, and the rockets do not follow the laser. | 1, 13 |
 | Move the sight to a group with a number. The group divides. Move the sight away, and the group comes back. | 23 |
 | Move the sight across the units. A symbol is filled only while it is in the inner circle. | 23 |
