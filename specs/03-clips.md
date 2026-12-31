@@ -1,7 +1,7 @@
 # Clips
 
 **Status:** On hold, 2026-12-31. We record all clips when the full modpack is finished.
-**Exception:** the clips of AI pilots (section 8) are for the user, to judge the AI. We record them when it is necessary.
+**Exception:** the clips of AI pilots (section 9) are for the user, to judge the AI. We record them when it is necessary.
 **Until then:** we add each idea for a clip to this list, and we do not record. The recorder is ready. The clips on the computer show an old HUD.
 
 ## 1. Purpose
@@ -105,7 +105,7 @@ The top line also shows the time, the launches and the destroyed targets.
 `record.ps1 -Clip bombs-level` starts the two hidden games and puts the pictures together. It needs Python with the package Pillow.
 Do not fly at the same time. A new clip is one entry in `tools\Clips\Clip.cs`.
 
-## 8. Clips of AI pilots
+## 9. Clips of AI pilots
 
 These clips do not show the base game. They show two AI pilots of the mod in the same battle, with the same start and the same targets. Thus the viewer sees what is different between two persons.
 
