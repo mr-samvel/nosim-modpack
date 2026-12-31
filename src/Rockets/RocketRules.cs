@@ -8,7 +8,7 @@ namespace NOSim.Rockets
     internal struct RocketValues
     {
         internal bool Guided;
-        internal int Quantity, AiSalvo;
+        internal int Quantity, AiSalvo, AiFirstRockets;
         internal float Interval, Spread, LittleArmorFactor, LightArmorFactor, HeavyArmorFactor;
         internal RocketMotor Motor; // Null: the motor of the original game
     }
@@ -38,6 +38,13 @@ namespace NOSim.Rockets
 
         internal KillDistances KillDistances { get; }
         internal ConfigEntry<int> AiSalvo { get; }
+        /// <summary>RKT-30: a helicopter launches these first, to see where they land.</summary>
+        internal ConfigEntry<int> AiFirstRockets { get; }
+
+        private readonly ConfigEntry<int> quantity;
+
+        /// <summary>The nearest quantity that the trigger can launch, for example only pairs.</summary>
+        internal int WholeLaunches(float rockets) => Mathf.Max(Mathf.RoundToInt(rockets / quantity.Value), 1) * quantity.Value;
 
         private readonly RocketMotor motor;
         private readonly ConfigEntry<float> burnTime, push, drag;
@@ -48,7 +55,7 @@ namespace NOSim.Rockets
         internal RocketRules(ConfigFile config, string weapon, RocketValues values)
         {
             Guided = values.Guided;
-            ConfigEntry<int> quantity = config.Bind(weapon, "Unguided: rockets for each launch", values.Quantity);
+            quantity = config.Bind(weapon, "Unguided: rockets for each launch", values.Quantity);
             ConfigEntry<float> interval = config.Bind(weapon, "Unguided interval", values.Interval, "Seconds between two launches while you hold the trigger.");
             spread = config.Bind(weapon, "Spread", values.Spread, "Half of the rockets land in this radius. Meters for each kilometer.");
             unguidedTrigger = LaunchTrigger.Ripple(interval, quantity);
@@ -57,7 +64,8 @@ namespace NOSim.Rockets
                 .Add(BlastTarget.LittleArmor, "little armor", values.LittleArmorFactor, "Trucks and emplacements. ")
                 .Add(BlastTarget.LightArmor, "light armored vehicles", values.LightArmorFactor)
                 .Add(BlastTarget.HeavyArmor, "heavy IFVs and anti-aircraft gun vehicles", values.HeavyArmorFactor);
-            AiSalvo = config.Bind(weapon, "Unguided ripple of AI pilots", values.AiSalvo, "Quantity of rockets.");
+            AiSalvo = config.Bind(weapon, "Unguided ripple of AI pilots", values.AiSalvo, "Quantity of rockets for a group of five units.");
+            AiFirstRockets = config.Bind(weapon, "First rockets of AI helicopters", values.AiFirstRockets, "Quantity of rockets before the ripple.");
             motor = values.Motor;
             if (motor == null) return;
             burnTime = config.Bind(weapon, "Motor: burn time", motor.BurnTime, "Seconds." + ModulePlugin.NeedsRestart);

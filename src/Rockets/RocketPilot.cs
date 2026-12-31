@@ -13,31 +13,24 @@ namespace NOSim.Rockets
     /// </summary>
     internal sealed class RocketPilot : AircraftPart
     {
-        private enum Attack { None, Guided, Area, Away }
+        private enum Attack { None, Guided, Area, Away, NextRun }
 
-        private const float GroupRadius = 100f;
         private const float AimingAngle = 20f;       // Above this angle, the pilot first turns to the target and follows the terrain.
-        private const float LongestAreaError = 12f;  // Meters between the impact point and the center of the group, at the first launch
-        private const float ContinueFactor = 2.5f;   // After the first launch, a larger error does not stop the ripple.
         private const float AimDistance = 1300f;     // The pilot starts the dive before the ripple, and uses this distance to aim.
-        private const float AreaDive = 0.23f;        // Height / distance at the start of the dive: 13 degrees
-        private const float ClimbStep = 200f;
+        private const float LowDive = 0.23f, HighDive = 0.42f; // Height / distance at the start of the dive: 13 and 23 degrees (RKT-33)
+        private const float DangerForLowFlight = 0.1f, TooLate = 1.5f; // The part of the break distance
+        private const float ClimbSlope = 0.45f;      // 24 degrees
         private const float LongestWait = 3f;        // Seconds without the conditions for the next guided rocket
-        private const float ShortestStart = 2000f, AwayUntil = 5000f; // The pilot does not start an attack too near the target.
+        private const float ShortestStart = 2000f;   // The pilot does not start an attack too near the target.
+        private const float AwayUntil = 5000f;       // For guided attacks
         private const float AwayDistance = 5000f, LargestTurn = 80f;
-        private const float CorrectionSpeed = 0.4f, LargestCorrection = 0.05f, CorrectionAngle = 3f;
 
-        private static readonly List<Unit> nearby = new List<Unit>();
-
-        private readonly ImpactPoint impact = new ImpactPoint();
-
+        private RocketRun run;
         private Attack attack;
         private Unit target;
         private int rocketsLeft;
         private bool launched;
         private float lastReady;
-        private GlobalPosition groupCenter;
-        private Vector3 correction; // The autopilot stays some degrees below its aim point.
 
         internal static RocketPilot Get(Aircraft aircraft) => Of<RocketPilot>(aircraft);
 
@@ -50,10 +43,28 @@ namespace NOSim.Rockets
         internal void Run(ref AiFlight flight, RocketRules rules, Unit currentTarget, bool examine)
         {
             WeaponStation station = Aircraft.weaponManager.currentWeaponStation;
+            if (run == null) run = new RocketRun(Aircraft, new RunValues
+            {
+                Start = 7000f, Launch = RocketsPlugin.AiAreaFar.Value, Break = RocketsPlugin.AiAreaNear.Value, DiveSlope = 1f, // Two dives, see Slope
+                LargestError = 12f, CirclePart = 0.5f, CorrectionSpeed = 0.45f
+            });
+            if (attack == Attack.Area && station.Ammo <= 0) BreakAway();
+            if (attack == Attack.NextRun)
+            {
+                FlyToNextRun(ref flight); // Also if the last ripple destroyed the target
+                TurnToSide(ref flight);
+                return;
+            }
             if (currentTarget != target)
             {
                 target = currentTarget;
                 Reset();
+            }
+            if (attack == Attack.None && station.Ammo <= 0)
+            {
+                flight.CanChangeTarget = true;
+                flight.StopAttack = true;
+                return;
             }
             bool waiting = attack == Attack.Guided && launched && flight.RocketsInFlight;
             if (examine && !waiting && (target == null || target.disabled || station.Ammo <= 0))
@@ -68,6 +79,12 @@ namespace NOSim.Rockets
             flight.Throttle = 1f;
             flight.AimWithPath = false;
             if (attack == Attack.None) Select(rules, station, FastMath.Distance(known, Aircraft.GlobalPosition()));
+            if (attack == Attack.None) // RKT-37: the pilot leaves this place.
+            {
+                flight.CanChangeTarget = true;
+                flight.StopAttack = true;
+                return;
+            }
             switch (attack)
             {
                 case Attack.Guided: AttackTarget(ref flight, station, known); break;
@@ -101,48 +118,29 @@ namespace NOSim.Rockets
             flight.CanChangeTarget = false;
         }
 
-        /// <summary>RKT-18: an unguided ripple for a group with little armor, or if the aircraft has no laser.</summary>
+        /// <summary>RKT-18: an unguided run for a group with little armor, or if the aircraft has no laser.</summary>
         private void Select(RocketRules rules, WeaponStation station, float distance)
         {
             launched = false;
-            correction = Vector3.zero;
+            int group = run.FindGroup(rules, target);
+            bool unguided = !rules.Guided || group >= RocketsPlugin.AiGroup.Value || (group > 0 && Aircraft.GetLaserDesignator() == null);
             if (distance < ShortestStart)
             {
-                attack = Attack.Away;
+                run.MoveAway();
+                attack = unguided ? Attack.NextRun : Attack.Away;
                 return;
             }
             lastReady = Time.timeSinceLevelLoad;
-            int group = FindGroup(rules);
-            if (!rules.Guided || group >= RocketsPlugin.AiGroup.Value || (group > 0 && Aircraft.GetLaserDesignator() == null))
+            if (unguided)
             {
+                if (run.LeavesPlace) return;
                 attack = Attack.Area;
-                groupCenter += AiAim.RandomOffset(Aircraft, RocketsPlugin.AiError.Value); // CORE-46
-                rocketsLeft = rules.AiSalvo.Value;
+                run.Begin(rules, group, station.Ammo);
+                run.Prepare(run.RippleRockets); // RKT-32
                 return;
             }
             attack = Attack.Guided;
             rocketsLeft = Mathf.Max(Mathf.FloorToInt(station.WeaponInfo.CalcAttacksNeeded(target)), 1); // The quantity of the original game
-        }
-
-        /// <summary>Returns the number of area targets near the target, and sets their center. It is 0 if the target itself is not an area target.</summary>
-        private int FindGroup(RocketRules rules)
-        {
-            if (!Aircraft.NetworkHQ.TryGetKnownPosition(target, out GlobalPosition start)) return 0;
-            groupCenter = start;
-            if (!rules.IsAreaTarget(target)) return 0;
-            int count = 0;
-            Vector3 sum = Vector3.zero;
-            BattlefieldGrid.GetUnitsInRangeNonAlloc(start, GroupRadius, nearby);
-            foreach (Unit unit in nearby)
-            {
-                if (unit == null || unit.disabled || unit.NetworkHQ != target.NetworkHQ || !rules.IsAreaTarget(unit)) continue;
-                if (!Aircraft.NetworkHQ.TryGetKnownPosition(unit, out GlobalPosition known) || !FastMath.InRange(known, start, GroupRadius)) continue;
-                count++;
-                sum += known - start;
-            }
-            nearby.Clear();
-            if (count > 0) groupCenter = start + sum / count;
-            return count;
         }
 
         // ---- Guided ----
@@ -170,7 +168,7 @@ namespace NOSim.Rockets
 
             flight.Destination = known;
             flight.FollowTerrain = Vector3.Angle(known - Aircraft.GlobalPosition(), Aircraft.transform.forward) > AimingAngle;
-            SelectTarget(target);
+            RocketRun.SelectTarget(Aircraft, target);
             Sim.UpdateLock(target);
             if (!Sim.Ready) return;
             lastReady = now;
@@ -180,46 +178,62 @@ namespace NOSim.Rockets
 
         // ---- Unguided ----
 
+        /// <summary>RKT-33</summary>
+        private bool FliesLow => run.Danger > DangerForLowFlight;
+        private float Slope => (FliesLow ? LowDive : HighDive) * run.DiveSlope;
+
         private void AttackArea(ref AiFlight flight, RocketRules rules, WeaponStation station)
         {
-            float distance = FastMath.Distance(groupCenter, Aircraft.GlobalPosition());
-            if (rocketsLeft <= 0 || station.Ammo <= 0 || distance < RocketsPlugin.AiAreaNear.Value * Units.MetersPerKilometer)
+            Vector3 toGroup = run.ToAimPoint;
+            float distance = toGroup.magnitude;
+            if (run.RocketsLeft <= 0 || station.Ammo <= 0 || distance < run.BreakDistance * (run.Launched ? 1f : TooLate))
             {
-                attack = Attack.Away;
+                BreakAway();
                 return;
             }
 
-            SelectTarget(null); // RKT-1: without a selected target, the launch is unguided.
-            Vector3 toGroup = groupCenter - Aircraft.GlobalPosition();
-            float launchDistance = RocketsPlugin.AiAreaFar.Value * Units.MetersPerKilometer, diveDistance = launchDistance + AimDistance;
+            RocketRun.SelectTarget(Aircraft, null);
+            float launchDistance = run.LaunchDistance, diveDistance = launchDistance + AimDistance;
             bool far = distance > diveDistance;
+            flight.CanChangeTarget = far;
             // Rockets that arrive at a flat angle land too far from each other. Thus the pilot climbs before the dive.
-            float missing = diveDistance * AreaDive + toGroup.y;
-            if (far && missing > 0f)
+            float missing = diveDistance * Slope + toGroup.y;
+            bool mustClimb = !FliesLow || distance < diveDistance + missing / ClimbSlope; // RKT-33: near defenses, the pilot climbs as late as possible.
+            if (far && missing > 0f && mustClimb)
             {
-                flight.Destination = Aircraft.GlobalPosition() + Vector3.ProjectOnPlane(toGroup, Vector3.up).normalized * (ClimbStep * 5f) + Vector3.up * Mathf.Min(missing, ClimbStep);
-                flight.FollowTerrain = false;
+                Climb(ref flight, toGroup, missing);
                 return;
             }
             flight.FollowTerrain = far || Vector3.Angle(toGroup, Aircraft.transform.forward) > AimingAngle;
-            impact.Update(Aircraft, station);
-            if (!impact.Valid)
-            {
-                flight.Destination = groupCenter;
-                return;
-            }
-            // The pilot points the nose so that the impact point, and not the nose, is on the group.
-            Vector3 impactDirection = impact.DirectionFrom(Aircraft), groupDirection = toGroup.normalized;
-            float angle = Vector3.Angle(impactDirection, groupDirection);
-            if (angle < CorrectionAngle)
-                correction = Vector3.ClampMagnitude(correction + (groupDirection - impactDirection) * (CorrectionSpeed * Time.fixedDeltaTime), LargestCorrection);
-            Vector3 aim = Quaternion.FromToRotation(impactDirection, Aircraft.transform.forward) * groupDirection + correction;
-            flight.Destination = Aircraft.GlobalPosition() + aim * distance;
-            float largestError = (LongestAreaError + rules.CircleAngle / 2f * distance) * (launched ? ContinueFactor : 1f);
-            if (distance < launchDistance && angle * Mathf.Deg2Rad * distance < largestError) Fire(ref flight, station);
+            flight.Destination = far ? run.AimPoint : Aircraft.GlobalPosition() + run.Aim(station) * distance;
+            if (distance < launchDistance && run.IsOnTarget(rules)) run.Fire(flight.Pilot, station);
         }
 
-        // ---- Both ----
+        /// <summary>RKT-26: also after the last rocket, the pilot does not fly over the target.</summary>
+        private void BreakAway()
+        {
+            run.Break();
+            attack = Attack.NextRun;
+        }
+
+        private void FlyToNextRun(ref AiFlight flight)
+        {
+            flight.AimWithPath = true;
+            flight.CanChangeTarget = false;
+            flight.FollowTerrain = true;
+            flight.Destination = run.Entry;
+            if (!FliesLow) Climb(ref flight, run.Entry - Aircraft.GlobalPosition(), (run.LaunchDistance + AimDistance) * Slope + run.ToAimPoint.y);
+            if (!run.CanStartNextRun) return;
+            Reset();
+            flight.CanChangeTarget = true;
+        }
+
+        private void Climb(ref AiFlight flight, Vector3 way, float missing)
+        {
+            const float ahead = 1000f;
+            flight.Destination = Aircraft.GlobalPosition() + Vector3.ProjectOnPlane(way, Vector3.up).normalized * ahead + Vector3.up * Mathf.Clamp(missing, 0f, ahead * ClimbSlope);
+            flight.FollowTerrain = false;
+        }
 
         private bool Fire(ref AiFlight flight, WeaponStation station)
         {
@@ -230,17 +244,7 @@ namespace NOSim.Rockets
             launched |= count > 0;
             return count > 0;
         }
-
-        private void SelectTarget(Unit unit)
-        {
-            List<Unit> targets = Aircraft.weaponManager.GetTargetList();
-            if (unit == null ? targets.Count == 0 : targets.Count == 1 && targets[0] == unit) return;
-            targets.Clear();
-            if (unit != null) targets.Add(unit);
-            Aircraft.weaponManager.TargetListChanged();
-        }
     }
-
 
     /// <summary>What the AI pilot of the game must do now.</summary>
     internal struct AiFlight

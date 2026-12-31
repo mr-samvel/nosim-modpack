@@ -117,18 +117,15 @@ The missile status shows only guided launches. The time is always the time to im
 
 - **RKT-16:** An AI pilot does the same attacks as a player. It launches guided rockets only when the HUD of a player would show `SHOOT`.
 - **RKT-17:** In a guided attack, it launches the quantity that the original game calculates for the target. It goes to the next target after the last impact.
-- **RKT-18:** It launches an unguided ripple at a group of weak targets. It climbs first, then it dives at the group. The AGR-18 is always used in this way, also for one target.
+- **RKT-18:** It attacks a group of weak targets with unguided rockets, in [rocket runs](#rocket-runs). The AGR-18 is always used in this way, also for one target.
 - **RKT-21:** It does not attack a target that has too much armor for the AGR-18.
 - **RKT-19:** If the target is too near for an attack, the pilot flies away first. It does not circle above the target.
 
-These rules are for airplanes. An AI helicopter uses the missile attack of the original game:
+RKT-17 is only for airplanes. For a guided attack, an AI helicopter uses the missile attack of the original game. It launches one AGR-24 at a time.
 
-- With the AGR-24, this operates. It launches one guided rocket at a time.
-- With the AGR-18, it is an open problem. The helicopter launches single rockets, but the AGR-18 has no guidance and needs a ripple. In a test of two minutes, two helicopters launched 2 rockets. In the original game, they launched 85.
+### Rocket runs
 
-### Rocket runs (draft, 2026-12-31)
-
-These rules make the unguided attacks of AI pilots similar to the real procedures. They change RKT-18.
+**Status:** Agreed, 2026-12-31. These rules make the unguided attacks of AI pilots similar to the real procedures.
 
 **All aircraft**
 
@@ -147,16 +144,42 @@ These rules make the unguided attacks of AI pilots similar to the real procedure
 - **RKT-32:** An airplane launches one ripple in each run, because it is too fast to see the impacts and correct in the same run. It corrects in the next run.
 - **RKT-33:** Near enemy air defenses, the airplane approaches low, climbs near the target and dives (a pop-up attack). Without them, it dives from a larger height and at a steeper angle.
 
+**Decisions of the pilot**
+
+The situation and the person ([CORE-50 to CORE-52](core.md#person-of-an-ai-pilot)) decide the values of each run. Thus two pilots do not make the same attack.
+
+- **RKT-34:** Near defenses, the pilot launches from farther away and breaks earlier. Without defenses, the pilot flies nearer. A brave pilot flies nearer in the two cases.
+- **RKT-35:** The size of the ripple depends on the size of the group, on the habit of the pilot, and on the rockets that are left. A helicopter pilot does not launch the first pairs if the last run was accurate, or if a careful pilot is in much danger.
+- **RKT-36:** The pilot selects the direction of the next run: few defenses, and hills that hide the approach. The group must be visible from the launch distance.
+- **RKT-37:** Near strong defenses, a pilot often makes only one run and then leaves.
+- **RKT-38:** No pilot holds the nose completely still. A pilot with less skill aims less steadily and needs more time to correct.
+
+The table shows the usual values, without defenses and before these changes. In the test battles, helicopters launched from 1.5 to 2.9 km, airplanes from 1.8 to 3.7 km, and a ripple of AGR-18 had 6 to 24 rockets.
+
 | Value | Helicopter | Airplane | Real procedure |
 |---|---|---|---|
-| Start of the climb | 4 km | 5 km, pop-up only | Helicopter: 6 km |
-| Dive angle | 3 to 5° | 10 to 15° pop-up, 20 to 30° from height | Helicopter: 3 to 5°. Airplane: 5 to 45° at low altitude, 20 to 60° above it |
-| First launch | 2.5 km | 2.5 km | Helicopter: 5 km. Accuracy decreases beyond 1.0 to 1.2 km |
-| Break | 1 km | 0.8 km | Helicopter: 3 km |
+| Start of the climb | 4 km | Pop-up: as late as possible, near 6 km | Helicopter: 6 km |
+| Dive angle | 6° | 13° pop-up, 23° from height | Helicopter: 3 to 5°. Airplane: 5 to 45° at low altitude, 20 to 60° above it |
+| First launch | 2 km | 2.5 km | Helicopter: 5 km. Accuracy decreases beyond 1.0 to 1.2 km |
+| Break | After the ripple, or at 1 km | After the ripple, at 0.8 km, or at 1.2 km without a launch | Helicopter: 3 km |
 | AGR-18 in one run | 4, then 14 | 14 | Helicopter: at least two pairs, then at least five pairs |
 | AGR-24 in one run | 1, then 4 | 4 | - |
+| Next run | 50 to 130° from the last one | The same | A different direction each time |
+| Aim error after the impacts | 40% of the last one | The same | - |
 
-Our distances are shorter than the real ones, because the AGR-18 has a large spread: at 5 km, its circle has a radius of 50 m. All values of the first two columns are estimates. We adjust them in test battles.
+Our distances are shorter than the real ones, because the AGR-18 has a large spread. First we used 2.5 km and 4° for helicopters. The rockets arrived at a flat angle and landed up to 200 m from each other along the path.
+
+**Results of the test battles** (six trucks in an area of 80 x 40 m):
+
+| Value | Helicopter | Airplane |
+|---|---|---|
+| Center of a ripple from the center of the group | Usually less than 60 m, along the path | Less than 30 m |
+| Deviation of the rockets, along the path | 50 to 80 m | 15 to 35 m |
+| Time between two runs | 80 to 110 s | 45 to 60 s |
+
+- A helicopter that evades a missile stops its run. It starts again after that.
+- The cost is 0.02 ms for each picture with four helicopters.
+- The pilots who leave a place fly home and land, also with rockets left.
 
 Sources: [FM 1-140, Helicopter Gunnery, 1996](https://www.bits.de/NRANEU/others/amd-us-archive/FM1-140(96).pdf), sections 7-3 and 7-8. [FM 3-04.126, Attack Reconnaissance Helicopter Operations, 2007](https://aviation-assets.info/wp-content/uploads/fm-3-04-126-attack-reconnaissance-helicopter-operations.pdf), sections 3-288 to 3-305 and table E-4. [JP 3-09.3, Close Air Support](https://www.bits.de/NRANEU/others/jp-doctrine/jp3_09_3ch1.pdf), chapter V.
 
@@ -183,7 +206,7 @@ Sources: [FM 1-140, Helicopter Gunnery, 1996](https://www.bits.de/NRANEU/others/
 | AI: smallest group for an unguided ripple | 1 | 3 | One guided rocket is better for one vehicle |
 | AI: quantity in an unguided ripple | 14 | 4 | One attack must not use all rockets |
 | AI: maximum armor tier in the game data | 3 | 7, original | Tier 3 includes light APCs and IFVs. Tier 4 and more are heavy IFVs, anti-aircraft gun vehicles and tanks. |
-| AI: distance of an unguided ripple | 2.5 to 0.8 km | 2.5 to 0.8 km | Near enough for a small circle, and sufficient height to climb away |
+| AI airplanes: distance of an unguided ripple | 2.5 to 0.8 km | 2.5 to 0.8 km | Near enough for a small circle, and sufficient height to climb away |
 
 ### Kill distance
 
@@ -281,6 +304,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10�
 | Launch at a target that only a teammate lases. The rocket falls. | 4 |
 | Launch at trucks, armored vehicles and tanks. Compare the kill distances. | 15 |
 | Watch AI aircraft attack one tank and a group of trucks. | 16 to 21 |
+| Playground battle 16: watch the runs of AI helicopters and AI airplanes. | 26 to 38 |
 
 The pilot did these checks on 2026-12-29. After that, we measured the rockets again: see the [weapon tests](02-weapon-tests.md#ripples-of-rockets-2026-12-29).
 

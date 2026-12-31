@@ -15,6 +15,7 @@ namespace NOSim.Playground
     public class PlaygroundPlugin : BaseUnityPlugin
     {
         public const string Guid = "nosim.playground";
+        private const float UsualSkill = 1f, UsualBravery = 0.5f; // Of the AI pilots in the missions of the game
         private const string Name = "NOSim Playground";
         private const string ScenarioVariable = "NOSIM_SCENARIO"; // play.ps1 sets it: 1 is the first scenario.
         private const string RouteStart = "Unit Spawn";           // The game gives this name to a route that starts immediately.
@@ -206,7 +207,7 @@ namespace NOSim.Playground
             position.y = Mathf.Max(Land.GroundAt(position).y, center.y) + plane.Height;
             Vector3 heading = plane.Enemy ? -forward : forward;
             Aircraft aircraft = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(player, definition.unitPrefab, plane.Mixed ? Armory.LoadMixed(definition, plane.Weapons) : Armory.Load(definition, plane.Weapons), 0.8f, default, position.ToGlobalPosition(),
-                Quaternion.LookRotation(heading), heading * plane.Speed, null, plane.Enemy ? enemies : friends, NewId(), 1f, 1f);
+                Quaternion.LookRotation(heading), heading * plane.Speed, null, plane.Enemy ? enemies : friends, NewId(), UsualSkill, UsualBravery);
             if (player != null) PlayerAircraft = aircraft;
             if (plane.Enemy) tracked.Add(aircraft);
             StartCoroutine(MakeReady(aircraft, plane));

@@ -58,6 +58,8 @@ namespace NOSim.Playground
         private static readonly string[] ifritNuclear = { Arms.Cannon35, Arms.GpoN, Arms.MmrS3 };
         private static readonly string[] chicane18 = { Arms.Cannon30, Arms.Agr18, Arms.IrmS1 };
 
+        private static readonly string[] chicane24 = { Arms.Cannon30, Arms.Agr24, Arms.IrmS1 };
+
         internal static readonly Scenario[] All =
         {
             new Scenario
@@ -370,6 +372,31 @@ namespace NOSim.Playground
                 },
                 Player = new Plane { Type = Planes.Ifrit, Weapons = ifritNuclear, Distance = 16000f, Height = 3000f, Speed = 260f },
                 Groups = new[] { new Group { Unit = Ground.Tank, Count = 16, Spacing = 150f }, new Group { Unit = Ground.Truck, Count = 9, Spacing = 300f, Right = 1200f } }
+            },
+            new Scenario
+            {
+                Title = "Rockets: AI runs",
+                Steps = new[]
+                {
+                    "Do not attack. Watch the AI aircraft from outside, or fly behind them.",
+                    "Helicopters: they come low, launch two pairs, correct, and launch a ripple. Then they turn away before the target.",
+                    "Airplanes: near the air defense at the right, they come low and climb late. At the left, they dive from a larger height.",
+                    "Do the pilots act like different persons? Some fly near, others launch from far away or leave after one run."
+                },
+                Player = new Plane { Type = Planes.Compass, Weapons = compass18, Distance = 9000f, Height = 1500f, Speed = 200f },
+                Others = new[]
+                {
+                    new Plane { Type = Planes.Chicane, Weapons = chicane18, Distance = 5500f, Height = 150f, Speed = 50f, Side = -900f },
+                    new Plane { Type = Planes.Chicane, Weapons = chicane24, Distance = 6500f, Height = 150f, Speed = 50f, Side = -300f },
+                    new Plane { Type = Planes.Compass, Weapons = compass18, Distance = 11000f, Height = 1500f, Speed = 200f, Side = 1500f },
+                    new Plane { Type = Planes.Brawler, Weapons = brawler24, Distance = 13000f, Height = 1500f, Speed = 180f, Side = -1500f }
+                },
+                Groups = new[]
+                {
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 40f, Right = -900f },
+                    new Group { Unit = Ground.Truck, Count = 9, Spacing = 40f, Right = 900f, Forward = 2500f },
+                    new Group { Unit = Ground.AntiAirGun, Right = 1100f, Forward = 2700f }
+                }
             }
         };
     }
