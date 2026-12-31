@@ -121,8 +121,11 @@ namespace NOSim.Clips
             Copy(targetView, new Rect(0f, 0f, 1f, 1f), TargetHeight, 0);
 
             File.WriteAllBytes(Path.Combine(folder, string.Format(PictureName, count++)), picture.EncodeToJPG(Quality));
-            notes.WriteLine(string.Join("|", pilot.Trigger ? 1 : 0, IsFast ? FastFactor : 1, pilot.Part, lens ? 1 : 0, Places(watched.Where(u => u != null && !u.disabled)), Places(pilot.InFlight)));
+            notes.WriteLine(string.Join("|", pilot.Trigger ? 1 : 0, IsFast ? FastFactor : 1, pilot.Part, lens ? 1 : 0, Count, Places(watched.Where(u => u != null && !u.disabled)), Places(pilot.InFlight)));
         }
+
+        /// <summary>For a comparison of the pace: seconds, launches, and destroyed targets</summary>
+        private string Count => clip.HasCount ? $"{Mathf.FloorToInt(Time.time - start)},{pilot.Launched},{watched.Count(u => u == null || u.disabled)},{watched.Length}" : string.Empty;
 
         /// <summary>The places of the units in the second view, in pixels from its top left corner.</summary>
         private string Places(IEnumerable<Unit> units) => string.Join(";", units

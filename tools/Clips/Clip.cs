@@ -34,6 +34,8 @@ namespace NOSim.Clips
         internal bool CameraFollows;
         /// <summary>Shows the symbol of the selected target larger, in a corner.</summary>
         internal bool HasLens;
+        /// <summary>Shows the time, the launches and the destroyed targets, to compare the pace.</summary>
+        internal bool HasCount;
         /// <summary>The part of the clip that plays faster, in seconds from its start.</summary>
         internal float FastFrom, FastTo;
         internal Func<Pilot, IEnumerator> Fly;
@@ -44,6 +46,25 @@ namespace NOSim.Clips
 
         internal static readonly Clip[] All =
         {
+            new Clip
+            {
+                Name = "pace-agm-48",
+                HasCount = true,
+                HasLens = true,
+                Player = new Plane { Type = Planes.Compass, Weapons = new[] { Arms.Cannon25, Arms.Agm48, Arms.MmrS3 }, Distance = 11400f, Height = 1500f, Speed = 200f, Side = Field },
+                Groups = new[] { new Group { Unit = Ground.FightingVehicle, Count = 4, Spacing = 100f, Right = Field } },
+                Parts = new[]
+                {
+                    new Part
+                    {
+                        Base = "Four targets selected. One press launches four missiles.",
+                        Added = "One target at a time: lock, launch, lase until HANDOFF, next target.",
+                        Watched = Ground.FightingVehicle,
+                        CameraPlace = new Vector3(160f, 45f, -80f)
+                    }
+                },
+                Fly = FourVehicles
+            },
             new Clip
             {
                 Name = "core-symbols",
@@ -664,13 +685,33 @@ namespace NOSim.Clips
         }
 
         /// <summary>Two vehicles, one after the other.</summary>
-        private static IEnumerator LaserMissiles(Pilot pilot)
+        private static IEnumerator LaserMissiles(Pilot pilot) => LaserMissiles(pilot, 2);
+
+        private static IEnumerator FourVehicles(Pilot pilot)
+        {
+            const float launchDistance = 9800f; // The same as with the mod: there, the launch range is 10 km.
+            if (pilot.HasMod) return LaserMissiles(pilot, 4);
+            return All();
+
+            IEnumerator All()
+            {
+                List<Unit> vehicles = pilot.Enemies(Ground.FightingVehicle);
+                pilot.Select(vehicles.ToArray());
+                pilot.PointAt(vehicles[0]);
+                yield return new WaitUntil(() => pilot.DistanceTo(vehicles[0]) < launchDistance);
+                yield return pilot.Press(0.05f);
+                pilot.Break(110f, 0f);
+                yield return pilot.WaitForWeapons(LongestFlight);
+            }
+        }
+
+        private static IEnumerator LaserMissiles(Pilot pilot, int count)
         {
             const string locked = "LOCK", handoff = "HANDOFF";
             const float longestWait = 14f, press = 0.4f;
             List<Unit> vehicles = pilot.Enemies(Ground.FightingVehicle);
             yield return new WaitForSeconds(0.5f);
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < count; i++)
             {
                 Unit target = vehicles[i];
                 pilot.Select(target);

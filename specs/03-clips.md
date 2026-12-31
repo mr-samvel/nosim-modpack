@@ -71,7 +71,21 @@ A clip with more than one line has one part for each line.
 
 These features have no clip: the sounds (a clip has no sound), the weaker CRAM and the AI pilots (one clip cannot show an average), the GPO-2P and the helicopter weapons.
 
-## 6. How to record
+## 6. Comparison of the pace
+
+The goal of the mod is a slower and more realistic battle with fewer missiles in the air. The clips above show single features. These clips show the full work for the same task in the two games.
+The top line also shows the time, the launches and the destroyed targets.
+
+| Clip | Task | State |
+|---|---|---|
+| `pace-agm-48` | Destroy four vehicles with the AGM-48 | Recorded as the example |
+| `pace-agm-68` | Destroy four tanks, two of them behind a hill | Plan |
+| `pace-rockets` | Destroy a truck group and two tanks with rockets | Plan |
+| `pace-bombs` | Destroy a hard shelter and a row of trucks with bombs | Plan |
+| `pace-defense` | Attack a group with air defenses | Plan |
+| `pace-battle` | AI pilots of the two sides fight for three minutes, from outside. The count is the missiles in the air. | Plan |
+
+## 7. How to record
 
 `record.ps1 -Clip bombs-level` starts the two hidden games and puts the pictures together. It needs Python with the package Pillow.
 Do not fly at the same time. A new clip is one entry in `tools\Clips\Clip.cs`.

@@ -24,7 +24,7 @@ Thus a pilot can attack many targets at long range, one immediately after the ot
 2. **Each aircraft supports its own attack.** A lock comes from the sensors of the aircraft or of the weapon. A teammate can help only with a specified action, such as laser designation.
 3. **Each weapon has one clear role.** If two weapons do the same job in the same way, we change one of them.
 4. **The HUD shows the reason.** If the pilot cannot launch, the HUD tells the pilot why.
-5. **The HUD shows less.** It shows only the data that the pilot needs for the current task.
+5. **The HUD shows less.** It shows only the data that the pilot needs for the current task. The information is in the symbols, not in text.
 6. **AI pilots obey the same rules.**
 7. **Unchanged means unchanged.** If we have no module for a weapon, it operates as in the original game. Only the defenses of Core are different.
 

@@ -33,9 +33,16 @@ def load(folder):
 
 
 def read(line):
-    trigger, speed, part, lens, targets, weapons = line.split("|")
+    trigger, speed, part, lens, count, targets, weapons = line.split("|")
     places = lambda text: [tuple(map(int, p.split(","))) for p in text.split(";") if p]
-    return trigger == "1", int(speed), int(part), lens == "1", places(targets), places(weapons)
+    return trigger == "1", int(speed), int(part), lens == "1", describe(count), places(targets), places(weapons)
+
+
+def describe(count):
+    if not count:
+        return ""
+    seconds, launched, destroyed, targets = map(int, count.split(","))
+    return f"{seconds // 60}:{seconds % 60:02}     launched {launched}     destroyed {destroyed} of {targets}"
 
 
 def mark(image, targets, weapons):
@@ -52,19 +59,19 @@ def mark(image, targets, weapons):
 def frame(sides, captions, number, fonts):
     pictures = [side[min(number, len(side) - 1)] for side in sides]
     images = [Image.open(path) for path, *_ in pictures]
-    for image, (_, _, _, _, lens, targets, weapons) in zip(images, pictures):
+    for image, (_, _, _, _, lens, _, targets, weapons) in zip(images, pictures):
         mark(image, targets, weapons)
         if lens:
             ImageDraw.Draw(image).rectangle((0, 0, LENS[0], LENS[1]), outline=TEXT, width=2)
     width, height = images[0].size
     canvas = Image.new("RGB", (width * 2 + GAP, height + BAR * 2), BACK)
     draw = ImageDraw.Draw(canvas)
-    for i, (image, title, lines, (_, pressed, speed, part, *_)) in enumerate(zip(images, TITLES, captions, pictures)):
+    for i, (image, title, lines, (_, pressed, speed, part, _, count, *_)) in enumerate(zip(images, TITLES, captions, pictures)):
         left = i * (width + GAP)
         canvas.paste(image, (left, BAR))
         draw.text((left + 10, BAR / 2), title, TEXT, fonts[0], anchor="lm")
-        if speed > 1:
-            draw.text((left + width / 2, BAR / 2), f"speed x{speed}", TEXT, fonts[1], anchor="mm")
+        middle = "     ".join(filter(None, [count, f"speed x{speed}" if speed > 1 else ""]))
+        draw.text((left + width / 2, BAR / 2), middle, TEXT, fonts[1], anchor="mm")
         draw.text((left + 10, BAR + height + BAR / 2), lines[part], TEXT, fonts[1], anchor="lm")
         # The viewer cannot see the hand of the pilot.
         color = ON if pressed else OFF
