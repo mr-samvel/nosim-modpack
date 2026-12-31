@@ -5,8 +5,6 @@ namespace NOSim.Core
     /// <summary>CORE-46: AI pilots make errors when they aim unguided weapons, as a person does.</summary>
     public static class AiAim
     {
-        private const float LeastSkill = 0.3f; // Without a limit, the error of a bad pilot has no end.
-
         /// <summary>A random error on the ground, in all directions.</summary>
         /// <param name="averageError">The average size in meters, for a pilot with full skill.</param>
         public static Vector3 RandomOffset(Aircraft aircraft, float averageError)
@@ -22,7 +20,7 @@ namespace NOSim.Core
             const float deviationOfAverage = 1.2533f; // Of a normal distribution
             const float largest = 4f; // The function of the game has no limit.
             float size = Mathf.Clamp(GaussianRandom.NormalRandom(deviationOfAverage), -largest, largest);
-            return size * averageError / Mathf.Max(aircraft.skill, LeastSkill);
+            return size * averageError / AiStyle.Get(aircraft).Skill;
         }
     }
 }

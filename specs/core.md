@@ -106,6 +106,16 @@ Core changes the strength of defenses, because all weapon modules need the same 
 
 - **CORE-46:** AI pilots make errors when they aim unguided weapons, as a person does. Each attack gets a random error. A pilot with less skill gets a larger one.
 
+### Person of an AI pilot
+
+The original game gives almost all AI pilots the same skill (1.0) and bravery (0.5). Thus they would all act in the same way.
+
+- **CORE-50:** Each AI pilot is a different person. The pilot gets a small change of skill and bravery, and habits, for the full flight. Each decision also varies a little.
+- **CORE-51:** An AI pilot judges the danger of a place from the known air defenses near it. A brave pilot accepts more danger.
+- **CORE-52:** An AI pilot can decide to leave a place. For four minutes, the pilot does not select targets there. Without other targets, the pilot flies home.
+
+All modules can use these rules.
+
 ## 4. HUD
 
 ### Symbols
