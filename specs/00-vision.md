@@ -41,7 +41,7 @@ All modules need Core.
 | Later | HUD | Gauges, such as speed, altitude, fuel and throttle |
 | 3 | Bombs | Unguided, glide, laser-guided and nuclear bombs |
 | Later | Air-to-air | Radar and infrared missiles |
-| Later | Anti-radiation | ARAD-116 |
+| Later | [Anti-radiation](anti-radiation.md) | ARAD-116, and how AI aircraft suppress air defenses |
 | Later | Standoff | Cruise, anti-ship and ballistic missiles |
 | Later | Tempo | Quantity of units, reinforcements, limits for AI aircraft |
 

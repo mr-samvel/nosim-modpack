@@ -169,6 +169,15 @@ The game includes these armed units in "buildings", with the type `DEF`: anti-ai
 - If one missile is not sufficient for a target, the AI launches more missiles at it.
 - The AI can launch again after 2.5 seconds.
 
+### Selection of targets and weapons
+
+- The AI gives points to each known enemy with each weapon on board, and selects the best pair: weapon value for the target type x (1 + threat to aircraft) / distance.
+- At the same distance, a radar SAM or a radar gets 2.0 times the points of a truck, an infrared SAM or an anti-aircraft gun 1.7, and a tank 1.2.
+- If a different aircraft already attacks the target, the part for the threat becomes smaller.
+- A weapon that needs no view and flies more than 10 km gets 100 times the points. Thus the AI uses it first, also on targets of little value.
+- The AI does not compare the range of its weapon with the range of the defense. In two tests, an FS-20 attacked a radar with AGR-24 rockets and was shot down.
+- The game selects the type of a new AI aircraft and its standard set of weapons at random. The enemy units have no effect on this.
+
 ### Defense against missiles
 
 - Each turret or launcher attacks one target at a time. A RAM-45 or R9 launcher waits 4 seconds between launches.
