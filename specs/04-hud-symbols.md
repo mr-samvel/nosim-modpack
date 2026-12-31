@@ -18,7 +18,7 @@ A pilot who knows the symbols of one weapon must understand all others. Thus com
 
 - **HUD-1:** The HUD shows one launch text at a time. It has three words or less, and one line.
 - **HUD-2:** The launch text has no numbers.
-- **HUD-3:** The large cross means that a target is selected, but the weapon cannot attack it now. This rule is the same for all weapons.
+- **HUD-3:** The large cross means that a target is selected, but the weapon cannot attack it now. A press of the trigger does not launch. This rule is the same for all weapons.
 - **HUD-4:** With `OUT OF ARC`, a line from the nose points to the target.
 - **HUD-5:** A selected friend has a small cross on its symbol.
 - **HUD-6:** The launch text of all weapons has one fixed place at the top. No text moves with the sight. The distance to the impact point is not a launch text and stays at the sight.

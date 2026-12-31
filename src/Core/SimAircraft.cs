@@ -44,6 +44,12 @@ namespace NOSim.Core
         /// <summary>The weapon can guide itself to the target. For a weapon with a lock, this is the lock.</summary>
         public bool Ready => Locked || conditionsSatisfied;
         public Unit LockTarget => lockTarget;
+        /// <summary>HUD-3: if it is false, the HUD shows the large cross and the trigger does not launch.</summary>
+        internal bool CanLaunch(WeaponRules rules)
+        {
+            if (rules.HasLock) return Locked;
+            return !rules.ObeysConditions || lockTarget == null || conditionsSatisfied || !IsLocal; // An AI pilot also launches unguided rockets at its target.
+        }
         public LaunchCue Cue { get; private set; } = LaunchCue.None;
         public bool RecentlyRefused => Time.timeSinceLevelLoad - lastRefused < RefusedTime;
         public bool IsLocal => GameManager.IsLocalAircraft(Aircraft);
@@ -218,7 +224,7 @@ namespace NOSim.Core
             if (Aircraft.remoteSim) return true;
 
             UpdateLock(TargetSearch.Newest(Aircraft));
-            IsLaunchPermitted = Locked || !rules.HasLock;
+            IsLaunchPermitted = CanLaunch(rules);
             bool starts = !IsLocal || !triggerHeld;
             if (starts)
             {

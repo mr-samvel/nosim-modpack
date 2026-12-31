@@ -66,6 +66,7 @@ namespace NOSim.Rockets
         }
 
         public override bool HasLock => false;
+        public override bool ObeysConditions => Guided; // RKT-24
         public override LaunchCue NoTargetCue => SightCue;
         public override LaunchCue ReadyCue => Guided ? base.ReadyCue : SightCue;
 
@@ -105,7 +106,7 @@ namespace NOSim.Rockets
             return Quaternion.AngleAxis(error.magnitude * deviation, attitude * error);
         }
 
-        /// <summary>For rockets, the result is only advice (RKT-3).</summary>
+        /// <summary>The AGR-18 has no conditions (RKT-3).</summary>
         protected override LaunchCondition[] Conditions => Guided ? laserConditions : LaunchConditions.None;
 
         private static float LargestAngle(in LaunchSituation situation) =>

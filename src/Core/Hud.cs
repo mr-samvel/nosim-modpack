@@ -90,7 +90,7 @@ namespace NOSim.Core
             TextMeshPro ___targetText, float ___minTargetDist, float ___maxTargetDist)
         {
             if (Weapons.Get(___weaponStation)?.HasOwnHud == true) return; // Its sight uses these parts.
-            if (Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).Ready;
+            if (Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).CanLaunch(Weapons.Get(___weaponStation));
             if (!___hidden && PhysicalHUDRoot.CanUpdateText) distance.Write(___targetText, ___minTargetDist, ___maxTargetDist);
             LocatorLine.Draw(__instance, aircraft, ___hint);
         }
@@ -147,7 +147,7 @@ namespace NOSim.Core
                 return;
             }
             // HUD-3: the cross is the same for all weapons with a selected target.
-            if (LaunchText.Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).Ready;
+            if (LaunchText.Show(aircraft, ___weaponStation, ___hint) && !___hidden) ___noShoot.enabled = !SimAircraft.Get(aircraft).CanLaunch(rules);
             Sights.Show(__instance, aircraft, ___weaponStation, rules);
             LocatorLine.Draw(__instance, aircraft, ___hint);
         }

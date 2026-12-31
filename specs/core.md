@@ -52,7 +52,7 @@ Core does not change how sensors detect targets. It only shows the source and th
 
 | Value | Meaning |
 |---|---|
-| Lock | Yes: the weapon launches only with a lock. No: the weapon has no lock, and it always launches. |
+| Lock | Yes: the weapon launches only with a lock. No: the weapon has no lock. It always launches, unless its module gives a different rule for a selected target. |
 | Lock conditions | The conditions for a lock, such as line of sight or a laser on the target |
 | Lock time, shortest and longest | The time that the conditions must stay satisfied before the lock. Each time that a lock starts, the time is a random value between these two. |
 | Hold time | The time that you must hold the trigger before the launch |
@@ -192,7 +192,7 @@ All weapons use the same symbols for the same situation. Each weapon can add its
 | Part | Rule |
 |---|---|
 | Launch text | One short text at the top, always at the same place |
-| Large cross | A target is selected, but the weapon cannot attack it now. A missile or a bomb does not leave. A rocket leaves, but without guidance. |
+| Large cross | A target is selected, but the weapon cannot attack it now. A press of the trigger does not launch. |
 | Range scale | The limits of the weapon, and an arrow with the distance to the target. With more than one target, the arrow becomes longer, and there are two distances. |
 | Target line | With `OUT OF ARC`, a line from the nose points to the target |
 | Countdown | At the right, below the range scale |
@@ -216,7 +216,7 @@ The HUD shows the first line that applies.
 | `SHOOT` | You can launch |
 
 - The HUD shows only causes that are lock conditions of the selected weapon.
-- For a weapon without a lock, the text is only advice. The module gives the texts that replace `NO TARGET` and `SHOOT`.
+- The module gives the texts that replace `NO TARGET` and `SHOOT`.
 - If you press the trigger and the launch is not permitted, the text changes to the warning color for a short time.
 - The range scale shows the shorter of two distances: the range of the missile and the range of the lock.
 

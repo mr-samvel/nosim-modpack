@@ -67,8 +67,9 @@ namespace NOSim.Core
     /// <summary>The values that a weapon module gives to Core (CORE-3).</summary>
     public abstract class WeaponRules
     {
-        /// <summary>A weapon without a lock always launches. The result of <see cref="Check"/> is then only advice for the pilot.</summary>
         public virtual bool HasLock => true;
+        /// <summary>For a weapon without a lock: true if the player can launch it at a selected target only while the conditions are satisfied. If false, the result of <see cref="Check"/> is only advice.</summary>
+        public virtual bool ObeysConditions => false;
         /// <summary>The target limit is this value, but not more than the quantity that the aircraft has left.</summary>
         public virtual int MaxTargets => 1;
         /// <summary>The sight of this weapon on this part of the HUD. Null: the weapon has no sight of our own.</summary>

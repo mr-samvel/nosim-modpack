@@ -53,7 +53,8 @@ We do not change:
 | Guided, one short press | - | 1 rocket |
 | Guided, held trigger | - | 1 more rocket at each long interval |
 
-- **RKT-3:** There is no lock. The rocket always launches, also without a laser and without line of sight.
+- **RKT-3:** There is no lock. Without a selected target, the rocket always launches. The AGR-18 also launches with one.
+- **RKT-24:** With a selected target, the AGR-24 launches only when the HUD shows `SHOOT`. With the large cross, a press does not launch. To launch without guidance, remove the target.
 
 ### Laser guidance
 
@@ -94,7 +95,7 @@ These rules are for the AGR-24 only.
 The number below the sight is also the distance to the impact point.
 
 For an unguided launch, the sight replaces the launch text. Only these texts can appear: the two texts of RKT-14, and `FRIENDLY` if you selected a friend with the AGR-18.
-For the AGR-24 with a selected target, the text is the first cause of the [Core list](core.md#launch-text) that applies. The range scale and the large cross are the same as for missiles. The launch is always possible, also with the cross.
+For the AGR-24 with a selected target, the text is the first cause of the [Core list](core.md#launch-text) that applies. The range scale and the large cross are the same as for missiles. With the cross, a press does not launch (RKT-24).
 This module adds two texts:
 
 | Text | Cause |
@@ -231,6 +232,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Put the sight of the AGR-18 on a tank. Its symbol is not filled. With the AGR-24, it is filled. | 23 |
 | Dive at a group. The arc becomes shorter and goes past the two lines. | 22 |
 | Compare the flight of the two rockets. The AGR-18 falls more. | 20 |
+| With the AGR-24, select a target far to the side and press the trigger. Nothing launches. Remove the target and press again: one rocket launches. | 24 |
 | With the AGR-24, select a target at 5 km and hold the trigger. The sight goes away, and one rocket launches each 0.7 seconds. | 1, 2, 13 |
 | Launch at a selected target behind a hill. The rocket launches and hits the hill. | 3, 10 |
 | Launch before the laser is on the target. The rocket falls, then it follows the laser. | 5, 8 |
@@ -257,6 +259,7 @@ The pilot did these checks on 2026-12-29. After that, we measured the rockets ag
 | We rejected brackets without an arc, and a fall line as for bombs | The brackets do not show the distance. We keep the fall line for the Bombs module. |
 | Units in the circle are filled | The pilot sees how many targets the salvo can hit. Real sights do not have this. |
 | We rejected a constant motor for the guided AGR-24 | See the line above |
+| The cross blocks the AGR-24 | The cross must mean the same for all weapons. Before, the rocket always launched, and the text was only advice. |
 | The selected target sets guided or unguided for the AGR-24 | A key for the mode is one more control, and the pilot can forget its position |
 | The rockets have no lock | They only follow the laser |
 | The rockets do not use the laser of a teammate | The pilot must support the attack. The AGM-48 can still use it. |
