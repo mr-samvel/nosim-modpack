@@ -1,6 +1,6 @@
 # HUD: short texts
 
-**Status:** Agreed, 2026-12-31. Only the place of the countdown can still change (section 8).
+**Status:** Agreed, 2026-12-31, except the two questions in section 8.
 **Read first:** [Core](core.md#4-hud) and [Bombs](bombs.md#4-hud) for the HUD of today. After an agreement, we move these rules into those specs.
 
 ## 1. Purpose
@@ -93,7 +93,21 @@ We do not use these:
 | Lines are dashed if the impact point is outside of the HUD | We already have it |
 | Without a selected target, the pilot can mark a point on the ground, pull up, and the computer drops on that point | This is a new way to drop, not only a symbol. It is an idea for the Bombs module. |
 
-## 8. Question
+## 8. Questions
+
+### More than one target on the range scale
+
+Today, a bar shows the distance from the nearest to the farthest target. The pilot does not see where each target is. Proposal:
+
+![Range scale with more than one target](images/hud-6-targets.png)
+
+- **HUD-12:** The range scale has one mark for each selected target, in place of the bar. A filled mark is in reach, and an empty mark is not. If a target is in range but the bomb cannot turn to it, the mark is empty.
+- **HUD-13:** Marks that would overlap become one, with the number of targets. A filled and an empty mark do not merge.
+- **HUD-14:** Only the nearest target has its distance (HUD-10). After its bomb, a target goes off the scale.
+
+This applies to all weapons of our modules that accept more than one target. With one target, there is one mark.
+
+### Place of the countdown
 
 On the A-10, the time to the release is beside the solution cue, and it moves down with it. Do we want this in place of HUD-8? The [animation](images/hud-5-countdown.webp) shows the two.
 
