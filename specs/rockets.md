@@ -126,9 +126,39 @@ These rules are for airplanes. An AI helicopter uses the missile attack of the o
 - With the AGR-24, this operates. It launches one guided rocket at a time.
 - With the AGR-18, it is an open problem. The helicopter launches single rockets, but the AGR-18 has no guidance and needs a ripple. In a test of two minutes, two helicopters launched 2 rockets. In the original game, they launched 85.
 
-**Proposed, not agreed:**
+### Rocket runs (draft, 2026-12-31)
 
-- **RKT-26:** An AI helicopter launches the AGR-18 in a ripple. It flies at the target, puts the impact point on it, launches, and turns away.
+These rules make the unguided attacks of AI pilots similar to the real procedures. They change RKT-18.
+
+**All aircraft**
+
+- **RKT-26:** An attack is a run: approach, short dive, launch, break. The pilot breaks before the target and does not fly over it.
+- **RKT-27:** The next run comes from a different direction, at least 45° from the last one.
+- **RKT-28:** After the pilot sees the impacts, the aim error of the next ripple is smaller.
+
+**Helicopters**
+
+- **RKT-29:** The helicopter approaches low. It climbs only when it must see the target, then it starts a shallow dive.
+- **RKT-30:** In one run it launches two times. First it launches two pairs to see where they land. Then it corrects the aim and launches the ripple.
+- **RKT-31:** It breaks to one side and flies low until it is away. Then it starts the next run.
+
+**Airplanes**
+
+- **RKT-32:** An airplane launches one ripple in each run, because it is too fast to see the impacts and correct in the same run. It corrects in the next run.
+- **RKT-33:** Near enemy air defenses, the airplane approaches low, climbs near the target and dives (a pop-up attack). Without them, it dives from a larger height and at a steeper angle.
+
+| Value | Helicopter | Airplane | Real procedure |
+|---|---|---|---|
+| Start of the climb | 4 km | 5 km, pop-up only | Helicopter: 6 km |
+| Dive angle | 3 to 5° | 10 to 15° pop-up, 20 to 30° from height | Helicopter: 3 to 5°. Airplane: 5 to 45° at low altitude, 20 to 60° above it |
+| First launch | 2.5 km | 2.5 km | Helicopter: 5 km. Accuracy decreases beyond 1.0 to 1.2 km |
+| Break | 1 km | 0.8 km | Helicopter: 3 km |
+| AGR-18 in one run | 4, then 14 | 14 | Helicopter: at least two pairs, then at least five pairs |
+| AGR-24 in one run | 1, then 4 | 4 | - |
+
+Our distances are shorter than the real ones, because the AGR-18 has a large spread: at 5 km, its circle has a radius of 50 m. All values of the first two columns are estimates. We adjust them in test battles.
+
+Sources: [FM 1-140, Helicopter Gunnery, 1996](https://www.bits.de/NRANEU/others/amd-us-archive/FM1-140(96).pdf), sections 7-3 and 7-8. [FM 3-04.126, Attack Reconnaissance Helicopter Operations, 2007](https://aviation-assets.info/wp-content/uploads/fm-3-04-126-attack-reconnaissance-helicopter-operations.pdf), sections 3-288 to 3-305 and table E-4. [JP 3-09.3, Close Air Support](https://www.bits.de/NRANEU/others/jp-doctrine/jp3_09_3ch1.pdf), chapter V.
 
 ## 6. Numbers
 
