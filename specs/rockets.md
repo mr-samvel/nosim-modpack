@@ -55,6 +55,7 @@ We do not change:
 
 - **RKT-3:** There is no lock. Without a selected target, the rocket always launches. The AGR-18 also launches with one.
 - **RKT-24:** With a selected target, the AGR-24 launches only when the HUD shows `SHOOT`. With the large cross, a press does not launch. To launch without guidance, remove the target.
+- **RKT-25:** If the target of the AGR-24 is destroyed or removed while you hold the trigger, the launches stop. They continue if you select a new target. For an unguided launch, press the trigger again.
 
 ### Laser guidance
 
@@ -233,6 +234,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Dive at a group. The arc becomes shorter and goes past the two lines. | 22 |
 | Compare the flight of the two rockets. The AGR-18 falls more. | 20 |
 | With the AGR-24, select a target far to the side and press the trigger. Nothing launches. Remove the target and press again: one rocket launches. | 24 |
+| With the AGR-24, hold the trigger until the target is destroyed. The launches stop. Press again: they continue without guidance. | 25 |
 | With the AGR-24, select a target at 5 km and hold the trigger. The sight goes away, and one rocket launches each 0.7 seconds. | 1, 2, 13 |
 | Launch at a selected target behind a hill. The rocket launches and hits the hill. | 3, 10 |
 | Launch before the laser is on the target. The rocket falls, then it follows the laser. | 5, 8 |
@@ -259,6 +261,7 @@ The pilot did these checks on 2026-12-29. After that, we measured the rockets ag
 | We rejected brackets without an arc, and a fall line as for bombs | The brackets do not show the distance. We keep the fall line for the Bombs module. |
 | Units in the circle are filled | The pilot sees how many targets the salvo can hit. Real sights do not have this. |
 | We rejected a constant motor for the guided AGR-24 | See the line above |
+| A held trigger does not change from guided to unguided launches | Before, 8 more rockets left in 2.5 seconds after the target was destroyed. BMB-13 has the same rule for bombs. |
 | The cross blocks the AGR-24 | The cross must mean the same for all weapons. Before, the rocket always launched, and the text was only advice. |
 | The selected target sets guided or unguided for the AGR-24 | A key for the mode is one more control, and the pilot can forget its position |
 | The rockets have no lock | They only follow the laser |

@@ -28,7 +28,7 @@ namespace NOSim.Core
         private float lastCheck = -1000f, conditionsSince = -1f, lastGood = -1000f;
         private float lockChance; // 0 gives the shortest lock time, and 1 gives the longest one.
 
-        private bool triggerHeld;
+        private bool triggerHeld, pressHadTarget;
         private float holdStart, lastLaunch = -1000f, lastRefused = -1000f, lastLaserNote = -1000f;
 
         private Missile rangeMissile;
@@ -229,9 +229,12 @@ namespace NOSim.Core
             if (starts)
             {
                 holdStart = Time.timeSinceLevelLoad;
-                LaunchedThisPress = false;
+                LaunchedThisPress = pressHadTarget = false;
             }
+            pressHadTarget |= lockTarget != null;
             triggerHeld = IsLocal;
+            // RKT-25: a held trigger does not change from guided to unguided launches.
+            if (IsLocal && rules.ObeysConditions && pressHadTarget && (lockTarget == null || lockTarget.disabled)) return true;
             rules.Trigger(lockTarget != null).Pull(this, station, new TriggerPull(starts, Time.timeSinceLevelLoad - holdStart));
             return true;
         }
