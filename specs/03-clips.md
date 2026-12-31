@@ -1,7 +1,7 @@
 # Clips
 
-**Status:** Draft, 2026-12-30
-**Read first:** [Vision](00-vision.md) for the rule: we record a module only when it is finished.
+**Status:** On hold, 2026-12-31. We record all clips when the full modpack is finished.
+**Until then:** we add each idea for a clip to this list, and we do not record. The recorder is ready. The clips on the computer show an old HUD.
 
 ## 1. Purpose
 
@@ -43,6 +43,8 @@ The clips must look like real attack runs, as a player flies them.
 
 ## 5. Clips
 
+We recorded these clips one time as a trial. All of them need a new recording. The texts of `bombs-loft`, `bombs-steer`, `bombs-glide` and `rockets-agr24` must then agree with the [new HUD](04-hud-symbols.md).
+
 | Clip | Base game | NOSim |
 |---|---|---|
 | `core-symbols` | One symbol shape for all enemy ground units. | The shape shows the type and the sensor. A number shows a group. Far units are small. |
@@ -78,14 +80,26 @@ The top line also shows the time, the launches and the destroyed targets.
 
 | Clip | Task | State |
 |---|---|---|
-| `pace-agm-48` | Destroy four vehicles with the AGM-48 | Recorded as the example |
-| `pace-agm-68` | Destroy four tanks, two of them behind a hill | Plan |
-| `pace-rockets` | Destroy a truck group and two tanks with rockets | Plan |
-| `pace-bombs` | Destroy a hard shelter and a row of trucks with bombs | Plan |
-| `pace-defense` | Attack a group with air defenses | Plan |
-| `pace-battle` | AI pilots of the two sides fight for three minutes, from outside. The count is the missiles in the air. | Plan |
+| `pace-agm-48` | Destroy four vehicles with the AGM-48 | Trial recording |
+| `pace-agm-68` | Destroy four tanks, two of them behind a hill | Idea |
+| `pace-rockets` | Destroy a truck group and two tanks with rockets | Idea |
+| `pace-bombs` | Destroy a hard shelter and a row of trucks with bombs | Idea |
+| `pace-defense` | Attack a group with air defenses | Idea |
+| `pace-battle` | AI pilots of the two sides fight for three minutes, from outside. The count is the missiles in the air. | Idea |
 
-## 7. How to record
+## 7. More ideas
+
+| Clip | What it shows |
+|---|---|
+| `hud-range` | A target too far, in range and too near, with a missile, a rocket and a bomb. The symbols are the same. |
+| `hud-side` | A target far to the side. The line points to it, and the pilot turns to it. |
+| `hud-friend` | A friend is selected. Its symbol has a cross, and a press does not launch. |
+| `hud-impact` | Two missiles. One hits and its line flashes. A defense destroys the other one, and its line goes away. |
+| `bombs-staple` | A dive. The staple comes down the line until the bomb is too low. |
+| `rockets-stop` | The pilot holds the trigger of the AGR-24. The launches stop when the target is destroyed. |
+| Later modules | One clip for each new feature. We add the ideas when we write the module. |
+
+## 8. How to record
 
 `record.ps1 -Clip bombs-level` starts the two hidden games and puts the pictures together. It needs Python with the package Pillow.
 Do not fly at the same time. A new clip is one entry in `tools\Clips\Clip.cs`.
