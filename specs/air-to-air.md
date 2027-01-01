@@ -1,6 +1,6 @@
 # Air-to-air
 
-**Status:** Draft 4, 2027-01-01. There are open questions in [section 9](#9-decisions-and-questions).
+**Status:** Agreed, 2027-01-01. One detail of the HUD is open in [section 9](#9-decisions-and-questions).
 **Read first:** [Core](core.md) for the lock, the trigger and the HUD. [Game notes](01-game-notes.md#4-guidance) for the original guidance. [Weapon tests](02-weapon-tests.md#air-to-air-missiles-2026-12-29) for the results of the original missiles.
 
 ## 1. Purpose
@@ -127,6 +127,7 @@ We do not change the warnings of the game. They already agree with the real beha
 | The no-escape range is a thick part of the range scale | F-16 | Yes |
 | A diamond shows where the infrared seeker looks. With the helmet, the seeker follows the eyes of the pilot. | F-16 | Yes |
 | The time until the seeker of the missile starts | F-15, F-16, F/A-18 | Yes, we already have it in the missile status |
+| After the launch, a text with the time. The HUD has no mark at the target. The radar screen has one. | All four, the radar screen of the F-16 | The text, and a small dot, because we have no radar screen |
 | A line to a target that is not in view | F-16, F/A-18 | Yes, we already have it |
 | The optimum climb angle for a launch at long range | F-16 | No. Our missiles climb automatically. |
 | The type of the radar pulses, and the speed to the target | F-16, Su-27 and others | No. It gives no decision to the pilot in this game. |
@@ -141,7 +142,7 @@ Radar missiles:
 - **Open and full dots:** an open dot is a target without a missile. The next press launches at the open dots that have a lock.
 - **Flash:** a dot flashes when its target is 10° or less from the limit.
 - **Radar squares:** below the circle, one small square for each target that your radar can follow. A full square is a target that it supports now.
-- **Radar mark:** two small arcs at a supported target. They are green for your radar and blue for the radar of a friend.
+- **Support:** a supported target has a dot in its lock circle. The dot is green for your radar and blue for the radar of a friend. It goes away at the handoff (question 1).
 
 Infrared missiles:
 
@@ -151,7 +152,7 @@ Infrared missiles:
 All missiles of this module:
 
 - **Broken or full:** a broken circle means that the target can escape. A full circle means that it cannot. With more than one target, the circle is full only if this applies to all targets of the next press. The launch text has the same rule.
-- **Course:** as seen from above. Down means that the target flies to you. It shows the hot side and the correct moment to launch. With one target, it is an arrow below the range scale. With more than one, it is a triangle at each target.
+- **Course:** as seen from above. Down means that the target flies to you. It shows the hot side and the correct moment to launch. With one target, it is an arrow below the range scale. With more than one, it is a triangle at each target, with three directions only: down is hot, to the side is beam, up is cold. Beam is from 70° to 110°, as on the F-16.
 - **Range scale:** with more than one target, it shows the nearest and the farthest one, as for the other weapons.
 
 ### Lock symbol
@@ -254,7 +255,7 @@ We calculated the lock distances from the game data, for a target high above the
 | T/A-30, VT-7 | 59 km | 47 km | 29 km | 177 km | 12 km |
 | CI-22, A-19, VL-49, C-75 | More than 80 km | More than 65 km | More than 40 km | More than 250 km | 12 km |
 
-Targets at the same time (question 1):
+Targets at the same time:
 
 | Radar | View to each side | Targets | Reason |
 |---|---|---|---|
@@ -306,7 +307,7 @@ From behind, the energy of the missile is usually the limit, because the target 
 - The minimum ranges are from the game.
 - The AIM-9X is said to attack targets up to 90° from the nose. We measure which angle the IRM-S2 can really fly, and use the largest one that operates.
 
-### Goals for the strength (question 2)
+### Goals for the strength
 
 One missile, launched inside the no-escape range at an AI pilot who defends. How frequently the target is destroyed:
 
@@ -375,8 +376,9 @@ New parts:
 
 | | Question | Proposal |
 |---|---|---|
-| 1 | Do you agree with the quantity of targets for each radar? | 1, 2, 4, 6, and 8 for the C-75 |
-| 2 | Do you agree with the goals for the strength, and with flares that work only together with low power and a turn? | Yes. The pilot who defends must work, but can escape. |
+| 1 | How does a target show that your radar supports it? | A, the dot in the lock circle |
+
+![Options for the support](images/air-3-marks.png)
 
 ### Decisions
 
@@ -393,6 +395,10 @@ New parts:
 | We use the radar signal of the original game | It already makes a stealth aircraft difficult to see, and a target that flies across the path of the missile with a jammer |
 | The view of the radar for a supported target is larger than for the search | With 30°, a turn away from the enemy is almost not possible |
 | `SHOOT` means that the target cannot escape | The pilot sees the difference between a possible launch and a good launch |
+| The radar sets the quantity of targets: 1, 2, 4, 6, and 8 for the C-75 | A better radar is a real advantage of a better aircraft |
+| Flares operate well only together with low power and a turn | The pilot who defends must work, but can escape |
+| We rejected two arcs at each supported target | With several targets, there are too many symbols |
+| The triangle for the course has only three directions | The pilot needs only hot, beam or cold, and sees it quickly |
 | One circle shows the launch angle and the limit of the radar | The pilot learns one rule: keep the dot in the circle. A separate scale is not necessary. |
 | The course is an arrow below the range scale for one target, and a triangle at each target for more than one | One press launches at all targets, so one arrow is not sufficient |
 
@@ -401,7 +407,7 @@ New parts:
 | Fact | Source |
 |---|---|
 | HUD of the F-15C | [DCS F-15C manual](https://www.digitalcombatsimulator.com/upload/iblock/1ad/F-15C%20DCS%20Flaming%20Cliffs%20Flight%20Manual%20EN.pdf), pages 53 to 62 |
-| HUD of the F-16C, and the quantity of targets | [Falcon BMS weapon manual](https://cdn.falcon-bms.com/docs/4.37/TO%201F-16CMAM-34-1-1%20BMS.pdf), pages 607 to 640 |
+| HUD of the F-16C, and the quantity of targets | [Falcon BMS weapon manual](https://cdn.falcon-bms.com/docs/4.37/TO%201F-16CMAM-34-1-1%20BMS.pdf), pages 194, 223 and 607 to 640 |
 | HUD of the F/A-18C | [DCS F/A-18C manual](https://www.digitalcombatsimulator.com/upload/iblock/ea9/lxf69u2uk1fhqq7ndb55z9egzabe8hdg/DCS%20FA-18C%20Early%20Access%20Guide%20EN.pdf), pages 271 to 293 |
 | HUD of the Su-27. The R-27T needs a lock before the launch and has no datalink. | [DCS Su-27 manual](https://www.digitalcombatsimulator.com/upload/iblock/ed7/Su-27%20DCS%20Flaming%20Cliffs%20Flight%20Manual%20EN.pdf), pages 51 to 58 and 124 |
 | Drag of the real AIM-120: a flow simulation by a private group, with an error of 10%. We compared the area and the values of its page 40 with the game. | [AIM-120C-5 performance assessment](https://www.generalstaff.org/BBOW/Progs/FlySIM/AIM120C5-Performance-Assessment-rev2.pdf), pages 9 to 15 and 40 |
