@@ -142,7 +142,7 @@ Radar missiles:
 - **Open and full dots:** an open dot is a target without a missile. The next press launches at the open dots that have a lock.
 - **Flash:** a dot flashes when its target is 10° or less from the limit.
 - **Radar squares:** below the circle, one small square for each target that your radar can follow. A full square is a target that it supports now.
-- **Support:** a supported target has a dot in its lock circle. The dot is green for your radar and blue for the radar of a friend. It goes away at the handoff (question 1).
+- **Support:** a supported target has a dot in its lock circle. The dot is green for your radar and blue for the radar of a friend. It goes away at the handoff.
 
 Infrared missiles:
 
@@ -320,7 +320,7 @@ One missile, launched inside the no-escape range at an AI pilot who defends. How
 | AAM-36, own radar | 8% | 50 to 60% |
 | AAM-36, radar of a friend | 8% | 30 to 40% |
 
-The original values come from launches at 50% of the range. Before we change a value, we measure the original missiles again inside the no-escape range. Near the maximum range, a pilot who defends must usually escape.
+The original values come from launches at 50% of the range. Before we change a value, we measure the original missiles again at 70% of the no-escape range (part `air-close` of the test tool). Near the maximum range, a pilot who defends must usually escape.
 
 ## 7. Technical approach
 
@@ -376,9 +376,9 @@ New parts:
 
 | | Question | Proposal |
 |---|---|---|
-| 1 | How does a target show that your radar supports it? | A, the dot in the lock circle |
+| 1 | Today, each selected target without a lock has a small dot. With the new dot for the support, a dot has two meanings. Which solution do you select? | B: a selected target has no dot. It stays larger and has a different color than the others. Then each step adds one thing: square, circle, dot. This changes Core, and thus all weapons. |
 
-![Options for the support](images/air-3-marks.png)
+![Does the dot confuse?](images/air-4-dot.png)
 
 ### Decisions
 
@@ -397,7 +397,7 @@ New parts:
 | `SHOOT` means that the target cannot escape | The pilot sees the difference between a possible launch and a good launch |
 | The radar sets the quantity of targets: 1, 2, 4, 6, and 8 for the C-75 | A better radar is a real advantage of a better aircraft |
 | Flares operate well only together with low power and a turn | The pilot who defends must work, but can escape |
-| We rejected two arcs at each supported target | With several targets, there are too many symbols |
+| A dot in the lock circle shows the support | It needs no space outside the square. We rejected two arcs (too many symbols), a symbol that flashes (many flashes with several targets), and no mark (the pilot does not know which target needs the radar). |
 | The triangle for the course has only three directions | The pilot needs only hot, beam or cold, and sees it quickly |
 | One circle shows the launch angle and the limit of the radar | The pilot learns one rule: keep the dot in the circle. A separate scale is not necessary. |
 | The course is an arrow below the range scale for one target, and a triangle at each target for more than one | One press launches at all targets, so one arrow is not sufficient |
