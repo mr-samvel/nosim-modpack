@@ -17,7 +17,7 @@ namespace NOSim.Core
         }
 
         /// <summary>The height of the ground or the sea, in the local coordinates of the game.</summary>
-        private static float GroundAt(Vector3 place)
+        public static float GroundAt(Vector3 place)
         {
             float sea = Datum.LocalSeaY;
             Vector3 top = new Vector3(place.x, sea + SearchHeight, place.z);

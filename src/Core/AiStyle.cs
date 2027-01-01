@@ -10,6 +10,7 @@ namespace NOSim.Core
     public sealed class AiStyle : AircraftPart
     {
         private const float LeastSkill = 0.3f, SkillLoss = 0.25f, BraveryDeviation = 0.18f, HabitDeviation = 0.5f;
+        private const float RangeMargin = 500f; // Meters. The function of the game adds 20% to the range of a defense.
         private const float DeepInDefenses = 4000f; // Meters inside the range of a known air defense. From here, the danger does not increase.
 
         private static float lastAvoidanceEnd = -1000f;
@@ -36,6 +37,9 @@ namespace NOSim.Core
 
         /// <summary>How dangerous the known air defenses make this place: from 0 to 1.</summary>
         public float DangerAt(GlobalPosition place) => Mathf.Clamp01(CombatAI.GetSafeStandoffDist(place, Aircraft.NetworkHQ) / DeepInDefenses);
+
+        /// <summary>No known air defense can shoot at an aircraft at this place.</summary>
+        public bool IsOutOfRange(GlobalPosition place) => CombatAI.GetSafeStandoffDist(place, Aircraft.NetworkHQ) < RangeMargin;
 
         /// <summary>CORE-52: for some time, the pilot does not select targets near this place.</summary>
         public void Avoid(GlobalPosition place, float radius, float seconds)

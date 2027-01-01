@@ -137,6 +137,8 @@ RKT-17 is only for airplanes. For a guided attack, an AI helicopter uses the mis
 
 - **RKT-29:** The helicopter approaches low. It climbs only when it must see the target, then it starts a shallow dive.
 - **RKT-30:** In one run it launches two times. First it launches two pairs to see where they land. Then it corrects the aim and launches the ripple.
+- **RKT-39:** Near air defenses, a helicopter makes a bump attack. It stays low until just before the launch point, climbs only until it sees the target, and aims for some seconds only. It launches one ripple, also with a larger aim error, and then goes down immediately. If it gets no aim in this time, it breaks without a launch.
+- **RKT-40:** Proposed, built for a test: if the rockets reach farther than the air defenses, the pilot launches from outside their range with a raised nose. A very brave pilot does not do this and flies nearer.
 - **RKT-31:** It breaks to one side and flies low until it is away. Then it starts the next run.
 
 **Airplanes**
@@ -149,12 +151,23 @@ RKT-17 is only for airplanes. For a guided attack, an AI helicopter uses the mis
 The situation and the person ([CORE-50 to CORE-52](core.md#person-of-an-ai-pilot)) decide the values of each run. Thus two pilots do not make the same attack.
 
 - **RKT-34:** Near defenses, the pilot launches from farther away and breaks earlier. Without defenses, the pilot flies nearer. A brave pilot flies nearer in the two cases.
-- **RKT-35:** The size of the ripple depends on the size of the group, on the habit of the pilot, and on the rockets that are left. A helicopter pilot does not launch the first pairs if the last run was accurate, or if a careful pilot is in much danger.
+- **RKT-35:** The size of the ripple depends on the size of the group, on the habit of the pilot, and on the rockets that are left. A helicopter pilot does not launch the first pairs if the last run was accurate, and in a bump attack.
 - **RKT-36:** The pilot selects the direction of the next run: few defenses, and hills that hide the approach. The group must be visible from the launch distance.
 - **RKT-37:** Near strong defenses, a pilot often makes only one run and then leaves.
 - **RKT-38:** No pilot holds the nose completely still. A pilot with less skill aims less steadily and needs more time to correct.
 
-The table shows the usual values, without defenses and before these changes. In the test battles, helicopters launched from 1.5 to 2.9 km, airplanes from 1.8 to 3.7 km, and a ripple of AGR-18 had 6 to 24 rockets.
+**Bump attack, usual values**
+
+| Value | Into the range of the defenses | From outside their range (RKT-40) |
+|---|---|---|
+| Launch distance | 2 to 3 km | 100 to 250 m outside, 4.7 km at most |
+| Start of the climb | 300 m before the launch point | 900 m before the launch point |
+| Time to aim | 2 to 3 s, then also with a larger error | 5 to 9 s, with a small error |
+| Break without a launch | After 2.5 times this time, or 9 s without a view | The same, or when the helicopter enters the range |
+
+In low flight, the pilot flies over hills and bridges, and around towers and steep hills.
+
+**Usual values without defenses.** The table shows them before the decisions of the pilot. In the test battles, helicopters launched from 1.5 to 2.9 km, airplanes from 1.8 to 3.7 km, and a ripple of AGR-18 had 6 to 24 rockets.
 
 | Value | Helicopter | Airplane | Real procedure |
 |---|---|---|---|
@@ -177,8 +190,20 @@ Our distances are shorter than the real ones, because the AGR-18 has a large spr
 | Deviation of the rockets, along the path | 50 to 80 m | 15 to 35 m |
 | Time between two runs | 80 to 110 s | 45 to 60 s |
 
+**Results near air defenses** (the same battles before and after RKT-39 and RKT-40: four SAH-46 with AGR-18, six trucks and one defense vehicle, 200 s, 16 helicopters for each number):
+
+| Defense | | Helicopters lost | Trucks destroyed |
+|---|---|---|---|
+| Gun vehicle, range 4 km | Before | 15 | 5 of 24 |
+| | After | 1 | 5 of 24 |
+| Infrared missiles, range 10 km | Before | 7 | 9 of 24 |
+| | After | 5 | 5 of 24 |
+
+- Against the gun, most of the improvement comes from RKT-40. The bump attack alone did not help: all helicopters on flat ground were lost.
+- Against the missiles, the difference is too small to be sure. The rockets cannot reach farther than these missiles.
+- Near the gun, the pilots attack less frequently. In 200 s, 7 of 16 pilots launched.
 - A helicopter that evades a missile stops its run. It starts again after that.
-- The cost is 0.02 ms for each picture with four helicopters.
+- The cost is 0.03 ms for each picture with four helicopters.
 - The pilots who leave a place fly home and land, also with rockets left.
 
 Sources: [FM 1-140, Helicopter Gunnery, 1996](https://www.bits.de/NRANEU/others/amd-us-archive/FM1-140(96).pdf), sections 7-3 and 7-8. [FM 3-04.126, Attack Reconnaissance Helicopter Operations, 2007](https://aviation-assets.info/wp-content/uploads/fm-3-04-126-attack-reconnaissance-helicopter-operations.pdf), sections 3-288 to 3-305 and table E-4. [JP 3-09.3, Close Air Support](https://www.bits.de/NRANEU/others/jp-doctrine/jp3_09_3ch1.pdf), chapter V.
@@ -304,7 +329,7 @@ We calculated how many of five trucks a salvo destroys at 2 km, in a dive of 10Â
 | Launch at a target that only a teammate lases. The rocket falls. | 4 |
 | Launch at trucks, armored vehicles and tanks. Compare the kill distances. | 15 |
 | Watch AI aircraft attack one tank and a group of trucks. | 16 to 21 |
-| Playground battle 16: watch the runs of AI helicopters and AI airplanes. | 26 to 38 |
+| Playground battle 16: watch the runs of AI helicopters and AI airplanes. | 26 to 40 |
 
 The pilot did these checks on 2026-12-29. After that, we measured the rockets again: see the [weapon tests](02-weapon-tests.md#ripples-of-rockets-2026-12-29).
 
@@ -332,4 +357,4 @@ The pilot did these checks on 2026-12-29. After that, we measured the rockets ag
 | A rocket that you launched without a target also follows the laser, if it sees it (RKT-5) | All rockets thus have the same rule |
 | The kill distance of the AGR-24 against armored vehicles is 12 m | It is an estimate. The flight checks and the measurements can change it. |
 
-There are no open questions.
+**Open question:** do we keep RKT-40? Without it, the helicopters must fly into the range of the gun, and almost all are lost.
