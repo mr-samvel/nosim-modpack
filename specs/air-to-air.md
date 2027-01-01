@@ -1,6 +1,6 @@
 # Air-to-air
 
-**Status:** Agreed, 2027-01-01, except the new goals for the strength ([section 9](#9-decisions-and-questions))
+**Status:** Agreed, 2027-01-01
 **Read first:** [Core](core.md) for the lock, the trigger and the HUD. [Game notes](01-game-notes.md#4-guidance) for the original guidance. [Weapon tests](02-weapon-tests.md#air-to-air-missiles-2026-12-29) for the results of the original missiles.
 
 ## 1. Purpose
@@ -66,6 +66,12 @@ This lock is for the AAM-29 and the AAM-36. "Seeker" is here the small radar in 
 - **AIR-8:** The handoff occurs when the target is in the range of the missile seeker. This range is shorter for a target that is difficult to see for a radar. After the handoff, the missile does not need you.
 - **AIR-9:** If the missile has no support at the handoff, it looks for its target near the expected position. If it does not find it, it takes the nearest enemy aircraft in its view. It never takes a friend.
 
+### Radar seeker of the missile
+
+- **AIR-44:** If the seeker loses the signal after the handoff, the missile flies to the expected position: the last course and speed of the target. The error of this position increases with time. The seeker looks again and again, until the missile passes this position.
+- **AIR-45:** A target that flies across the path of the missile has almost no speed to the missile. Its signal is then the same as the signal of the ground, and the seeker loses it. This is the *notch*. The jammer makes the notch wider.
+- Thus a short notch does not save the target. A correct notch with a change of course can.
+
 ### More than one target
 
 - **AIR-10:** The radar of the aircraft sets the quantity of targets that it can follow at the same time ([section 6](#radars)). It follows the targets that you selected, and the targets of your missiles that need support.
@@ -101,7 +107,9 @@ This lock is for the IRM-S1, the IRM-S2 and the MMR-S3.
 
 ### Flares
 
-- **AIR-23:** A flare pulls the seeker away only for a moment. Then the seeker looks again and takes the hottest source in its view.
+- **AIR-23:** The seeker tests each flare one time, when the target ejects it. The flare can pull the seeker away. The chance is larger if the target has less heat on the side that the seeker sees.
+- **AIR-42:** A flare pulls the seeker only for a moment. Then the seeker looks again around the flare. If the target is still in its view, the missile follows the target again. If not, the missile lost it. Thus a flare from far away is usually not sufficient, and the last flares before the impact are the important ones.
+- **AIR-43:** The engine cools slowly for the seeker. A pilot who decreases the power late gets little help from it.
 - **AIR-24:** Thus three things together save the target: flares, low engine power, and a turn out of the view of the seeker. Each one alone helps less.
 - **AIR-25:** An infrared missile that lost its target does not select a different aircraft.
 
@@ -298,23 +306,22 @@ From behind, the energy of the missile is usually the limit, because the target 
 - The minimum ranges are from the game.
 - The AIM-9X is said to attack targets up to 90° from the nose. We measure which angle the IRM-S2 can really fly, and use the largest one that operates.
 
-### Flares
-
-The seeker compares the heat of a flare with the visible heat of the target. Each flare has a random strength, from half to one and a half times the value in the table.
+### Flares and notch
 
 | Value | Default | Comment |
 |---|---|---|
+| Chance of a flare that is as hot as the target | 2% | For each flare. A target ejects approximately 10 flares each second. |
 | Heat of a flare | 6 | An FS-12 from behind has 6 with low power and almost 20 with full power. From the front, it has 3 to 10. |
-| Effect time of a flare | 1.5 s | Its heat decreases to zero in this time |
+| Chance for a different heat | × (heat of the flare / heat of the target) ^ 1.5 | Two times the heat gives approximately one third of the chance |
 | Time at a flare | 0.6 s | Then the seeker looks again |
 | View of the seeker when it looks again | 5° | If the target is not in this view, the missile lost it |
-| Effect of flares, IRM-S1 | 1.3 | The simplest seeker |
-| Effect of flares, IRM-S2 | 1 | The reference |
-| Effect of flares, MMR-S3 | 0.5 | Its flight is longer, so the target uses more flares. With the value 1, it destroyed only 13% of the targets. |
+| Cooling time of an engine | 2.5 s | From full to low power. In the game, it is approximately 1 s. |
+| Effect of flares | One value for each missile | The IRM-S1 has the simplest seeker |
+| Notch without a jammer | Speed of the target to the missile below 15 m/s | With a jammer, the original signal of the game decides |
+| Error of the expected position | 10 m more in each second | |
 
+These are the first values. We change them until the results agree with the goals, and then write the final values here.
 ### Goals for the strength
-
-**Status: proposal. See [section 9](#9-decisions-and-questions).**
 
 How frequently one missile destroys an FS-12, launched at 70% of the no-escape range. The test is `air-matrix` of the [weapon tests](02-weapon-tests.md#air-to-air-missiles-each-defense-alone-and-together). The three numbers are for a target that flies to you (hot), across (beam) and away (cold) at the launch.
 
@@ -393,19 +400,14 @@ New parts:
 
 ## 9. Decisions and questions
 
-### Questions
-
-| | Question | Proposal |
-|---|---|---|
-| 1 | Do you agree with the goals in [section 6](#goals-for-the-strength)? They replace the one average for each missile. | Yes. The [measured values](02-weapon-tests.md#each-defense-alone-and-together-2027-01-01) are mostly 0% or 100%, which is not realistic. |
-| 2 | In the game, an engine cools from full to low power in approximately one second. Then, from behind, it is only as hot as one flare. How quickly must it cool? | For the seeker, the engine cools in approximately 5 seconds, as hot metal does. Low power then helps only a pilot who reacts early. |
-| 3 | Each flare is a new chance to pull the seeker away. A target uses 60 flares in a flight of 6 seconds, so the long flight from behind has the most chances. Must the quantity be so important? | No. The seeker decides one time for each second with flares, and not for each flare. |
-| 4 | If a radar missile loses the signal in a notch with a jammer, it almost never finds the target again. What must it do? | It flies to the expected position and looks again until it passes that position. Then a short notch does not save the target, but a correct one with a change of course does. |
-
 ### Decisions
 
 | Decision | Reason |
 |---|---|
+| The strength has goals for each defense and each course of the target | One average for each missile hides too much |
+| The seeker tests each flare, and not each second with flares | It is more realistic |
+| The engine cools in approximately 2.5 seconds for the seeker. We rejected 5 seconds. | 5 seconds is too long |
+| A radar missile that lost the signal flies to the expected position and looks again | If not, a notch with a jammer is a sure escape |
 | A selected target without a lock has no dot (option B in the picture) | If not, a dot has two meanings. This changes all weapons. |
 | The MMR-S3 is a MICA IR, not an R-27T | In the game it is 3.0 m long, has a mass of 100 kg, and steers with its engine. The MICA has 3.1 m and 112 kg. The R-27T is two times as heavy. |
 | The MMR-S3 launches only with a lock, as the R-27T does. The real MICA can also launch without one. | Without a lock, it would be a radar missile without a warning, and the target could not react |
