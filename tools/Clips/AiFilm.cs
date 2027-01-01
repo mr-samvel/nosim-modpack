@@ -24,7 +24,7 @@ namespace NOSim.Clips
 
         // Names of the parts of the Rockets module. The compiler cannot examine them.
         private const string HeloPilot = "HeloRocketPilot", PlanePilot = "RocketPilot", HeloPhase = "phase", PlanePhase = "attack", RunField = "run";
-        private const string Approach = "Approach", FirstPairs = "FirstPairs", WatchImpacts = "WatchImpacts", Ripple = "Ripple", Away = "Away", Area = "Area", NextRun = "NextRun";
+        private const string Approach = "Approach", FirstPairs = "FirstPairs", WatchImpacts = "WatchImpacts", Ripple = "Ripple", Bump = "Bump", Away = "Away", Area = "Area", NextRun = "NextRun";
 
         private string folder;
         private Aircraft aircraft;
@@ -131,7 +131,7 @@ namespace NOSim.Clips
             get
             {
                 if (Time.time - breakTime < AfterBreak || Time.time - lastLaunch < AfterBreak) return false;
-                return phase != WatchImpacts && !((phase == Area || phase == FirstPairs || phase == Ripple) && Distance < Plan<float>("LaunchDistance") + BeforeLaunch);
+                return phase != WatchImpacts && !((phase == Area || phase == FirstPairs || phase == Ripple || phase == Bump) && Distance < Plan<float>("LaunchDistance") + BeforeLaunch);
             }
         }
 
@@ -144,8 +144,11 @@ namespace NOSim.Clips
                 int rocketsNow = Plan<int>("RocketsLeft");
                 switch (phase)
                 {
-                    case Approach: return Distance < Plan<float>("LaunchDistance") + ClimbStart ? "Climbs to see the target." : "Flies low to the target.";
+                    case Approach: return !Plan<bool>("IsBump") && Distance < Plan<float>("LaunchDistance") + ClimbStart ? "Climbs to see the target." : "Flies low to the target.";
                     case FirstPairs: return $"Aims. Launches {Plan<int>("FirstRockets")} rockets first.";
+                    case Bump:
+                        if (Plan<bool>("Launched")) return $"Launches {Plan<int>("RippleRockets")} rockets.";
+                        return Distance < Plan<float>("LaunchDistance") ? "Aims for some seconds only." : Plan<bool>("StaysOutside") ? "Climbs outside the range of the defenses." : "Flies low to the launch point.";
                     case WatchImpacts: return "Watches the impacts and corrects the aim.";
                     case Ripple: return $"Aims and launches {Plan<int>("RippleRockets")} rockets.";
                     case Area:
