@@ -1,6 +1,6 @@
 # Air-to-air
 
-**Status:** Draft 2, 2027-01-01. There are open questions in [section 9](#9-decisions-and-questions).
+**Status:** Draft 3, 2027-01-01. There are open questions in [section 9](#9-decisions-and-questions).
 **Read first:** [Core](core.md) for the lock, the trigger and the HUD. [Game notes](01-game-notes.md#4-guidance) for the original guidance. [Weapon tests](02-weapon-tests.md#air-to-air-missiles-2026-12-29) for the results of the original missiles.
 
 ## 1. Purpose
@@ -24,7 +24,7 @@ The problems of the original game:
 
 We do not change:
 
-- the engine and the warhead of the missiles. Their speed already agrees with the real weapons ([section 6](#range-and-speed)).
+- the engine and the warhead of the missiles, with one exception: the engine of the AAM-36 ([section 6](#range-and-speed))
 - the quantity of missiles that an aircraft can carry
 - the flight models, and the strength of the radars and jammers
 - missiles that ground units and ships launch
@@ -41,7 +41,7 @@ We do not change:
 
 ### Infrared missile
 
-1. An FS-12 flies to you with low engine power. Your IRM-S2 sees it only at 6 km.
+1. An FS-12 flies to you with low engine power. Your IRM-S2 sees it only at 4 km.
 2. You turn behind it. Its engine is hot, and you hear the growl of the lock immediately.
 3. You launch and leave. The target uses flares, but it does not turn. The seeker finds it again.
 
@@ -68,14 +68,16 @@ This lock is for the AAM-29 and the AAM-36. "Seeker" is here the small radar in 
 
 ### More than one target
 
-- **AIR-10:** The radar of the aircraft sets the quantity of targets that you can select and support at the same time ([section 6](#radars)). One press launches one missile, at the selected target that has the fewest of your missiles.
-- **AIR-11:** You must support each missile. Thus all targets must stay in the view of the radar.
+- **AIR-10:** The radar of the aircraft sets the quantity of targets that you can select and support at the same time ([section 6](#radars)).
+- **AIR-11:** You must support each missile. Thus all supported targets must stay in the view of the radar.
 - **AIR-12:** A radar that can support only one target does not search for other targets during the support.
 - **AIR-13:** Your selection has no effect on missiles in flight.
+- **AIR-26:** One of the selected targets is the *next target*. One press launches one missile at it. It is the first one that you selected and that has no missile of yours. If all have one, it is the first one that you selected.
+- **AIR-27:** If the radar already supports its maximum, you can select a new target, but the launch must wait for the next handoff.
 
 ### Support by a friend
 
-These rules are for the AAM-36 (question 1).
+These rules are for the AAM-36.
 
 - **AIR-14:** The friend does nothing special. The support continues while the radar of the friend sees the target. It stops if the friend turns away, turns the radar off, or is shot down.
 - **AIR-15:** The friend supports the same quantity of targets as for its own missiles.
@@ -90,7 +92,8 @@ This lock is for the IRM-S1, the IRM-S2 and the MMR-S3.
 - **AIR-19:** The seeker range depends on the engine power of the target and on the side that you see. It is longest from behind and with full power.
 - **AIR-20:** An infrared missile needs no radar. After the launch, it needs no help.
 - **AIR-21:** These missiles accept one target, and one press launches one missile.
-- **AIR-22 (question 4):** Without a selected target, the seeker looks forward, in a circle on the HUD. If an enemy aircraft with sufficient heat comes into the circle, the seeker locks it, and you can launch immediately.
+- **AIR-22:** Without a selected target, the seeker looks forward, in a circle on the HUD. If an enemy aircraft with sufficient heat comes into the circle, the seeker locks it, and you can launch. Without a lock, the missile does not launch.
+- **AIR-28:** If you selected a target, the seeker prefers it, also outside the circle. While the seeker cannot see it, the seeker looks forward as in AIR-22 (question 3). It never takes a friend.
 
 ### Flares
 
@@ -116,7 +119,7 @@ We do not change the warnings of the game. They already agree with the real beha
 | A circle around the nose, and a dot for the target. The pilot keeps the dot in the circle. | F-15, F-16, F/A-18. The Su-27 has the dot without a circle. | Yes |
 | The form of the circle shows the no-escape range. On the F-16, it flashes. | F-16 | Yes, but broken or full in place of a flash |
 | The dot flashes near the limit of the radar | F/A-18 | Yes |
-| A mark for the course of the target, as seen from above | All four | Yes, on the symbol of the target |
+| A mark for the course of the target, as seen from above | All four | Yes, the arrow of the Su-27 |
 | The no-escape range is a thick part of the range scale | F-16 | Yes |
 | A diamond shows where the infrared seeker looks | F-16 | Yes |
 | The time until the seeker of the missile starts | F-15, F-16, F/A-18 | Yes, we already have it in the missile status |
@@ -128,24 +131,43 @@ We do not change the warnings of the game. They already agree with the real beha
 
 ![Our HUD](images/air-2-hud.png)
 
-- **Attack circle:** it is around the nose. The dot shows where the target is, compared with the nose. Before the launch, the edge of the circle is the launch angle. During the support, it is the limit of the radar. With more than one supported target, there are more dots.
-- **Broken or full:** a broken circle means that the target can escape. A full circle means that it cannot.
-- **Flash:** the dot flashes when the target is 10° or less from the limit.
-- **Lock symbol:** a circle in the square is a radar lock. A diamond in the square is an infrared lock.
-- **Course:** a triangle on the symbol of the selected aircraft, as seen from above. Down means that it flies to you. It shows the hot side and the correct moment to launch.
+- **Attack circle:** it is around the nose. A dot shows where the target is, compared with the nose. Before the launch, the edge of the circle is the launch angle. During the support, it is the limit of the radar.
+- **Broken or full:** a broken circle means that the next target can escape. A full circle means that it cannot.
+- **Flash:** a dot flashes when its target is 10° or less from the limit.
+- **Course:** an arrow below the range scale, as seen from above. Down means that the target flies to you. It shows the hot side and the correct moment to launch.
 - **Radar mark:** two small arcs at a supported target. They are green for your radar and blue for the radar of a friend.
+
+With more than one target:
+
+- **Next target:** the label with the type and the distance, the lock symbol, the range scale, the course, the launch text and the form of the circle always belong to the next target. Thus the HUD shows one answer: what does the next press do?
+- **Dots:** each selected or supported target has one. An open dot is a target that waits.
+- **Radar squares:** below the circle, one small square for each target that your radar can support. A full square is a target that it supports now.
+
+### Lock symbol
+
+The symbol in the square touches its sides. It tells who guides the missile (question 1):
+
+| Symbol | Meaning | For the pilot |
+|---|---|---|
+| Circle | The sensor of an aircraft guides the missile: radar or laser | Stay until the handoff |
+| Diamond | The missile sees the target itself: infrared, optical, or a radar missile at short range | Launch and leave |
+
+- For the air-to-air missiles, this is the same as "circle for radar, diamond for infrared".
+- The AGM-48 changes from the circle to the diamond when its own seeker sees the target. The pilot then knows that the laser is not necessary.
+- In a round datalink symbol, the lock circle is smaller, because it cannot touch the sides.
 
 | Text | Cause |
 |---|---|
 | `NO RADAR` | No radar that the missile can use sees the target, and the target is too far for the missile seeker |
 | `IN RANGE` | You have a lock and can launch, but the target can escape if it turns away |
 | `SHOOT` | You have a lock, and the target is inside the no-escape range (`NEZ` on the range scale) |
+| `RADAR FULL` | Your radar already supports its maximum of targets |
 
 The game already calculates the no-escape range. `NO RANGE`, `OUT OF ARC`, `NO LOS` and `LOCKING` have the same meaning as for other missiles.
 
 | Word in the missile status | Meaning | Work for the pilot |
 |---|---|---|
-| `RADAR` | The missile uses your radar. The time is the time to the handoff. | Keep the target in the circle |
+| `RADAR` | The missile uses your radar. The time is the time to the handoff. | Keep the dot in the circle |
 | `DATALINK` | The AAM-36 uses the radar of a friend. The time is the time to the handoff. | None, but the friend can stop the support |
 | `NO RADAR` | The support stopped. Warning color. | Turn back, or accept a less accurate missile |
 | `HANDOFF`, `SEEKER`, `SEARCH` | The same as for the [AGMs](agm.md#4-hud) | None |
@@ -168,22 +190,33 @@ Tactics for a pair of aircraft are not in this module. They come with the wingma
 
 ### Range and speed
 
-In the original game, the engines of the missiles are already realistic. Only the maximum range in the game data is too short. It limits the AI pilots and gives the launch range in the menus.
-We calculated the speed and the range from the engine and the drag, for an aircraft at 900 km/h and a target that flies to it at the same speed. We did not fly these launches.
+- **AIR-40:** The energy of the missile gives its range. Altitude, speed and the course of the target are thus important, and there is no fixed maximum.
+- **AIR-41:** At 5 km altitude, the range stays near the value of the original game, because the maps are small. A launch from a high altitude reaches farther, and a launch from a low altitude reaches less far. This is the reward for a pilot who flies high, where the enemy radars see the aircraft.
 
-| Missile | Top speed, calculated | Top speed, real | Range in the game data | Range, calculated: at 10 km / at 1 km altitude | Maximum range, real |
+The engines of the original game are realistic, and without the fixed limit most missiles fly approximately two times as far as the game permits, at 5 km altitude. Thus we increase the drag. The AAM-36 also gets a shorter engine time, 40 seconds in place of 60.
+
+Range in km for a target that flies to you, with the two aircraft at 900 km/h. The second number is the no-escape range:
+
+| Missile | Original game, fixed | 1 km altitude | 5 km | 10 km | Real weapon, maximum |
 |---|---|---|---|---|---|
-| AAM-36 | Mach 5.2 / 3.2 | Mach 4 | 100 km | 150 km / 95 km | 120 to 200 km |
-| AAM-29 | Mach 4.6 / 3.7 | Mach 4 | 35 km | 110 km / 60 km | 105 km, newest version 160 km |
-| MMR-S3 | Mach 4.4 / 3.5 | Mach 4 | 15 km | 55 km / 25 km | 60 to 80 km |
-| IRM-S2 | Mach 3.4 / 2.8 | Mach 2.5 | 10 km | 35 km / 15 km | 35 km |
-| IRM-S1 | Mach 3.1 / 2.5 | Mach 2 to 2.7 | 5 km | 20 km / 9 km | 5 to 8 km |
+| AAM-36 | 100 | 55 / 21 | 68 / 28 | 91 / 42 | 120 to 200 |
+| AAM-29 | 35 | 26 / 9 | 35 / 13 | 55 / 20 | 105, newest version 160 |
+| MMR-S3 | 15 | 11 / 3 | 15 / 5 | 25 / 8 | 60 to 80 |
+| IRM-S2 | 10 | 7 / 2 | 10 / 3 | 17 / 5 | 35 |
+| IRM-S1 | 5 | 5 / 1 | 7 / 2 | 12 / 3 | 5 to 8 |
 
-- **AIR-40:** The fixed maximum range goes away. The energy of the missile gives the range, as the range scale already calculates it. Altitude, speed and the course of the target thus become important.
-- **AIR-41:** In most attacks, the lock is the limit, not the energy. A missile with a longer range does not permit a launch at a target that the sensors do not see.
-- The IRM-S1 is the exception. It is too good at high altitude, so it keeps a maximum of 8 km.
+| Missile | Drag | Top speed, 1 km to 10 km altitude | Top speed, real |
+|---|---|---|---|
+| AAM-36 | x 1.5 | Mach 2.6 to 4.6 | Mach 4 |
+| AAM-29 | x 2.8 | Mach 3.1 to 4.2 | Mach 4 |
+| MMR-S3 | x 2.4 | Mach 3.0 to 4.1 | Mach 4 |
+| IRM-S2 | x 2.0 | Mach 2.7 to 3.3 | Mach 2.5 |
+| IRM-S1 | x 1.8 | Mach 2.4 to 3.0 | Mach 2 to 2.7 |
 
-The real values are from open sources, which do not agree with each other. The official values are secret.
+- We calculated these values for a straight flight. We did not fly them. The final drag comes from tests in the game.
+- From behind, a missile reaches less than half of these distances.
+- The lock is a second limit. Against a fighter that is difficult to see, it is usually the shorter one.
+- The real values are from open sources, which do not agree with each other. The official values are secret.
 
 ### Radars
 
@@ -217,29 +250,30 @@ Targets at the same time (question 2):
 - For comparison: simulator manuals give up to 6 targets for the AIM-120 on the F-16, and open sources say that the radar of the Su-35 attacks 8 targets.
 - The CI-22, the A-19, the T/A-30 and the helicopters have no radar.
 
-Time of the support, estimated from the flight times of the weapon tests, head-on:
+Time of the support, calculated for a target that flies to you, at 5 km altitude:
 
 | Launch | Support | Flight |
 |---|---|---|
-| AAM-29 at an FS-20, 16 km | 9 s | 14 s |
-| AAM-29 at an FS-12, 30 km | 15 s | 25 s |
-| AAM-36 at an FS-12, 50 km | 35 s | 44 s |
-| AAM-36 at an A-19, 80 km | 54 s | 63 s |
+| AAM-29 at an FS-20, 16 km | 10 s | 14 s |
+| AAM-29 at an FS-12, 30 km | 16 s | 31 s |
+| AAM-36 at an FS-12, 50 km | 37 s | 47 s |
+| AAM-36 at an A-19, 65 km | 49 s | 64 s |
 
 ### Infrared seeker
 
-The seeker range is a reference range × the square root of the visible heat. The reference is an FS-12 with full power, from behind: 25 km for the MMR-S3, 16 km for the IRM-S2 and 6 km for the IRM-S1. The heat values are from the game. From low to full power:
+The seeker range is a reference range × the square root of the visible heat. The reference is an FS-12 with full power, from behind: 15 km for the MMR-S3, 10 km for the IRM-S2 and 5 km for the IRM-S1. These are the ranges of the original game. The heat values are also from the game. From low to full power:
 
 | Missile and target | From the front | From the side | From behind |
 |---|---|---|---|
-| IRM-S2, FS-12 | 6 to 11 km | 5 to 9 km | 9 to 16 km |
-| IRM-S2, FS-20 | 5 to 9 km | 4 to 7 km | 8 to 13 km |
-| IRM-S2, A-19 | 6 to 7 km | 5 to 6 km | 9 to 10 km |
-| MMR-S3, FS-12 | 10 to 18 km | 8 to 14 km | 14 to 25 km |
-| MMR-S3, FS-20 | 8 to 14 km | 7 to 11 km | 12 to 20 km |
-| IRM-S1, FS-12 | 2 to 4 km | 2 to 3 km | 3 to 6 km |
+| IRM-S2, FS-12 | 4 to 7 km | 3 to 6 km | 6 to 10 km |
+| IRM-S2, FS-20 | 3 to 6 km | 3 to 5 km | 5 to 8 km |
+| IRM-S2, A-19 | 4 km | 3 to 4 km | 6 km |
+| MMR-S3, FS-12 | 6 to 11 km | 5 to 9 km | 8 to 15 km |
+| MMR-S3, FS-20 | 5 to 8 km | 4 to 7 km | 7 to 12 km |
+| IRM-S1, FS-12 | 2 to 4 km | 2 to 3 km | 3 to 5 km |
 
-From behind, the energy of the missile is usually the limit, because the target flies away.
+- From behind, the energy of the missile is usually the limit, because the target flies away.
+- The circle for the search without a selection is 5° from the nose to each side.
 
 ### Launch
 
@@ -252,7 +286,7 @@ From behind, the energy of the missile is usually the limit, because the target 
 
 - The minimum ranges are from the game. The launch angle of the game is 30° for all, but it is advice only. The AIM-9X can attack targets far from the nose, so the IRM-S2 gets the largest angle. We measure this first.
 
-### Goals for the strength (question 3)
+### Goals for the strength (question 4)
 
 One missile, launched inside the no-escape range at an AI pilot who defends. How frequently the target is destroyed:
 
@@ -276,7 +310,9 @@ New parts:
 - **Radar support**, for each aircraft: which targets the radar follows, for whom, and with which signal. It is similar to the laser.
 - **Guidance phases:** radar support, then the seeker of the game.
 - **Heat of a target:** one function for the lock and for the flares.
+- **Next target:** for weapons with more than one target and one launch for each press. It goes into Core.
 - **Attack circle:** a sight for the missiles, with the parts of the other sights.
+- **Lock symbols:** the circle and the diamond are for all weapons, so this changes Core and the symbols of the AGMs and the AGR-24. We change those specs after your agreement.
 - **Air combat of an AI pilot:** one object for each aircraft, similar to the rocket runs.
 
 | Risk | Action |
@@ -286,7 +322,8 @@ New parts:
 | AI pilots fly to a target but do not get a lock | We examine this in the flight checks, as with the AGMs |
 | Fighters that are difficult to see find each other late, so the battles become close fights | This is the purpose. We look at the pace in flight. |
 | A C-75 with a radar makes the AAM-36 too strong | We measure battles with and without it. Then we decrease the quantity of targets first. |
-| A longer range changes how AI pilots select their weapons | We set the range for the AI separately, and examine which weapons they use |
+| The larger drag also changes missiles from ground units | We change it only for missiles that an aircraft launches |
+| The range changes how AI pilots select their weapons | The AI gets the range at its altitude. We examine which weapons they use. |
 | The signal test costs time in each frame | Some tests each second for the selected and supported targets only. We measure it. |
 
 ## 8. Flight checks
@@ -298,12 +335,14 @@ New parts:
 | Launch an AAM-29 from a T/A-30 at 10 km and at 4 km | 3 |
 | Launch, turn 50° away, and go back after the handoff. The support continues. | 5, 6, 8 |
 | Launch and turn away immediately. The missile flies to the expected position. | 7, 9 |
-| Select targets with a VT-7, an FS-12 and a KR-67. Launch at each one. | 10 to 13 |
+| Select targets with a VT-7, an FS-12 and a KR-67. Launch at each one. The label always shows the next target. | 10 to 13, 26 |
+| With an FS-12, launch at two targets and select a third one. `RADAR FULL` goes away at the handoff. | 27 |
 | Launch an AAM-36 with the radar of a friendly C-75. Destroy the C-75 during the flight. | 4, 14 to 17 |
 | Look for an infrared lock from the front, from the side and from behind, with low and full power of the target | 18, 19 |
-| Fly behind an enemy without a selection, and launch an IRM-S2 | 22 |
+| Fly behind an enemy without a selection. The diamond goes to the enemy, and the launch is possible. Without an enemy in the circle, it is not. | 22 |
+| Do the same with a friend in the circle, and with a selected target that is at the side or too far | 28 |
 | Defend against an infrared missile with flares only, and then with flares, low power and a turn | 23, 24 |
-| Launch at high and at low altitude, and compare the range scale | 40 |
+| Launch at high and at low altitude, and compare the distance that the missile flies with the range scale | 40, 41 |
 | Measure all missiles again with the cases of the weapon tests | 23, goals |
 | Watch AI pilots: two against two, four against four, and with different persons | 30 to 36 |
 
@@ -313,11 +352,10 @@ New parts:
 
 | | Question | Proposal |
 |---|---|---|
-| 1 | Is the support by a friend too strong for the AAM-36? | It is the design of the real missile, and AIR-14 to AIR-17 limit it. Somebody must always support the missile. The friend must come near to see a fighter: 18 km for an FS-20, or 53 km with a C-75. The position is less accurate, and the enemy can stop the support if it attacks the friend. |
+| 1 | What does the lock symbol tell? A: who guides the missile. B: which sensor, with four symbols. | A. The pilot already knows the sensor, because it depends on the weapon. "Must I stay or can I leave?" is the more important information, and two symbols are easier to see than four. |
 | 2 | Do you agree with the quantity of targets for each radar? | 1, 2, 4, 6, and 8 for the C-75 |
-| 3 | Do you agree with the goals for the strength, and with flares that work only together with low power and a turn? | Yes. The pilot who defends must work, but can escape. |
-| 4 | Do you agree with an infrared launch without a selected target (AIR-22)? | Yes. It is quick in a turning fight, and the F-15, the F-16 and the F/A-18 can do it. |
-| 5 | Which mark do you select for the course of the target, and do you agree with the attack circle? | A, the triangle on the symbol |
+| 3 | You selected a target, but the seeker of an infrared missile cannot see it. Can the seeker then take a different enemy in front of you? | Yes. The diamond and the label show clearly which one it is. |
+| 4 | Do you agree with the goals for the strength, and with flares that work only together with low power and a turn? | Yes. The pilot who defends must work, but can escape. |
 
 ### Decisions
 
@@ -325,13 +363,15 @@ New parts:
 |---|---|
 | The MMR-S3 is a MICA IR, not an R-27T | In the game it is 3.0 m long, has a mass of 100 kg, and steers with its engine. The MICA has 3.1 m and 112 kg. The R-27T is two times as heavy. |
 | The MMR-S3 launches only with a lock, as the R-27T does. The real MICA can also launch without one. | Without a lock, it would be a radar missile without a warning, and the target could not react |
-| The range comes from the energy of the missile | It agrees with the real weapons, and it makes altitude and speed important |
-| The speed of the missiles does not change | It is already near the real values |
+| The AAM-36 can use the radar of a friend, also of a C-75 | It is the design of the real missile. AIR-14 to AIR-17 limit it: somebody must always support the missile, and the enemy can attack the friend. |
+| The range comes from the energy of the missile, but stays shorter than the real one | Altitude and speed become important. The maps of the game are too small for the real ranges. |
+| Infrared missiles can launch without a selected target, but not without a lock | It is quick in a turning fight, and the F-15, the F-16 and the F/A-18 can do it |
 | We use the radar signal of the original game | It already makes a stealth aircraft difficult to see, and a target that flies across the path of the missile with a jammer |
 | The view of the radar for a supported target is larger than for the search | With 30°, a turn away from the enemy is almost not possible |
 | `SHOOT` means that the target cannot escape | The pilot sees the difference between a possible launch and a good launch |
 | One circle shows the launch angle and the limit of the radar | The pilot learns one rule: keep the dot in the circle. A separate scale is not necessary. |
-| We rejected a short line for the course of the target | It was not clear |
+| The course is an arrow below the range scale, as on the Su-27 | We rejected a short line, a triangle on the symbol, a triangle on the circle and a letter. With more than one target, the arrow belongs to the next target, as the scale does. |
+| The range scale shows only the next target | One press launches one missile. Bombs keep the longer arrow for all targets, because they drop on all of them. |
 
 ### Sources
 
