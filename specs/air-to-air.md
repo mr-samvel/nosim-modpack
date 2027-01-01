@@ -313,13 +313,13 @@ From behind, the energy of the missile is usually the limit, because the target 
 | Chance of a flare that is as hot as the target | 2% | For each flare. A target ejects approximately 10 flares each second. |
 | Heat of a flare | 6 | An FS-12 from behind has 6 with low power and almost 20 with full power. From the front, it has 3 to 10. |
 | Chance for a different heat | × (heat of the flare / heat of the target) ^ 1.5 | Two times the heat gives approximately one third of the chance |
-| Time at a flare | 1 s | Then the seeker looks again |
+| Time at a flare | IRM-S1 and MMR-S3: 1 s. IRM-S2: 1.5 s | Then the seeker looks again |
 | View of the seeker when it looks again | 5° | If the target is not in this view, the missile lost it |
 | Cooling time of an engine | 2.5 s | From full to low power. In the game, it is approximately 1 s. |
-| Effect of flares | IRM-S1: 1. IRM-S2: 1.8. MMR-S3: 1.1 | The chance × this value. The IRM-S1 is already weak against a turn. |
+| Effect of flares | IRM-S1: 1. IRM-S2: 1.5. MMR-S3: 1.1 | The chance × this value. The IRM-S1 is already weak against a turn. |
 | Notch without a jammer | Speed of the target to the missile below 15 m/s | With a jammer, the original signal of the game decides |
 | Looks without a signal, in the notch without a jammer | 85% | The seeker looks each 0.5 s |
-| Error of the expected position | 10 m more in each second, up to 35 m | |
+| Error of the expected position | 10 m more in each second, up to 35 m | Each missile has its own setting |
 
 We set these values with the test `air-matrix`. The [results](02-weapon-tests.md#each-defense-alone-and-together-2027-01-01) show the difference to the goals.
 ### Goals for the strength
@@ -329,11 +329,11 @@ How frequently one missile destroys an FS-12, launched at 70% of the no-escape r
 | Infrared missiles | IRM-S1 | IRM-S2 | MMR-S3 |
 |---|---|---|---|
 | No defense, or low power only | 85 / 80 / 90% | 100 / 100 / 100% | 100 / 100 / 100% |
-| Turn | 65 / 55 / 75% | 90 / 85 / 95% | 85 / 80 / 90% |
+| Turn | 50 / 0 / 0% | 90 / 85 / 95% | 85 / 80 / 90% |
 | Flares | 55 / 50 / 75% | 80 / 75 / 95% | 80 / 75 / 95% |
 | Flares and low power | 40 / 35 / 55% | 60 / 55 / 75% | 60 / 55 / 75% |
-| Flares and turn | 35 / 25 / 45% | 55 / 45 / 65% | 50 / 40 / 60% |
-| Flares, turn and low power | 15 / 10 / 25% | 35 / 30 / 45% | 30 / 25 / 40% |
+| Flares and turn | 35 / 0 / 0% | 55 / 45 / 65% | 50 / 40 / 60% |
+| Flares, turn and low power | 15 / 0 / 0% | 35 / 30 / 45% | 30 / 25 / 40% |
 
 | Radar missiles | AAM-29 | AAM-36, own radar | AAM-36, radar of a friend |
 |---|---|---|---|
@@ -345,7 +345,8 @@ How frequently one missile destroys an FS-12, launched at 70% of the no-escape r
 The rules behind the numbers:
 
 - Without a defense, a launch inside the no-escape range destroys the target. The IRM-S1 has a small warhead: almost all of its missiles arrive, but some targets survive the hit.
-- No defense is a sure escape, and no defense is useless. Each more part of the defense decreases the rate.
+- The IRM-S1 cannot follow a hard turn from the side or from behind. It is a small missile with a short engine time, and we keep its flight.
+- With this exception, no defense is a sure escape, and no defense is useless. Each more part of the defense decreases the rate.
 - An infrared missile is best from behind, because it sees the hot engine. The beam is the worst side.
 - For a radar missile, the beam is the worst side, because the speed of the target to the missile is small there.
 - An AI pilot does not fly a perfect defense. Thus its results are better for the attacker than the last line of each table.
@@ -405,6 +406,7 @@ New parts:
 
 | Decision | Reason |
 |---|---|
+| We do not change the flight of the IRM-S1, although a turn from the side or from behind always saves the target | It is the design of this missile. The pilot must select a good moment for the launch. |
 | The strength has goals for each defense and each course of the target | One average for each missile hides too much |
 | The seeker tests each flare, and not each second with flares | It is more realistic |
 | The engine cools in approximately 2.5 seconds for the seeker. We rejected 5 seconds. | 5 seconds is too long |

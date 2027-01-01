@@ -369,23 +369,23 @@ The missiles with the mod, before we changed them for the goals. Target hot / be
 - **The result with an AI pilot was worse from behind** because the flight takes two times as long, so the target uses two times as many flares. Each flare was a new chance. The engine also cools in one second to the heat of one flare.
 - **Notch and jammer together** almost always stop a radar missile. AI pilots defend in this way, but not perfectly.
 
-**With the new rules** for flares, heat and notch (AIR-23, AIR-42 to AIR-45). 16 trials for each percentage:
+**With the new rules** for flares, heat and notch (AIR-23, AIR-42 to AIR-45). At least 16 trials for each percentage. The IRM-S2 with flares has 72, and the AAM-36 with a notch has 80 to 152:
 
 | Defense | IRM-S1 | IRM-S2 | MMR-S3 | AAM-29 | AAM-36 |
 |---|---|---|---|---|---|
 | No defense | 94 / 81 / 100% | 100 / 100 / 100% | 100 / 100 / 100% | 100 / 100 / 100% | 100 / 100 / 100% |
 | Low power | 88 / 81 / 94% | 100 / 100 / 100% | 100 / 100 / 100% | - | - |
-| Turn or notch | 44 / 0 / 0% | 94 / 100 / 100% | 100 / 100 / 100% | 75 / 75 / 75% | 88 / 88 / 81% |
-| Flares or jammer | 94 / 62 / 94% | 100 / 62 / 81% | 100 / 50 / 100% | 100 / 100 / 100% | 100 / 100 / 100% |
-| Flares and low power | 94 / 50 / 94% | 100 / 38 / 81% | 88 / 50 / 88% | - | - |
-| Flares and turn, or notch and jammer | 62 / 0 / 0% | 81 / 44 / 75% | 38 / 62 / 75% | 56 / 50 / 38% | 75 / 69 / 75% |
-| Flares, turn and low power | 50 / 0 / 0% | 81 / 31 / 62% | 38 / 38 / 12% | - | - |
+| Turn or notch | 44 / 0 / 0% | 94 / 100 / 100% | 100 / 100 / 100% | 75 / 75 / 75% | 82 / 81 / 85% |
+| Flares or jammer | 94 / 62 / 94% | 100 / 56 / 89% | 100 / 50 / 100% | 100 / 100 / 100% | 100 / 100 / 100% |
+| Flares and low power | 94 / 50 / 94% | 99 / 33 / 83% | 88 / 50 / 88% | - | - |
+| Flares and turn, or notch and jammer | 62 / 0 / 0% | 57 / 47 / 61% | 38 / 62 / 75% | 48 / 42 / 38% | 31 / 50 / 49% |
+| Flares, turn and low power | 50 / 0 / 0% | 51 / 14 / 49% | 38 / 38 / 12% | - | - |
 
 - Each more part of the defense now helps, and almost no defense is a sure escape.
 - **The IRM-S1 cannot follow a hard turn** from the side or from behind. It becomes slow after the end of its engine and passes approximately 78 m from the target. This is its flight, and not its seeker.
 - **A turn alone does not help** against the IRM-S2 and the MMR-S3, and the jammer alone does not help against radar missiles.
 - The beam is the weak side of the infrared missiles, as we want. From the front, flares help less than the goal.
-- With 16 trials, a repeated test can change by 20% or more. The AAM-36 had 44 / 38 / 56% in an earlier run against notch and jammer.
+- **Notch and jammer need many trials.** The missiles pass the target at 5 to 35 m, and a hit needs approximately 20 m. Thus one game with 16 trials gave 73% for the AAM-36, and all games together give 43%. Use four games with the same values.
 - We did not measure the AAM-36 with the radar of a friend yet.
 
 ### Cruise, anti-ship and ballistic missiles, 2026-12-29
