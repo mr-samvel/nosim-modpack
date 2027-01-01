@@ -11,6 +11,7 @@ namespace NOSim.FiringRange
         private const float Height = 4000f, Speed = 250f, HelicopterHeight = 1000f, HelicopterSpeed = 50f;
         private const float JammerTime = 8f, TurnTime = 10f; // Seconds before the impact. AI pilots start the jammer at the same time.
         private const float TurnRate = 0.27f;                // Radians per second. This is 7 g at 900 km/h.
+        private const float ReactTime = 5f;                  // Seconds before the impact: flares and low power in the matrix
         private const float AimRate = 0.4f;                  // Radians per second, for the launch aircraft
         private const string InfraredThreat = "IR";          // The game uses this name for the seeker type.
 
@@ -75,14 +76,14 @@ namespace NOSim.FiringRange
                     TurnInTime(threat);
                     break;
                 case AirDefense.LowPower:
-                    enemyRails.Throttle = 0f;
+                    ReducePower(threat);
                     break;
                 case AirDefense.FlaresLowPower:
-                    enemyRails.Throttle = 0f;
+                    ReducePower(threat);
                     UseCountermeasures(threat);
                     break;
                 case AirDefense.TurnFlaresLowPower:
-                    enemyRails.Throttle = 0f;
+                    ReducePower(threat);
                     UseCountermeasures(threat);
                     TurnInTime(threat);
                     break;
@@ -105,6 +106,11 @@ namespace NOSim.FiringRange
             return path.magnitude / Mathf.Max(closing, 1f);
         }
 
+        private void ReducePower(Missile threat)
+        {
+            if (threat != null && TimeToImpact(threat) < ReactTime) enemyRails.Throttle = 0f;
+        }
+
         private void TurnInTime(Missile threat)
         {
             if (threat != null && TimeToImpact(threat) < TurnTime) TurnAcross(threat);
@@ -124,7 +130,7 @@ namespace NOSim.FiringRange
             if (threat != null)
             {
                 string type = enemy.countermeasureManager.ChooseCountermeasure(threat);
-                active = type == InfraredThreat || type.Length > 0 && TimeToImpact(threat) < JammerTime;
+                active = type == InfraredThreat ? test.Part != TestPlan.AirMatrix || TimeToImpact(threat) < ReactTime : type.Length > 0 && TimeToImpact(threat) < JammerTime;
             }
             byte? index = enemy.countermeasureManager.activeIndex;
             if (index.HasValue && enemy.countermeasureTrigger != active) enemy.Countermeasures(active, index);
