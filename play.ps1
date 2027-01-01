@@ -4,7 +4,7 @@ param([int]$Scenario = 0)
 
 $game = 'J:\Steam\steamapps\common\Nuclear Option'
 $play = "$PSScriptRoot\build\play\BepInEx"
-$titles = 'Symbols and sensors', 'AGM-68: launch and leave', 'AGM-48: lase, then leave', 'Helicopter: ATP-1 and AGM-48', 'Targets with a CRAM', 'Teammates', 'Small battle', 'Rockets: AGR-18', 'Rockets: AGR-24', 'Rockets: helicopter', 'Bombs: PAB-250 and PAB-125', 'Bombs: glide bombs', 'Bombs: GPO-500 and GPO-2P', 'Bombs: bomber', 'Bombs: nuclear'
+$titles = 'Symbols and sensors', 'AGM-68: launch and leave', 'AGM-48: lase, then leave', 'Helicopter: ATP-1 and AGM-48', 'Targets with a CRAM', 'Teammates', 'Small battle', 'Rockets: AGR-18', 'Rockets: AGR-24', 'Rockets: helicopter', 'Bombs: PAB-250 and PAB-125', 'Bombs: glide bombs', 'Bombs: GPO-500 and GPO-2P', 'Bombs: bomber', 'Bombs: nuclear', 'Rockets: AI runs', 'Air: radar missiles', 'Air: infrared missiles'
 
 if (Get-Process NuclearOption -ErrorAction SilentlyContinue) { Write-Host 'The game is already running. Close it first.'; exit 1 }
 if (-not (Get-Process steam -ErrorAction SilentlyContinue)) { Write-Host 'Steam is not running. Start it first.'; exit 1 }

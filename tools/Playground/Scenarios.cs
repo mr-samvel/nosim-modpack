@@ -60,6 +60,10 @@ namespace NOSim.Playground
 
         private static readonly string[] chicane24 = { Arms.Cannon30, Arms.Agr24, Arms.IrmS1 };
 
+        private static readonly string[] ifritRadar = { Arms.Cannon35, Arms.Aam29, Arms.Aam36 };
+        private static readonly string[] ifritHeat = { Arms.Cannon35, Arms.IrmS2, Arms.MmrS3 };
+        private static readonly string[] revokerHeat = { Arms.Cannon35, Arms.IrmS2 };
+
         internal static readonly Scenario[] All =
         {
             new Scenario
@@ -397,6 +401,46 @@ namespace NOSim.Playground
                     new Group { Unit = Ground.Truck, Count = 9, Spacing = 40f, Right = 900f, Forward = 2500f },
                     new Group { Unit = Ground.AntiAirGun, Right = 1100f, Forward = 2700f }
                 }
+            },
+            new Scenario
+            {
+                Title = "Air: radar missiles",
+                Steps = new[]
+                {
+                    "AAM-29: select one enemy and wait for the lock. Is the dot in the circle easy to understand?",
+                    "Launch inside the no-escape range. Turn away up to 50 degrees and keep the dot in the circle until the handoff.",
+                    "Select three enemies. One press launches at each one with a lock. Look at the squares below the circle.",
+                    "Change the weapon during the support. Then do the same with the AAM-36.",
+                    "The enemies have only infrared missiles. The AI pilots do not have their new tactics yet."
+                },
+                Player = new Plane { Type = Planes.Ifrit, Weapons = ifritRadar, Mixed = true, Distance = 25000f, Height = 5000f, Speed = 270f },
+                Others = new[]
+                {
+                    new Plane { Type = Planes.Revoker, Weapons = revokerHeat, Distance = -20000f, Height = 5000f, Speed = 250f, Enemy = true },
+                    new Plane { Type = Planes.Revoker, Weapons = revokerHeat, Distance = -22000f, Height = 4000f, Speed = 250f, Side = 4000f, Enemy = true },
+                    new Plane { Type = Planes.Revoker, Weapons = revokerHeat, Distance = -22000f, Height = 6000f, Speed = 250f, Side = -4000f, Enemy = true }
+                },
+                Groups = new Group[0]
+            },
+            new Scenario
+            {
+                Title = "Air: infrared missiles",
+                Steps = new[]
+                {
+                    "IRM-S2: put an enemy into the circle without a selection. Do you get the lock and the sound?",
+                    "Look to the side. The circle follows your eyes, and stops with a cross at its limit.",
+                    "Select an enemy that is not in the circle. The seeker goes to it.",
+                    "Do the same with the MMR-S3. Its circle is smaller and stops earlier.",
+                    "Launch from the front, from the side and from behind."
+                },
+                Player = new Plane { Type = Planes.Ifrit, Weapons = ifritHeat, Mixed = true, Distance = 9000f, Height = 3000f, Speed = 230f },
+                Others = new[]
+                {
+                    new Plane { Type = Planes.Compass, Weapons = compass18, Distance = -4000f, Height = 3000f, Speed = 200f, Enemy = true },
+                    new Plane { Type = Planes.Compass, Weapons = compass18, Distance = -6000f, Height = 3500f, Speed = 200f, Side = 2500f, Enemy = true },
+                    new Plane { Type = Planes.Revoker, Weapons = revokerHeat, Distance = -9000f, Height = 4000f, Speed = 230f, Side = -2500f, Enemy = true }
+                },
+                Groups = new Group[0]
             }
         };
     }
