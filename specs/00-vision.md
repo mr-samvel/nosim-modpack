@@ -40,7 +40,7 @@ All modules need Core.
 | 2 | Rockets | AGR-18 (unguided) and AGR-24 (guided and unguided) |
 | Later | HUD | Gauges, such as speed, altitude, fuel and throttle |
 | 3 | Bombs | Unguided, glide, laser-guided and nuclear bombs |
-| Later | Air-to-air | Radar and infrared missiles |
+| 4 | [Air-to-air](air-to-air.md) | Radar and infrared missiles, and how AI pilots fight with them |
 | Later | [Anti-radiation](anti-radiation.md) | ARAD-116, and how AI aircraft suppress air defenses |
 | Later | Standoff | Cruise, anti-ship and ballistic missiles |
 | Later | Tempo | Quantity of units, reinforcements, limits for AI aircraft |
