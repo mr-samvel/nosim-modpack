@@ -22,6 +22,7 @@ namespace NOSim.FiringRange
         internal string Weapon, Plane;
         /// <summary>For air-to-air missiles: 70% of the no-escape range, as a part of the distance.</summary>
         internal int ClosePercent;
+        internal bool IsRadar => Weapon == Arms.Aam29 || Weapon == Arms.Aam36;
         internal float Distance; // Meters from the launch to the target. Not used for Release.Drop.
         internal Release Release;
         internal bool Helicopter, OnlyRadars, Standoff;
@@ -159,9 +160,9 @@ namespace NOSim.FiringRange
         internal override Trial Start(Site site, FactionHQ attackers, FactionHQ defenders) => new GroundTrial(this, site, attackers, defenders);
     }
 
-    internal enum Aspect { HeadOn, FromBehind }
+    internal enum Aspect { HeadOn, FromBehind, Beam }
 
-    internal enum AirDefense { None, Countermeasures, Turn, AiPilot }
+    internal enum AirDefense { None, Countermeasures, Turn, AiPilot, LowPower, FlaresLowPower, TurnCountermeasures, TurnFlaresLowPower }
 
     internal sealed class AirCase : Case
     {
@@ -181,7 +182,7 @@ namespace NOSim.FiringRange
     internal static class TestPlan
     {
         internal const string Effect = "effect", Penetration = "penetration", Sead = "sead";
-        internal const string AirReach = "air-reach", AirDefenses = "air-defense", AirTypes = "air-types", AirClose = "air-close";
+        internal const string AirReach = "air-reach", AirDefenses = "air-defense", AirTypes = "air-types", AirClose = "air-close", AirMatrix = "air-matrix";
         internal const string Ships = "ships", Structures = "structures", Area = "area", Bombs = "bombs";
 
         private const int Single = 1, Pair = 2, Salvo = 4, LargeSalvo = 8, LargestSalvo = 16;
@@ -198,6 +199,7 @@ namespace NOSim.FiringRange
                 case AirReach: return Munition.AirToAir.SelectMany(ReachOf);
                 case AirDefenses: return Munition.AirToAir.SelectMany(DefensesAgainst);
                 case AirTypes: return Munition.AirToAir.SelectMany(TypesFor);
+                case AirMatrix: return Munition.AirToAir.SelectMany(MatrixOf);
                 case AirClose: return Munition.AirToAir.SelectMany(CloseAttacksOf);
                 case Ships: return Munition.LongRange.SelectMany(ShipsFor);
                 case Structures: return Munition.LongRange.SelectMany(StructuresFor);
@@ -280,6 +282,16 @@ namespace NOSim.FiringRange
         private static IEnumerable<Case> CloseAttacksOf(Munition munition) =>
             from aspect in aspects
             select new AirCase { Part = AirClose, Munition = munition, Weapons = Single, TargetPlane = Planes.Revoker, Aspect = aspect, Defense = AirDefense.AiPilot, RangePercent = munition.ClosePercent };
+
+        private static readonly Aspect[] allAspects = { Aspect.HeadOn, Aspect.Beam, Aspect.FromBehind };
+        private static readonly AirDefense[] radarDefenses = { AirDefense.None, AirDefense.Countermeasures, AirDefense.Turn, AirDefense.TurnCountermeasures };
+        private static readonly AirDefense[] heatDefenses = radarDefenses.Concat(new[] { AirDefense.LowPower, AirDefense.FlaresLowPower, AirDefense.TurnFlaresLowPower }).ToArray();
+
+        /// <summary>Each defense alone and together, for each course of the target.</summary>
+        private static IEnumerable<Case> MatrixOf(Munition munition) =>
+            from defense in munition.IsRadar ? radarDefenses : heatDefenses
+            from aspect in allAspects
+            select new AirCase { Part = AirMatrix, Munition = munition, Weapons = Single, TargetPlane = Planes.Revoker, Aspect = aspect, Defense = defense, RangePercent = munition.ClosePercent };
 
         private static IEnumerable<Case> TypesFor(Munition munition) =>
             from plane in new[] { Planes.Compass, Planes.Brawler, Planes.Darkreach, Planes.Medusa, Planes.Chicane }

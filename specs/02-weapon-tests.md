@@ -102,6 +102,17 @@ The missiles are the IRM-S1, IRM-S2, MMR-S3, AAM-29 and AAM-36.
 | Turn | It turns across the path of the missile with 7 g in the last 10 seconds |
 | AI pilot | The AI pilot of the game uses all its methods |
 
+### Air-to-air missiles: each defense alone and together
+
+Part `air-matrix`. One missile at an FS-12, launched at 70% of the no-escape range. The target does exactly what the case says, without an AI pilot.
+
+- **Course at the launch:** hot (it flies to you), beam (it flies across) and cold (it flies away).
+- **Infrared missiles:** no defense, low power, flares, turn, flares and low power, flares and turn, flares and turn and low power.
+- **Radar missiles:** no defense, jammer, notch, notch and jammer.
+- **Flares** come from the launch to the impact. **The jammer** operates in the last 8 seconds.
+- **Turn and notch** are the same movement: in the last 10 seconds, the target turns with 7 g until it flies across the path of the missile, and stays on that course.
+- **Low power** is idle power from the launch to the impact.
+
 ### Cruise, anti-ship and ballistic missiles
 
 The missiles are the AGM-99, AShM-300, ALM-C450, Tusko-B and Piledriver.
@@ -337,6 +348,25 @@ The infrared missiles with the mod, in the same conditions. The AI pilots do not
 | MMR-S3 | 63% | 33% | 48% | 40 to 50% |
 
 In an earlier run with the same values, the IRM-S2 had 42%. With this quantity of trials, such a difference is normal.
+
+### Each defense alone and together, 2027-01-01
+
+The missiles with the mod, before we changed them for the goals. Target hot / beam / cold. Each percentage comes from 12 trials:
+
+| Defense | IRM-S1 | IRM-S2 | MMR-S3 | AAM-29 | AAM-36 |
+|---|---|---|---|---|---|
+| No defense | 92 / 67 / 100% | 100 / 100 / 100% | 100 / 100 / 100% | 100 / 100 / 100% | 100 / 100 / 100% |
+| Low power | 100 / 67 / 100% | 100 / 100 / 100% | 92 / 100 / 100% | - | - |
+| Turn or notch | 83 / 0 / 0% | 100 / 100 / 100% | 100 / 100 / 100% | 100 / 100 / 100% | 100 / 100 / 100% |
+| Flares or jammer | 67 / 83 / 100% | 100 / 17 / 100% | 100 / 100 / 100% | 100 / 75 / 100% | 100 / 0 / 100% |
+| Flares and low power | 75 / 0 / 17% | 100 / 0 / 67% | 67 / 50 / 100% | - | - |
+| Flares and turn, or notch and jammer | 0 / 0 / 0% | 42 / 0 / 50% | 100 / 100 / 100% | 0 / 0 / 8% | 0 / 0 / 8% |
+| Flares, turn and low power | 0 / 0 / 0% | 0 / 0 / 0% | 0 / 0 / 100% | - | - |
+
+- **Without a defense, all missiles destroy the target**, with one exception: the IRM-S1. It arrives, but its small warhead does not always destroy the aircraft. In 72 more trials, it had 88 / 79 / 92%.
+- **The defenses are almost a switch:** most results are near 0% or 100%.
+- **The result with an AI pilot was worse from behind** because the flight takes two times as long, so the target uses two times as many flares. Each flare was a new chance. The engine also cools in one second to the heat of one flare.
+- **Notch and jammer together** almost always stop a radar missile. AI pilots defend in this way, but not perfectly.
 
 ### Cruise, anti-ship and ballistic missiles, 2026-12-29
 

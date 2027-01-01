@@ -11,6 +11,7 @@ namespace NOSim.FiringRange
         private const float Height = 4000f, Speed = 250f, HelicopterHeight = 1000f, HelicopterSpeed = 50f;
         private const float JammerTime = 8f, TurnTime = 10f; // Seconds before the impact. AI pilots start the jammer at the same time.
         private const float TurnRate = 0.27f;                // Radians per second. This is 7 g at 900 km/h.
+        private const float AimRate = 0.4f;                  // Radians per second, for the launch aircraft
         private const string InfraredThreat = "IR";          // The game uses this name for the seeker type.
 
         private readonly AirCase test;
@@ -39,7 +40,7 @@ namespace NOSim.FiringRange
             bool helicopter = test.Munition.Helicopter;
             Vector3 middle = site.Center + Vector3.up * (helicopter ? HelicopterHeight : Height);
             Vector3 half = site.Forward * (test.Munition.Distance * test.RangePercent / 100f / 2f);
-            Vector3 heading = test.Aspect == Aspect.HeadOn ? -site.Forward : site.Forward;
+            Vector3 heading = test.Aspect == Aspect.HeadOn ? -site.Forward : test.Aspect == Aspect.Beam ? site.Right : site.Forward;
             float speed = test.TargetIsHelicopter ? HelicopterSpeed : Speed;
 
             enemy = SpawnAircraft(test.TargetPlane, defenders, middle + half - heading * speed * RunIn, heading, speed);
@@ -47,7 +48,11 @@ namespace NOSim.FiringRange
             enemyRails = Rails.Attach(enemy, heading, speed);
             flaresAtStart = CountFlares();
             Begin(enemy, middle - half, site.Forward, helicopter ? HelicopterSpeed : Speed);
+            if (test.Aspect == Aspect.Beam) Shooter.GetComponent<Rails>().TurnRate = AimRate;
         }
+
+        /// <summary>A target that flies across leaves the nose quickly.</summary>
+        protected override Vector3? HeadingFor(Vector3 toTarget) => test.Aspect == Aspect.Beam ? toTarget.normalized : (Vector3?)null;
 
         protected override bool InLaunchZone(Vector3 toTarget) => Now >= launchTime;
 
@@ -67,7 +72,23 @@ namespace NOSim.FiringRange
                     enemyRails.GiveControlToPilot();
                     break;
                 case AirDefense.Turn:
-                    if (threat != null && TimeToImpact(threat) < TurnTime) TurnAcross(threat);
+                    TurnInTime(threat);
+                    break;
+                case AirDefense.LowPower:
+                    enemyRails.Throttle = 0f;
+                    break;
+                case AirDefense.FlaresLowPower:
+                    enemyRails.Throttle = 0f;
+                    UseCountermeasures(threat);
+                    break;
+                case AirDefense.TurnFlaresLowPower:
+                    enemyRails.Throttle = 0f;
+                    UseCountermeasures(threat);
+                    TurnInTime(threat);
+                    break;
+                case AirDefense.TurnCountermeasures:
+                    UseCountermeasures(threat);
+                    TurnInTime(threat);
                     break;
                 case AirDefense.Countermeasures:
                     UseCountermeasures(threat);
@@ -82,6 +103,11 @@ namespace NOSim.FiringRange
             Vector3 path = enemy.transform.position - missile.transform.position;
             float closing = Vector3.Dot(path.normalized, missile.rb.linearVelocity - enemy.rb.linearVelocity);
             return path.magnitude / Mathf.Max(closing, 1f);
+        }
+
+        private void TurnInTime(Missile threat)
+        {
+            if (threat != null && TimeToImpact(threat) < TurnTime) TurnAcross(threat);
         }
 
         private void TurnAcross(Missile missile)

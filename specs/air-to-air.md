@@ -1,6 +1,6 @@
 # Air-to-air
 
-**Status:** Agreed, 2027-01-01
+**Status:** Agreed, 2027-01-01, except the new goals for the strength ([section 9](#9-decisions-and-questions))
 **Read first:** [Core](core.md) for the lock, the trigger and the HUD. [Game notes](01-game-notes.md#4-guidance) for the original guidance. [Weapon tests](02-weapon-tests.md#air-to-air-missiles-2026-12-29) for the results of the original missiles.
 
 ## 1. Purpose
@@ -314,19 +314,35 @@ The seeker compares the heat of a flare with the visible heat of the target. Eac
 
 ### Goals for the strength
 
-One missile, launched inside the no-escape range at an AI pilot who defends. How frequently the target is destroyed:
+**Status: proposal. See [section 9](#9-decisions-and-questions).**
 
-| Missile | Original game | Goal |
-|---|---|---|
-| IRM-S1 | 0 to 17% | 20 to 30% |
-| IRM-S2 | 0 to 17% | 40 to 50% |
-| MMR-S3 | 0% | 40 to 50% |
-| AAM-29 | 42 to 100% | 60 to 70% |
-| AAM-36, own radar | 8% | 50 to 60% |
-| AAM-36, radar of a friend | 8% | 30 to 40% |
+How frequently one missile destroys an FS-12, launched at 70% of the no-escape range. The test is `air-matrix` of the [weapon tests](02-weapon-tests.md#air-to-air-missiles-each-defense-alone-and-together). The three numbers are for a target that flies to you (hot), across (beam) and away (cold) at the launch.
 
-The original values come from launches at 50% of the range. Before we change a value, we measure the original missiles again at 70% of the no-escape range (part `air-close` of the test tool). Near the maximum range, a pilot who defends must usually escape.
+| Infrared missiles | IRM-S1 | IRM-S2 | MMR-S3 |
+|---|---|---|---|
+| No defense, or low power only | 85 / 80 / 90% | 100 / 100 / 100% | 100 / 100 / 100% |
+| Turn | 65 / 55 / 75% | 90 / 85 / 95% | 85 / 80 / 90% |
+| Flares | 55 / 50 / 75% | 80 / 75 / 95% | 80 / 75 / 95% |
+| Flares and low power | 40 / 35 / 55% | 60 / 55 / 75% | 60 / 55 / 75% |
+| Flares and turn | 35 / 25 / 45% | 55 / 45 / 65% | 50 / 40 / 60% |
+| Flares, turn and low power | 15 / 10 / 25% | 35 / 30 / 45% | 30 / 25 / 40% |
 
+| Radar missiles | AAM-29 | AAM-36, own radar | AAM-36, radar of a friend |
+|---|---|---|---|
+| No defense | 100 / 100 / 100% | 100 / 100 / 100% | 95 / 95 / 95% |
+| Jammer | 90 / 80 / 90% | 95 / 85 / 95% | 85 / 70 / 85% |
+| Notch | 75 / 70 / 75% | 80 / 75 / 80% | 60 / 55 / 60% |
+| Notch and jammer | 50 / 45 / 50% | 55 / 50 / 55% | 35 / 30 / 35% |
+
+The rules behind the numbers:
+
+- Without a defense, a launch inside the no-escape range destroys the target. The IRM-S1 has a small warhead: almost all of its missiles arrive, but some targets survive the hit.
+- No defense is a sure escape, and no defense is useless. Each more part of the defense decreases the rate.
+- An infrared missile is best from behind, because it sees the hot engine. The beam is the worst side.
+- For a radar missile, the beam is the worst side, because the speed of the target to the missile is small there.
+- An AI pilot does not fly a perfect defense. Thus its results are better for the attacker than the last line of each table.
+
+Comparison with real launches: in the Falklands war, 27 AIM-9L gave approximately 19 kills (70%). The AIM-120 has approximately 60% in combat, with a small number of launches. In Vietnam, 612 AIM-7 gave 56 kills (9%). These numbers mix good and bad launches. We found no public numbers for each type of defense, so the lines between "no defense" and "full defense" are our estimate.
 ## 7. Technical approach
 
 Parts of [Core](architecture.md#3-structure) that we use again: launch conditions, trigger, guidance and its phases, range scale, missile status, sounds, person of an AI pilot.
@@ -377,6 +393,15 @@ New parts:
 
 ## 9. Decisions and questions
 
+### Questions
+
+| | Question | Proposal |
+|---|---|---|
+| 1 | Do you agree with the goals in [section 6](#goals-for-the-strength)? They replace the one average for each missile. | Yes. The [measured values](02-weapon-tests.md#each-defense-alone-and-together-2027-01-01) are mostly 0% or 100%, which is not realistic. |
+| 2 | In the game, an engine cools from full to low power in approximately one second. Then, from behind, it is only as hot as one flare. How quickly must it cool? | For the seeker, the engine cools in approximately 5 seconds, as hot metal does. Low power then helps only a pilot who reacts early. |
+| 3 | Each flare is a new chance to pull the seeker away. A target uses 60 flares in a flight of 6 seconds, so the long flight from behind has the most chances. Must the quantity be so important? | No. The seeker decides one time for each second with flares, and not for each flare. |
+| 4 | If a radar missile loses the signal in a notch with a jammer, it almost never finds the target again. What must it do? | It flies to the expected position and looks again until it passes that position. Then a short notch does not save the target, but a correct one with a change of course does. |
+
 ### Decisions
 
 | Decision | Reason |
@@ -412,6 +437,9 @@ New parts:
 | HUD of the Su-27. The R-27T needs a lock before the launch and has no datalink. | [DCS Su-27 manual](https://www.digitalcombatsimulator.com/upload/iblock/ed7/Su-27%20DCS%20Flaming%20Cliffs%20Flight%20Manual%20EN.pdf), pages 51 to 58 and 124 |
 | Drag of the real AIM-120: a flow simulation by a private group, with an error of 10%. We compared the area and the values of its page 40 with the game. | [AIM-120C-5 performance assessment](https://www.generalstaff.org/BBOW/Progs/FlySIM/AIM120C5-Performance-Assessment-rev2.pdf), pages 9 to 15 and 40 |
 | Crank, and the decision to leave or to continue after a launch | [Article on long-range air combat](https://migflug.com/afterburner/bvr-air-combat-explained-beyond-visual-range-f-pole-no-escape-zone/) |
+| Real launches: AIM-9L in the Falklands war | [The War Zone](https://www.twz.com/36949/her-majestys-death-ray-how-the-aim-9l-sidewinder-vanquished-argentine-air-force), [MiGFlug](https://migflug.com/afterburner/falklands-sea-harrier-20-kills-zero-losses-1982/). Other pages give up to 24 hits. |
+| Real launches: AIM-7 in Vietnam | [Article on long-range air combat](https://migflug.com/afterburner/bvr-air-combat-explained-beyond-visual-range-f-pole-no-escape-zone/), from a paper of the Air War College |
+| Real launches: AIM-120 | [19FortyFive](https://www.19fortyfive.com/2023/05/fox-3-behold-the-slammer-the-aim-120-amraam-missile/). A secondary source. |
 | Meteor: engine power until the impact, and target data from others | [MBDA data sheet](https://mbdainc.com/wp-content/uploads/2025/03/2023-METEOR-datasheet.pdf), [Saab](https://saab.com/products/meteor) |
 | Ranges, speeds and masses | Wikipedia: [Meteor](https://en.wikipedia.org/wiki/Meteor_(missile)), [AMRAAM](https://en.wikipedia.org/wiki/AIM-120_AMRAAM), [MICA](https://en.wikipedia.org/wiki/MICA_(missile)), [R-27](https://en.wikipedia.org/wiki/R-27_(air-to-air_missile)), [Stinger](https://en.wikipedia.org/wiki/FIM-92_Stinger). Also [Deagel](https://deagel.com/Weapons/Mica/a001128) and [The Defense Watch](https://thedefensewatch.com/comparison/aim-120-amraam-vs-aim-9x-sidewinder/). |
 

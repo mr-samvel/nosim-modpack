@@ -16,6 +16,7 @@ namespace NOSim.FiringRange
 
         private PilotBaseState[] states;
 
+        internal float Throttle = CruiseThrottle;
         internal Vector3 Heading;
         internal float TurnRate = NormalTurnRate;
 
@@ -55,7 +56,7 @@ namespace NOSim.FiringRange
                 Destroy(this);
                 return;
             }
-            aircraft.GetInputs().throttle = CruiseThrottle;
+            aircraft.GetInputs().throttle = Throttle;
             speed = Mathf.MoveTowards(speed, targetSpeed, Braking * Time.fixedDeltaTime);
             Transform body = aircraft.transform;
             (Quaternion.LookRotation(Heading) * Quaternion.Inverse(body.rotation)).ToAngleAxis(out float angle, out Vector3 axis);
