@@ -138,7 +138,7 @@ RKT-17 is only for airplanes. For a guided attack, an AI helicopter uses the mis
 - **RKT-29:** The helicopter approaches low. It climbs only when it must see the target, then it starts a shallow dive.
 - **RKT-30:** In one run it launches two times. First it launches two pairs to see where they land. Then it corrects the aim and launches the ripple.
 - **RKT-39:** Near air defenses, a helicopter makes a bump attack. It stays low until just before the launch point, climbs only until it sees the target, and aims for some seconds only. It launches one ripple, also with a larger aim error, and then goes down immediately. If it gets no aim in this time, it breaks without a launch.
-- **RKT-40:** Proposed, built for a test: if the rockets reach farther than the air defenses, the pilot launches from outside their range with a raised nose. A very brave pilot does not do this and flies nearer.
+- **RKT-40:** If the rockets reach farther than the air defenses, the pilot launches from outside their range with a raised nose. A very brave pilot does not do this and flies nearer.
 - **RKT-31:** It breaks to one side and flies low until it is away. Then it starts the next run.
 
 **Airplanes**
@@ -355,6 +355,7 @@ The pilot did these checks on 2026-12-29. After that, we measured the rockets ag
 | Unguided rockets fall as real ones | It gives work to the pilot, and the impact sight helps |
 | A held trigger launches more AGR-24 rockets, also without a target | A short press always launches one only |
 | A rocket that you launched without a target also follows the laser, if it sees it (RKT-5) | All rockets thus have the same rule |
+| AI helicopters launch from outside the range of a gun vehicle, from a height of approximately 350 m (RKT-40) | In its range, almost all were lost. A lower launch is possible, but hills then hide the target more frequently. |
 | The kill distance of the AGR-24 against armored vehicles is 12 m | It is an estimate. The flight checks and the measurements can change it. |
 
-**Open question:** do we keep RKT-40? Without it, the helicopters must fly into the range of the gun, and almost all are lost.
+There are no open questions.
