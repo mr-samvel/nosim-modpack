@@ -20,6 +20,8 @@ namespace NOSim.FiringRange
     internal sealed class Munition
     {
         internal string Weapon, Plane;
+        /// <summary>For air-to-air missiles: 70% of the no-escape range, as a part of the distance.</summary>
+        internal int ClosePercent;
         internal float Distance; // Meters from the launch to the target. Not used for Release.Drop.
         internal Release Release;
         internal bool Helicopter, OnlyRadars, Standoff;
@@ -59,11 +61,11 @@ namespace NOSim.FiringRange
         /// <summary>The distance is the maximum range that the AI uses.</summary>
         internal static readonly Munition[] AirToAir =
         {
-            new Munition { Weapon = Arms.IrmS1, Plane = Planes.Chicane, Distance = 5000f, Helicopter = true },
-            new Munition { Weapon = Arms.IrmS2, Plane = Planes.Ifrit, Distance = 10000f },
-            new Munition { Weapon = Arms.MmrS3, Plane = Planes.Ifrit, Distance = 15000f },
-            new Munition { Weapon = Arms.Aam29, Plane = Planes.Ifrit, Distance = 35000f },
-            new Munition { Weapon = Arms.Aam36, Plane = Planes.Ifrit, Distance = 100000f }
+            new Munition { Weapon = Arms.IrmS1, Plane = Planes.Chicane, Distance = 5000f, Helicopter = true, ClosePercent = 30 },
+            new Munition { Weapon = Arms.IrmS2, Plane = Planes.Ifrit, Distance = 10000f, ClosePercent = 35 },
+            new Munition { Weapon = Arms.MmrS3, Plane = Planes.Ifrit, Distance = 15000f, ClosePercent = 47 },
+            new Munition { Weapon = Arms.Aam29, Plane = Planes.Ifrit, Distance = 35000f, ClosePercent = 33 },
+            new Munition { Weapon = Arms.Aam36, Plane = Planes.Ifrit, Distance = 100000f, ClosePercent = 38 }
         };
     }
 
@@ -179,7 +181,7 @@ namespace NOSim.FiringRange
     internal static class TestPlan
     {
         internal const string Effect = "effect", Penetration = "penetration", Sead = "sead";
-        internal const string AirReach = "air-reach", AirDefenses = "air-defense", AirTypes = "air-types";
+        internal const string AirReach = "air-reach", AirDefenses = "air-defense", AirTypes = "air-types", AirClose = "air-close";
         internal const string Ships = "ships", Structures = "structures", Area = "area", Bombs = "bombs";
 
         private const int Single = 1, Pair = 2, Salvo = 4, LargeSalvo = 8, LargestSalvo = 16;
@@ -196,6 +198,7 @@ namespace NOSim.FiringRange
                 case AirReach: return Munition.AirToAir.SelectMany(ReachOf);
                 case AirDefenses: return Munition.AirToAir.SelectMany(DefensesAgainst);
                 case AirTypes: return Munition.AirToAir.SelectMany(TypesFor);
+                case AirClose: return Munition.AirToAir.SelectMany(CloseAttacksOf);
                 case Ships: return Munition.LongRange.SelectMany(ShipsFor);
                 case Structures: return Munition.LongRange.SelectMany(StructuresFor);
                 case Area: return Munition.AreaWeapons.SelectMany(AreaCasesFor);
@@ -272,6 +275,11 @@ namespace NOSim.FiringRange
             from defense in new[] { AirDefense.Countermeasures, AirDefense.Turn, AirDefense.AiPilot }
             from weapons in new[] { Single, Pair }
             select new AirCase { Part = AirDefenses, Munition = munition, Weapons = weapons, TargetPlane = Planes.Revoker, Aspect = aspect, Defense = defense, RangePercent = HalfRange };
+
+        /// <summary>A launch well inside the no-escape range, at a pilot who defends. The goals of air-to-air.md use these conditions.</summary>
+        private static IEnumerable<Case> CloseAttacksOf(Munition munition) =>
+            from aspect in aspects
+            select new AirCase { Part = AirClose, Munition = munition, Weapons = Single, TargetPlane = Planes.Revoker, Aspect = aspect, Defense = AirDefense.AiPilot, RangePercent = munition.ClosePercent };
 
         private static IEnumerable<Case> TypesFor(Munition munition) =>
             from plane in new[] { Planes.Compass, Planes.Brawler, Planes.Darkreach, Planes.Medusa, Planes.Chicane }
