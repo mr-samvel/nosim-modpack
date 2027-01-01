@@ -88,7 +88,7 @@ Gun and missile emplacements stay on the HUD, although the game includes them in
 | Decision | Reason |
 |---|---|
 | Some weapons launch only after the pilot holds the trigger for a set time. The AGMs are the first ones. | The launch becomes a deliberate action |
-| Weapons keep the maximum launch range of the original game. Glide bombs are an exception. | The work of the pilot sets the pace, not a shorter range. Glide bombs flew two times as far as real ones. |
+| Weapons keep the maximum launch range of the original game. Glide bombs and air-to-air missiles are exceptions. | The work of the pilot sets the pace, not a shorter range. Glide bombs flew two times as far as real ones. The range of air-to-air missiles was much shorter than their engines permit. |
 | Bombs with a stored position can use the datalink | The position does not change after the drop, so a target that moves can escape |
 | Some weapons accept only one selected target. The module specs tell which ones. | The pilot supports one attack at a time |
 | A laser-guided weapon follows the laser, and the laser follows the selected target. If the pilot selects a different target, the weapon goes to that target. | The weapon can hit a target that moves, and the pilot can change the target in flight |
