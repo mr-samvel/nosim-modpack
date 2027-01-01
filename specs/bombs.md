@@ -171,6 +171,8 @@ For the PAB, only the unit that the next bomb will take has a filled symbol. Thu
 | `LASER IN` | GPO-500: the time until it needs the laser |
 | `LASER`, `NO LASER` | As in [AGM](agm.md#4-hud) |
 
+The target of a GPO-500 has the [dot](core.md#lock-symbol) only in the laser time, when the bomb needs the laser. The GPO-2P can also follow a laser, but does not need it. Thus it never has the dot.
+
 ## 5. AI
 
 - **BMB-31:** An AI pilot uses the same rules, and it makes errors as a person does. Each attack gets a random error in the aim, and a pilot with less skill gets a larger one. Thus some bombs miss.

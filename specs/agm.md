@@ -82,6 +82,8 @@ This module adds these launch texts:
 | `NO LASER` | AGM-48: no laser is on the target, and the target is too far for a seeker lock. Normal color. |
 | `TOO FAST` | The target is faster than the maximum target speed |
 
+The [lock symbol](core.md#lock-symbol) is a diamond for a seeker lock and a circle for a laser lock. The circle of the AGM-48 becomes a diamond when its own seeker can see the target. The pilot then knows that the laser is not necessary. In the laser phase, the target has the dot.
+
 These are the guidance words in the missile status:
 
 | Word | Meaning | Work for the pilot |

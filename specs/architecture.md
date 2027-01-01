@@ -46,8 +46,9 @@ flowchart LR
 |---|---|---|---|
 | Module | Template method | The sequence of the start | Its settings and its weapons |
 | Weapon rules | Strategy, in a registry | The registry, and defaults for all values | One set of rules for each weapon type |
+| Lock | One object for each target | The lock time, the interruption, the sound | The conditions, and which sensor guides the weapon |
 | Launch conditions | Chain of conditions | Known position, view, range, angle, laser, speed | The list for its weapon. The first condition that fails gives the launch text. |
-| Trigger | Strategy | Launch with a lock, ripple | A special trigger, such as the drop computer of the bombs |
+| Trigger | Strategy | Launch with a lock, ripple, launch at each locked target | A special trigger, such as the drop computer of the bombs |
 | Guidance | Factory method and template method | The connection to the weapon, the status line, the laser, the fall | The first phase |
 | Phase | State | Fall, and the change from one phase to the next | Its own phases, such as the glide |
 | Kill distances | Component | The settings, and the change of the explosion | The values |
@@ -71,7 +72,7 @@ Each phase gives its own word, its own time and the next phase. Thus it is not n
 
 | Module | Parts that it can use again | New part |
 |---|---|---|
-| Air-to-air | Launch conditions, trigger, guidance, seeker phase | A phase with support from the radar of the aircraft |
+| Air-to-air | Lock, launch conditions, trigger, guidance | A phase with support from the radar of an aircraft, the heat of a target, and two sights |
 | Anti-radiation | Launch conditions, guidance, target search | A phase that follows a radar |
 | Standoff | Stored position from the bombs, seeker phase | A phase for the route |
 

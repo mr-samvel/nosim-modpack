@@ -11,6 +11,8 @@ param(
     [string]$Results = "$PSScriptRoot\tools\FiringRange\results",
     [int]$Pictures = 50,         # Pictures for each second of the game. The physics of the game use 50.
     [switch]$Straight,           # The aircraft does not turn away after the launch.
+    [string[]]$Settings = @(),   # Changes of the mod, such as 'nosim.air/Flares/Heat of a flare=3'.
+    [switch]$Trace,              # Writes the flight of each weapon to trace.csv.
     [switch]$Together            # Also lets the other units of the map shoot.
 )
 
@@ -27,6 +29,12 @@ Copy-Item "$gameFolder\BepInEx\core\*" "$bepInEx\core" -Recurse -Force
 Copy-Item "$PSScriptRoot\build\FiringRange\*.dll" "$bepInEx\plugins" -Force
 if ($Game -eq 'mod') { Copy-Item "$PSScriptRoot\build\NOSim\*.dll" "$bepInEx\plugins\NOSim" -Force }
 
+foreach ($group in $Settings | Group-Object { ($_ -split '/')[0] }) {
+    New-Item -ItemType Directory -Force "$bepInEx\config" | Out-Null
+    $lines = foreach ($setting in $group.Group) { $file, $section, $value = $setting -split '/', 3; "[$section]"; $value -replace '=', ' = ' }
+    Set-Content "$bepInEx\config\$($group.Name).cfg" $lines -Encoding ascii
+}
+$env:NOSIM_RANGE_TRACE = if ($Trace) { '1' } else { '' }
 $env:NOSIM_RANGE_PART = $Part
 $env:NOSIM_RANGE_FOLDER = $Results
 $env:NOSIM_RANGE_SITES = $Sites

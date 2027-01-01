@@ -104,7 +104,7 @@ This module adds two texts:
 | `NO LASER` | Your laser is not on the target. It comes after `OLD POSITION` in the list. |
 | `SHOOT` | Your laser is on the target, and the rocket can follow it |
 
-There is no lock symbol and no lock sound.
+There is no lock sound. While the text is `SHOOT`, the target has the circle of the [lock symbol](core.md#lock-symbol), because the laser guides the rocket. It has the dot while a guided rocket is in flight.
 
 The missile status shows only guided launches. The time is always the time to impact.
 

@@ -93,6 +93,7 @@ namespace NOSim.FiringRange
         internal sealed class Weapon
         {
             internal Missile Missile;
+            internal float NextTrace;
             internal float Launched, Ended = -1f, Closest = float.MaxValue;
             internal bool Destroyed, Opened, TargetWasGone, CameNear;
             internal Vector3? ToTarget;
@@ -178,6 +179,7 @@ namespace NOSim.FiringRange
                 weapon.CameNear = weapon.Closest < ArriveDistance;
                 weapon.ToTarget = toTarget;
                 weapon.Position = weapon.Missile.GlobalPosition();
+                Trace.Write(this, weapon, Target);
                 if (!weapon.Missile.disabled) return;
             }
             weapon.Ended = Now;

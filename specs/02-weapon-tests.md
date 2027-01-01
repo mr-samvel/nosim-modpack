@@ -316,6 +316,28 @@ What the results show:
 
 Limits of this test: the pilot always knows the position of the target. All launches are at the same altitude and speed. The target has no weapons.
 
+### Air-to-air missiles near the no-escape range, 2027-01-01
+
+The baseline for the goals of the [air-to-air module](air-to-air.md#goals-for-the-strength), in the original game. One missile at an FS-12 with an AI pilot, launched at 70% of the no-escape range. Each percentage comes from 24 trials.
+
+| Munition | Distance | head-on | from behind |
+|---|---|---|---|
+| IRM-S1 | 1.5 km | 38% | 0% |
+| IRM-S2 | 3.5 km | 8% | 0% |
+| MMR-S3 | 7 km | 4% | 0% |
+| AAM-29 | 11.5 km | 100% | 92% |
+| AAM-36 | 38 km | 21% | 25% |
+
+The infrared missiles with the mod, in the same conditions. The AI pilots do not have their new defense yet, so we measure again after that:
+
+| Munition | head-on | from behind | Average | Goal |
+|---|---|---|---|---|
+| IRM-S1 | 50% | 4% | 27% | 20 to 30% |
+| IRM-S2 | 83% | 25% | 54% | 40 to 50% |
+| MMR-S3 | 63% | 33% | 48% | 40 to 50% |
+
+In an earlier run with the same values, the IRM-S2 had 42%. With this quantity of trials, such a difference is normal.
+
 ### Cruise, anti-ship and ballistic missiles, 2026-12-29
 
 These are 1980 trials in the original game. The mod does not change these missiles.

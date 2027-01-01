@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 790" width="760" height="790" font-family="Consolas, monospace" font-size="13">
-  <rect width="760" height="790" fill="#10181c"/>
-  <g fill="#8fa3a8"><text x="20" y="26">FULL SYMBOL: STATE</text><text x="20" y="196">FULL SYMBOL: TYPE (added to each state)</text><text x="20" y="366">SMALL MARKER: ENEMY</text><text x="20" y="516">SMALL MARKER: FRIEND</text><text x="20" y="666">GROUP</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 960" width="760" height="960" font-family="Consolas, monospace" font-size="13">
+  <rect width="760" height="960" fill="#10181c"/>
+  <g fill="#8fa3a8"><text x="20" y="26">FULL SYMBOL: STATE</text><text x="20" y="196">SELECTED TARGET: LOCK AND SUPPORT</text><text x="20" y="366">FULL SYMBOL: TYPE (added to each state)</text><text x="20" y="536">SMALL MARKER: ENEMY</text><text x="20" y="686">SMALL MARKER: FRIEND</text><text x="20" y="836">GROUP</text></g>
   <g fill="none" stroke="#ff5a4a" stroke-width="3">
     <circle cx="65" cy="75" r="20" opacity="0.8"/>
     <circle cx="170" cy="75" r="20" stroke-dasharray="10.7 5" opacity="0.5"/>
@@ -8,9 +8,8 @@
     <path d="M360 65V55H370 M390 55H400V65 M400 85V95H390 M370 95H360V85 M376 55H384 M400 71V79 M376 95H384 M360 71V79" opacity="0.55"/>
   </g>
   <g fill="none" stroke="#ffd84a" stroke-width="3">
-    <circle cx="485" cy="75" r="20"/><circle cx="485" cy="75" r="3" fill="#ffd84a"/>
-    <rect x="570" y="55" width="40" height="40"/><circle cx="590" cy="75" r="3" fill="#ffd84a"/>
-    <rect x="675" y="55" width="40" height="40"/><circle cx="695" cy="75" r="12"/>
+    <circle cx="485" cy="75" r="20"/>
+    <rect x="570" y="55" width="40" height="40"/>
   </g>
   <g fill="#d7e2e5" text-anchor="middle">
     <text x="65" y="125">datalink</text>
@@ -19,9 +18,25 @@
     <text x="380" y="125">own sensor,</text><text x="380" y="141">old position</text>
     <text x="485" y="125">selected,</text><text x="485" y="141">datalink</text>
     <text x="590" y="125">selected,</text><text x="590" y="141">own sensor</text>
-    <text x="695" y="125">lock</text>
   </g>
   <line x1="20" y1="166" x2="740" y2="166" stroke="#2c3a40"/>
+  <g fill="none" stroke="#ffd84a" stroke-width="3">
+    <rect x="65" y="225" width="40" height="40"/><circle cx="85" cy="245" r="18"/>
+    <rect x="215" y="225" width="40" height="40"/><polygon points="235,225 255,245 235,265 215,245"/>
+    <rect x="365" y="225" width="40" height="40"/><circle cx="385" cy="245" r="18"/>
+    <rect x="515" y="225" width="40" height="40"/><circle cx="535" cy="245" r="18"/>
+    <circle cx="675" cy="245" r="20"/><circle cx="675" cy="245" r="11"/>
+  </g>
+  <circle cx="385" cy="245" r="5.5" fill="#6dff7a"/><circle cx="535" cy="245" r="5.5" fill="#4aa8ff"/>
+  <g fill="#d7e2e5" text-anchor="middle">
+    <text x="85" y="295">lock: an aircraft</text><text x="85" y="311">guides the weapon</text>
+    <text x="235" y="295">lock: the weapon</text><text x="235" y="311">sees the target</text>
+    <text x="385" y="295">in flight: it</text><text x="385" y="311">needs your sensor</text>
+    <text x="535" y="295">in flight: it uses</text><text x="535" y="311">a friend</text>
+    <text x="675" y="295">lock, datalink</text>
+  </g>
+  <line x1="20" y1="336" x2="740" y2="336" stroke="#2c3a40"/>
+  <g transform="translate(0,170)">
   <g fill="none" stroke="#ff5a4a" stroke-width="3">
     <rect x="45" y="230" width="40" height="40"/>
     <rect x="165" y="230" width="40" height="40"/><line x1="185" y1="230" x2="185" y2="212"/>
@@ -71,5 +86,6 @@
   <g fill="#ff5a4a" font-size="24" font-weight="bold"><text x="93" y="723">8</text><text x="253" y="723">2</text><text x="413" y="723" opacity="0.8">9+</text></g>
   <g fill="#d7e2e5" text-anchor="middle">
     <text x="75" y="765">8 vehicles in view</text><text x="235" y="765">2 air defenses</text><text x="395" y="765">10 or more,</text><text x="395" y="781">datalink only</text>
+  </g>
   </g>
 </svg>

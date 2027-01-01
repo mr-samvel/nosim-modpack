@@ -19,10 +19,10 @@ namespace NOSim.FiringRange
 
         // measure.ps1 sets these variables.
         private const string PartVariable = "NOSIM_RANGE_PART", FolderVariable = "NOSIM_RANGE_FOLDER", SitesVariable = "NOSIM_RANGE_SITES";
-        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", TargetsVariable = "NOSIM_RANGE_TARGETS", DefensesVariable = "NOSIM_RANGE_DEFENSES", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER", PicturesVariable = "NOSIM_RANGE_PICTURES", StraightVariable = "NOSIM_RANGE_STRAIGHT";
+        private const string WeaponsVariable = "NOSIM_RANGE_WEAPONS", TargetsVariable = "NOSIM_RANGE_TARGETS", DefensesVariable = "NOSIM_RANGE_DEFENSES", MinutesVariable = "NOSIM_RANGE_MINUTES", TogetherVariable = "NOSIM_RANGE_TOGETHER", PicturesVariable = "NOSIM_RANGE_PICTURES", StraightVariable = "NOSIM_RANGE_STRAIGHT", TraceVariable = "NOSIM_RANGE_TRACE";
 
         private const string ModGuid = "nosim.core", OriginalGame = "original", GameWithMod = "mod";
-        private const string MunitionsFile = "munitions.csv";
+        private const string MunitionsFile = "munitions.csv", TraceFile = "trace.csv";
         private const float StartTime = 3f;     // Seconds of the mission before the first trial
         private const float Pause = 4f;         // Seconds between two trials at one site
         private const float ReportInterval = 15f;
@@ -90,6 +90,7 @@ namespace NOSim.FiringRange
 
             string folder = Setting(FolderVariable);
             string game = Chainloader.PluginInfos.ContainsKey(ModGuid) ? GameWithMod : OriginalGame;
+            if (!string.IsNullOrEmpty(Setting(TraceVariable))) Trace.Start(Path.Combine(folder, TraceFile));
             Results.WriteMunitions(Path.Combine(folder, MunitionsFile));
 
             List<Case> cases = TestPlan.Of(part).Where(c => IsSelected(WeaponsVariable, c.Munition.Weapon) && IsSelected(TargetsVariable, c.TargetName) && IsSelected(DefensesVariable, c.DefenseName)).ToList();

@@ -1,6 +1,6 @@
 # Air-to-air
 
-**Status:** Agreed, 2027-01-01. One detail of the HUD is open in [section 9](#9-decisions-and-questions).
+**Status:** Agreed, 2027-01-01
 **Read first:** [Core](core.md) for the lock, the trigger and the HUD. [Game notes](01-game-notes.md#4-guidance) for the original guidance. [Weapon tests](02-weapon-tests.md#air-to-air-missiles-2026-12-29) for the results of the original missiles.
 
 ## 1. Purpose
@@ -142,7 +142,7 @@ Radar missiles:
 - **Open and full dots:** an open dot is a target without a missile. The next press launches at the open dots that have a lock.
 - **Flash:** a dot flashes when its target is 10° or less from the limit.
 - **Radar squares:** below the circle, one small square for each target that your radar can follow. A full square is a target that it supports now.
-- **Support:** a supported target has a dot in its lock circle. The dot is green for your radar and blue for the radar of a friend. It goes away at the handoff.
+- **Support:** a supported target has the [dot](core.md#lock-symbol) in its lock circle.
 
 Infrared missiles:
 
@@ -157,16 +157,7 @@ All missiles of this module:
 
 ### Lock symbol
 
-The symbol in the square touches its sides. It tells who guides the missile:
-
-| Symbol | Meaning | For the pilot |
-|---|---|---|
-| Circle | The sensor of an aircraft guides the missile: radar or laser | Stay until the handoff |
-| Diamond | The missile sees the target itself: infrared, optical, or a radar missile at short range | Launch and leave |
-
-- For the air-to-air missiles, this is the same as "circle for radar, diamond for infrared".
-- The AGM-48 changes from the circle to the diamond when its own seeker sees the target. The pilot then knows that the laser is not necessary.
-- In a round datalink symbol, the lock circle is smaller, because it cannot touch the sides.
+The [lock symbol of Core](core.md#lock-symbol) applies: a circle for radar missiles and a diamond for infrared missiles. A radar missile also has the diamond when its own radar already sees the target (AIR-3).
 
 | Text | Cause |
 |---|---|
@@ -307,6 +298,20 @@ From behind, the energy of the missile is usually the limit, because the target 
 - The minimum ranges are from the game.
 - The AIM-9X is said to attack targets up to 90° from the nose. We measure which angle the IRM-S2 can really fly, and use the largest one that operates.
 
+### Flares
+
+The seeker compares the heat of a flare with the visible heat of the target. Each flare has a random strength, from half to one and a half times the value in the table.
+
+| Value | Default | Comment |
+|---|---|---|
+| Heat of a flare | 6 | An FS-12 from behind has 6 with low power and almost 20 with full power. From the front, it has 3 to 10. |
+| Effect time of a flare | 1.5 s | Its heat decreases to zero in this time |
+| Time at a flare | 0.6 s | Then the seeker looks again |
+| View of the seeker when it looks again | 5° | If the target is not in this view, the missile lost it |
+| Effect of flares, IRM-S1 | 1.3 | The simplest seeker |
+| Effect of flares, IRM-S2 | 1 | The reference |
+| Effect of flares, MMR-S3 | 0.5 | Its flight is longer, so the target uses more flares. With the value 1, it destroyed only 13% of the targets. |
+
 ### Goals for the strength
 
 One missile, launched inside the no-escape range at an AI pilot who defends. How frequently the target is destroyed:
@@ -333,7 +338,7 @@ New parts:
 - **Heat of a target:** one function for the lock and for the flares.
 - **Launch at each target with one press:** similar to the bombs. The common part goes into Core.
 - **Attack circle and seeker circle:** two sights for the missiles, with the parts of the other sights. The game already has the direction in which the pilot looks.
-- **Lock symbols:** the circle and the diamond are for all weapons, so this changes Core and the symbols of the AGMs and the AGR-24. We change those specs when we start to write the code.
+- **Lock symbols:** the circle and the diamond are for all weapons, so this changes Core, and the symbols of the AGMs, the AGR-24 and the laser-guided bombs.
 - **Air combat of an AI pilot:** one object for each aircraft, similar to the rocket runs.
 
 | Risk | Action |
@@ -372,18 +377,11 @@ New parts:
 
 ## 9. Decisions and questions
 
-### Questions
-
-| | Question | Proposal |
-|---|---|---|
-| 1 | Today, each selected target without a lock has a small dot. With the new dot for the support, a dot has two meanings. Which solution do you select? | B: a selected target has no dot. It stays larger and has a different color than the others. Then each step adds one thing: square, circle, dot. This changes Core, and thus all weapons. |
-
-![Does the dot confuse?](images/air-4-dot.png)
-
 ### Decisions
 
 | Decision | Reason |
 |---|---|
+| A selected target without a lock has no dot (option B in the picture) | If not, a dot has two meanings. This changes all weapons. |
 | The MMR-S3 is a MICA IR, not an R-27T | In the game it is 3.0 m long, has a mass of 100 kg, and steers with its engine. The MICA has 3.1 m and 112 kg. The R-27T is two times as heavy. |
 | The MMR-S3 launches only with a lock, as the R-27T does. The real MICA can also launch without one. | Without a lock, it would be a radar missile without a warning, and the target could not react |
 | The AAM-36 can use the radar of a friend, also of a C-75 | It is the design of the real missile. AIR-14 to AIR-17 limit it: somebody must always support the missile, and the enemy can attack the friend. |
@@ -401,6 +399,8 @@ New parts:
 | The triangle for the course has only three directions | The pilot needs only hot, beam or cold, and sees it quickly |
 | One circle shows the launch angle and the limit of the radar | The pilot learns one rule: keep the dot in the circle. A separate scale is not necessary. |
 | The course is an arrow below the range scale for one target, and a triangle at each target for more than one | One press launches at all targets, so one arrow is not sufficient |
+
+![Does the dot confuse?](images/air-4-dot.png)
 
 ### Sources
 

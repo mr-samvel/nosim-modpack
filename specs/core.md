@@ -21,9 +21,9 @@ Core does not change how sensors detect targets. It only shows the source and th
 2. You fly nearer. Some markers become circles, because your weapon can almost reach these targets.
 3. You select one circle. The camera turns to it, but a hill is in the way. The HUD shows `NO LOS`.
 4. You fly around the hill. The circle becomes a square, because your sensors now see the target.
-5. The weapon gets a lock. A circle comes into the square, and the HUD shows `SHOOT`.
+5. The weapon gets a lock. A circle or a diamond comes into the square, and the HUD shows `SHOOT`.
 6. You hold the trigger, and the missile launches. The missile status shows what guides it.
-7. You support the missile until the handoff. Then you select the next target.
+7. A dot in the circle shows that the missile needs you. At the handoff, the dot goes away, and you select the next target.
 
 ## 3. Rules
 
@@ -63,6 +63,7 @@ Core does not change how sensors detect targets. It only shows the source and th
 The trigger values can be different with and without a selected target.
 
 - **CORE-4:** If you change the target or the weapon, the lock starts again. An interruption of less than 0.4 seconds does not break the lock.
+- **CORE-53:** A module weapon can have a separate lock on each selected target. Then one press launches one weapon at each target with a lock. If not, the lock is on the newest target.
 - **CORE-5:** If you release the trigger, the hold time starts again. The loss of the lock has the same effect.
 - **CORE-6:** In *single* mode, one press of the trigger launches one weapon. Release the trigger before the next launch.
 - **CORE-7:** In *ripple* mode, the aircraft launches again and again at a set interval while you hold the trigger. Rockets are an example.
@@ -136,6 +137,19 @@ All modules can use these rules.
 - The color shows if the unit is a friend or an enemy, as in the original game. Selected targets have the selection color. The colors in the picture are examples.
 - The shape of a small marker also shows the side: a block is an enemy or a neutral unit, and a dome is a friend.
 - A missile in flight is a small dot, for the two sides. It has no type mark. An incoming missile keeps the original warning icon.
+
+### Lock symbol
+
+- **CORE-54:** The lock symbol is in the symbol of the target and touches its sides. It tells who guides the weapon:
+
+| Symbol | Meaning | For the pilot |
+|---|---|---|
+| Circle | The sensor of an aircraft guides the weapon: radar or laser | Stay until the handoff or the impact |
+| Diamond | The weapon sees the target itself | Launch and leave |
+
+- **CORE-55:** A dot in the lock circle means that a weapon in flight needs the sensor of an aircraft on this target. It is green for your own sensor, and blue for the sensor of a friend. It goes away at the handoff or at the impact. It stays if you remove the selection or change the weapon.
+- **CORE-56:** A selected target without a lock has no mark in its symbol. The size and the color show the selection. Thus each step adds one thing: square, lock symbol, dot.
+- In a round datalink symbol, the lock circle is smaller, because it cannot touch the sides.
 
 ### Structures
 
@@ -336,7 +350,8 @@ The average is 58%, a little below the goal. Slow glide bombs and the AGM-68 are
 
 | Check | Rules |
 |---|---|
-| Select a target behind a hill, then get line of sight. The circle becomes a square, then a square with a circle. | 1, 3 |
+| Select a target behind a hill, then get line of sight. The circle becomes a square, then the lock symbol comes into it. | 1, 3, 54 |
+| Select a target without a lock. There is no dot in its symbol. Launch a laser-guided weapon: the dot appears, and goes away at the handoff. | 55, 56 |
 | Fly to a target in the open. The circle becomes a square at 15 km, without a selection. An emplacement does the same. | 1, 20 |
 | Fly behind a hill. The square becomes a circle after approximately one second. Your optical sensor can delay this by 6 seconds at short range. | 1, 20 |
 | Let your sensors lose a target that no teammate sees. The square becomes an old position and does not move. | 1, 2 |

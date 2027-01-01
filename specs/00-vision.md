@@ -78,7 +78,8 @@ The symbols use the style of the F-16 and the F/A-18.
 |---|---|
 | Circle | Only the datalink shows this target |
 | Square | The sensors of your aircraft see this target |
-| Square with a circle in it | Your weapon has a lock on this target |
+| Circle or diamond in the symbol | Your weapon has a [lock](core.md#lock-symbol) on this target. Circle: it needs you. Diamond: it does not. |
+| Dot in the circle | A weapon in flight needs your sensor, or the sensor of a friend, on this target |
 
 The pilot cannot select all objects from the HUD. For example, most buildings are not available there.
 Gun and missile emplacements stay on the HUD, although the game includes them in "buildings".
